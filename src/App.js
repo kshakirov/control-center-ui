@@ -1,27 +1,80 @@
 import * as React from 'react';
 import CssBaseline from '@mui/material/CssBaseline';
 import logo from './logo.svg';
+import PimsAppBar from './PimsAppBar.js';
+import PimsMain from './views/common/simpleList/DataGridWrapper';
+import Button from '@mui/material/Button';
+import ReactDOM from "react-dom";
+import { Routes, Route, useParams } from "react-router-dom";
+import HomeContainer from './containers/Home.js';
+import UsersContainer from './containers/users/Users.js';
+import UserContainer from './containers/user/User.js';
+import NewUserContainer from './containers/user/NewUser.js';
+import GroupsContainer from './containers/groups/Groups.js';
+import GroupContainer from './containers/group/Group.js';
+import NewGroupContainer from './containers/group/NewGroup.js';
+import RolesContainer from './containers/roles/Roles.js';
+import RoleContainer from './containers/role/Role.js';
+import NewRoleContainer from './containers/role/NewRole.js';
+import ResourcesContainer from './containers/resources/Resources.js';
+import ResourceContainer from './containers/resource/Resource.js';
+import NewResourceContainer from './containers/resource/NewResource.js';
+import OperationsContainer from './containers/operations/Operations.js';
+import OperationContainer from './containers/operation/Operation.js';
+import NewOperationContainer from './containers/operations/NewOperation';
+import RulesContainer from './containers/rules/Rules.js';
+import RuleContainer from './containers/rule/Rule.js';
+import NewRuleContainer from './containers/rule/NewRule.js';
+import TopologiesContainer from './containers/system/topologies/Topologies.js';
+import AboutContainer from './containers/system/topologies/About.js';
 import './App.css';
+import axiosConfig from './config/axiosConfig';
+import Login from './Login';
+import Unauthorized from './Unauthorized';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+
+
+const App =() => {
+    return (
+	<div className="App">
+	  <CssBaseline />
+	  {/* <PimsAppBar/> */}
+	  <Routes>
+	    <Route path ="/" element={<HomeContainer data ='test data'/>} />
+	    <Route path ="/users/:id" element={<UserContainer  />} />
+	    <Route path ="/users/new" element={<NewUserContainer  />} />
+	    <Route path ="/users" element={<UsersContainer newUrl={"users/new"} newEntity={"USER"}/>} />
+	    <Route path ="/groups" element={<GroupsContainer newUrl={"groups/new"} newEntity={"GROUP"} />} />
+            <Route path ="/groups/new" element={<NewGroupContainer  />} />
+	    <Route path ="/groups/:id" element={<GroupContainer />} />
+	    <Route path ="/roles" element={<RolesContainer  newUrl={"roles/new"} newEntity={"ROLE"}/>} />
+            <Route path ="/roles/new" element={<NewRoleContainer />} />
+	    <Route path ="/roles/:id" element={<RoleContainer />} />
+	    <Route path ="/resources" element={<ResourcesContainer newUrl={"resources/new"} newEntity={"RESOURCE"} />} />
+	    <Route path ="/resources/:id" element={<ResourceContainer />} />
+            <Route path ="/resources/new" element={<NewResourceContainer />} />
+	    <Route path ="/operations" element={<OperationsContainer newUrl={"operations/new"} newEntity={"OPERATION"} />} />
+            <Route path ="/operations/new" element={<NewOperationContainer />} />
+	    <Route path ="/operations/:id" element={<OperationContainer />} />
+	    <Route path ="/rules" element={<RulesContainer newUrl={"rules/new"} newEntity={"RULE"} />} />
+	    <Route path ="/rules/:id" element={<RuleContainer />} />
+            <Route path ="/rules/new" element={<NewRuleContainer />} />
+            <Route path ="/login" element={<Login />} />
+	    <Route path ="/systems" element={<TopologiesContainer />} />
+	    <Route path ="/topologies" element={<TopologiesContainer />} />
+	    <Route path ="/about" element={<AboutContainer />} />
+	    <Route path ="/unauthorized" element={<Unauthorized />} />
+	  </Routes>
+	  
+	</div>
+    );
 }
+
+function BlogPost() {
+    let { slug } = useParams();
+    return <div>Now showing post {slug}</div>;
+}
+
+
 
 export default App;
