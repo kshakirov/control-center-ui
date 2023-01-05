@@ -20,6 +20,7 @@ import PauseCircleOutlineTwoToneIcon from '@mui/icons-material/PauseCircleOutlin
 import StopCircleTwoToneIcon from '@mui/icons-material/StopCircleTwoTone';
 import CancelTwoToneIcon from '@mui/icons-material/CancelTwoTone';
 import RestartAltTwoToneIcon from '@mui/icons-material/RestartAltTwoTone';
+import Controls from "./Controls.js";
 
 
 const updateTableData = (data, update) =>{
@@ -47,6 +48,7 @@ export default function BasicTable(props) {
         if (lastMessage !== null) {
             setMessageHistory((prev) => prev.concat(lastMessage));
             setData(updateTableData(data, lastJsonMessage.data));
+            console.log(lastJsonMessage);
         }
     }, [lastMessage, setMessageHistory]);
     
@@ -59,7 +61,7 @@ export default function BasicTable(props) {
       <Table sx={{ minWidth: 650 }} aria-label="simple table">
         <TableHead>
           <TableRow>
-            <TableCell>Controls</TableCell>
+            <TableCell align="right">Controls</TableCell>
             <TableCell align="right">Topology</TableCell>
             <TableCell align="right">Status</TableCell>
             <TableCell align="right">Operation ID</TableCell>
@@ -76,23 +78,7 @@ export default function BasicTable(props) {
               sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
             >
               <TableCell component="th" scope="row">
-                <ButtonGroup variant="contained" aria-label="outlined primary button group">
-                  <IconButton  color="primary" aria-label="resume">
-                    <PlayCircleFilledWhiteTwoToneIcon/>
-                  </IconButton>
-                  <IconButton color="secondary" aria-label="pause">
-                    <PauseCircleOutlineTwoToneIcon />
-                  </IconButton>
-                  <IconButton color="warning" aria-label="stop">
-                    <StopCircleTwoToneIcon />
-                  </IconButton>
-                  <IconButton color="error" aria-label="cancel">
-                    <CancelTwoToneIcon />
-                  </IconButton>
-                  <IconButton color="error" aria-label="reload">
-                    <RestartAltTwoToneIcon />
-                  </IconButton>
-                </ButtonGroup>
+                <Controls topologyId={row.topologyId}/>
               </TableCell>
               <TableCell align="right">{row.topologyName}</TableCell>
               <TableCell align="right">{row.status}</TableCell>

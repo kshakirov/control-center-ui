@@ -3,15 +3,26 @@ import  {useState } from "react";
 import { useSearchParams, useParams } from "react-router-dom";
 import * as React from 'react';
 import axios from 'axios';
-//import UserView from '../../views/user/./User.js';
+import AboutView from '../../../views/system/about/./About.js';
 import PimsAppBar from '../../.././PimsAppBar.js';
 
 
+
 const AboutContainer = () => {
+    const url = "/system/about";
+    const [state, setState] = useState([[],[]]);
+    useEffect(()=>{
+	axios.get(url)
+	    .then(res => {
+		let aboutData = res.data;
+                console.log(aboutData);
+		setState(aboutData);
+	    }).catch(e => console.log(e));
+    },[]);
     return (
 	<div >
           <PimsAppBar menus = {['Topologies', 'About']}/>
-          <div>About</div>
+          <AboutView aboutData = {state.releases}/>
         </div>
     );
 }
