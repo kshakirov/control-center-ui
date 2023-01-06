@@ -7,6 +7,7 @@ import RestartAltTwoToneIcon from '@mui/icons-material/RestartAltTwoTone';
 import ButtonGroup from '@mui/material/ButtonGroup';
 import IconButton from '@mui/material/IconButton';
 import axios from 'axios';
+import Tooltip from '@mui/material/Tooltip';
 
 
 const sendCommand  = (id, segment) =>{
@@ -22,21 +23,31 @@ export default function Controls(props) {
 
     return (
 	<ButtonGroup variant="contained" aria-label="outlined primary button group">
-          <IconButton  color="primary" aria-label="resume" onClick={(e)=>sendCommand(topologyId, "resume")}>
-            <PlayCircleFilledWhiteTwoToneIcon/>
-          </IconButton>
-          <IconButton color="secondary" aria-label="pause">
-            <PauseCircleOutlineTwoToneIcon />
-          </IconButton>
-          <IconButton color="warning" aria-label="stop">
-            <StopCircleTwoToneIcon />
-          </IconButton>
-          <IconButton color="error" aria-label="cancel">
-            <CancelTwoToneIcon />
-          </IconButton>
-          <IconButton color="error" aria-label="reload">
-            <RestartAltTwoToneIcon />
-          </IconButton>
+          <Tooltip title="Resume">
+            <IconButton  color="primary" aria-label="resume" onClick={(e)=>sendCommand(topologyId, "resume")}>
+              <PlayCircleFilledWhiteTwoToneIcon/>
+            </IconButton>
+          </Tooltip>
+          <Tooltip title="Pause">
+            <IconButton color="secondary" aria-label="pause">
+              <PauseCircleOutlineTwoToneIcon />
+            </IconButton>
+          </Tooltip>
+          <Tooltip title="Stop operation">
+            <IconButton color="warning" aria-label="stop">
+              <StopCircleTwoToneIcon />
+            </IconButton>
+          </Tooltip>
+          <Tooltip title="Stop topology">
+            <IconButton color="error" aria-label="cancel">
+              <CancelTwoToneIcon />
+            </IconButton>
+          </Tooltip>
+          <Tooltip title="Reboot">
+            <IconButton color="error" aria-label="reload">
+              <RestartAltTwoToneIcon />
+            </IconButton>
+          </Tooltip>
         </ButtonGroup>
     );
 

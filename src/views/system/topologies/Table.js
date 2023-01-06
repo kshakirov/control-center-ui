@@ -48,6 +48,7 @@ export default function BasicTable(props) {
         if (lastMessage !== null) {
             setMessageHistory((prev) => prev.concat(lastMessage));
             setData(updateTableData(data, lastJsonMessage.data));
+            console.log(lastJsonMessage);
         }
     }, [lastMessage, setMessageHistory]);
     
