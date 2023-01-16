@@ -4,14 +4,15 @@ import * as React from 'react';
 import axios from 'axios';
 import CssBaseline from '@mui/material/CssBaseline';
 import PimsAppBar from '.././PimsAppBar.js';
+import Dashboard from '../views/home/Dashboard';
 
 const PimsHome = (input) => {
     
     
     return (
 	<div>
-	  <PimsAppBar menus = {['Users', 'Systems']}/> 
-	  <div>home</div>
+	  <PimsAppBar menus = {['Product',  'Users', 'Systems']}/> 
+	  <Dashboard/>
 	</div>
     );
 
