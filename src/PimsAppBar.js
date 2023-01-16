@@ -24,11 +24,9 @@ export default function ResponsiveAppBar(props) {
     let history = useNavigate();
 
     const handleOpenNavMenu = (event) => {
-	console.log(event);
 	setAnchorElNav(event.currentTarget);
     };
     const handleOpenUserMenu = (event) => {
-	console.log(event);
 	setAnchorElUser(event.currentTarget);
     };
     
