@@ -31,7 +31,7 @@ import './App.css';
 import axiosConfig from './config/axiosConfig';
 import Login from './Login';
 import Unauthorized from './Unauthorized';
-
+import ProductsContainer from './containers/entity/product/Product.js';
 
 
 const App =() => {
@@ -63,6 +63,7 @@ const App =() => {
 	    <Route path ="/systems" element={<TopologiesContainer />} />
 	    <Route path ="/topologies" element={<TopologiesContainer />} />
 	    <Route path ="/about" element={<AboutContainer />} />
+            <Route path ="/products" element={<ProductsContainer newUrl={"product/new"} newEntity={"PRODUCT"}/>} />
 	    <Route path ="/unauthorized" element={<Unauthorized />} />
 	  </Routes>
 	  

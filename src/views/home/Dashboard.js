@@ -43,7 +43,7 @@ export default function Dashboard(props){
 	      <Grid container item spacing={3}>
                 <Grid item xs={2}>
                   <GridItem>
-                    <DashboardCard image= {productImage} title={'Products'} url={'users'}/>
+                    <DashboardCard image= {productImage} title={'Products'} url={'products'}/>
                   </GridItem>
                 </Grid>
                 <Grid item xs={2}>
