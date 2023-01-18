@@ -15,6 +15,8 @@ import TableCell from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
+import TableFooter from '@mui/material/TableFooter';
+import TablePagination from '@mui/material/TablePagination';
 
 const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
@@ -26,6 +28,15 @@ const Item = styled(Paper)(({ theme }) => ({
 
 
 const handleNew = () =>{};
+
+ const handleChangePage = (event, newPage) => {
+    console.log(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    console.log(parseInt(event.target.value, 10));
+//    setPage(0);
+  };
 
 
 export default function Product(props) {
@@ -49,7 +60,7 @@ export default function Product(props) {
             <GridMarginItem/>
           </Grid>
 
-         
+          
 
           <Grid item xs={2}><GridMarginItem/></Grid>
 	  <Grid item xs={8}>
@@ -67,12 +78,32 @@ export default function Product(props) {
                   <TableBody>
                     {rows.map((row) => {
                         return    <TableRow >
-                                    {row.map((r) => {
-                                        return <TableCell align="left">{r.value}</TableCell>;
-                                    })}
-                                  </TableRow>;
+                                   {row.map((r) => {
+                                       return <TableCell align="left">{r.value}</TableCell>;
+                                   })}
+                                 </TableRow>;
                     })}
                   </TableBody>
+                  <TableFooter>
+                    <TableRow>
+                      <TablePagination
+                        rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
+                        colSpan={3}
+                        count={rows.length}
+                        rowsPerPage={pagination.rowsPerPage}
+                        page={pagination.page}
+                        SelectProps={{
+                            inputProps: {
+                                'aria-label': 'rows per page',
+                            },
+                            native: true,
+                        }}
+                        onPageChange={handleChangePage}
+                        onRowsPerPageChange={handleChangeRowsPerPage}
+                      
+                      />
+                    </TableRow>
+                  </TableFooter>
                 </Table>
               </TableContainer>
 

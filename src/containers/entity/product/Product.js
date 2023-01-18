@@ -21,7 +21,7 @@ export default function PimsGroups(props) {
     return (
 	<div >
           <PimsAppBar menus = {['Products']}/>
-          <ProductsView columnHeaders= {dataTable.columnHeaders} rows ={dataTable.rows} breadcrumbs={["Products"]}/>
+          <ProductsView columnHeaders= {dataTable.columnHeaders} rows ={dataTable.rows} breadcrumbs={["Products"]} pagination={dataTable.pagination}/>
 	</div>
     );
 }
@@ -35,5 +35,5 @@ const dataTable = {
         [{value: 123},{value: "Vadim"}],
          [{value: 124},{value: "Kirill"}]
     ],
-    pagination: {}
+    pagination: {page: 1, rowsPerPage: 5}
 };
