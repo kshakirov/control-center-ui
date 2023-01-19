@@ -21,51 +21,15 @@ import TableFooter from '@mui/material/TableFooter';
 import TablePagination from '@mui/material/TablePagination';
 import axios from 'axios';
 import ColumnControl from './ColumnControl';
-
-
-
-
-
+import Pagination from './Pagination';
 
 
 export default function Product(props) {
-    
 
-    function  changePage(event, newPage) {
-        const url = "/user-management/groups";
-        console.log("fsdfs");
-	axios.get(url)
-	    .then(res => {
-                setPagination({page: 1, rowsPerPage: 5, total: 100});
-                console.log("fsdfs");
-                
-	    }).catch(e => console.log(e));
-        
-    };
-
-    
     const [pagination, setPagination] = React.useState(props.pagination);
     const [rows, setRows] = React.useState(props.rows);
     const [columnHeaders, setColumnHeaders] = React.useState( props.columnHeaders);
     
-
-
-    function   changeRowsPerPage(event)  {
-        let nv =  parseInt(event.target.value);
-        console.log(nv);
-        const url = "/user-management/groups";
-	axios.get(url)
-	    .then(res => {
-                
-                setRows([1,2,3,4,5,6,7,8,9,10].map(i => ([{value:1}, {value: "Generated " + i }])));
-                
-                console.log(nv);
-                console.log(pagination);
-                setPagination({page: 0, rowsPerPage: nv, total: 100});
-                console.log(pagination);
-	    }).catch(e => console.log(e));
-        ;
-    };
     
     return (
 	
@@ -82,24 +46,24 @@ export default function Product(props) {
             <GridMarginItem/>
           </Grid>
 
-
+       {/* Controls */}
           <Grid item xs={1}>
             <GridMarginItem/>
           </Grid>
-           <Grid item xs={1}>
-              <GridItem>
+          <Grid item xs={1}>
+            <GridItem>
               Search
 	    </GridItem>
-           </Grid>
+          </Grid>
 
-            <Grid item xs={1}>
-              <GridItem>
+          <Grid item xs={1}>
+            <GridItem>
               Clear
 	    </GridItem>
           </Grid>
 
-            <Grid item xs={1}>
-              <GridItem>
+          <Grid item xs={1}>
+            <GridItem>
               CSV
 	    </GridItem>
           </Grid>
@@ -113,12 +77,12 @@ export default function Product(props) {
 	  </Grid>
 
           <Grid item xs={1}>
-              <GridItem>
+            <GridItem>
               Open Saved View
 	    </GridItem>
           </Grid>
-            <Grid item xs={1}>
-              <GridItem>
+          <Grid item xs={1}>
+            <GridItem>
               Save View
 	    </GridItem>
           </Grid>
@@ -128,39 +92,21 @@ export default function Product(props) {
 	    </GridItem>
           </Grid>
           <Grid item xs={1}>
-             <GridMarginItem/>
-             
-          </Grid>
-
-          <Grid item xs={1}>
-
-        
             <GridMarginItem/>
-
-
-
           </Grid>
-	  <Grid item xs={10}>
+          <Grid item xs={1}>
+            <GridMarginItem/>
+          </Grid>
+
+          {/* TABLE */}
+
+          <Grid item xs={10}>
             <GridItem>
               <TableContainer>
                 <Table sx={{ minWidth: 10 }} aria-label="simple table">
                   <TableHead>
                     <TableRow>
-                      <TablePagination
-                        rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
-                        colSpan={3}
-                        count={pagination.total}
-                        rowsPerPage={pagination.rowsPerPage}
-                        page={pagination.page}
-                        SelectProps={{
-                            inputProps: {
-                                'aria-label': 'rows per page',
-                            },
-                            native: true,
-                        }}
-                        onPageChange={changePage}
-                        onRowsPerPageChange={changeRowsPerPage}
-                      />
+                      <Pagination pagination={pagination} setRowsFunc={setRows} setPaginationFunc={setPagination} />
                     </TableRow>
                     <TableRow>
                       {columnHeaders.map((c) => {
@@ -178,13 +124,15 @@ export default function Product(props) {
                   <TableBody>
                     {rows.map((row) => {
                         return    <TableRow >
-                                 {row.map((r) => {
-                                     return <TableCell align="left">{r.value}</TableCell>;
-                                 })}
-                               </TableRow>;
+      {row.map((r) => {
+          return <TableCell align="left">{r.value}</TableCell>;
+      })}
+    </TableRow>;
                     })}
                   </TableBody>
-               
+                  <TableFooter>
+                    <Pagination pagination={pagination} setRowsFunc={setRows} setPaginationFunc={setPagination} />
+                  </TableFooter>
                 </Table>
               </TableContainer>
 

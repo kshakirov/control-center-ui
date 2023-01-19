@@ -29,8 +29,8 @@ export default function PimsGroups(props) {
 
 const dataTable = {
     columnHeaders: [
-        {id: 1, name: "ID", indexed: true},
-        {id: 2, name: "Name", indexed: true}],
+        {id: 1, name: "ID", indexed: true, value: null},
+        {id: 2, name: "Name", indexed: true, value: null}],
     rows: [
         [{value: 123},{value: "Vadim"}],
          [{value: 124},{value: "Kirill"}]
