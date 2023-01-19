@@ -1,4 +1,6 @@
 import * as React from 'react';
+import  { useEffect } from "react";
+import  {useState } from "react";
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import Breadcrumbs from '@mui/material/Breadcrumbs';
@@ -17,34 +19,50 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import TableFooter from '@mui/material/TableFooter';
 import TablePagination from '@mui/material/TablePagination';
-
-const Item = styled(Paper)(({ theme }) => ({
-    backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
-    ...theme.typography.body2,
-    padding: theme.spacing(1),
-    textAlign: 'center',
-    color: theme.palette.text.secondary,
-}));
+import axios from 'axios';
 
 
-const handleNew = () =>{};
-
- const handleChangePage = (event, newPage) => {
-    console.log(newPage);
-  };
-
-  const handleChangeRowsPerPage = (event) => {
-    console.log(parseInt(event.target.value, 10));
-//    setPage(0);
-  };
 
 
 export default function Product(props) {
-    let newUrl = props.newUrl,
-        newEntity = props.newEntity,
-        columnHeaders = props.columnHeaders,
-        rows = props.rows,
-        pagination = props.pagination;
+    
+
+    function  changePage(event, newPage) {
+        const url = "/user-management/groups";
+        console.log("fsdfs");
+	axios.get(url)
+	    .then(res => {
+                setPagination({page: 1, rowsPerPage: 5, total: 100});
+                console.log("fsdfs");
+                
+	    }).catch(e => console.log(e));
+        
+    };
+
+    
+    const [pagination, setPagination] = React.useState(props.pagination);
+    const [rows, setRows] = React.useState(props.rows);
+    const [columnHeaders, setColumnHeaders] = React.useState( props.columnHeaders);
+   
+
+
+    function   changeRowsPerPage(event)  {
+        let nv =  parseInt(event.target.value);
+         console.log(nv);
+        const url = "/user-management/groups";
+	    axios.get(url)
+	        .then(res => {
+                    
+                    setRows([1,2,3,4,5,6,7,8,9,10].map(i => ([{value:1}, {value: "Generated " + i }])));
+                   
+                    console.log(nv);
+                    console.log(pagination);
+                    setPagination({page: 0, rowsPerPage: nv, total: 100});
+                    console.log(pagination);
+	        }).catch(e => console.log(e));
+        ;
+    };
+    
     return (
 	
 	<Grid container 		    alignItems="center"  spacing={0}>
@@ -78,10 +96,10 @@ export default function Product(props) {
                   <TableBody>
                     {rows.map((row) => {
                         return    <TableRow >
-                                   {row.map((r) => {
-                                       return <TableCell align="left">{r.value}</TableCell>;
-                                   })}
-                                 </TableRow>;
+                          {row.map((r) => {
+                              return <TableCell align="left">{r.value}</TableCell>;
+                          })}
+                        </TableRow>;
                     })}
                   </TableBody>
                   <TableFooter>
@@ -89,7 +107,7 @@ export default function Product(props) {
                       <TablePagination
                         rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
                         colSpan={3}
-                        count={rows.length}
+                        count={pagination.total}
                         rowsPerPage={pagination.rowsPerPage}
                         page={pagination.page}
                         SelectProps={{
@@ -98,9 +116,8 @@ export default function Product(props) {
                             },
                             native: true,
                         }}
-                        onPageChange={handleChangePage}
-                        onRowsPerPageChange={handleChangeRowsPerPage}
-                      
+                        onPageChange={changePage}
+                        onRowsPerPageChange={changeRowsPerPage}
                       />
                     </TableRow>
                   </TableFooter>
@@ -115,4 +132,9 @@ export default function Product(props) {
           
 	</Grid>
     );
+}
+
+
+function getProducts(props){
+
 }

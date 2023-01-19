@@ -35,5 +35,5 @@ const dataTable = {
         [{value: 123},{value: "Vadim"}],
          [{value: 124},{value: "Kirill"}]
     ],
-    pagination: {page: 1, rowsPerPage: 5}
+    pagination: {page: 0, rowsPerPage: 5, total: 2}
 };
