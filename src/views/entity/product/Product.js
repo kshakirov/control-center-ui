@@ -20,23 +20,8 @@ import TableRow from '@mui/material/TableRow';
 import TableFooter from '@mui/material/TableFooter';
 import TablePagination from '@mui/material/TablePagination';
 import axios from 'axios';
+import ColumnControl from './ColumnControl';
 
-
-import Box from '@mui/material/Box';
-import Drawer from '@mui/material/Drawer';
-import CssBaseline from '@mui/material/CssBaseline';
-import AppBar from '@mui/material/AppBar';
-import Toolbar from '@mui/material/Toolbar';
-import List from '@mui/material/List';
-import Divider from '@mui/material/Divider';
-import ListItem from '@mui/material/ListItem';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText';
-import InboxIcon from '@mui/icons-material/MoveToInbox';
-import MailIcon from '@mui/icons-material/Mail';
-
-const drawerWidth = 240;
 
 
 
@@ -93,7 +78,7 @@ export default function Product(props) {
 	      <PimsBreadcrumbs breadcrumbs={props.breadcrumbs}/>
 	    </GridItem>
 	  </Grid>
-	  <Grid item xs={1}>
+	  <Grid item xs={1}>и
             <GridMarginItem/>
           </Grid>
 
@@ -183,6 +168,12 @@ export default function Product(props) {
                       }
                                         )}
                     </TableRow>
+                    <TableRow>
+                      {columnHeaders.map((c) => {
+                          return   <TableCell align="left" key={c.id.toString() +"_search"}><ColumnControl id={c.id} setRowsFunc={setRows}/></TableCell>  ;
+                      }
+                                        )}
+                    </TableRow>
                   </TableHead>
                   <TableBody>
                     {rows.map((row) => {
@@ -193,25 +184,7 @@ export default function Product(props) {
                                </TableRow>;
                     })}
                   </TableBody>
-                  <TableFooter>
-                    <TableRow>
-                      <TablePagination
-                        rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
-                        colSpan={3}
-                        count={pagination.total}
-                        rowsPerPage={pagination.rowsPerPage}
-                        page={pagination.page}
-                        SelectProps={{
-                            inputProps: {
-                                'aria-label': 'rows per page',
-                            },
-                            native: true,
-                        }}
-                        onPageChange={changePage}
-                        onRowsPerPageChange={changeRowsPerPage}
-                      />
-                    </TableRow>
-                  </TableFooter>
+               
                 </Table>
               </TableContainer>
 
