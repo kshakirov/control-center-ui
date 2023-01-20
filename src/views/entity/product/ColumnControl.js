@@ -57,7 +57,6 @@ export default function Controls(props) {
     
   
     function sendCommand (id, segment){
-        console.log(id);
         return axios.get("/user-management/groups")
 	    .then(res => {
                 let newTable = {};
@@ -76,7 +75,7 @@ export default function Controls(props) {
         <div>
 	  <ButtonGroup variant="contained" aria-label="outlined primary button group">
             <Tooltip title="Resume">
-              <IconButton  color="primary" aria-label="resume" onClick={(e)=>sendCommand(id, "resume")}>
+              <IconButton  color="primary" aria-label="resume" onClick={handleClickOpen}>
                 <SearchIcon/>
               </IconButton>
             </Tooltip>

@@ -131,9 +131,9 @@ export default function Product(props) {
                   </TableHead>
                   <TableBody>
                     {table.rows.map((row) => {
-                        return    <TableRow >
+                        return    <TableRow  hover='true'  >
                                     {row.map((r) => {
-                                        return <TableCell align="left">{r.value}</TableCell>;
+                                        return <TableCell align="left" onClick={()=>console.log(row)}>{r.value}</TableCell>;
                                     })}
                                   </TableRow>;
                     })}
