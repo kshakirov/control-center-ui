@@ -14,7 +14,8 @@ export default function DashboardCard(props) {
             <CardActionArea>
               <CardMedia
                 component="img"
-                height="340"
+                width ="50%"
+                height="auto"
                 image={props.image}
                 alt="green iguana"
               />

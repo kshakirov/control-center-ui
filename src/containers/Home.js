@@ -11,7 +11,7 @@ const PimsHome = (input) => {
     
     return (
 	<div>
-	  <PimsAppBar menus = {['Product',  'Users', 'Systems']}/> 
+	  <PimsAppBar menus = {['Products',  'Users', 'Systems']}/> 
 	  <Dashboard/>
 	</div>
     );
