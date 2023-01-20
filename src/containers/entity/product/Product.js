@@ -13,7 +13,7 @@ export default function PimsGroups(props) {
     const url = "/entity/products";
     const [state, setState] = useState([[],[]]);
     useEffect(()=>{
-	axios.get(url)
+	axios.post(url, {})
 	    .then(res => {
                 let t = JSON.parse(JSON.stringify(res.data));
                 t.timestamp= Date.now();

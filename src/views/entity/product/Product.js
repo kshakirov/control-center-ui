@@ -40,19 +40,7 @@ function ch(c){
 }
 
 export default function Product(props) {
-    console.log(props);
     const [table, setTable] = React.useState(props.table);
-    // const [pagination, setPagination] = React.useState(props.pagination);
-    // const [rows, setRows] = React.useState( props.rows ? props.rows.map(c => c) : [] );
-    // const [columnHeaders, setColumnHeaders] = React.useState(props.columnHeaders ? props.columnHeaders.map(c => c) : []);
-
-    
- 
-       
-        console.log(props);
-        //console.log(columnHeaders);
-//        setTable(props.table);
-        console.log(table);
     return (
 	
 	<Grid container 		    alignItems="center"  spacing={2}>
