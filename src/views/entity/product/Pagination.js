@@ -13,17 +13,17 @@ export default function Pagination (props){
     }
 
     function handleChangeRowsPerPage(event){
-        let nv =  parseInt(event.target.value);
-        console.log(nv);
-        const url = "/user-management/groups";
-	axios.get(url)
+        let perPage =  parseInt(event.target.value);
+        console.log(perPage);
+        const url = "/entity/products";
+        let body =createRowsPerPagehRequestBody(perPage, table);
+	axios.post(url, body)
 	    .then(res => {
+                let t = res.data;
                 let newTable = {};
-                newTable.columnHeaders= table.columnHeaders; 
-                let rows = [1,2,3,4,5,6,7,8,9,10].map(i => ([{value:1}, {value: "Generated " + i }]));
-                let pagination = {page: 0, rowsPerPage: nv, total: 100};
-                newTable.rows = rows;
-                newTable.pagination = pagination;
+                newTable.columnHeaders= t.columnHeaders; 
+                newTable.rows = t.rows;
+                newTable.pagination = t.pagination;
                 setTableFunc(newTable);
 	    }).catch(e => console.log(e));
         ;
@@ -49,4 +49,13 @@ export default function Pagination (props){
 	
     );
 
+}
+
+function createRowsPerPagehRequestBody(perPage, table){
+    let requestTable = {rows: []};
+    requestTable.pagination = table.pagination;
+    table.pagination.page = 0;
+    table.pagination.rowsPerPage = perPage;
+    requestTable.columnHeaders = table.columnHeaders;
+    return requestTable;
 }
