@@ -18,15 +18,10 @@ export default function PimsGroups(props) {
                 let t = JSON.parse(JSON.stringify(res.data));
                 t.timestamp= Date.now();
 		setState(t);
-                console.log("Start Container");
-                console.log(state);
-                console.log(t);
-                console.log("End Container");
 	    }).catch(e => console.log(e));
     },[]);
 
     if(state.hasOwnProperty("rows")){
-        console.log("Has");
         return (
 	    <div >
               <PimsAppBar menus = {['Products']}/>
@@ -34,9 +29,7 @@ export default function PimsGroups(props) {
 	    </div>
         );
     }else {
-        console.log("Doesn't");
 	return  (
-          
             <div >
               <PimsAppBar menus = {['Products']}/> 
 	      <Box sx={{ width: '100%' }}>

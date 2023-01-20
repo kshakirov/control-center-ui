@@ -8,7 +8,6 @@ import productImage from "./product.jpg";
 import { Link } from "react-router-dom";
 
 export default function DashboardCard(props) {
-    console.log(props);
     return (
         <Link to={`/${props.url}`}>
           <Card sx={{ maxWidth: 345 }}>
