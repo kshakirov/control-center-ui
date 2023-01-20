@@ -24,7 +24,8 @@ import ColumnControl from './ColumnControl';
 import Pagination from './Pagination';
 import LinearProgress from '@mui/material/LinearProgress';
 import Box from '@mui/material/Box';
-
+import Search from './Search';
+import Clear from './Clear';
 
 export default function Product(props) {
     const [table, setTable] = React.useState(props.table);
@@ -60,13 +61,13 @@ export default function Product(props) {
           </Grid>
           <Grid item xs={1}>
             <GridItem>
-              Search
+              <Search table={table} setTableFunc={setTable} setLoadingFunc={setLoading}/>
 	    </GridItem>
           </Grid>
 
           <Grid item xs={1}>
             <GridItem>
-              Clear
+              <Clear table={table} setTableFunc={setTable} setLoadingFunc={setLoading}/>
 	    </GridItem>
           </Grid>
 
