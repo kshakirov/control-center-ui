@@ -5,35 +5,46 @@ import { Link } from "react-router-dom";
 import axios from 'axios';
 import ProductsView from '../../../views/entity/product/Product.js';
 import PimsAppBar from '../../.././PimsAppBar.js';
+import LinearProgress from '@mui/material/LinearProgress';
+import Box from '@mui/material/Box';
 
 export default function PimsGroups(props) {
     const groups = {data: "From Pims Groups"};
-    const url = "/user-management/groups";
+    const url = "/entity/products";
     const [state, setState] = useState([[],[]]);
-    const data = {data: state };
     useEffect(()=>{
 	axios.get(url)
 	    .then(res => {
-		let rows = dataTable;
-		setState({rows: rows});
+                let t = JSON.parse(JSON.stringify(res.data));
+                t.timestamp= Date.now();
+		setState(t);
+                console.log("Start Container");
+                console.log(state);
+                console.log(t);
+                console.log("End Container");
 	    }).catch(e => console.log(e));
     },[]);
-    return (
-	<div >
-          <PimsAppBar menus = {['Products']}/>
-          <ProductsView columnHeaders= {dataTable.columnHeaders} rows ={dataTable.rows} breadcrumbs={["Products"]} pagination={dataTable.pagination}/>
-	</div>
-    );
+
+    if(state.hasOwnProperty("rows")){
+        console.log("Has");
+        return (
+	    <div >
+              <PimsAppBar menus = {['Products']}/>
+              <ProductsView table={state} breadcrumbs={["Products"]}/>
+	    </div>
+        );
+    }else {
+        console.log("Doesn't");
+	return  (
+          
+            <div >
+              <PimsAppBar menus = {['Products']}/> 
+	      <Box sx={{ width: '100%' }}>
+	        <LinearProgress />
+	    </Box>
+            </div>
+          );
+      }
 }
 
 
-const dataTable = {
-    columnHeaders: [
-        {id: 1, name: "ID", indexed: true, value: null},
-        {id: 2, name: "Name", indexed: true, value: null}],
-    rows: [
-        [{value: 123},{value: "Vadim"}],
-         [{value: 124},{value: "Kirill"}]
-    ],
-    pagination: {page: 0, rowsPerPage: 5, total: 2}
-};

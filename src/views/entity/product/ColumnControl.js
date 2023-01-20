@@ -8,15 +8,21 @@ import SortIcon from '@mui/icons-material/Sort';
 
 
 export default function Controls(props) {
-      let id = props.id,
-        setRowsFunc = props.setRowsFunc;
+    let id = props.id,
+        setTableFunc = props.setTableFunc,
+        table = props.table;
 
     function sendCommand (id, segment){
         console.log(id);
         return axios.get("/user-management/groups")
 	    .then(res => {
-	        console.log(res.data);
-                setRowsFunc(([11,22,33,44,55,66,77,8,9,10].map(i => ([{value:1}, {value: "Searched " + i }]))));
+                let newTable = {};
+                newTable.columnHeaders= table.columnHeaders; 
+                let rows = [11,22,33,44,55,66,77,8,9,10].map(i => ([{value:1}, {value: "Searched " + i }]));
+                let pagination = {page: 0, rowsPerPage: table.pagination.rowsPerPage , total: 100};
+                newTable.rows = rows;
+                newTable.pagination = pagination;
+                setTableFunc(newTable);
 	    }).catch(e => console.log(e));
     };
 
