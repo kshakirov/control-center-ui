@@ -26,21 +26,9 @@ import LinearProgress from '@mui/material/LinearProgress';
 import Box from '@mui/material/Box';
 
 
-function ch(c){
-    if (!c.hasOwnProperty("rows")){
-        console.log(c);
-        console.log("from ch");
-        return c;
-    }else {
-        
-        let n =  JSON.parse(JSON.stringify(c));
-        n.timestamp = Date.now();
-        return n;
-    }
-}
-
 export default function Product(props) {
     const [table, setTable] = React.useState(props.table);
+    const [loading, setLoading] = React.useState(false);
     return (
 	
 	<Grid container 		    alignItems="center"  spacing={2}>
@@ -52,10 +40,20 @@ export default function Product(props) {
 	      <PimsBreadcrumbs breadcrumbs={props.breadcrumbs}/>
 	    </GridItem>
 	  </Grid>
-	  <Grid item xs={1}>и
+	  <Grid item xs={1}>
             <GridMarginItem/>
           </Grid>
 
+
+          <Grid 	alignItems="center" item  xs={12}>
+            <GridMarginItem>
+        { loading && <LinearProgress />
+        }            </GridMarginItem>
+          </Grid>    
+
+
+
+          
        {/* Controls */}
           <Grid item xs={1}>
             <GridMarginItem/>
@@ -116,7 +114,7 @@ export default function Product(props) {
                 <Table sx={{ minWidth: 10 }} aria-label="simple table">
                   <TableHead>
                     <TableRow>
-                      <Pagination table={table} setTableFunc={setTable} /> 
+                      <Pagination table={table} setTableFunc={setTable} setLoadingFunc = {setLoading} /> 
                     </TableRow>
                     <TableRow>
                       {table.columnHeaders.map((c) => {
@@ -140,9 +138,6 @@ export default function Product(props) {
                                   </TableRow>;
                     })}
                   </TableBody>
-                  {/* <TableFooter> */}
-                  {/*   <Pagination pagination={pagination} setRowsFunc={setRows} setPaginationFunc={setPagination} /> */}
-                  {/* </TableFooter> */}
                 </Table>
               </TableContainer>
 

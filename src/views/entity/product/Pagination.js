@@ -6,17 +6,12 @@ import TablePagination from '@mui/material/TablePagination';
 import axios from 'axios';
 
 export default function Pagination (props){
-    const {table, setTableFunc } = props;
-    function handleChangePage(event, newPage){
-        console.log("hi");
-       
-    }
+    const {table, setTableFunc, setLoadingFunc } = props;
+    const url = "/entity/products";
 
-    function handleChangeRowsPerPage(event){
-        let perPage =  parseInt(event.target.value);
-        console.log(perPage);
-        const url = "/entity/products";
-        let body =createRowsPerPagehRequestBody(perPage, table);
+    function handleChangePage(event, newPage){
+        let body =createChangePageRequestBody(newPage, table);
+        setLoadingFunc(true);
 	axios.post(url, body)
 	    .then(res => {
                 let t = res.data;
@@ -25,6 +20,26 @@ export default function Pagination (props){
                 newTable.rows = t.rows;
                 newTable.pagination = t.pagination;
                 setTableFunc(newTable);
+                setLoadingFunc(false);
+	    }).catch(e => console.log(e));
+        ;
+        
+       
+    }
+
+    function handleChangeRowsPerPage(event){
+        let perPage =  parseInt(event.target.value);
+        let body =createRowsPerPagehRequestBody(perPage, table);
+        setLoadingFunc(true);
+	axios.post(url, body)
+	    .then(res => {
+                let t = res.data;
+                let newTable = {};
+                newTable.columnHeaders= t.columnHeaders; 
+                newTable.rows = t.rows;
+                newTable.pagination = t.pagination;
+                setTableFunc(newTable);
+                setLoadingFunc(false);
 	    }).catch(e => console.log(e));
         ;
     }
@@ -56,6 +71,14 @@ function createRowsPerPagehRequestBody(perPage, table){
     requestTable.pagination = table.pagination;
     table.pagination.page = 0;
     table.pagination.rowsPerPage = perPage;
+    requestTable.columnHeaders = table.columnHeaders;
+    return requestTable;
+}
+
+function createChangePageRequestBody(newPage, table){
+    let requestTable = {rows: []};
+    requestTable.pagination = table.pagination;
+    table.pagination.page = newPage;
     requestTable.columnHeaders = table.columnHeaders;
     return requestTable;
 }
