@@ -24,6 +24,7 @@ export default function Controls(props) {
     let id = props.id,
         setTableFunc = props.setTableFunc,
         table = props.table,
+        setLoadingFunc = props.setLoadingFunc,
         currentSearchColumnHeader = findColumnHeaderById(id, table.columnHeaders);
 
     const handleClickOpen = () => {
@@ -36,8 +37,8 @@ export default function Controls(props) {
 
     const handleClose = () => {
         let body = createSearchRequestBody(id, table, searchValue);
-  //      body.pagination.rowsPerPage = 5;
         setOpen(false);
+        setLoadingFunc(true);
         return axios.post("/entity/products",body)
 	    .then(res => {
                 let t = res.data;
@@ -46,6 +47,7 @@ export default function Controls(props) {
                 newTable.rows = t.rows;
                 newTable.pagination = t.pagination;
                 setTableFunc(newTable);
+                setLoadingFunc(false);
 	    }).catch(e => console.log(e));
     };
 

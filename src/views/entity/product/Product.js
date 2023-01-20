@@ -124,7 +124,7 @@ export default function Product(props) {
                     </TableRow>
                     <TableRow>
                       {table.columnHeaders.map((c) => {
-                          return   <TableCell align="center" key={c.id.toString() +"_search"}><ColumnControl id={c.id} setTableFunc={setTable} table = {table}/></TableCell>  ;
+                          return   <TableCell align="center" key={c.id.toString() +"_search"}><ColumnControl id={c.id} setTableFunc={setTable} table = {table}  setLoadingFunc={setLoading}/></TableCell>  ;
                       }
                                         )}
                     </TableRow>
