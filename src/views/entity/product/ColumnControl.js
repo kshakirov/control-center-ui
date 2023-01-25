@@ -87,12 +87,12 @@ export default function Controls(props) {
             }}>
               {name}
             </Button>
-            <Tooltip title="Resume">
+            <Tooltip title="Search">
               <IconButton  color="primary" aria-label="resume" onClick={handleClickOpen}>
                 <SearchIcon/>
               </IconButton>
             </Tooltip>
-            <Tooltip title="Pause">
+            <Tooltip title="Sort">
               <IconButton color="secondary" aria-label="pause" onClick={handleClickOpen}>
                 <SortIcon />
               </IconButton>
