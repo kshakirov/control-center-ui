@@ -21,10 +21,12 @@ import Button from '@mui/material/Button';
 export default function Controls(props) {
     const [open, setOpen] = React.useState(false);
     const [searchValue, setSearchValue] = React.useState("");
+   
     let id = props.id,
         setTableFunc = props.setTableFunc,
         table = props.table,
         setLoadingFunc = props.setLoadingFunc,
+        name = props.name,
         currentSearchColumnHeader = findColumnHeaderById(id, table.columnHeaders);
 
     const handleClickOpen = () => {
@@ -74,6 +76,17 @@ export default function Controls(props) {
     return (
         <div>
 	  <ButtonGroup variant="contained" aria-label="outlined primary button group">
+            <Button variant="text"  disableElevation
+            disableRipple
+            size="small"
+            sx={{
+              ml: 1,
+              "&.MuiButtonBase-root:hover": {
+                bgcolor: "transparent"
+              }
+            }}>
+              {name}
+            </Button>
             <Tooltip title="Resume">
               <IconButton  color="primary" aria-label="resume" onClick={handleClickOpen}>
                 <SearchIcon/>
@@ -84,7 +97,6 @@ export default function Controls(props) {
                 <SortIcon />
               </IconButton>
             </Tooltip>
-            
           </ButtonGroup>
           <Dialog open={open} onClose={handleClose}>
             <DialogTitle>Search</DialogTitle>

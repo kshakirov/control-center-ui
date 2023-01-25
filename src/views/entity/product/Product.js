@@ -48,14 +48,14 @@ export default function Product(props) {
 
           <Grid 	alignItems="center" item  xs={12}>
             <GridMarginItem>
-        { loading && <LinearProgress />
-        }            </GridMarginItem>
+              { loading && <LinearProgress />
+              }            </GridMarginItem>
           </Grid>    
 
 
 
           
-       {/* Controls */}
+          {/* Controls */}
           <Grid item xs={1}>
             <GridMarginItem/>
           </Grid>
@@ -117,26 +117,21 @@ export default function Product(props) {
                     <TableRow>
                       <Pagination table={table} setTableFunc={setTable} setLoadingFunc = {setLoading} /> 
                     </TableRow>
+                    
                     <TableRow>
                       {table.columnHeaders.map((c) => {
-                          return   <TableCell align="left" key={c.id}>{c.name}</TableCell>  ;
+                          return   <TableCell align="left" key={c.id.toString() +"_search"}><ColumnControl id={c.id} setTableFunc={setTable} table = {table}  setLoadingFunc={setLoading} name={c.name} /></TableCell>  ;
                       }
-                                        )}
-                    </TableRow>
-                    <TableRow>
-                      {table.columnHeaders.map((c) => {
-                          return   <TableCell align="center" key={c.id.toString() +"_search"}><ColumnControl id={c.id} setTableFunc={setTable} table = {table}  setLoadingFunc={setLoading}/></TableCell>  ;
-                      }
-                                        )}
+                                              )}
                     </TableRow>
                   </TableHead>
                   <TableBody>
                     {table.rows.map((row) => {
                         return    <TableRow  hover='true'  >
-                                    {row.map((r) => {
-                                        return <TableCell align="left" onClick={()=>console.log(row)}>{r.value}</TableCell>;
-                                    })}
-                                  </TableRow>;
+            {row.map((r) => {
+                return <TableCell align="left" onClick={()=>console.log(row)}>{r.value}</TableCell>;
+            })}
+          </TableRow>;
                     })}
                   </TableBody>
                 </Table>
@@ -150,6 +145,7 @@ export default function Product(props) {
           
 	</Grid>
     );
-     
+
+    
 }
 
