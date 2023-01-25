@@ -10,7 +10,7 @@ import HomeContainer from './containers/Home.js';
 import UsersContainer from './containers/users/Users.js';
 import UserContainer from './containers/user/User.js';
 import NewUserContainer from './containers/user/NewUser.js';
-import GroupsContainer from './containers/groups/Groups.js';
+import GroupsContainer from './containers/userManagement/groups/Groups.js';
 import GroupContainer from './containers/group/Group.js';
 import NewGroupContainer from './containers/group/NewGroup.js';
 import RolesContainer from './containers/roles/Roles.js';

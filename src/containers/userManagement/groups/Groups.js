@@ -3,8 +3,8 @@ import  {useState } from "react";
 import * as React from 'react';
 import { Link } from "react-router-dom";
 import axios from 'axios';
-import PimsMain from '../../views/common/simpleList/DataGridWrapper.js';
-import PimsAppBar from '../.././PimsAppBar.js';
+import PimsMain from '../../../views/common/simpleList/DataGridWrapper.js';
+import PimsAppBar from '../../.././PimsAppBar.js';
 
 export default function PimsGroups(props) {
     const groups = {data: "From Pims Groups"};
