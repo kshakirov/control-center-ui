@@ -27,6 +27,8 @@ import Box from '@mui/material/Box';
 import Search from './Search';
 import Clear from './Clear';
 import SelectView from './SelectView';
+import AddColumn from './AddColumn';
+import SaveView from './SaveView';
 export default function Product(props) {
     const [table, setTable] = React.useState(props.table);
     const [loading, setLoading] = React.useState(false);
@@ -81,7 +83,7 @@ export default function Product(props) {
           </Grid>
 	  <Grid item xs={1}>
 	    <GridItem>
-              Add Column
+              <AddColumn/>
 	    </GridItem>
 	  </Grid>
 
@@ -92,7 +94,7 @@ export default function Product(props) {
           </Grid>
           <Grid item xs={1}>
             <GridItem>
-              Save View
+              <SaveView/>
 	    </GridItem>
           </Grid>
           <Grid item xs={1}>
@@ -148,4 +150,7 @@ export default function Product(props) {
 
     
 }
+
+
+
 
