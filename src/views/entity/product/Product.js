@@ -26,7 +26,7 @@ import LinearProgress from '@mui/material/LinearProgress';
 import Box from '@mui/material/Box';
 import Search from './Search';
 import Clear from './Clear';
-
+import SelectView from './SelectView';
 export default function Product(props) {
     const [table, setTable] = React.useState(props.table);
     const [loading, setLoading] = React.useState(false);
@@ -87,7 +87,7 @@ export default function Product(props) {
 
           <Grid item xs={1}>
             <GridItem>
-              Open Saved View
+              <SelectView setTableFunc={setTable}/>
 	    </GridItem>
           </Grid>
           <Grid item xs={1}>
