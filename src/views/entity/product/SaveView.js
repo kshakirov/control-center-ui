@@ -19,10 +19,12 @@ export default function SaveView() {
   };
 
   const handleClose = () => {
-    setOpen(false);
+      setOpen(false);
+      setCreate(false);
   };
 
     const toggleCreate = () => {
+        
         setCreate(!create);
     };
     
@@ -36,7 +38,7 @@ export default function SaveView() {
         <DialogContent>
           <DialogContentText>
             <FormGroup>
-              <FormControlLabel control={<Checkbox  />} onClick={toggleCreate} label="Create" />
+              <FormControlLabel control={<Checkbox onChange={toggleCreate} />}  label="Create" />
               <FormControlLabel control={<Checkbox  defaultChecked />} label="With Search Criteria" />
             </FormGroup>
           </DialogContentText>
