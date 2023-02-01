@@ -83,7 +83,7 @@ export default function Product(props) {
           </Grid>
 	  <Grid item xs={1}>
 	    <GridItem>
-              <AddColumn/>
+              <AddColumn table={table} setTableFunc={setTable}/>
 	    </GridItem>
 	  </Grid>
 
@@ -121,7 +121,7 @@ export default function Product(props) {
                     </TableRow>
                     
                     <TableRow>
-                      {table.columnHeaders.map((c) => {
+                      {table.columnHeaders.filter(c => c.selected).map((c) => {
                           return   <TableCell align="left" key={c.id.toString() +"_search"}><ColumnControl id={c.id} setTableFunc={setTable} table = {table}  setLoadingFunc={setLoading} name={c.name} /></TableCell>  ;
                       }
                                               )}

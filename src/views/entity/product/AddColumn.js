@@ -24,21 +24,9 @@ const MenuProps = {
     },
 };
 
-const names = [
-    'Oliver Hansen',
-    'Van Henry',
-    'April Tucker',
-    'Ralph Hubbard',
-    'Omar Alexander',
-    'Carlos Abbott',
-    'Miriam Wagner',
-    'Bradley Wilkerson',
-    'Virginia Andrews',
-    'Kelly Snyder',
-];
 
 export default function AddColumns(props) {
-    const [personName, setPersonName] = React.useState([]);
+    const [addedColumns, setAddedColumns] = React.useState(props.table.columnHeaders.filter(c=>c.selected));
 
     const [open, setOpen] = React.useState(false);
     const handleClose = () => {
@@ -51,13 +39,14 @@ export default function AddColumns(props) {
         setOpen(false);
     };
     const handleChange = (event) => {
-        const {
-            target: { value },
-        } = event;
-        setPersonName(
-            // On autofill we get a stringified value.
-            typeof value === 'string' ? value.split(',') : value,
-        );
+        let selected = event.target.value;
+        console.log(selected);
+        setAddedColumns(selected.map(s => {
+            let with_selected = {selected: true};
+            return {...s, ...with_selected};
+            
+        }));
+        props.setTableFunc(setTableColumnHeaders(selected, props.table));
     };
 
     return (
@@ -76,16 +65,16 @@ export default function AddColumns(props) {
                   labelId="demo-multiple-checkbox-label"
                   id="demo-multiple-checkbox"
                   multiple
-                  value={personName}
+                  value={props.table.columnHeaders.filter(c=>c.selected)}
                   onChange={handleChange}
-                  input={<OutlinedInput label="Tag" />}
-                  renderValue={(selected) => selected.join(', ')}
+                  input={<OutlinedInput label="Column" />}
+                  renderValue={(selected) => selected.map(s => s.name + ",")}
                   MenuProps={MenuProps}
                 >
-                  {names.map((name) => (
-                      <MenuItem key={name} value={name}>
-                        <Checkbox checked={personName.indexOf(name) > -1} />
-                        <ListItemText primary={name} />
+                  {props.table.columnHeaders.map((c) => (
+                      <MenuItem key={c.name} value={c}>
+                        <Checkbox checked={c.selected} />
+                        <ListItemText primary={c.name} />
                       </MenuItem>
                   ))}
                 </Select>
@@ -99,4 +88,19 @@ export default function AddColumns(props) {
           
         </div>
     );
+
+    function setTableColumnHeaders(selected, table){
+        let ids = selected.map(s => s.id);
+        let newColumnHeaders = {columnHeaders:  table.columnHeaders.map(c => {
+            if(ids.includes(c.id)){
+                c.selected = true;
+                return c;
+            }else {
+                c.selected = false;
+                return c;
+            }
+        })};
+        let newTable = {...table, ...newColumnHeaders};
+        return newTable;
+    }
 }
