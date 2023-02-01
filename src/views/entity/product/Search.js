@@ -13,10 +13,7 @@ export default function Search (props) {
         return axios.post("/entity/products",body)
 	    .then(res => {
                 let t = res.data;
-                let newTable = {};
-                newTable.columnHeaders= t.columnHeaders; 
-                newTable.rows = t.rows;
-                newTable.pagination = t.pagination;
+                let newTable = {...t};
                 setTableFunc(newTable);
                 setLoadingFunc(false);
 	    }).catch(e => console.log(e));
@@ -33,9 +30,7 @@ export default function Search (props) {
 
 
 function createSearchRequestBody(table){
-    let t = {};
-    t.pagination = table.pagination;
-    t.columnHeaders = table.columnHeaders;
-    t.rows = [];
+    console.log("createSearchRequestBody");
+    let t = {...table, rows: []};
     return t;
 }

@@ -15,10 +15,7 @@ export default function Pagination (props){
 	axios.post(url, body)
 	    .then(res => {
                 let t = res.data;
-                let newTable = {};
-                newTable.columnHeaders= t.columnHeaders; 
-                newTable.rows = t.rows;
-                newTable.pagination = t.pagination;
+                let newTable = {...t};
                 setTableFunc(newTable);
                 setLoadingFunc(false);
 	    }).catch(e => console.log(e));
@@ -34,10 +31,7 @@ export default function Pagination (props){
 	axios.post(url, body)
 	    .then(res => {
                 let t = res.data;
-                let newTable = {};
-                newTable.columnHeaders= t.columnHeaders; 
-                newTable.rows = t.rows;
-                newTable.pagination = t.pagination;
+                let newTable = {...t};
                 setTableFunc(newTable);
                 setLoadingFunc(false);
 	    }).catch(e => console.log(e));
@@ -67,18 +61,15 @@ export default function Pagination (props){
 }
 
 function createRowsPerPagehRequestBody(perPage, table){
-    let requestTable = {rows: []};
-    requestTable.pagination = table.pagination;
-    table.pagination.page = 0;
-    table.pagination.rowsPerPage = perPage;
-    requestTable.columnHeaders = table.columnHeaders;
+    console.log("createRowsPerPagehRequestBody");
+    let pagination = {...table.pagination, page: 0,  rowsPerPage: perPage};
+    let requestTable = {...table, pagination: pagination, rows: []};
     return requestTable;
 }
 
 function createChangePageRequestBody(newPage, table){
-    let requestTable = {rows: []};
-    requestTable.pagination = table.pagination;
-    table.pagination.page = newPage;
-    requestTable.columnHeaders = table.columnHeaders;
+    console.log("createChangePageRequestBody");
+    let pagination = {...table.pagination, page: newPage};
+    let requestTable = {...table, rows: [], pagination: pagination};
     return requestTable;
 }

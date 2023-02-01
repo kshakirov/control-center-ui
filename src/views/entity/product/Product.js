@@ -121,10 +121,10 @@ export default function Product(props) {
                     </TableRow>
                     
                     <TableRow>
-                      {table.columnHeaders.filter(c => c.selected).map((c) => {
+                      {table.columnHeaders.map((c) => {
                           return   <TableCell align="left" key={c.id.toString() +"_search"}><ColumnControl id={c.id} setTableFunc={setTable} table = {table}  setLoadingFunc={setLoading} name={c.name} /></TableCell>  ;
                       }
-                                              )}
+                                                                      )}
                     </TableRow>
                   </TableHead>
                   <TableBody>

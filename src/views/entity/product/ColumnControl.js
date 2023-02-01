@@ -44,10 +44,7 @@ export default function Controls(props) {
         return axios.post("/entity/products",body)
 	    .then(res => {
                 let t = res.data;
-                let newTable = {};
-                newTable.columnHeaders= t.columnHeaders; 
-                newTable.rows = t.rows;
-                newTable.pagination = t.pagination;
+                let newTable = {...t};
                 setTableFunc(newTable);
                 setLoadingFunc(false);
 	    }).catch(e => console.log(e));
@@ -132,7 +129,8 @@ function findColumnHeaderById (id, columnHeaders){
 
 
 function createSearchRequestBody(id, table, value){
-    let requestTable = {rows: []};
+    console.log("createSearchRequestBody");
+    let requestTable = {...table, rows: []};
     requestTable.pagination = table.pagination;
     table.pagination.page = 0;
     requestTable.columnHeaders = table.columnHeaders.map(c => {

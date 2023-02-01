@@ -46,7 +46,7 @@ export default function AddColumns(props) {
             return {...s, ...with_selected};
             
         }));
-        props.setTableFunc(setTableColumnHeaders(selected, props.table));
+        props.setTableFunc(setTableColumnHeadersAttributes(selected, props.table));
     };
 
     return (
@@ -65,13 +65,13 @@ export default function AddColumns(props) {
                   labelId="demo-multiple-checkbox-label"
                   id="demo-multiple-checkbox"
                   multiple
-                  value={props.table.columnHeaders.filter(c=>c.selected)}
+                  value={props.table.hasOwnProperty("attributes")?  props.table.attributes.filter(c=>c.selected): []}
                   onChange={handleChange}
                   input={<OutlinedInput label="Column" />}
                   renderValue={(selected) => selected.map(s => s.name + ",")}
                   MenuProps={MenuProps}
                 >
-                  {props.table.columnHeaders.map((c) => (
+                  {props.table.attributes.map((c) => (
                       <MenuItem key={c.name} value={c}>
                         <Checkbox checked={c.selected} />
                         <ListItemText primary={c.name} />
@@ -89,18 +89,19 @@ export default function AddColumns(props) {
         </div>
     );
 
-    function setTableColumnHeaders(selected, table){
+    function setTableColumnHeadersAttributes(selected, table){
         let ids = selected.map(s => s.id);
-        let newColumnHeaders = {columnHeaders:  table.columnHeaders.map(c => {
-            if(ids.includes(c.id)){
-                c.selected = true;
-                return c;
+        let newColumnHeaders = {columnHeaders: selected.map(s =>s)};
+        let newAttributes  = {attributes:  table.attributes.map(a => {
+            if(ids.includes(a.id)){
+                a.selected = true;
+                return a;
             }else {
-                c.selected = false;
-                return c;
+                a.selected = false;
+                return a;
             }
         })};
-        let newTable = {...table, ...newColumnHeaders};
+        let newTable = {...table, ...newColumnHeaders, ...newAttributes};
         return newTable;
     }
 }
