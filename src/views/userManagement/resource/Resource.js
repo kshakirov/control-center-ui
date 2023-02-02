@@ -12,15 +12,15 @@ import Checkbox from '@mui/material/Checkbox';
 import Input from '@mui/material/Input';
 import InputLabel from '@mui/material/InputLabel';
 import LinearProgress from '@mui/material/LinearProgress';
-import DeletedCheckBox from '../common/./CheckBox';
+import DeletedCheckBox from '../../common/./CheckBox';
 import Button from '@mui/material/Button';
-import NameFormControlInput from '../common/./FormControlInput';
-import MultipleSelectChip from '../common/./MultiSelect';
-import PimsBreadcrumbs from "../common/Breadcrumbs.js";
-import GridMarginItem from "../common/GridMarginItem";
-import GridItem from "../common/GridItem";
-import SingleSelect  from '../common/./SingleSelect';
-import ResourceUpdateCreateContainer from "../../containers/resource/ResourceUpdateCreate";
+import NameFormControlInput from '../../common/./FormControlInput';
+import MultipleSelectChip from '../../common/./MultiSelect';
+import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
+import GridMarginItem from "../../common/GridMarginItem";
+import GridItem from "../../common/GridItem";
+import SingleSelect  from '../../common/./SingleSelect';
+import ResourceUpdateCreateContainer from "../../../containers/userManagement/resource/ResourceUpdateCreate";
 import AddRemoveParameters from './AddRemoveParameters';
 
 

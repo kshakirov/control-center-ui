@@ -4,7 +4,7 @@ import { useSearchParams, useParams } from "react-router-dom";
 import * as React from 'react';
 import axios from 'axios';
 import { Typography } from "@mui/material";
-import PimsMessage  from '../../views/common/Message';
+import PimsMessage  from '../../../views/common/Message';
 
 
 
