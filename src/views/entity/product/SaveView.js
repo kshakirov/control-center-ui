@@ -42,11 +42,12 @@ export default function SaveView(props) {
             body.id = props.currentUserView.id;
             
         }
-        console.log(body);
         props.setLoadingFunc(true);
         axios.post(url, body)
 	    .then(res => {
                 console.log(res.data);
+                let newTable = {...props.table, userViews: res.data.userViews};
+                props.setTableFunc(newTable);
                 setOpen(false);
                 setCreate(false);
                  props.setLoadingFunc(false);
