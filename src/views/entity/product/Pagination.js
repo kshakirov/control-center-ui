@@ -61,14 +61,12 @@ export default function Pagination (props){
 }
 
 function createRowsPerPagehRequestBody(perPage, table){
-    console.log("createRowsPerPagehRequestBody");
     let pagination = {...table.pagination, page: 0,  rowsPerPage: perPage};
     let requestTable = {...table, pagination: pagination, rows: []};
     return requestTable;
 }
 
 function createChangePageRequestBody(newPage, table){
-    console.log("createChangePageRequestBody");
     let pagination = {...table.pagination, page: newPage};
     let requestTable = {...table, rows: [], pagination: pagination};
     return requestTable;

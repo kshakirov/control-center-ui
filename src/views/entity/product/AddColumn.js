@@ -12,6 +12,7 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import Button from '@mui/material/Button';
+import axios from 'axios';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -27,10 +28,21 @@ const MenuProps = {
 
 export default function AddColumns(props) {
     const [addedColumns, setAddedColumns] = React.useState(props.table.columnHeaders.filter(c=>c.selected));
-
+    const url = "/entity/products";
     const [open, setOpen] = React.useState(false);
+
     const handleClose = () => {
-        setOpen(false);
+        let body = {...setTableColumnHeadersAttributes(addedColumns, props.table), rows:[]};
+        console.log(body);
+        props.setLoadingFunc(true);
+        axios.post(url, body)
+	    .then(res => {
+                let newTable = {...res.data};
+                props.setTableFunc(newTable);
+                props.setLoadingFunc(false);
+                setOpen(false);
+	    }).catch(e => console.log(e));
+       
     };
     const handleClickOpen = () => {
         setOpen(true);
@@ -40,7 +52,6 @@ export default function AddColumns(props) {
     };
     const handleChange = (event) => {
         let selected = event.target.value;
-        console.log(selected);
         setAddedColumns(selected.map(s => {
             let with_selected = {selected: true};
             return {...s, ...with_selected};
@@ -49,6 +60,7 @@ export default function AddColumns(props) {
         props.setTableFunc(setTableColumnHeadersAttributes(selected, props.table));
     };
 
+    
     return (
         <div>
           <Button variant="contained"  fullWidth onClick={handleClickOpen} >Add Column</Button>

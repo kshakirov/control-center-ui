@@ -83,7 +83,7 @@ export default function Product(props) {
           </Grid>
 	  <Grid item xs={1}>
 	    <GridItem>
-              <AddColumn table={table} setTableFunc={setTable}/>
+              <AddColumn table={table} setTableFunc={setTable} setLoadingFunc={setLoading}/>
 	    </GridItem>
 	  </Grid>
 
