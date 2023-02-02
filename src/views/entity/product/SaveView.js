@@ -9,45 +9,78 @@ import DialogTitle from '@mui/material/DialogTitle';
 import Checkbox from '@mui/material/Checkbox';
 import FormGroup from '@mui/material/FormGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
+import axios from 'axios';
 
-
-export default function SaveView() {
+export default function SaveView(props) {
+    const url = "/entity/products/views";
     const [open, setOpen] = React.useState(false);
     const [create, setCreate] = React.useState(false);
-  const handleClickOpen = () => {
-    setOpen(true);
-  };
+    let viewNameToCreate = "";
 
-  const handleClose = () => {
-      setOpen(false);
-      setCreate(false);
-  };
+    const handleClickOpen = () => {
+        setOpen(true);
+    };
+
+    const handleCancel=()=> {
+        setOpen(false);
+        setCreate(false);
+    };
+
+    const createViewName=(ev) => {
+        viewNameToCreate = ev.target.value;
+    };
+    const handleSave = () => {
+        let body = {columnHeaders: props.table.columnHeaders};
+        if(create){
+            body.name = viewNameToCreate;
+        }else{
+            //no userView is known yet
+            body.name = props.currentUserView;
+            
+        }
+        console.log(body);
+        props.setLoadingFunc(true);
+        axios.post(url, body)
+	    .then(res => {
+                console.log(res.data);
+                setOpen(false);
+                setCreate(false);
+                 props.setLoadingFunc(false);
+	    }).catch(e => {
+                console.log(e);
+                setOpen(false);
+                setCreate(false);
+                props.setLoadingFunc(false);
+            });
+    };
 
     const toggleCreate = () => {
         setCreate(!create);
     };
     
-  return (
-    <div>
-      <Button variant="contained" onClick={handleClickOpen} fullWidth>
-        Save View
-      </Button>
-      <Dialog open={open} onClose={handleClose}>
-        <DialogTitle>Creating/Updating View</DialogTitle>
-        <DialogContent>
-          <DialogContentText>
-            <FormGroup>
-              <FormControlLabel control={<Checkbox onChange={toggleCreate} />}  label="Create" />
-              <FormControlLabel control={<Checkbox  defaultChecked />} label="With Search Criteria" />
-            </FormGroup>
-          </DialogContentText>
-          { create && <TextField            autoFocus            margin="dense"            id="name"            label="View Name"            type="text"            fullWidth            variant="standard"          />}
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleClose}>Cancel</Button>
-          <Button onClick={handleClose}>Save</Button>
-        </DialogActions>
-      </Dialog>
-    </div>
-  );
+    return (
+        <div>
+          <Button variant="contained" onClick={handleClickOpen} fullWidth>
+            Save View
+          </Button>
+          <Dialog open={open} >
+            <DialogTitle>Creating/Updating View</DialogTitle>
+            <DialogContent>
+              <DialogContentText>
+                <FormGroup>
+                  <FormControlLabel control={<Checkbox onChange={toggleCreate} />}  label="Create" />
+                  <FormControlLabel control={<Checkbox  defaultChecked />} label="With Search Criteria" />
+                </FormGroup>
+              </DialogContentText>
+              { create &&
+                <TextField     autoFocus   margin="dense"     id="name"            label="View Name"            type="text"            fullWidth            variant="standard" onChange={createViewName}          />
+              }
+            </DialogContent>
+            <DialogActions>
+              <Button onClick={handleCancel}>Cancel</Button>
+              <Button onClick={handleSave}>Save</Button>
+            </DialogActions>
+          </Dialog>
+        </div>
+    );
 }

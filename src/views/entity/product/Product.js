@@ -32,6 +32,12 @@ import SaveView from './SaveView';
 export default function Product(props) {
     const [table, setTable] = React.useState(props.table);
     const [loading, setLoading] = React.useState(false);
+    let currentUserView = "initial" ;
+    const updateCurrentUserView = (value) => {
+        console.log(currentUserView);
+        currentUserView = value;
+        console.log(currentUserView);
+    };
     return (
 	
 	<Grid container 		    alignItems="center"  spacing={2}>
@@ -89,12 +95,12 @@ export default function Product(props) {
 
           <Grid item xs={1}>
             <GridItem>
-              <SelectView table= {table} setTableFunc={setTable} setLoadingFunc={setLoading}/>
+              <SelectView table= {table} setTableFunc={setTable} setLoadingFunc={setLoading} setUserViewFunc={updateCurrentUserView}/>
 	    </GridItem>
           </Grid>
           <Grid item xs={1}>
             <GridItem>
-              <SaveView/>
+              <SaveView table={table} setLoadingFunc={setLoading} currentUserView={currentUserView} setTableFunc={setTable}/>
 	    </GridItem>
           </Grid>
           <Grid item xs={1}>
