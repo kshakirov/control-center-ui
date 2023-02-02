@@ -89,7 +89,7 @@ export default function Product(props) {
 
           <Grid item xs={1}>
             <GridItem>
-              <SelectView setTableFunc={setTable}/>
+              <SelectView table= {table} setTableFunc={setTable} setLoadingFunc={setLoading}/>
 	    </GridItem>
           </Grid>
           <Grid item xs={1}>

@@ -4,25 +4,10 @@ import MenuItem from '@mui/material/MenuItem';
 import InputLabel from '@mui/material/InputLabel';
 import FormControl from '@mui/material/FormControl';
 
-const data = [
-   {
-      "name":"My view",
-      "id":1,
-      "default": false
-   },
-     {
-      "name":"Another view",
-      "id":2,
-      "default": true
-   }
-];
-
 
 export default function SelectView(props){
-    const {setsetTableFunc, views} = props;
-    
     let label = "Open View",
-	defaultValue = getDefaultValue(data);
+	defaultValue = getDefaultValue(props.table.userViews);
     
     const [view, setView] = React.useState('');
     
@@ -33,14 +18,14 @@ export default function SelectView(props){
     
     return (
 	<FormControl fullWidth>
-	  <InputLabel id="demo-simple-select-label">{label}</InputLabel>
+	  <InputLabel id="input-select-view-label">{label}</InputLabel>
 	  <Select
             labelId="select-view-label"
             id="select-view"
             defaultValue={defaultValue}
             label=""
             onChange={(e) => handleSelectView(e)}>
-	    {data.map(( m ) => <MenuItem key={m.name} value={m.id} >{m.name}</MenuItem> )}
+	    {props.table.userViews.map(( m ) => <MenuItem key={m.name} value={m.id} >{m.name}</MenuItem> )}
 	  </Select>
 	</FormControl>
 
@@ -51,10 +36,10 @@ export default function SelectView(props){
 
 function getDefaultValue(views){
     let by_default = views.find(v => v.default==true);
-    if(by_default.hasOwnProperty("id")){
+    if(by_default &&  by_default.hasOwnProperty("id")){
         return by_default.id;
     }
-    return -1;
+    return  '';
     
     
 }
