@@ -27,12 +27,12 @@ const MenuProps = {
 
 
 export default function AddColumns(props) {
-    const [addedColumns, setAddedColumns] = React.useState(props.table.columnHeaders.filter(c=>c.selected));
+    const [addedColumns, setAddedColumns] = React.useState(props.table.attributes.filter(c=> c.selected));
     const url = "/entity/products";
     const [open, setOpen] = React.useState(false);
 
-    const handleClose = () => {
-        let body = {...setTableColumnHeadersAttributes(addedColumns, props.table), rows:[]};
+    const updateTableWithAddedColumns = (selected) => {
+        let body = {...setTableColumnHeadersAttributes(selected, props.table), rows:[]};
         console.log(body);
         props.setLoadingFunc(true);
         axios.post(url, body)
@@ -52,19 +52,18 @@ export default function AddColumns(props) {
     };
     const handleChange = (event) => {
         let selected = event.target.value;
+        console.log(selected);
         setAddedColumns(selected.map(s => {
-            let with_selected = {selected: true};
-            return {...s, ...with_selected};
-            
+            return {...s, selected: true};
         }));
-        props.setTableFunc(setTableColumnHeadersAttributes(selected, props.table));
+        return updateTableWithAddedColumns(selected);
     };
 
     
     return (
         <div>
           <Button variant="contained"  fullWidth onClick={handleClickOpen} >Add Column</Button>
-          <Dialog open={open} onClose={handleClose} fullWidth>
+          <Dialog open={open}  fullWidth>
             <DialogTitle>Search</DialogTitle>
             <DialogContent>
               <DialogContentText>
@@ -77,7 +76,7 @@ export default function AddColumns(props) {
                   labelId="demo-multiple-checkbox-label"
                   id="demo-multiple-checkbox"
                   multiple
-                  value={props.table.hasOwnProperty("attributes")?  props.table.attributes.filter(c=>c.selected): []}
+                  value={addedColumns}
                   onChange={handleChange}
                   input={<OutlinedInput label="Column" />}
                   renderValue={(selected) => selected.map(s => s.name + ",")}
@@ -94,7 +93,6 @@ export default function AddColumns(props) {
             </DialogContent>
             <DialogActions>
               <Button onClick={handleCancel}>Cancel</Button>
-              <Button onClick={handleClose}>Add Columns</Button>
             </DialogActions>
           </Dialog>
           
