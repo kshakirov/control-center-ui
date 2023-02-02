@@ -42,6 +42,7 @@ export default function SaveView(props) {
             body.id = props.currentUserView.id;
             
         }
+     
         props.setLoadingFunc(true);
         axios.post(url, body)
 	    .then(res => {
