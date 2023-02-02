@@ -15,6 +15,7 @@ export default function SaveView(props) {
     const url = "/entity/products/views";
     const [open, setOpen] = React.useState(false);
     const [create, setCreate] = React.useState(false);
+    const [defaultView, setDefaultView] = React.useState(false);
     let viewNameToCreate = "";
 
     const handleClickOpen = () => {
@@ -25,17 +26,20 @@ export default function SaveView(props) {
         setOpen(false);
         setCreate(false);
     };
+    const toggleDefault = () => {
+        setDefaultView(!defaultView);
+    };
 
     const createViewName=(ev) => {
         viewNameToCreate = ev.target.value;
     };
     const handleSave = () => {
-        let body = {columnHeaders: props.table.columnHeaders};
+        let body = {columnHeaders: props.table.columnHeaders, default: defaultView};
         if(create){
             body.name = viewNameToCreate;
         }else{
-            //no userView is known yet
-            body.name = props.currentUserView;
+            body.name = props.currentUserView.name;
+            body.id = props.currentUserView.id;
             
         }
         console.log(body);
@@ -70,6 +74,7 @@ export default function SaveView(props) {
                 <FormGroup>
                   <FormControlLabel control={<Checkbox onChange={toggleCreate} />}  label="Create" />
                   <FormControlLabel control={<Checkbox  defaultChecked />} label="With Search Criteria" />
+                  <FormControlLabel control={<Checkbox  onChange={toggleDefault}  />} label="Default" />
                 </FormGroup>
               </DialogContentText>
               { create &&

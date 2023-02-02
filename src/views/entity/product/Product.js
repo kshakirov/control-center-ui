@@ -32,7 +32,7 @@ import SaveView from './SaveView';
 export default function Product(props) {
     const [table, setTable] = React.useState(props.table);
     const [loading, setLoading] = React.useState(false);
-    let currentUserView = "initial" ;
+    const [currentUserView, setCurrentUserView]=React.useState(props.table.userViews.find(v => v.default)) ;
     const updateCurrentUserView = (value) => {
         console.log(currentUserView);
         currentUserView = value;
@@ -95,7 +95,7 @@ export default function Product(props) {
 
           <Grid item xs={1}>
             <GridItem>
-              <SelectView table= {table} setTableFunc={setTable} setLoadingFunc={setLoading} setUserViewFunc={updateCurrentUserView}/>
+              <SelectView table= {table} setTableFunc={setTable} setLoadingFunc={setLoading} setCurrentUserViewFunc={setCurrentUserView} currentUserView={currentUserView}/>
 	    </GridItem>
           </Grid>
           <Grid item xs={1}>

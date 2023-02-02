@@ -7,22 +7,15 @@ import FormControl from '@mui/material/FormControl';
 
 export default function SelectView(props){
     const url = "";
-    const getDefaultValue = (views) => {
-        let by_default = views.find(v => v.default==true);
-        if(by_default &&  by_default.hasOwnProperty("id")){
-           props.setUserViewFunc(by_default);
-            return by_default.id;
-        }
-        props.setUserViewFunc("default");
-        return  'default';
-    };
-   
-    let defaultValue = getDefaultValue(props.table.userViews);
+    
     
     const handleSelectView = (event) => {
         // here will go request to use the new view, requesting products
 	let userViewId = event.target.value;
         console.log(userViewId);
+        let view = props.table.userViews.find(u => u.id == userViewId);
+        console.log(view);
+        props.setCurrentUserViewFunc(view);
     };
 
     
@@ -33,7 +26,7 @@ export default function SelectView(props){
 	  <Select
             labelId="select-view-label"
             id="select-view"
-            defaultValue=""
+            defaultValue={props.currentUserView| ''}
             label=""
             onChange={(e) => handleSelectView(e)}>
 	    {props.table.userViews.map(( m ) => <MenuItem key={m.name} value={m.id} >{m.name}</MenuItem> )}
