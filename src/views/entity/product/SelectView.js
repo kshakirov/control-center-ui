@@ -34,7 +34,7 @@ export default function SelectView(props){
 	  <Select
             labelId="select-view-label"
             id="select-view"
-            defaultValue={props.currentUserView.id| ''}
+            defaultValue={props.currentUserViewId? props.currentUserView.id : ''}
             label=""
             onChange={(e) => handleSelectView(e)}>
 	    {props.table.userViews.map(( m ) => <MenuItem key={m.name} value={m.id} >{m.name}</MenuItem> )}
