@@ -7,8 +7,6 @@ import axios from 'axios';
 
 export default function SelectView(props){
     const url =  "/entity/products";
-    
-    
     const handleSelectView = (event) => {
         // here will go request to use the new view, requesting products
         let body = {viewId: event.target.value};
@@ -34,7 +32,7 @@ export default function SelectView(props){
 	  <Select
             labelId="select-view-label"
             id="select-view"
-            defaultValue={props.currentUserViewId? props.currentUserView.id : ''}
+            defaultValue={props.currentUserView? props.currentUserView.id : ''}
             label=""
             onChange={(e) => handleSelectView(e)}>
 	    {props.table.userViews.map(( m ) => <MenuItem key={m.name} value={m.id} >{m.name}</MenuItem> )}

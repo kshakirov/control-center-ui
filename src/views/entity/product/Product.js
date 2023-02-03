@@ -33,7 +33,6 @@ export default function Product(props) {
     const [table, setTable] = React.useState(props.table);
     const [loading, setLoading] = React.useState(false);
     const [currentUserView, setCurrentUserView]=React.useState(props.table.userViews.find(v => v.default)) ;
-   
     return (
 	
 	<Grid container 		    alignItems="center"  spacing={2}>
