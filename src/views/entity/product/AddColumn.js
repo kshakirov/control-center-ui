@@ -28,13 +28,12 @@ const MenuProps = {
 
 export default function AddColumns(props) {
     const [addedColumns, setAddedColumns] = React.useState(props.table.attributes.filter(c=> c.selected));
+    let ac = props.table.attributes.filter(c=> c.selected);
     const url = "/entity/products";
     const [open, setOpen] = React.useState(false);
-    console.log(addedColumns);
     
     const updateTableWithAddedColumns = (selected) => {
         let body = {...setTableColumnHeadersAttributes(selected, props.table), rows:[]};
-        console.log(body);
         props.setLoadingFunc(true);
         axios.post(url, body)
 	    .then(res => {
@@ -53,7 +52,9 @@ export default function AddColumns(props) {
     };
     const handleChange = (event) => {
         let selected = event.target.value;
-        console.log(selected);
+        ac = selected.map(s => {
+            return {...s, selected: true};
+        });
         setAddedColumns(selected.map(s => {
             return {...s, selected: true};
         }));
@@ -77,7 +78,7 @@ export default function AddColumns(props) {
                   labelId="demo-multiple-checkbox-label"
                   id="demo-multiple-checkbox"
                   multiple
-                  value={addedColumns}
+                  value={ac}
                   onChange={handleChange}
                   input={<OutlinedInput label="Column" />}
                   renderValue={(selected) => selected.map(s => s.name + ",")}
@@ -101,6 +102,7 @@ export default function AddColumns(props) {
     );
 
     function setTableColumnHeadersAttributes(selected, table){
+         console.log("dfdfd");
         let ids = selected.map(s => s.id);
         let newColumnHeaders = {columnHeaders: selected.map(s =>s)};
         let newAttributes  = {attributes:  table.attributes.map(a => {

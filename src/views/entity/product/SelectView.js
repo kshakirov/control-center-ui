@@ -16,7 +16,7 @@ export default function SelectView(props){
         props.setLoadingFunc(true);
         axios.post(url, body)
 	    .then(res => {
-                let newTable = {...res.data};
+                let newTable = {...res.data, attributes: res.data.attributes};
                 props.setTableFunc(newTable);
                 props.setLoadingFunc(false);
 	    }).catch(e => {
