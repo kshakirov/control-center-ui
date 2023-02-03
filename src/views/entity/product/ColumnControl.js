@@ -23,12 +23,7 @@ export default function Controls(props) {
     const [open, setOpen] = React.useState(false);
     const [searchValue, setSearchValue] = React.useState("");
     
-    let id = props.id,
-        setTableFunc = props.setTableFunc,
-        table = props.table,
-        setLoadingFunc = props.setLoadingFunc,
-        name = props.name,
-        currentSearchColumnHeader = findColumnHeaderById(id, table.columnHeaders);
+    let currentSearchColumnHeader = findColumnHeaderById(props.id, props.table.columnHeaders);
 
     const handleClickOpen = () => {
         setOpen(true);
@@ -41,28 +36,28 @@ export default function Controls(props) {
     const handleRemoveColumn=(id) =>{
         //columnheaders and reload
         let body = {...props.table,  columnHeaders: props.table.columnHeaders.filter(c => c.id != id)};
-        setLoadingFunc(true);
+        props.setLoadingFunc(true);
         return axios.post(url, body)
 	    .then(res => {
                 let t = res.data;
                 let newTable = {...t};
-                setTableFunc(newTable);
-                setLoadingFunc(false);
+                props.setTableFunc(newTable);
+                props.setLoadingFunc(false);
 	    }).catch(e => console.log(e));
         
         
     };
 
     const handleClose = () => {
-        let body = createSearchRequestBody(id, table, searchValue);
+        let body = createSearchRequestBody(props.id, props.table, searchValue);
         setOpen(false);
-        setLoadingFunc(true);
+        props.setLoadingFunc(true);
         return axios.post(url, body)
 	    .then(res => {
                 let t = res.data;
                 let newTable = {...t};
-                setTableFunc(newTable);
-                setLoadingFunc(false);
+                props.setTableFunc(newTable);
+                props.setLoadingFunc(false);
 	    }).catch(e => console.log(e));
     };
 
@@ -73,19 +68,6 @@ export default function Controls(props) {
     
     
     
-    function sendCommand (id, segment){
-        return axios.get("/user-management/groups")
-	    .then(res => {
-                let newTable = {};
-                newTable.columnHeaders= table.columnHeaders; 
-                let rows = [11,22,33,44,55,66,77,8,9,10].map(i => ([{value:1}, {value: "Searched " + i }]));
-                let pagination = {page: 0, rowsPerPage: table.pagination.rowsPerPage , total: 100};
-                newTable.rows = rows;
-                newTable.pagination = pagination;
-                setTableFunc(newTable);
-	    }).catch(e => console.log(e));
-    };
-
     
 
     return (
@@ -100,7 +82,7 @@ export default function Controls(props) {
                             bgcolor: "transparent"
                         }
                     }}>
-              {name}
+              {props.name}
             </Button>
             <Tooltip title="Search">
               <IconButton  color="primary" aria-label="resume" onClick={handleClickOpen}>
