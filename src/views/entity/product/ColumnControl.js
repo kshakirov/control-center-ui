@@ -12,16 +12,17 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import Button from '@mui/material/Button';
-
+import DeleteIcon from '@mui/icons-material/Delete';
 
 
 
 
 
 export default function Controls(props) {
+    const url = "/entity/products";
     const [open, setOpen] = React.useState(false);
     const [searchValue, setSearchValue] = React.useState("");
-   
+    
     let id = props.id,
         setTableFunc = props.setTableFunc,
         table = props.table,
@@ -37,11 +38,26 @@ export default function Controls(props) {
         setOpen(false);
     };
 
+    const handleRemoveColumn=(id) =>{
+        //columnheaders and reload
+        let body = {...props.table,  columnHeaders: props.table.columnHeaders.filter(c => c.id != id)};
+        setLoadingFunc(true);
+        return axios.post(url, body)
+	    .then(res => {
+                let t = res.data;
+                let newTable = {...t};
+                setTableFunc(newTable);
+                setLoadingFunc(false);
+	    }).catch(e => console.log(e));
+        
+        
+    };
+
     const handleClose = () => {
         let body = createSearchRequestBody(id, table, searchValue);
         setOpen(false);
         setLoadingFunc(true);
-        return axios.post("/entity/products",body)
+        return axios.post(url, body)
 	    .then(res => {
                 let t = res.data;
                 let newTable = {...t};
@@ -52,9 +68,11 @@ export default function Controls(props) {
 
     const handleSearchInput = (evt) => {
         setSearchValue(evt.target.value);
-};
+    };
+
     
-  
+    
+    
     function sendCommand (id, segment){
         return axios.get("/user-management/groups")
 	    .then(res => {
@@ -74,14 +92,14 @@ export default function Controls(props) {
         <div>
 	  <ButtonGroup variant="contained" aria-label="outlined primary button group">
             <Button variant="text"  disableElevation
-            disableRipple
-            size="small"
-            sx={{
-              ml: 1,
-              "&.MuiButtonBase-root:hover": {
-                bgcolor: "transparent"
-              }
-            }}>
+                    disableRipple
+                    size="small"
+                    sx={{
+                        ml: 1,
+                        "&.MuiButtonBase-root:hover": {
+                            bgcolor: "transparent"
+                        }
+                    }}>
               {name}
             </Button>
             <Tooltip title="Search">
@@ -92,6 +110,11 @@ export default function Controls(props) {
             <Tooltip title="Sort">
               <IconButton color="secondary" aria-label="pause" onClick={handleClickOpen}>
                 <SortIcon />
+              </IconButton>
+            </Tooltip>
+            <Tooltip title="Remove Column">
+              <IconButton color="secondary" aria-label="pause" onClick={()=>{handleRemoveColumn(props.id)}}>
+                <DeleteIcon />
               </IconButton>
             </Tooltip>
           </ButtonGroup>

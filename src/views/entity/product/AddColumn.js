@@ -30,7 +30,8 @@ export default function AddColumns(props) {
     const [addedColumns, setAddedColumns] = React.useState(props.table.attributes.filter(c=> c.selected));
     const url = "/entity/products";
     const [open, setOpen] = React.useState(false);
-
+    console.log(addedColumns);
+    
     const updateTableWithAddedColumns = (selected) => {
         let body = {...setTableColumnHeadersAttributes(selected, props.table), rows:[]};
         console.log(body);
