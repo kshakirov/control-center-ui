@@ -66,8 +66,8 @@ export default function SaveView(props) {
     
     return (
         <div>
-          <Button variant="contained" onClick={handleClickOpen} fullWidth>
-            Save View
+          <Button variant="contained" textSizeSmall onClick={handleClickOpen} fullWidth>
+            Save
           </Button>
           <Dialog open={open} >
             <DialogTitle>Creating/Updating View</DialogTitle>

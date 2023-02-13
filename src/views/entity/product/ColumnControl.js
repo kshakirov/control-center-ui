@@ -73,17 +73,7 @@ export default function Controls(props) {
     return (
         <div>
 	  <ButtonGroup variant="contained" aria-label="outlined primary button group">
-            <Button variant="text"  disableElevation
-                    disableRipple
-                    size="small"
-                    sx={{
-                        ml: 1,
-                        "&.MuiButtonBase-root:hover": {
-                            bgcolor: "transparent"
-                        }
-                    }}>
-              {props.name}
-            </Button>
+           
             <Tooltip title="Search">
               <IconButton  color="primary" aria-label="resume" onClick={handleClickOpen}>
                 <SearchIcon/>
