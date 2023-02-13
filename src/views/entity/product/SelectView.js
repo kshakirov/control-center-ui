@@ -27,7 +27,7 @@ export default function SelectView(props){
     
     
     return (
-	<FormControl    size="small">
+	<FormControl    size="small" fullWidth>
 	  <InputLabel id="input-select-view-label" size='small' margin="dense">Select View</InputLabel>
 	  <Select  
             labelId="select-view-label"

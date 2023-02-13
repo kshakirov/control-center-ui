@@ -77,13 +77,13 @@ export default function Product(props) {
             <GridMarginItem/>
           </Grid>
           <Grid item xs={1}>
-            <GridMarginItem>
+            <GridMarginItem elevation={0}>
               <Search table={table} setTableFunc={setTable} setLoadingFunc={setLoading}/>
 	    </GridMarginItem>
           </Grid>
 
           <Grid item xs={1}>
-            <GridMarginItem>
+            <GridMarginItem elevation={0}>
               <Clear table={table} setTableFunc={setTable} setLoadingFunc={setLoading}/>
 	    </GridMarginItem>
           </Grid>
@@ -102,14 +102,14 @@ export default function Product(props) {
 	    </GridMarginItem>
           </Grid>
 	  <Grid item xs={1}>
-	    <GridMarginItem>
+	    <GridMarginItem elevation={0}>
               <AddColumn table={table} setTableFunc={setTable} setLoadingFunc={setLoading}/>
 	    </GridMarginItem>
 	  </Grid>
 
        
           <Grid item xs={1}>
-            <GridMarginItem>
+            <GridMarginItem elevation={0}>
               <SaveView table={table} setLoadingFunc={setLoading} currentUserView={currentUserView} setTableFunc={setTable}/>
 	    </GridMarginItem>
           </Grid>
