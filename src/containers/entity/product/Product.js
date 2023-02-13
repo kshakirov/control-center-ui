@@ -25,7 +25,7 @@ export default function PimsGroups(props) {
         return (
 	    <div >
               <PimsAppBar menus = {[]}/>
-              <ProductsView table={state} breadcrumbs={["Products"]}/>
+              <ProductsView table={state} breadcrumbs={[]}/>
 	    </div>
         );
     }else {

@@ -37,8 +37,11 @@ const theme = createTheme({
   
     button: {
        // fontStyle: 'italic',
-        fontSize: '0.3rem'
+        fontSize: '0.8rem'
     },
+      h6:{
+          fontSize: '1.0rem'
+      }
   },
 });
 
@@ -54,11 +57,7 @@ export default function Product(props) {
 	  <Grid 	alignItems="center" item  xs={1}>
             <GridMarginItem/>
           </Grid>
-	  <Grid item xs={10}>
-	    <GridItem>
-	      <PimsBreadcrumbs breadcrumbs={props.breadcrumbs}/>
-	    </GridItem>
-	  </Grid>
+
 	  <Grid item xs={1}>
             <GridMarginItem/>
           </Grid>
@@ -90,12 +89,17 @@ export default function Product(props) {
           </Grid>
 
           <Grid item xs={1}>
-            <GridItem>
-              CSV
-	    </GridItem>
+            <GridMarginItem>
+          
+	    </GridMarginItem>
           </Grid>
           <Grid 	alignItems="center" item  xs={3}>
             <GridMarginItem/>
+          </Grid>
+             <Grid item xs={2}>
+            <GridMarginItem elevation={0}>
+              <SelectView table= {table} setTableFunc={setTable} setLoadingFunc={setLoading} setCurrentUserViewFunc={setCurrentUserView} currentUserView={currentUserView}/>
+	    </GridMarginItem>
           </Grid>
 	  <Grid item xs={1}>
 	    <GridMarginItem>
@@ -103,23 +107,16 @@ export default function Product(props) {
 	    </GridMarginItem>
 	  </Grid>
 
-          <Grid item xs={1}>
-            <GridMarginItem>
-              <SelectView table= {table} setTableFunc={setTable} setLoadingFunc={setLoading} setCurrentUserViewFunc={setCurrentUserView} currentUserView={currentUserView}/>
-	    </GridMarginItem>
-          </Grid>
+       
           <Grid item xs={1}>
             <GridMarginItem>
               <SaveView table={table} setLoadingFunc={setLoading} currentUserView={currentUserView} setTableFunc={setTable}/>
 	    </GridMarginItem>
           </Grid>
           <Grid item xs={1}>
-            <GridItem>
-              Create Product
-	    </GridItem>
-          </Grid>
-          <Grid item xs={1}>
-            <GridMarginItem/>
+            <GridMarginItem>
+         
+	    </GridMarginItem>
           </Grid>
           <Grid item xs={1}>
             <GridMarginItem/>
