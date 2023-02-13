@@ -28,8 +28,8 @@ export default function SelectView(props){
     
     return (
 	<FormControl    size="small">
-	  <InputLabel id="input-select-view-label" size='small' margin="dense"></InputLabel>
-	  <Select  fullWidth
+	  <InputLabel id="input-select-view-label" size='small' margin="dense">Select View</InputLabel>
+	  <Select  
             labelId="select-view-label"
             id="select-view"
             defaultValue={props.currentUserView? props.currentUserView.id : ''}
