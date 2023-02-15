@@ -3,8 +3,8 @@ import  {useState } from "react";
 import * as React from 'react';
 import { Link } from "react-router-dom";
 import axios from 'axios';
-import ProductsView from '../../../views/entity/product/Product.js';
-import PimsAppBar from '../../.././PimsAppBar.js';
+import ProductsView from '../../../../views/entity/product/catalog/Product.js';
+import PimsAppBar from '../../../.././PimsAppBar.js';
 import LinearProgress from '@mui/material/LinearProgress';
 import Box from '@mui/material/Box';
 
@@ -34,10 +34,10 @@ export default function PimsGroups(props) {
               <PimsAppBar menus = {[]}/> 
 	      <Box sx={{ width: '100%' }}>
 	        <LinearProgress />
-	    </Box>
+	      </Box>
             </div>
-          );
-      }
+        );
+    }
 }
 
 

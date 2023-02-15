@@ -31,7 +31,7 @@ import './App.css';
 import axiosConfig from './config/axiosConfig';
 import Login from './Login';
 import Unauthorized from './Unauthorized';
-import ProductsContainer from './containers/entity/product/Product.js';
+import ProductsContainer from './containers/entity/product/catalog/Product.js';
 
 
 const App =() => {
