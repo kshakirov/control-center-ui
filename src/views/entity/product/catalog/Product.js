@@ -154,10 +154,10 @@ export default function Product(props) {
                         {table.rows.map((row) => {
                            
                             return <TableRow  hover='true'  >
-                              <TableCell style={{ width: '2rem' }}><SelectProduct/></TableCell><TableCell style={{ width: '2rem' }}><OpenProduct/></TableCell>
+                                     <TableCell style={{ width: '2rem' }}><SelectProduct/></TableCell><TableCell style={{ width: '2rem' }}><OpenProduct uuid={1}/></TableCell>
                                   {row.map((r) => {
 
-                                  return <TableCell align="left" onClick={()=>console.log(row)}>{r.value}</TableCell>;
+                                  return <TableCell align="center" onClick={()=>console.log(row)}>{r.value}</TableCell>;
                                                                                                                                                                                                                                  })}
                                                                                                                                                                                                                                </TableRow>;
                         })}
