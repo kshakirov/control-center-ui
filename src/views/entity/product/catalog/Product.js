@@ -34,6 +34,8 @@ import SelectProduct from './SelectProduct';
 import OpenInFullIcon from '@mui/icons-material/OpenInFull';
 import OpenInBrowserIcon from '@mui/icons-material/OpenInBrowser';
 import OpenProduct from './OpenProduct';
+import SelectAllProducts from './SelectAllProducts';
+import { useNavigate } from 'react-router-dom'; // version 5.2.0
 
 const theme = createTheme({
     typography: {
@@ -50,9 +52,16 @@ const theme = createTheme({
 
 
 export default function Product(props) {
+    let history = useNavigate();
     const [table, setTable] = React.useState(props.table);
     const [loading, setLoading] = React.useState(false);
     const [currentUserView, setCurrentUserView]=React.useState(props.table.userViews.find(v => v.default)) ;
+
+    const openProduct =(uuid) =>{
+        console.log(uuid);
+        history("/products/" + uuid);
+    };
+    
     return (
 	<div>
           <ThemeProvider theme={theme}>
@@ -136,16 +145,16 @@ export default function Product(props) {
                           <Pagination table={table} setTableFunc={setTable} setLoadingFunc = {setLoading} /> 
                         </TableRow>
                         <TableRow>
-                          <TableCell style={{ width: '2rem' }}>All</TableCell> <TableCell style={{ width: '2rem' }}/>
+                          <TableCell style={{ width: '2rem' }}><SelectAllProducts/></TableCell>
                           {table.columnHeaders.map((c) => {
-                              return   <TableCell align="left" key={c.id.toString() +"_search"}><ColumnControl id={c.id} setTableFunc={setTable} table = {table}  setLoadingFunc={setLoading} name={c.name} /></TableCell>  ;
+                              return   <TableCell align="center" key={c.id.toString() +"_search"}><ColumnControl id={c.id} setTableFunc={setTable} table = {table}  setLoadingFunc={setLoading} name={c.name} /></TableCell>  ;
                           }
                                                   )}
                         </TableRow>
                         <TableRow>
-                           <TableCell style={{ width: '2rem' }}/><TableCell style={{ width: '2rem' }}></TableCell>
+                          <TableCell style={{ width: '2rem' }}/>
                           {table.columnHeaders.map((c) => {
-                              return                          <TableCell align="left" key={c.id.toString() +"_search"}>                            <Typography variant="h6">{c.name}</Typography>                                                                                 </TableCell>  ;
+                              return                          <TableCell align="center" key={c.id.toString() +"_search"}>                            <Typography variant="h6">{c.name}</Typography>                                                                                 </TableCell>  ;
                           }
                                                   )}
                         </TableRow>
@@ -154,10 +163,10 @@ export default function Product(props) {
                         {table.rows.map((row) => {
                            
                             return <TableRow  hover='true'  >
-                                     <TableCell style={{ width: '2rem' }}><SelectProduct/></TableCell><TableCell style={{ width: '2rem' }}><OpenProduct uuid={1}/></TableCell>
+                                     <TableCell style={{ width: '2rem' }}><SelectProduct/></TableCell>
                                   {row.map((r) => {
 
-                                  return <TableCell align="center" onClick={()=>console.log(row)}>{r.value}</TableCell>;
+                                  return <TableCell align="center" onClick={()=>openProduct(r.uuid)}>{r.value}</TableCell>;
                                                                                                                                                                                                                                  })}
                                                                                                                                                                                                                                </TableRow>;
                         })}
