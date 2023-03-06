@@ -35,6 +35,7 @@ import OpenInFullIcon from '@mui/icons-material/OpenInFull';
 import OpenInBrowserIcon from '@mui/icons-material/OpenInBrowser';
 import OpenProduct from './OpenProduct';
 import SelectAllProducts from './SelectAllProducts';
+import CreateProductWizard from './CreateProductWizard';
 import { useNavigate } from 'react-router-dom'; // version 5.2.0
 
 const theme = createTheme({
@@ -100,11 +101,7 @@ export default function Product(props) {
 	        </GridMarginItem>
               </Grid>
 
-              <Grid item xs={1}>
-                <GridMarginItem>
-                  
-	        </GridMarginItem>
-              </Grid>
+             
               <Grid 	alignItems="center" item  xs={3}>
                 <GridMarginItem/>
               </Grid>
@@ -125,9 +122,14 @@ export default function Product(props) {
                   <SaveView table={table} setLoadingFunc={setLoading} currentUserView={currentUserView} setTableFunc={setTable}/>
 	        </GridMarginItem>
               </Grid>
+
               <Grid item xs={1}>
                 <GridMarginItem>
-                  
+                  <CreateProductWizard table={table} setLoadingFunc={setLoading} currentUserView={currentUserView} setTableFunc={setTable}/>
+	        </GridMarginItem>
+              </Grid>
+              <Grid item xs={1}>
+                <GridMarginItem>
 	        </GridMarginItem>
               </Grid>
               <Grid item xs={1}>
