@@ -21,6 +21,9 @@ import SendIcon from '@mui/icons-material/Send';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 import ButtonGroup from '@mui/material/ButtonGroup';
+import Step3 from './wizard/Step3';
+import Step1 from './wizard/Step1';
+import Step2 from './wizard/Step2';
 
 const style = {
     position: 'absolute',
@@ -41,15 +44,7 @@ export default function CreateProduct(props) {
     const [defaultView, setDefaultView] = React.useState(false);
     let viewNameToCreate = "";
 
-    const handleClickOpen = () => {
-        setOpen(true);
-    };
-
-    const handleCancel=()=> {
-        setOpen(false);
-        setCreate(false);
-    };
-
+  
 
 
     const handleOpen = () => setOpen(true);
@@ -57,62 +52,12 @@ export default function CreateProduct(props) {
 
     const Header = () => <p></p>;
 
-    // Example: show the "previous" and "next" buttons in the footer
     const Footer = () => <p></p>;
 
-    // Example: Wrap steps in an `<AnimatePresence` from framer-motion 
-    //const Wrapper = () => <AnimatePresence exitBeforeEnter />;
-
-    
-    const Step1 = () => {
-        const { handleStep, previousStep, nextStep } = useWizard();
-
-        // Attach an optional handler
-        handleStep(() => {
-            alert('Going to step 2');
-        });
-
-        return (
-            <>
-              <Typography  sx={{ mt: 2 }}>
-                The sku or Internal Reference, must be unique
-              </Typography>
-              <br/>
-              <TextField id="outlined-basic" label="Internal Reference" required variant="outlined" defaultValue=" "   />
-              <br/>
-              <br/>
-              <Button variant="contained"  onClick={() => nextStep()} endIcon={<NavigateNextIcon />}> Next  </Button>
-              {/* <button onClick={() => previousStep()}>Previous ⏮️</button> */}
-              {/* <button onClick={() => nextStep()}>Next ⏭</button> */}
-            </>
-        );
-    };
-
-
-    const Step2 = () => {
-        const { handleStep, previousStep, nextStep } = useWizard();
-
-        // Attach an optional handler
-        handleStep(() => {
-            alert('Going to step 3');
-        });
-
-        return (
-            <>
-              
-              <ButtonGroup variant="outlined" aria-label="outlined button group">
-                <Button variant="contained"  onClick={() => previousStep()} endIcon={<ArrowBackIosIcon />}> Previous  </Button>
-                <Button variant="contained"  onClick={() => nextStep()} endIcon={<NavigateNextIcon />}> Next  </Button>
-              </ButtonGroup>
-              {/* <button onClick={() => previousStep()}>Previous ⏮️</button> */}
-              {/* <button onClick={() => nextStep()}>Next ⏭</button> */}
-            </>
-        );
-    };
    
     return (
         <div>
-          <Button onClick={handleOpen}>Open modal</Button>
+          <Button onClick={handleOpen}>Create</Button>
           <Modal
             open={open}
             onClose={handleClose}
@@ -120,8 +65,8 @@ export default function CreateProduct(props) {
             aria-describedby="modal-modal-description"
           >
             <Box sx={style}>
-              <Typography id="modal-modal-title" variant="h6" component="h2">
-                BASIC INFO
+              <Typography variant="h4" component="h4">
+                Basic Info
               </Typography>
            
               <Wizard
@@ -130,6 +75,7 @@ export default function CreateProduct(props) {
                 footer={<Footer />}>
                 <Step1 />
                 <Step2 />
+                <Step3/>
               </Wizard>
               <Button onClick={handleClose}>Cancel</Button>
             </Box>
