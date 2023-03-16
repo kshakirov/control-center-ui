@@ -72,7 +72,7 @@ const Footer = () => <p>I am the footer component</p>;
     return (
         <div>
         <Button variant="contained" textSizeSmall onClick={handleClickOpen} fullWidth>
-            Create Product
+            New
           </Button>
           <Dialog open={open} >
             <DialogTitle>Basic Product Info</DialogTitle>
