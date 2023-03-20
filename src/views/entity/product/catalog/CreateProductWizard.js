@@ -44,7 +44,7 @@ export default function CreateProduct(props) {
     const [defaultView, setDefaultView] = React.useState(false);
     let viewNameToCreate = "";
 
-  
+  //https://www.npmjs.com/package/react-use-wizard
 
 
     const handleOpen = () => setOpen(true);
