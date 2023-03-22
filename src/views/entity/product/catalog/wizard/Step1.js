@@ -20,12 +20,12 @@ export default  function  Step1(props)   {
 
         // Attach an optional handler
         handleStep(() => {
-            alert('Going to step 2');
+             console.log('Going to step 2');
         });
 
         return (
             <>
-              <Typography variant="h6" component="h6">
+              <Typography variant="h5" component="h5">
                 The sku or Internal Reference, must be unique
               </Typography>
               <br/>

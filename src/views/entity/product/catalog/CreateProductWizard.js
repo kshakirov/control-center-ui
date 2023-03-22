@@ -24,13 +24,22 @@ import ButtonGroup from '@mui/material/ButtonGroup';
 import Step3 from './wizard/Step3';
 import Step1 from './wizard/Step1';
 import Step2 from './wizard/Step2';
+import Step4 from './wizard/Step4';
+import Step5 from './wizard/Step5';
+import Step6 from './wizard/Step6';
+import Step7 from './wizard/Step7';
+import Step8 from './wizard/Step8';
+import Step9 from './wizard/Step9';
+import Step10 from './wizard/Step10';
+
 
 const style = {
     position: 'absolute',
     top: '50%',
     left: '50%',
     transform: 'translate(-50%, -50%)',
-    width: 400,
+    minWidth: 400,
+    minHeight: 400,
     bgcolor: 'background.paper',
     border: '2px solid #000',
     boxShadow: 24,
@@ -76,6 +85,13 @@ export default function CreateProduct(props) {
                 <Step1 />
                 <Step2 />
                 <Step3/>
+                <Step4/>
+                <Step5/>
+                <Step6/>
+                <Step7/>
+                <Step8/>
+                <Step9/>
+                <Step10/>
               </Wizard>
               <Button onClick={handleClose}>Cancel</Button>
             </Box>

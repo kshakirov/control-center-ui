@@ -20,13 +20,16 @@ import ButtonGroup from '@mui/material/ButtonGroup';
 export default function  Step2  (props) {
         const { handleStep, previousStep, nextStep } = useWizard();
         handleStep(() => {
-            alert('Going to step 3');
+            console.log('Going to step 3');
         });
 
         return (
             <>
+              <Typography variant="h5" component="h5">
+                Images to associate with the product (Optional)
+              </Typography>
               <Typography variant="h6" component="h6">
-                Images (Optional)
+                There will be a select or a control to add a live image
               </Typography>
               <br/>
               <ButtonGroup variant="outlined" aria-label="outlined button group">
