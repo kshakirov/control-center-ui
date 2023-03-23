@@ -46,7 +46,7 @@ export default  function  Step1(props)   {
             </FormGroup>
             
           </Box>
-          <Button variant="contained"  onClick={() => nextStep()} endIcon={<NavigateNextIcon />}> Next  </Button>
+          <Button variant="outlined"  onClick={() => nextStep()} endIcon={<NavigateNextIcon />}> Next  </Button>
         </>
     );
 };

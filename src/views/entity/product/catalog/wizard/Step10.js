@@ -76,32 +76,43 @@ export default function  Step10  (props) {
                   <TableCell>Short Description</TableCell>
                   <TableCell></TableCell>
                 </TableRow>
-
                 <TableRow>
                   <TableCell>4</TableCell>
                   <TableCell>Long Description</TableCell>
                   <TableCell></TableCell>
                 </TableRow>
-                {/* {rows.map((row) => ( */}
-                {/*     <TableRow */}
-                {/*       key={row.name} */}
-                {/*       sx={{ '&:last-child td, &:last-child th': { border: 0 } }} */}
-                {/*     > */}
-                {/*       <TableCell component="th" scope="row"> */}
-                {/*         {row.name} */}
-                {/*       </TableCell> */}
-                {/*       <TableCell align="right">{row.calories}</TableCell> */}
-                {/*       <TableCell align="right">{row.fat}</TableCell> */}
-                {/*       <TableCell align="right">{row.carbs}</TableCell> */}
-                {/*       <TableCell align="right">{row.protein}</TableCell> */}
-                {/*     </TableRow> */}
-                {/* ))} */}
+                <TableRow>
+                  <TableCell>4</TableCell>
+                  <TableCell>Package Dimensions</TableCell>
+                  <TableCell></TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>5</TableCell>
+                  <TableCell>Bullet Points </TableCell>
+                  <TableCell></TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>6</TableCell>
+                  <TableCell>Generic Keywords </TableCell>
+                  <TableCell></TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>7</TableCell>
+                  <TableCell>List Price </TableCell>
+                  <TableCell></TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>8</TableCell>
+                  <TableCell>  Minimum Advertised Price</TableCell>
+                  <TableCell></TableCell>
+                </TableRow>
+          
               </TableBody>
             </Table>
           </TableContainer>
           
           
-          <ButtonGroup variant="outlined" aria-label="outlined button group">
+        <ButtonGroup variant="outlined" aria-label="outlined button group" sx={{pt:5}}>
             <Button variant="outlined"  onClick={() => previousStep()} endIcon={<ArrowBackIosIcon />}> Previous  </Button>
           </ButtonGroup>
         </>
