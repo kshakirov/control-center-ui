@@ -29,6 +29,11 @@ export default  function  Step1(props)   {
         console.log('Going to step 2');
     });
 
+    const addInternalReference =(v) =>{
+        let newProduct = {...props.product, internalReference: v.target.value};
+        props.setProductToCreateFunc(newProduct);
+    };
+
     return (
         <>
           <Typography variant="h5" component="h5">
@@ -42,7 +47,9 @@ export default  function  Step1(props)   {
                noValidate
                autoComplete="off">
             <FormGroup aria-label="position" row>
-              <FormControlLabel control={<TextField id="outlined-required" label="Internal Reference"  defaultValue=" " />} />
+              <FormControlLabel control={
+                  <TextField id="outlined-required" label="Internal Reference"  defaultValue="" value={props.product.internalReference}  onChange={addInternalReference} />
+              } />
             </FormGroup>
             
           </Box>

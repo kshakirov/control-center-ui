@@ -28,11 +28,18 @@ import PhotoCamera from '@mui/icons-material/PhotoCamera';
 
 
 export default function  Step2  (props) {
+    console.log(props);
     const { handleStep, previousStep, nextStep } = useWizard();
     handleStep(() => {
         console.log('Going to step 3');
     });
 
+    const addImageName =(v) =>{
+        let newImage = {...props.product.image, name: v.target.value}; 
+        let newProduct = {...props.product, image: newImage};
+        props.setProductToCreateFunc(newProduct);
+    };
+    
     return (
         <>
           <Typography variant="h5" component="h5">
@@ -46,20 +53,24 @@ export default function  Step2  (props) {
                autoComplete="off">
             <FormGroup aria-label="position" >
 
-              <FormControlLabel control={<TextField id="outlined-required" label="Image Name"  defaultValue=" " />} />
+              <FormControlLabel control={
+                  <TextField id="image-required" label="Image Name"  defaultValue=" "
+                             value={props.product.image.name}  onChange={addImageName}
+                  />
+              } />
 
               <ButtonGroup sx={{pt: 3}}>
                 <Button variant="contained" component="label" >
-  Upload
-  <input hidden accept="image/*" multiple type="file" />
-</Button>
-<IconButton color="primary" aria-label="upload picture" component="label">
-  <input hidden accept="image/*" type="file" />
-  <PhotoCamera />
-</IconButton>
+                  Upload
+                  <input hidden accept="image/*" multiple type="file" />
+                </Button>
+                <IconButton color="primary" aria-label="upload picture" component="label">
+                  <input hidden accept="image/*" type="file" />
+                  <PhotoCamera />
+                </IconButton>
               </ButtonGroup>
 
-             
+              
             </FormGroup>
             
           </Box>

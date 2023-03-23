@@ -54,6 +54,7 @@ export default function CreateProduct(props) {
     const [create, setCreate] = React.useState(false);
     const [defaultView, setDefaultView] = React.useState(false);
     let viewNameToCreate = "";
+    const [productToCreate, setProductToCreate] = React.useState({internaReference: "", image: {name: ""}});
 
   //https://www.npmjs.com/package/react-use-wizard
 
@@ -89,16 +90,16 @@ export default function CreateProduct(props) {
                 startIndex={0}
                 header={<Header />}
                 footer={<Footer />}>
-                <Step1 />
-                <Step2 />
-                <Step3/>
-                <Step4/>
-                <Step5/>
-                <Step6/>
-                <Step7/>
-                <Step8/>
-                <Step9/>
-                <Step10/>
+                <Step1 product={productToCreate} setProductToCreateFunc={setProductToCreate}  />
+                <Step2 product={productToCreate} setProductToCreateFunc={setProductToCreate} />
+                <Step3 product={productToCreate} setProductToCreateFunc={setProductToCreate} />
+                <Step4 product={productToCreate} setProductToCreateFunc={setProductToCreate} />
+                <Step5  product={productToCreate} setProductToCreateFunc={setProductToCreate} />
+                <Step6 product={productToCreate} setProductToCreateFunc={setProductToCreate} />
+                <Step7 product={productToCreate} setProductToCreateFunc={setProductToCreate} />
+                <Step8 product={productToCreate} setProductToCreateFunc={setProductToCreate} />
+                <Step9 product={productToCreate} setProductToCreateFunc={setProductToCreate} />
+                <Step10 product={productToCreate} setProductToCreateFunc={setProductToCreate} />
               </Wizard>
        
             </Box>
