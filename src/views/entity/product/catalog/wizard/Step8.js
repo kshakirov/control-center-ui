@@ -44,8 +44,8 @@ export default function  Step8  (props) {
             
           </Box>
           <ButtonGroup variant="outlined" aria-label="outlined button group">
-            <Button variant="contained"  onClick={() => previousStep()} endIcon={<ArrowBackIosIcon />}> Previous  </Button>
-            <Button variant="contained"  onClick={() => nextStep()} endIcon={<NavigateNextIcon />}> Next  </Button>
+            <Button variant="outlined"  onClick={() => previousStep()} endIcon={<ArrowBackIosIcon />}> Previous  </Button>
+            <Button variant="outlined"  onClick={() => nextStep()} endIcon={<NavigateNextIcon />}> Next  </Button>
           </ButtonGroup>
         </>
     );

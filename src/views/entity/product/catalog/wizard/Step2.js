@@ -23,6 +23,9 @@ import FormHelperText from '@mui/material/FormHelperText';
 import Select from '@mui/material/Select';
 import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
+import IconButton from '@mui/material/IconButton';
+import PhotoCamera from '@mui/icons-material/PhotoCamera';
+
 
 export default function  Step2  (props) {
     const { handleStep, previousStep, nextStep } = useWizard();
@@ -41,27 +44,28 @@ export default function  Step2  (props) {
                }}
                noValidate
                autoComplete="off">
-            <FormGroup aria-label="position" row>
+            <FormGroup aria-label="position" >
 
               <FormControlLabel control={<TextField id="outlined-required" label="Image Name"  defaultValue=" " />} />
-              <FormControl witdh="40">
-                <InputLabel id="demo-simple-select-label">Amazon Variant Code</InputLabel>
-                <Select
-                  labelId="demo-simple-select-label"
-                  id="demo-simple-select"
-                  label="Age"
-                >
-                  <MenuItem value={10}>Ten</MenuItem>
-                  <MenuItem value={20}>Twenty</MenuItem>
-                  <MenuItem value={30}>Thirty</MenuItem>
-                </Select>
-              </FormControl>
+
+              <ButtonGroup sx={{pt: 3}}>
+                <Button variant="contained" component="label" >
+  Upload
+  <input hidden accept="image/*" multiple type="file" />
+</Button>
+<IconButton color="primary" aria-label="upload picture" component="label">
+  <input hidden accept="image/*" type="file" />
+  <PhotoCamera />
+</IconButton>
+              </ButtonGroup>
+
+             
             </FormGroup>
             
           </Box>
           <ButtonGroup variant="outlined" aria-label="outlined button group">
-            <Button variant="contained"  onClick={() => previousStep()} endIcon={<ArrowBackIosIcon />}> Previous  </Button>
-            <Button variant="contained"  onClick={() => nextStep()} endIcon={<NavigateNextIcon />}> Next  </Button>
+            <Button variant="outlined"  onClick={() => previousStep()} endIcon={<ArrowBackIosIcon />}> Previous  </Button>
+            <Button variant="outlined"  onClick={() => nextStep()} endIcon={<NavigateNextIcon />}> Next  </Button>
           </ButtonGroup>
         </>
     );
