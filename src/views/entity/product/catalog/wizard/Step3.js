@@ -42,9 +42,11 @@ export default function  Step3  (props) {
             Short Description (Required)
           </Typography>
           
-          <Box sx={{
-              minHeight: 200
-          }}>
+          <Box  sx={{
+                   minWidth: 200, pt: 5, pb:5
+               }}
+               noValidate
+               autoComplete="off">
             <Editor
               editorState={editorState}
               toolbarClassName="toolbarClassName"
@@ -52,7 +54,7 @@ export default function  Step3  (props) {
               editorClassName="editorClassName"
               onEditorStateChange={editorChanged}
             />
-            <TextField id="outlined-basic" label="HTML OUTPUT" required variant="outlined" defaultValue=" " 
+            <TextField fullWidth id="outlined-basic" label="HTML OUTPUT" required variant="outlined" defaultValue=" " 
                        value={  typeof editorState.getCurrentContent === 'function' ?  draftToHtml(convertToRaw(editorState.getCurrentContent())) : ""} 
             />   
           </Box>

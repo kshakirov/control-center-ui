@@ -15,24 +15,38 @@ import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 import ButtonGroup from '@mui/material/ButtonGroup';
 
+import FormLabel from '@mui/material/FormLabel';
+import FormControl from '@mui/material/FormControl';
+import FormGroup from '@mui/material/FormGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormHelperText from '@mui/material/FormHelperText';
+
 export default  function  Step1(props)   {
-        const { handleStep, previousStep, nextStep } = useWizard();
+    const { handleStep, previousStep, nextStep } = useWizard();
 
-        // Attach an optional handler
-        handleStep(() => {
-             console.log('Going to step 2');
-        });
+    // Attach an optional handler
+    handleStep(() => {
+        console.log('Going to step 2');
+    });
 
-        return (
-            <>
-              <Typography variant="h5" component="h5">
-                The sku or Internal Reference, must be unique
-              </Typography>
-              <br/>
-              <TextField id="outlined-basic" label="Internal Reference" required variant="outlined" defaultValue=" "   />
-              <br/>
-              <br/>
-              <Button variant="contained"  onClick={() => nextStep()} endIcon={<NavigateNextIcon />}> Next  </Button>
-            </>
-        );
-    };
+    return (
+        <>
+          <Typography variant="h5" component="h5">
+            Internal Reference
+          </Typography>
+
+          <Box component="form"
+               sx={{
+                   minWidth: 200, pt: 5, pb:5
+               }}
+               noValidate
+               autoComplete="off">
+            <FormGroup aria-label="position" row>
+              <FormControlLabel control={<TextField id="outlined-required" label="Internal Reference"  defaultValue=" " />} />
+            </FormGroup>
+            
+          </Box>
+          <Button variant="contained"  onClick={() => nextStep()} endIcon={<NavigateNextIcon />}> Next  </Button>
+        </>
+    );
+};

@@ -17,6 +17,8 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Modal from '@mui/material/Modal';
 import SendIcon from '@mui/icons-material/Send';
+import IconButton from '@mui/material/IconButton';
+
 
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
@@ -31,7 +33,7 @@ import Step7 from './wizard/Step7';
 import Step8 from './wizard/Step8';
 import Step9 from './wizard/Step9';
 import Step10 from './wizard/Step10';
-
+import CloseIcon from '@mui/icons-material/Close';
 
 const style = {
     position: 'absolute',
@@ -73,11 +75,16 @@ export default function CreateProduct(props) {
             aria-labelledby="modal-modal-title"
             aria-describedby="modal-modal-description"
           >
+            
             <Box sx={style}>
-              <Typography variant="h4" component="h4">
-                Basic Info
-              </Typography>
-           
+              {/* <Typography variant="h4" component="h4"> */}
+              {/*   Basic Info */}
+              {/* </Typography> */}
+               <Box sx={{pt: 1, pr: 5}}>
+                <IconButton color="primary" aria component="label" onClick={handleClose}>
+                  <CloseIcon />
+                </IconButton>
+        </Box>
               <Wizard
                 startIndex={0}
                 header={<Header />}
@@ -93,7 +100,7 @@ export default function CreateProduct(props) {
                 <Step9/>
                 <Step10/>
               </Wizard>
-              <Button onClick={handleClose}>Cancel</Button>
+       
             </Box>
           </Modal>
         </div>
