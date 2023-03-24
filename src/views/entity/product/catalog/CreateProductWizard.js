@@ -70,7 +70,7 @@ export default function CreateProduct(props) {
    
     return (
         <div>
-          <Button onClick={handleOpen}>Create</Button>
+          <Button onClick={handleOpen} fullWidth variant="contained">Create</Button>
           <Modal
             open={open}
             onClose={handleClose}
