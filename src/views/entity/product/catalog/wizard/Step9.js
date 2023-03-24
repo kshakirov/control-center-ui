@@ -26,6 +26,10 @@ export default function  Step9  (props) {
     handleStep(() => {
         console.log('going to the form to submit');
     });
+    const addMinimumAdvertisedPrice = (v) => {
+        let newProduct = {...props.product, minimumAdvertisedPrice: {name: v.target.value}};
+        props.setProductToCreateFunc(newProduct);
+    };
 
     return (
         <>
@@ -39,7 +43,7 @@ export default function  Step9  (props) {
                noValidate
                autoComplete="off">
             <FormGroup aria-label="position" row>
-              <FormControlLabel control={<TextField id="outlined-required" label=" Minimum Advertised Price Name"  defaultValue=" " />} />
+              <FormControlLabel control={<TextField id="outlined-required" label=" Minimum Advertised Price Name" onChange={addMinimumAdvertisedPrice}  defaultValue=" " value={props.product.minimumAdvertisedPrice.name} />} />
               <FormControlLabel control={<TextField required  id="outlined-required" label="Price" type= "number" InputLabelProps={{
                   shrink: true,
               }}
