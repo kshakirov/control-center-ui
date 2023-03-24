@@ -22,7 +22,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-
+import DOMPurify from "dompurify";
 
 export default function  Step10  (props) {
     const { handleStep, previousStep, nextStep } = useWizard();
@@ -30,7 +30,9 @@ export default function  Step10  (props) {
         console.log('submitting');
     });
 
-
+    const cleanShortDescription = DOMPurify.sanitize(props.product.shortDescription, {
+        USE_PROFILES: { html: true },
+    });
    
    
     
@@ -63,7 +65,7 @@ export default function  Step10  (props) {
                 <TableRow>
                   <TableCell>3</TableCell>
                   <TableCell>Short Description</TableCell>
-                  <TableCell></TableCell>
+                  <TableCell><div dangerouslySetInnerHTML={{ __html: cleanShortDescription }} /></TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell>4</TableCell>
