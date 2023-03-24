@@ -26,6 +26,11 @@ export default function  Step5  (props) {
         console.log('Going to step 6');
     });
 
+    const addPackageDimension = (v) => {
+        let newProduct = {...props.product, packageDimensions: v.target.value};
+        props.setProductToCreateFunc(newProduct);
+    };
+
     return (
         <>
           <Typography variant="h5" component="h5">
@@ -38,7 +43,7 @@ export default function  Step5  (props) {
                noValidate
                autoComplete="off">
             <FormGroup aria-label="position" row>
-              <FormControlLabel control={<TextField id="outlined-required" label="Package Dimension"  defaultValue=" " />} />
+              <FormControlLabel control={<TextField id="outlined-required" label="Package Dimension" value={props.product.packageDimensions}  defaultValue=" " onChange={addPackageDimension} />} />
               <FormControlLabel control={<TextField required  id="outlined-required" label="Sequence" type= "number" InputLabelProps={{
                   shrink: true,
               }}

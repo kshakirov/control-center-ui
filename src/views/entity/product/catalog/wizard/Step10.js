@@ -76,9 +76,9 @@ export default function  Step10  (props) {
                   <TableCell><div dangerouslySetInnerHTML={{ __html: cleanLongDescription }} /></TableCell>
                 </TableRow>
                 <TableRow>
-                  <TableCell>4</TableCell>
+                  <TableCell>5</TableCell>
                   <TableCell>Package Dimensions</TableCell>
-                  <TableCell></TableCell>
+                  <TableCell>{props.product.packageDimensions}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell>5</TableCell>
