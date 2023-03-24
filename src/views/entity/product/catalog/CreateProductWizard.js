@@ -54,7 +54,8 @@ export default function CreateProduct(props) {
     const [create, setCreate] = React.useState(false);
     const [defaultView, setDefaultView] = React.useState(false);
     let viewNameToCreate = "";
-    const [productToCreate, setProductToCreate] = React.useState({internaReference: "", image: {name: ""}, shortDescription: "<p>Hey this <strong>editor</strong> rocks 😀</p>", longDescription: "<p>Description</p>", packageDimensions: ""});
+    const [productToCreate, setProductToCreate] = React.useState({internaReference: "", image: {name: ""}, shortDescription: "<p>Hey this <strong>editor</strong> rocks 😀</p>", longDescription: "<p>Description</p>", packageDimensions: "", bulletPoints: {name: "", sequence: 0},
+                                                                  genericKeywords: {name: "", sequence: 0}, listPrice: {name: ""} , minimumAdvertisedPrice: {name: ""}});
 
   //https://www.npmjs.com/package/react-use-wizard
 

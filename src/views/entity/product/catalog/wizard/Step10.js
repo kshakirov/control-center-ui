@@ -81,24 +81,24 @@ export default function  Step10  (props) {
                   <TableCell>{props.product.packageDimensions}</TableCell>
                 </TableRow>
                 <TableRow>
-                  <TableCell>5</TableCell>
-                  <TableCell>Bullet Points </TableCell>
-                  <TableCell></TableCell>
-                </TableRow>
-                <TableRow>
                   <TableCell>6</TableCell>
-                  <TableCell>Generic Keywords </TableCell>
-                  <TableCell></TableCell>
+                  <TableCell>Bullet Points </TableCell>
+                  <TableCell>{props.product.bulletPoints.name}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell>7</TableCell>
-                  <TableCell>List Price </TableCell>
-                  <TableCell></TableCell>
+                  <TableCell>Generic Keywords </TableCell>
+                  <TableCell>{props.product.genericKeywords.name}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell>8</TableCell>
+                  <TableCell>List Price </TableCell>
+                  <TableCell>{props.product.listPrice.name}</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>9</TableCell>
                   <TableCell>  Minimum Advertised Price</TableCell>
-                  <TableCell></TableCell>
+                  <TableCell>{props.product.minimumAdvertisedPrice.name}</TableCell>
                 </TableRow>
           
               </TableBody>

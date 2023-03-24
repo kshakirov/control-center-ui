@@ -24,6 +24,12 @@ export default function  Step7  (props) {
         console.log('Going to step 8');
     });
 
+    const addGenericKeywords = (v) => {
+        let newProduct = {...props.product, genericKeywords: {name: v.target.value, sequence: props.product.genericKeywords.sequence}};
+        props.setProductToCreateFunc(newProduct);
+    };
+
+
     return (
         <>
           <Typography variant="h5" component="h5">
@@ -36,8 +42,8 @@ export default function  Step7  (props) {
                noValidate
                autoComplete="off">
             <FormGroup aria-label="position" row>
-              <FormControlLabel control={<TextField id="outlined-required" label="Generic Keyword Content"  defaultValue=" " />} />
-              <FormControlLabel control={<TextField required  id="outlined-required" label="Sequence" type= "number" InputLabelProps={{
+              <FormControlLabel control={<TextField id="outlined-required" label="Generic Keyword Content"  defaultValue=" " onChange={addGenericKeywords} value={props.product.genericKeywords.name} />} />
+              <FormControlLabel control={<TextField required  id="outlined-required" label="Sequence" type= "number" value={props.product.genericKeywords.sequence} InputLabelProps={{
                   shrink: true,
               }}
                                                   variant="filled"  />} />

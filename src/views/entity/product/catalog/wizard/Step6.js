@@ -27,6 +27,11 @@ export default function  Step6  (props) {
         console.log('Going to step 7');
     });
 
+    const addBulletPointsName = (v) => {
+        let newProduct = {...props.product, bulletPoints: {name: v.target.value, sequence: props.product.bulletPoints.sequence}};
+        props.setProductToCreateFunc(newProduct);
+    };
+
     return (
         <>
           <Typography variant="h5" component="h5">
@@ -39,8 +44,8 @@ export default function  Step6  (props) {
                noValidate
                autoComplete="off">
             <FormGroup aria-label="position" row>
-              <FormControlLabel control={<TextField id="outlined-required" label="Bullet Points Content"  defaultValue=" " />} />
-              <FormControlLabel control={<TextField required  id="outlined-required" label="Sequence" type= "number" InputLabelProps={{
+              <FormControlLabel control={<TextField id="outlined-required" label="Bullet Points Content" onChange={addBulletPointsName}  defaultValue=" " value={props.product.bulletPoints.name} />} />
+              <FormControlLabel control={<TextField required  id="outlined-required" label="Sequence" type= "number" value={props.product.bulletPoints.sequence} InputLabelProps={{
                   shrink: true,
               }}
                                                                                                        variant="filled"  />} />

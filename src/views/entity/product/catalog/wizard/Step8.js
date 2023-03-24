@@ -27,6 +27,12 @@ export default function  Step8  (props) {
         console.log('Going to step 9');
     });
 
+    const addListPrice = (v) => {
+        let newProduct = {...props.product, listPrice: {name: v.target.value}};
+        props.setProductToCreateFunc(newProduct);
+    };
+
+
     return (
         <>
           <Typography variant="h5" component="h5">
@@ -39,7 +45,7 @@ export default function  Step8  (props) {
                noValidate
                autoComplete="off">
             <FormGroup aria-label="position" row>
-              <FormControlLabel control={<TextField id="outlined-required" label="List Price Name"  defaultValue=" " />} />
+              <FormControlLabel control={<TextField id="outlined-required" label="List Price Name" onChange={addListPrice}  defaultValue=" " value={props.product.listPrice.name} />} />
             </FormGroup>
             
           </Box>
