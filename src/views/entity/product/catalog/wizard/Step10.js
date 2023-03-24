@@ -33,6 +33,9 @@ export default function  Step10  (props) {
     const cleanShortDescription = DOMPurify.sanitize(props.product.shortDescription, {
         USE_PROFILES: { html: true },
     });
+     const cleanLongDescription = DOMPurify.sanitize(props.product.longDescription, {
+        USE_PROFILES: { html: true },
+    });
    
    
     
@@ -70,7 +73,7 @@ export default function  Step10  (props) {
                 <TableRow>
                   <TableCell>4</TableCell>
                   <TableCell>Long Description</TableCell>
-                  <TableCell></TableCell>
+                  <TableCell><div dangerouslySetInnerHTML={{ __html: cleanLongDescription }} /></TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell>4</TableCell>

@@ -14,18 +14,24 @@ import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 import ButtonGroup from '@mui/material/ButtonGroup';
 
+import { EditorState, convertToRaw, ContentState } from 'draft-js';
 import { Editor } from "react-draft-wysiwyg";
 import "react-draft-wysiwyg/dist/react-draft-wysiwyg.css";
-import { convertToRaw } from 'draft-js';
 import draftToHtml from 'draftjs-to-html';
 import htmlToDraft from 'html-to-draftjs';
 
 
 export default function  Step4  (props) {
+    const html =props.product.longDescription ;// '<p>Hey this <strong>editor</strong> rocks 😀</p>';
+    const contentBlock = htmlToDraft(html);
+    const contentState = ContentState.createFromBlockArray(contentBlock.contentBlocks);
     const [value, setValue] = React.useState('');
-    const [editorState, setEditorState] = React.useState("");
+    const [editorState, setEditorState] = React.useState(EditorState.createWithContent(contentState));
     const editorChanged = (v) =>{
-        
+        if (typeof v.getCurrentContent === 'function' ) {
+            let newProduct = {...props.product, longDescription:  draftToHtml(convertToRaw(v.getCurrentContent())) };
+            props.setProductToCreateFunc(newProduct);
+        }
         setEditorState(v);
     };
     const { handleStep, previousStep, nextStep } = useWizard();
