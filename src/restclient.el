@@ -1,4 +1,4 @@
-:github-token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMSwibmFtZSI6ImtzaGFraXJvdiIsImFkbWluIjp0cnVlLCJyb2xlcyI6WzEwMDFdLCJwcm9wZXJ0aWVzIjp7fSwiaWF0IjoxNjc2NDU0MTU0LCJleHAiOjE2NzY1NDA1NTR9.n4ghT9wHtlArqNEo1g_LyzmvmDa3-P96M9S-2nhPx1Q
+:github-token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMSwibG9naW4iOiJrc2hha2lyb3YiLCJhZG1pbiI6dHJ1ZSwicm9sZXMiOlsxMDAxXSwicHJvcGVydGllcyI6e30sImlhdCI6MTY3OTkwOTU3NywiZXhwIjoxNjc5OTk1OTc3fQ.Ria3vcZaSWEmRS9H4u-pzu-4_-mz9gnrRtsum8DJeTU
 
 :headers = <<
 Authorization: Bearer :github-token
@@ -59,6 +59,11 @@ GET http://aws-uat:3001/user-management/systems
 
 #topologies
 GET http://aws-uat:3001/entity/products/70428403
+:headers
+
+
+#operations 
+GET http://aws-uat:3001/sync-module/operation-logs
 :headers
 
 
