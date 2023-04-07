@@ -49,7 +49,7 @@ export default function  Step3  (props) {
           </Typography>
           
           <Box  sx={{
-                   minWidth: 200, pt: 5, pb:5
+              pt: 5, pb:5
                }}
                noValidate
                autoComplete="off">
@@ -66,7 +66,7 @@ export default function  Step3  (props) {
           </Box>
           
           
-          <Box>
+          <Box  sx={{position: 'absolute',  top: '90%', left: '10%',}}>
             <ButtonGroup variant="outlined" aria-label="outlined button group">
               <Button variant="outlined"  onClick={() => previousStep()} endIcon={<ArrowBackIosIcon />}> Previous  </Button>
               <Button variant="outlined"  onClick={() => nextStep()} endIcon={<NavigateNextIcon />}> Next  </Button>

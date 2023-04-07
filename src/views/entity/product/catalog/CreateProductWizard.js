@@ -40,8 +40,9 @@ const style = {
     top: '50%',
     left: '50%',
     transform: 'translate(-50%, -50%)',
-    minWidth: 400,
-    minHeight: 400,
+    minWidth: 700,
+    maxWidth: 700,
+    minHeight: 1000,
     bgcolor: 'background.paper',
     border: '2px solid #000',
     boxShadow: 24,
@@ -78,20 +79,20 @@ export default function CreateProduct(props) {
             aria-describedby="modal-modal-description"
           >
             
-            <Box sx={style}>
+           <Box sx={style}>
               {/* <Typography variant="h4" component="h4"> */}
               {/*   Basic Info */}
               {/* </Typography> */}
-               <Box sx={{pt: 1, pr: 5}}>
+              <Box sx={{ pt: 1, pr: 5}}>
                 <IconButton color="primary" aria component="label" onClick={handleClose}>
                   <CloseIcon />
                 </IconButton>
-        </Box>
-              <Wizard
-                startIndex={0}
-                header={<Header />}
-                footer={<Footer />}>
-                <Step1 product={productToCreate} setProductToCreateFunc={setProductToCreate}  />
+              </Box>
+             <Wizard
+               startIndex={0}
+               header={<Header />}
+               footer={<Footer />}>
+               <Step1 product={productToCreate} setProductToCreateFunc={setProductToCreate}  />
                 <Step2 product={productToCreate} setProductToCreateFunc={setProductToCreate} />
                 <Step3 product={productToCreate} setProductToCreateFunc={setProductToCreate} />
                 <Step4 product={productToCreate} setProductToCreateFunc={setProductToCreate} />

@@ -61,10 +61,12 @@ export default function  Step4  (props) {
                        value={  typeof editorState.getCurrentContent === 'function' ?  draftToHtml(convertToRaw(editorState.getCurrentContent())) : ""} 
             />   
           </Box>
-          <ButtonGroup variant="outlined" aria-label="outlined button group">
-            <Button variant="outlined"  onClick={() => previousStep()} endIcon={<ArrowBackIosIcon />}> Previous  </Button>
-            <Button variant="outlined"  onClick={() => nextStep()} endIcon={<NavigateNextIcon />}> Next  </Button>
-          </ButtonGroup>
+          <Box  sx={{position: 'absolute',  top: '90%', left: '10%',}}>
+            <ButtonGroup variant="outlined" aria-label="outlined button group">
+              <Button variant="outlined"  onClick={() => previousStep()} endIcon={<ArrowBackIosIcon />}> Previous  </Button>
+              <Button variant="outlined"  onClick={() => nextStep()} endIcon={<NavigateNextIcon />}> Next  </Button>
+            </ButtonGroup>
+          </Box>
         </>
     );
 };

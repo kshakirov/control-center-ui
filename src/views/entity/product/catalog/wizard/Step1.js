@@ -42,7 +42,7 @@ export default  function  Step1(props)   {
 
           <Box component="form"
                sx={{
-                   minWidth: 200, pt: 5, pb:5
+                    pt: 5, pb:5
                }}
                noValidate
                autoComplete="off">
@@ -50,10 +50,13 @@ export default  function  Step1(props)   {
               <FormControlLabel control={
                   <TextField id="outlined-required" label="Internal Reference"  defaultValue="" value={props.product.internalReference}  onChange={addInternalReference} />
               } />
+              
             </FormGroup>
             
           </Box>
-          <Button variant="outlined"  onClick={() => nextStep()} endIcon={<NavigateNextIcon />}> Next  </Button>
+          <Box sx={{position: 'absolute',  top: '90%', left: '10%',}}>
+            <Button variant="outlined"  onClick={() => nextStep()} endIcon={<NavigateNextIcon />}> Next  </Button>
+        </Box>
         </>
     );
 };

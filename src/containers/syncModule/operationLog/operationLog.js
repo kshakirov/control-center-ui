@@ -18,12 +18,22 @@ const OperationLogContainer = () => {
                 console.log(res.data);
 	    }).catch(e => console.log(e));
     },[]);
-    return (
-        <div >
-          <PimsAppBar menus = {['Operations Log', 'Audits']}/>
-          <OperationLogView operationLogs ={state}  breadcrumbs={[""]}/>
-        </div>
-    );
+    if(state.hasOwnProperty('columnHeaders')){
+        return (
+            <div >
+              <PimsAppBar menus = {['Operations Log', 'Audits']}/>
+              <OperationLogView operationLogData ={state}  breadcrumbs={[""]}/>
+            </div>
+        )}
+    else{
+        return (
+            <div >
+              <PimsAppBar menus = {['Operations Log', 'Audits']}/>
+              {/* <OperationLogView operationLogs ={state}  breadcrumbs={[""]}/> */}
+            </div>
+        );
+    }
+    
 }
 
 
