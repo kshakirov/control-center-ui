@@ -13,6 +13,7 @@ import GridMarginItem from "../../common/GridMarginItem";
 import GridItem from "../../common/GridItem";
 import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
 import { FormControl  , Typography} from '@mui/material';
+import ColumnControl from "./ColumnControl";
 
 function createData(name, calories, fat, carbs, protein) {
     return { name, calories, fat, carbs, protein };
@@ -44,7 +45,7 @@ export default function OperationLog(props) {
                       <TableRow>
                         {
                             props.operationLogData.columnHeaders.map((h) => {
-                                return  <TableCell>{h.name}</TableCell>;
+                                return  <TableCell align="center" key={h.name +"_search"}>{h.name} <ColumnControl   columnName={h.name}  columnId={'id'} /></TableCell>;
                             })
                         }
                       </TableRow>
