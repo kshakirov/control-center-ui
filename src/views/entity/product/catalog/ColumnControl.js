@@ -17,7 +17,6 @@ import DeleteIcon from '@mui/icons-material/Delete';
 
 
 
-
 export default function Controls(props) {
     const url = "/entity/products";
     const [open, setOpen] = React.useState(false);
@@ -64,11 +63,6 @@ export default function Controls(props) {
     const handleSearchInput = (evt) => {
         setSearchValue(evt.target.value);
     };
-
-    
-    
-    
-    
 
     return (
         <div>

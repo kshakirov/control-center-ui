@@ -11,7 +11,7 @@ const OperationLogContainer = () => {
     const url = "/sync-module/operation-logs";
     const [state, setState] = useState([[],[]]);
     useEffect(()=>{
-	axios.get(url)
+	axios.post(url, {})
 	    .then(res => {
 		let operationLogData = res.data;
 		setState(operationLogData);

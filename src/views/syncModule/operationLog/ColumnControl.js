@@ -14,7 +14,7 @@ import Button from '@mui/material/Button';
 
 export default function ColumnControl (props){
 
-
+    const url = "/sync-module/operation-logs";
     const [open, setOpen] = React.useState(false);
     const [searchValue, setSearchValue] = React.useState("");
     const handleClickOpen = () => {
@@ -25,9 +25,23 @@ export default function ColumnControl (props){
     };
 
     const handleClose = () => {
+        let body = createSearchRequestBody(props.columnId, props.table, searchValue);
+        console.log(body);
+        console.log(searchValue);
+        setOpen(false);
+        props.setLoadingFunc(true);
+        return axios.post(url, body)
+	    .then(res => {
+                let t = res.data;
+                let newTable = {...t};
+                props.setTableFunc(newTable);
+                props.setLoadingFunc(false);
+	    }).catch(e => console.log(e));
     };
 
+
     const handleSearchInput = (evt) => {
+        
         setSearchValue(evt.target.value);
     };
     return (
@@ -65,4 +79,23 @@ export default function ColumnControl (props){
           </Dialog>
         </div>
     );
+    function createSearchRequestBody(id, table, value){
+        console.log(`createSearchRequestBody: ${id}, ${value}`);
+        let requestTable = {...table, rows: []};
+        requestTable.pagination = table.pagination;
+        table.pagination.page = 0;
+        requestTable.columnHeaders = table.columnHeaders.map(c => {
+            if(c.id ===id){
+                if(c.hasOwnProperty("search")){
+                    c.search.value = value;
+                }else{
+                    c.search = {value: value};
+                }
+                return c;
+            }else {
+                return c;
+            }
+        });
+        return requestTable;
+    }
 }

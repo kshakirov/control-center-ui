@@ -13,6 +13,7 @@ import GridMarginItem from "../../common/GridMarginItem";
 import GridItem from "../../common/GridItem";
 import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
 import { FormControl  , Typography} from '@mui/material';
+import LinearProgress from '@mui/material/LinearProgress';
 import ColumnControl from "./ColumnControl";
 
 function createData(name, calories, fat, carbs, protein) {
@@ -22,6 +23,9 @@ function createData(name, calories, fat, carbs, protein) {
 
 
 export default function OperationLog(props) {
+
+    const [table, setTable] = React.useState(props.operationLogData);
+    const [loading, setLoading] = React.useState(false);
     return (
         <Box sx={{ flexGrow: 1 }}>
           <Grid container spacing={4}>
@@ -35,6 +39,8 @@ export default function OperationLog(props) {
 	    </Grid>
             <Grid item xs={1}>
 	      <GridMarginItem>
+                  { loading && <LinearProgress />
+                  }
 	      </GridMarginItem>
 	    </Grid>
             <Grid item xs={10}>
@@ -44,14 +50,14 @@ export default function OperationLog(props) {
                     <TableHead>
                       <TableRow>
                         {
-                            props.operationLogData.columnHeaders.map((h) => {
-                                return  <TableCell align="center" key={h.name +"_search"}>{h.name} <ColumnControl   columnName={h.name}  columnId={'id'} /></TableCell>;
+                            table.columnHeaders.map((h) => {
+                                return  <TableCell align="center" key={h.name +"_search"}>{h.name} <ColumnControl   columnName={h.name}  columnId={h.id} setTableFunc={setTable} table = {table}  setLoadingFunc={setLoading}  /></TableCell>;
                             })
                         }
                       </TableRow>
                     </TableHead>
                     <TableBody>
-                      {props.operationLogData.lastOperations.map((row) => (
+                      {table.rows.map((row) => (
                           <TableRow
                             key={row[0].value} 
                             sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
