@@ -3,7 +3,7 @@ axios.interceptors.request.use(function (config) {
     // Do something before request is sent
     let token = localStorage.getItem("token");
     config.headers["Authorization"] = `Bearer ${token}`
-    let newUrl = `http://aws-uat:3001${config.url}`;
+    let newUrl = `http://pims.powdervalley.com:3001${config.url}`;
     config.url = newUrl;
     return config;
   }, function (error) {

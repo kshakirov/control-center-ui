@@ -39,8 +39,20 @@ export default function OperationLog(props) {
 	    </Grid>
             <Grid item xs={1}>
 	      <GridMarginItem>
+	      </GridMarginItem>
+	    </Grid>
+             <Grid item xs={10}>
+	      <GridMarginItem>
                   { loading && <LinearProgress />
                   }
+	      </GridMarginItem>
+	     </Grid>
+            <Grid item xs={1}>
+	      <GridMarginItem>
+	      </GridMarginItem>
+	    </Grid>
+            <Grid item xs={1}>
+	      <GridMarginItem>
 	      </GridMarginItem>
 	    </Grid>
             <Grid item xs={10}>
