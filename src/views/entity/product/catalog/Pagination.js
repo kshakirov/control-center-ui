@@ -7,7 +7,7 @@ import axios from 'axios';
 
 export default function Pagination (props){
     const {table, setTableFunc, setLoadingFunc } = props;
-    const url = "/entity/products";
+    const url = props.url ? props.url :  "/entity/products";
 
     function handleChangePage(event, newPage){
         let body =createChangePageRequestBody(newPage, table);

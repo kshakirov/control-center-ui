@@ -5,12 +5,13 @@ import axios from 'axios';
 export default function Clear (props) {
     let table = props.table,
         setTableFunc = props.setTableFunc,
-        setLoadingFunc = props.setLoadingFunc;
+        setLoadingFunc = props.setLoadingFunc,
+        url = props.url ? props.url : "/entity/products";
 
     function handleClear(){
         let body = createClearRequestBody(table);
         setLoadingFunc(true);
-        return axios.post("/entity/products",body)
+        return axios.post(url, body)
 	    .then(res => {
                 let t = res.data;
                 let newTable = {...t};

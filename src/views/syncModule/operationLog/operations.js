@@ -15,7 +15,8 @@ import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
 import { FormControl  , Typography} from '@mui/material';
 import LinearProgress from '@mui/material/LinearProgress';
 import ColumnControl from "./ColumnControl";
-
+import Clear from '../../entity/product/catalog/./Clear';
+import Pagination from '../../entity/product/catalog/./Pagination';
 function createData(name, calories, fat, carbs, protein) {
     return { name, calories, fat, carbs, protein };
 }
@@ -30,7 +31,7 @@ export default function OperationLog(props) {
         <Box sx={{ flexGrow: 1 }}>
           <Grid container spacing={4}>
 	    <Grid item xs={12}>
-	      <GridItem>
+	      <GridItem  elevation={0}>
 	        <Typography variant="h4" gutterBottom>
 	          
 	        </Typography>
@@ -38,19 +39,36 @@ export default function OperationLog(props) {
 	      </GridItem>
 	    </Grid>
             <Grid item xs={1}>
-	      <GridMarginItem>
+	      <GridMarginItem  elevation={0}>
 	      </GridMarginItem>
 	    </Grid>
              <Grid item xs={10}>
-	      <GridMarginItem>
+	      <GridMarginItem  elevation={0}>
                   { loading && <LinearProgress />
                   }
 	      </GridMarginItem>
 	     </Grid>
             <Grid item xs={1}>
-	      <GridMarginItem>
+	      <GridMarginItem  elevation={0}>
 	      </GridMarginItem>
 	    </Grid>
+
+            <Grid item xs={1}>
+	      <GridMarginItem  elevation={0}>
+	      </GridMarginItem>
+	    </Grid>
+            <Grid item xs={1}>
+              <GridMarginItem elevation={0}>search</GridMarginItem>
+            </Grid>
+            <Grid item xs={1}>
+              <GridMarginItem elevation={0}> <Clear table={table} setTableFunc={setTable} setLoadingFunc={setLoading} url={"/sync-module/operation-logs"}/></GridMarginItem>
+            </Grid>
+            
+            <Grid item xs={9}>
+              <GridMarginItem elevation={0}></GridMarginItem>
+            </Grid>
+
+            
             <Grid item xs={1}>
 	      <GridMarginItem>
 	      </GridMarginItem>
@@ -60,6 +78,9 @@ export default function OperationLog(props) {
                 <TableContainer component={Paper}>
                   <Table sx={{ minWidth: 650 }} aria-label="simple table">
                     <TableHead>
+                       <TableRow>
+                          <Pagination table={table} setTableFunc={setTable} setLoadingFunc = {setLoading}  url={"/sync-module/operation-logs"}/> 
+                        </TableRow>
                       <TableRow>
                         {
                             table.columnHeaders.map((h) => {
