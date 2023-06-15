@@ -42,7 +42,7 @@ export default function Pagination (props){
 	<TablePagination
           rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
           colSpan={3}
-          count={table.pagination.total}
+          count={table.pagination.total || -1}
           rowsPerPage={table.pagination.rowsPerPage}
           page={table.pagination.page}
           SelectProps={{

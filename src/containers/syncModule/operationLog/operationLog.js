@@ -7,28 +7,29 @@ import OperationLogView from '../../../views/syncModule/operationLog/operations.
 import PimsAppBar from '../../.././PimsAppBar.js';
 
 
-const OperationLogContainer = () => {
-    const url = "/sync-module/operation-logs";
+const OperationLogContainer = (props) => {
+    const url=  props.url ;
+    const [flag,setFlag] =  useState([[],[]]);
     const [state, setState] = useState([[],[]]);
     useEffect(()=>{
 	axios.post(url, {})
 	    .then(res => {
-		let operationLogData = res.data;
-		setState(operationLogData);
-                console.log(res.data);
+		setState({...res.data});
+                console.log("Requested data: " + url);
+                setFlag(props.url);
 	    }).catch(e => console.log(e));
-    },[]);
+    },[props.url]);
     if(state.hasOwnProperty('columnHeaders')){
         return (
             <div >
-              <PimsAppBar menus = {['Operations Log', 'Audits']}/>
-              <OperationLogView operationLogData ={state}  breadcrumbs={[""]}/>
+              <PimsAppBar menus = {['OperationsLog', 'Audits']}/>
+              <OperationLogView operationLogData ={state}  breadcrumbs={[""] } flag= {flag}/>
             </div>
         )}
     else{
         return (
             <div >
-              <PimsAppBar menus = {['Operations Log', 'Audits']}/>
+              <PimsAppBar menus = {['OperationsLog', 'Audits']}/>
               {/* <OperationLogView operationLogs ={state}  breadcrumbs={[""]}/> */}
             </div>
         );

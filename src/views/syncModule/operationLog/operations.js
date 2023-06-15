@@ -17,6 +17,7 @@ import LinearProgress from '@mui/material/LinearProgress';
 import ColumnControl from "./ColumnControl";
 import Clear from '../../entity/product/catalog/./Clear';
 import Pagination from '../../entity/product/catalog/./Pagination';
+import  { useEffect } from "react";
 function createData(name, calories, fat, carbs, protein) {
     return { name, calories, fat, carbs, protein };
 }
@@ -24,9 +25,12 @@ function createData(name, calories, fat, carbs, protein) {
 
 
 export default function OperationLog(props) {
-
     const [table, setTable] = React.useState(props.operationLogData);
     const [loading, setLoading] = React.useState(false);
+    useEffect(() => {
+        setTable({...props.operationLogData});
+        console.log("Changed Flag: " + props.flag);
+    }, [props.flag]);
     return (
         <Box sx={{ flexGrow: 1 }}>
           <Grid container spacing={4}>
@@ -58,10 +62,10 @@ export default function OperationLog(props) {
 	      </GridMarginItem>
 	    </Grid>
             <Grid item xs={1}>
-              <GridMarginItem elevation={0}>search</GridMarginItem>
+              <GridMarginItem elevation={0}></GridMarginItem>
             </Grid>
             <Grid item xs={1}>
-              <GridMarginItem elevation={0}> <Clear table={table} setTableFunc={setTable} setLoadingFunc={setLoading} url={"/sync-module/operation-logs"}/></GridMarginItem>
+              <GridMarginItem elevation={0}> <Clear table={table} setTableFunc={setTable} setLoadingFunc={setLoading} url={props.flag}/></GridMarginItem>
             </Grid>
             
             <Grid item xs={9}>
@@ -79,20 +83,20 @@ export default function OperationLog(props) {
                   <Table sx={{ minWidth: 650 }} aria-label="simple table">
                     <TableHead>
                        <TableRow>
-                          <Pagination table={table} setTableFunc={setTable} setLoadingFunc = {setLoading}  url={"/sync-module/operation-logs"}/> 
+                         <Pagination table={table} setTableFunc={setTable} setLoadingFunc = {setLoading}  url={props.flag}/> 
                         </TableRow>
                       <TableRow>
                         {
-                            table.columnHeaders.map((h) => {
-                                return  <TableCell align="center" key={h.name +"_search"}>{h.name} <ColumnControl   columnName={h.name}  columnId={h.id} setTableFunc={setTable} table = {table}  setLoadingFunc={setLoading}  /></TableCell>;
+                            table.columnHeaders.map((h,i) => {
+                                return  <TableCell align="center" key={`${h.name}_search_${i}` }>{h.name} <ColumnControl   columnName={h.name}  columnId={h.id} setTableFunc={setTable} table = {table}  setLoadingFunc={setLoading} url={props.flag}  /></TableCell>;
                             })
                         }
                       </TableRow>
                     </TableHead>
                     <TableBody>
-                      {table.rows.map((row) => (
+                      {table.rows.map((row, i) => (
                           <TableRow
-                            key={row[0].value} 
+                             
                             sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
                           >
                             <TableCell component="th" scope="row"> {row[0].value}</TableCell>

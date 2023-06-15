@@ -28,6 +28,7 @@ import NewRuleContainer from './containers/rule/NewRule.js';
 import TopologiesContainer from './containers/system/topologies/Topologies.js';
 import AboutContainer from './containers/system/topologies/About.js';
 import OperationLogContainer from './containers/syncModule/operationLog/operationLog.js';
+import AuditLogContainer from './containers/syncModule/operationLog/operationLog.js';
 import './App.css';
 import axiosConfig from './config/axiosConfig';
 import Login from './Login';
@@ -67,7 +68,8 @@ const App =() => {
 	    <Route path ="/about" element={<AboutContainer />} />
             <Route path ="/products" element={<ProductsContainer newUrl={"product/new"} newEntity={"PRODUCT"}/>} />
             <Route path ="/products/:id" element={<ProductContainer />} />
-             <Route path ="/sync module" element={<OperationLogContainer />} />
+            <Route path ="/sync module" element={<OperationLogContainer url={"/sync-module/operation-logs"} /> } />
+            <Route path ="/audits" element={<AuditLogContainer url={"/sync-module/audits"} />} />
 	    <Route path ="/unauthorized" element={<Unauthorized />} />
 	  </Routes>
 	  

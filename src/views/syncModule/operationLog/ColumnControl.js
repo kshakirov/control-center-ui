@@ -14,7 +14,7 @@ import Button from '@mui/material/Button';
 
 export default function ColumnControl (props){
 
-    const url = "/sync-module/operation-logs";
+    const url = props.url? props.url :  "/sync-module/operation-logs";
     const [open, setOpen] = React.useState(false);
     const [searchValue, setSearchValue] = React.useState("");
     const handleClickOpen = () => {

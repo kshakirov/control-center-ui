@@ -5,7 +5,7 @@ import Typography from '@mui/material/Typography';
 
 export default function PimsBreadcrumbs(props){
     if(props.breadcrumbs){
-        console.log(props.breadcrumbs);
+       // console.log(props.breadcrumbs);
         return (
 	    <Breadcrumbs aria-label="breadcrumb" sx={{
 		"& ol": {
