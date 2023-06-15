@@ -68,7 +68,7 @@ const App =() => {
 	    <Route path ="/about" element={<AboutContainer />} />
             <Route path ="/products" element={<ProductsContainer newUrl={"product/new"} newEntity={"PRODUCT"}/>} />
             <Route path ="/products/:id" element={<ProductContainer />} />
-            <Route path ="/sync module" element={<OperationLogContainer url={"/sync-module/operation-logs"} /> } />
+            <Route path ="/operation-logs" element={<OperationLogContainer url={"/sync-module/operation-logs"} /> } />
             <Route path ="/audits" element={<AuditLogContainer url={"/sync-module/audits"} />} />
 	    <Route path ="/unauthorized" element={<Unauthorized />} />
 	  </Routes>

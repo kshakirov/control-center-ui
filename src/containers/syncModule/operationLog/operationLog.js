@@ -29,7 +29,7 @@ const OperationLogContainer = (props) => {
     else{
         return (
             <div >
-              <PimsAppBar menus = {['OperationsLog', 'Audits']}/>
+            <PimsAppBar menus = {[{name: 'Operation Logs', url: "operation-logs"}, 'Audits']}/>
               {/* <OperationLogView operationLogs ={state}  breadcrumbs={[""]}/> */}
             </div>
         );
