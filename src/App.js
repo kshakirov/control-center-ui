@@ -27,15 +27,14 @@ import RuleContainer from './containers/rule/Rule.js';
 import NewRuleContainer from './containers/rule/NewRule.js';
 import TopologiesContainer from './containers/system/topologies/Topologies.js';
 import AboutContainer from './containers/system/topologies/About.js';
-import OperationLogContainer from './containers/syncModule/operationLog/operationLog.js';
-import AuditLogContainer from './containers/syncModule/operationLog/operationLog.js';
+import OperationLogContainer from './containers/syncModule/operationLogAudits/operationLog.js';
+import AuditLogContainer from './containers/syncModule/operationLogAudits/operationLog.js';
 import './App.css';
 import axiosConfig from './config/axiosConfig';
 import Login from './Login';
 import Unauthorized from './Unauthorized';
 import ProductsContainer from './containers/entity/product/catalog/Product.js';
 import ProductContainer from './containers/entity/product/single/Product.js';
-
 
 const App =() => {
     return (

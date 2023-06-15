@@ -3,11 +3,11 @@ import  {useState } from "react";
 import { useSearchParams, useParams } from "react-router-dom";
 import * as React from 'react';
 import axios from 'axios';
-import OperationLogView from '../../../views/syncModule/operationLog/operations.js';
+import OperationLogAuditView from '../../../views/syncModule/operationLogAudits/operations.js';
 import PimsAppBar from '../../.././PimsAppBar.js';
 
 
-const OperationLogContainer = (props) => {
+const OperationLogAudtiContainer = (props) => {
     const url=  props.url ;
     const [flag,setFlag] =  useState([[],[]]);
     const [state, setState] = useState([[],[]]);
@@ -23,7 +23,7 @@ const OperationLogContainer = (props) => {
         return (
             <div >
               <PimsAppBar menus = {['OperationsLog', 'Audits']}/>
-              <OperationLogView operationLogData ={state}  breadcrumbs={[""] } flag= {flag}/>
+              <OperationLogAuditView operationLogData ={state}  breadcrumbs={[""] } flag= {flag}/>
             </div>
         )}
     else{
@@ -38,5 +38,5 @@ const OperationLogContainer = (props) => {
 }
 
 
-export default OperationLogContainer;
+export default OperationLogAudtiContainer;
 
