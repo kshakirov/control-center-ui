@@ -63,7 +63,7 @@ export default function ColumnControl (props){
           <Dialog open={open} onClose={handleClose}>
             <DialogTitle>Search</DialogTitle>
             <DialogContent>
-           
+              <DialogContentText>{props.columnName}</DialogContentText>
               <BasicSelect operator={operator} setOperatorFunc={setOperator}/>
               <TextField
                 autoFocus

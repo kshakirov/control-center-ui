@@ -99,15 +99,19 @@ export default function OperationLog(props) {
                              
                             sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
                           >
-                            <TableCell component="th" scope="row"> {row[0].value}</TableCell>
-                            <TableCell component="th" scope="row"> {row[1].value}</TableCell>
-                            <TableCell component="th" scope="row"> {row[2].value}</TableCell>
-                            <TableCell component="th" scope="row"> {row[3].value}</TableCell>
-                            <TableCell component="th" scope="row"> {row[4].value}</TableCell>
-                            <TableCell component="th" scope="row"> {row[5].value}</TableCell>
-                            <TableCell component="th" scope="row"> {row[6].value}</TableCell>
-                            <TableCell component="th" scope="row"> {row[7].value}</TableCell>
-                            <TableCell component="th" scope="row"> {row[8].value}</TableCell>
+                            { row.map(cell => {
+                                return   <TableCell component="th" scope="row"> {cell.value}</TableCell>;
+                            })
+                            }
+                            {/* <TableCell component="th" scope="row"> {row[0].value}</TableCell> */}
+                            {/* <TableCell component="th" scope="row"> {row[1].value}</TableCell> */}
+                            {/* <TableCell component="th" scope="row"> {row[2].value}</TableCell> */}
+                            {/* <TableCell component="th" scope="row"> {row[3].value}</TableCell> */}
+                            {/* <TableCell component="th" scope="row"> {row[4].value}</TableCell> */}
+                            {/* <TableCell component="th" scope="row"> {row[5].value}</TableCell> */}
+                            {/* <TableCell component="th" scope="row"> {row[6].value}</TableCell> */}
+                            {/* <TableCell component="th" scope="row"> {row[7].value}</TableCell> */}
+                            {/* <TableCell component="th" scope="row"> {row[8].value}</TableCell> */}
                           </TableRow>
                       ))}
                     </TableBody>
