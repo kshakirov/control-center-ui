@@ -11,12 +11,17 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import Button from '@mui/material/Button';
-
+import Box from '@mui/material/Box';
+import InputLabel from '@mui/material/InputLabel';
+import MenuItem from '@mui/material/MenuItem';
+import FormControl from '@mui/material/FormControl';
+import Select from '@mui/material/Select';
 export default function ColumnControl (props){
 
     const url = props.url? props.url :  "/sync-module/operation-logs";
     const [open, setOpen] = React.useState(false);
     const [searchValue, setSearchValue] = React.useState("");
+    const [operator, setOperator] =React.useState("equals");
     const handleClickOpen = () => {
         setOpen(true);
     };
@@ -25,7 +30,7 @@ export default function ColumnControl (props){
     };
 
     const handleClose = () => {
-        let body = createSearchRequestBody(props.columnId, props.table, searchValue);
+        let body = createSearchRequestBody(props.columnId, props.table, searchValue, operator);
         console.log(body);
         console.log(searchValue);
         setOpen(false);
@@ -58,9 +63,8 @@ export default function ColumnControl (props){
           <Dialog open={open} onClose={handleClose}>
             <DialogTitle>Search</DialogTitle>
             <DialogContent>
-              <DialogContentText>
-                Filter by:
-              </DialogContentText>
+           
+              <BasicSelect operator={operator} setOperatorFunc={setOperator}/>
               <TextField
                 autoFocus
                 margin="dense"
@@ -79,7 +83,7 @@ export default function ColumnControl (props){
           </Dialog>
         </div>
     );
-    function createSearchRequestBody(id, table, value){
+    function createSearchRequestBody(id, table, value, operator){
         console.log(`createSearchRequestBody: ${id}, ${value}`);
         let requestTable = {...table, rows: []};
         requestTable.pagination = table.pagination;
@@ -88,8 +92,9 @@ export default function ColumnControl (props){
             if(c.id ===id){
                 if(c.hasOwnProperty("search")){
                     c.search.value = value;
+                    c. search.operator = operator;
                 }else{
-                    c.search = {value: value};
+                    c.search = {value: value, operator: operator};
                 }
                 return c;
             }else {
@@ -99,3 +104,53 @@ export default function ColumnControl (props){
         return requestTable;
     }
 }
+
+
+
+export  function BasicSelect(props) {
+  const [operator, setOperator] = React.useState(props.operator);
+
+  const handleChange = (event) => {
+      setOperator(event.target.value);
+      props.setOperatorFunc(event.target.value);
+  };
+
+  return (
+    <Box sx={{ minWidth: 120 }}>
+      <FormControl fullWidth>
+        <InputLabel id="demo-simple-select-label">Operator</InputLabel>
+        <Select
+          labelId="demo-simple-select-label"
+          id="demo-simple-select"
+          value={operator}
+          label="Operator"
+          onChange={handleChange}
+        >
+          <MenuItem value={"contains"}>Contains</MenuItem>
+          <MenuItem value={"equals"}>Equals</MenuItem>
+          <MenuItem value={"not_contains"}>Not Contains</MenuItem>
+          <MenuItem value={"starts_with"}>Starts With</MenuItem>
+          <MenuItem value={"not_starts_with"}>Not Starts With</MenuItem>
+          <MenuItem value={ "ends_with"}>Ends With</MenuItem>
+          <MenuItem value={"not_ends_with"}>Not Ends With</MenuItem>
+          <MenuItem value={"not_equals"}>Not Equals</MenuItem>
+        </Select>
+      </FormControl>
+    </Box>
+  );
+}
+
+// contains
+// not_contains
+// starts_with
+// not_starts_with
+// ends_with
+// not_ends_with
+// equals
+// not_equals
+
+
+
+
+
+
