@@ -22,6 +22,7 @@ export default function ColumnControl (props){
     const [open, setOpen] = React.useState(false);
     const [searchValue, setSearchValue] = React.useState("");
     const [operator, setOperator] =React.useState("equals");
+     const [enumValue, setEnumValue] =React.useState("equals");
     const handleClickOpen = () => {
         setOpen(true);
     };
@@ -65,7 +66,7 @@ export default function ColumnControl (props){
             <DialogContent>
               <DialogContentText>{props.columnName}</DialogContentText>
               { props.columnType.name==="string" && <OperatorSelect operator={operator} setOperatorFunc={setOperator}/>}
-              
+              { props.columnType.name!="unixtime" && props.columnType.name!="enum" && 
               <TextField
                 autoFocus
                 margin="dense"
@@ -75,6 +76,9 @@ export default function ColumnControl (props){
                 variant="standard"
                 onChange={handleSearchInput}
               />
+              }
+              { props.columnType.name==="enum" && <EnumValueSelect enumValue={enumValue} setEnumValueFunc={setSearchValue} values={props.columnType.values}/>  }
+           
             </DialogContent>
             <DialogActions>
               <Button onClick={handleCancel}>Cancel</Button>
@@ -142,5 +146,30 @@ export  function OperatorSelect(props) {
 
 
 
+export  function EnumValueSelect(props) {
+  const [enumValue, setEnumValue] = React.useState(props.enumValue);
 
+  const handleChange = (event) => {
+      setEnumValue(event.target.value);
+      console.log(event.target.value);
+      props.setEnumValueFunc(event.target.value);
+  };
 
+  return (
+    <Box sx={{ minWidth: 120 }}>
+      <FormControl fullWidth>
+        <InputLabel id="demo-simple-select-label">Options</InputLabel>
+        <Select
+          labelId="demo-simple-select-label"
+          id="demo-simple-select"
+          value={enumValue}
+          label=""
+          onChange={handleChange}
+        >
+          {props.values.map(v=> <MenuItem value={v.id}>{v.name}</MenuItem> )}
+       
+        </Select>
+      </FormControl>
+    </Box>
+  );
+}

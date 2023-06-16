@@ -88,7 +88,7 @@ export default function OperationLog(props) {
                       <TableRow>
                         {
                             table.columnHeaders.map((h,i) => {
-                                if(h.index==null){
+                                if(h.searchable){
                                     return  <TableCell align="center" key={`${h.name}_search_${i}` }>{h.name} <ColumnControl   columnName={h.name}  columnId={h.id} setTableFunc={setTable} table = {table}  setLoadingFunc={setLoading} url={props.flag} columnType={h.type}  /></TableCell>;
                                 }else{
                                     return <TableCell align="center" key={`${h.name}_search_${i}` }>{h.name}</TableCell>;  
@@ -96,7 +96,7 @@ export default function OperationLog(props) {
                             })
                         }
                       </TableRow>
-                    </TableHead>
+                    </TableHead>h
                     <TableBody>
                       {table.rows.map((row, i) => (
                           <TableRow
