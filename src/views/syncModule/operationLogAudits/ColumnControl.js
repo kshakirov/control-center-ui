@@ -64,12 +64,12 @@ export default function ColumnControl (props){
             <DialogTitle>Search</DialogTitle>
             <DialogContent>
               <DialogContentText>{props.columnName}</DialogContentText>
-              <BasicSelect operator={operator} setOperatorFunc={setOperator}/>
+              { props.columnType.name==="string" && <OperatorSelect operator={operator} setOperatorFunc={setOperator}/>}
+              
               <TextField
                 autoFocus
                 margin="dense"
                 id="name"
-                label={props.columnName}
                 type="text"
                 fullWidth
                 variant="standard"
@@ -107,7 +107,7 @@ export default function ColumnControl (props){
 
 
 
-export  function BasicSelect(props) {
+export  function OperatorSelect(props) {
   const [operator, setOperator] = React.useState(props.operator);
 
   const handleChange = (event) => {
@@ -139,16 +139,6 @@ export  function BasicSelect(props) {
     </Box>
   );
 }
-
-// contains
-// not_contains
-// starts_with
-// not_starts_with
-// ends_with
-// not_ends_with
-// equals
-// not_equals
-
 
 
 

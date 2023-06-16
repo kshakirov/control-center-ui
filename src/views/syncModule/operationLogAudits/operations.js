@@ -88,7 +88,11 @@ export default function OperationLog(props) {
                       <TableRow>
                         {
                             table.columnHeaders.map((h,i) => {
-                                return  <TableCell align="center" key={`${h.name}_search_${i}` }>{h.name} <ColumnControl   columnName={h.name}  columnId={h.id} setTableFunc={setTable} table = {table}  setLoadingFunc={setLoading} url={props.flag}  /></TableCell>;
+                                if(h.index==null){
+                                    return  <TableCell align="center" key={`${h.name}_search_${i}` }>{h.name} <ColumnControl   columnName={h.name}  columnId={h.id} setTableFunc={setTable} table = {table}  setLoadingFunc={setLoading} url={props.flag} columnType={h.type}  /></TableCell>;
+                                }else{
+                                    return <TableCell align="center" key={`${h.name}_search_${i}` }>{h.name}</TableCell>;  
+                                }
                             })
                         }
                       </TableRow>
@@ -99,19 +103,11 @@ export default function OperationLog(props) {
                              
                             sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
                           >
-                            { row.map(cell => {
-                                return   <TableCell component="th" scope="row"> {cell.value}</TableCell>;
-                            })
+                            {
+                                row.map(cell => {
+                                    return   <TableCell component="th" scope="row"> {cell.value}</TableCell>;
+                                })
                             }
-                            {/* <TableCell component="th" scope="row"> {row[0].value}</TableCell> */}
-                            {/* <TableCell component="th" scope="row"> {row[1].value}</TableCell> */}
-                            {/* <TableCell component="th" scope="row"> {row[2].value}</TableCell> */}
-                            {/* <TableCell component="th" scope="row"> {row[3].value}</TableCell> */}
-                            {/* <TableCell component="th" scope="row"> {row[4].value}</TableCell> */}
-                            {/* <TableCell component="th" scope="row"> {row[5].value}</TableCell> */}
-                            {/* <TableCell component="th" scope="row"> {row[6].value}</TableCell> */}
-                            {/* <TableCell component="th" scope="row"> {row[7].value}</TableCell> */}
-                            {/* <TableCell component="th" scope="row"> {row[8].value}</TableCell> */}
                           </TableRow>
                       ))}
                     </TableBody>
