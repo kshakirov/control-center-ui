@@ -16,6 +16,13 @@ import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
+import DatePicker from "react-datepicker";
+import moment from 'moment';
+
+import "react-datepicker/dist/react-datepicker.css";
+import 'react-date-range/dist/styles.css'; // main style file
+import 'react-date-range/dist/theme/default.css';
+import { DateRangePicker } from 'react-date-range';
 export default function ColumnControl (props){
 
     const url = props.url? props.url :  "/sync-module/operation-logs";
@@ -61,7 +68,7 @@ export default function ColumnControl (props){
             </Tooltip>
          
           </ButtonGroup>
-          <Dialog open={open} onClose={handleClose}>
+          <Dialog open={open} onClose={handleClose} fullWidth PaperProps={{ sx: { width: "50%", height: "60%" } }}>
             <DialogTitle>Search</DialogTitle>
             <DialogContent>
               <DialogContentText>{props.columnName}</DialogContentText>
@@ -78,7 +85,7 @@ export default function ColumnControl (props){
               />
               }
               { props.columnType.name==="enum" && <EnumValueSelect enumValue={enumValue} setEnumValueFunc={setSearchValue} values={props.columnType.values}/>  }
-           
+              { props.columnType.name==="unixtime" && <DateTimeControl  setSearchValueFunc={setSearchValue} setOperatorFunc={setOperator}/>}
             </DialogContent>
             <DialogActions>
               <Button onClick={handleCancel}>Cancel</Button>
@@ -172,4 +179,36 @@ export  function EnumValueSelect(props) {
       </FormControl>
     </Box>
   );
+}
+
+
+export function DateTimeControl(props){
+  
+    const [selectionRange, setSelectionRange] = React.useState( {
+        startDate: new Date(),
+        endDate: new Date(),
+        key: 'selection',
+    });
+    const handleSelect =(ranges) =>{
+        console.log(ranges.selection);
+        let nd = {
+            startDate: ranges.selection.startDate,
+            endDate: ranges.selection.endDate ,
+            key: 'selection',
+        };
+        setSelectionRange(nd);
+        let searchValue = {
+            from: moment(ranges.selection.startDate).unix(),
+            to: moment(ranges.selection.endDate).unix()
+        };
+        console.log(searchValue);
+        props.setSearchValueFunc(searchValue);
+        props.setOperatorFunc('range');
+    };
+    return (
+        <DateRangePicker
+        ranges={[selectionRange]}
+        onChange={handleSelect}
+      />
+    );
 }
