@@ -18,6 +18,11 @@ import ColumnControl from "./ColumnControl";
 import Clear from '../../entity/product/catalog/./Clear';
 import Pagination from '../../entity/product/catalog/./Pagination';
 import  { useEffect } from "react";
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
+import axios from 'axios';
+import moment from 'moment';
+
 function createData(name, calories, fat, carbs, protein) {
     return { name, calories, fat, carbs, protein };
 }
@@ -72,6 +77,13 @@ export default function OperationLog(props) {
               <GridMarginItem elevation={0}></GridMarginItem>
             </Grid>
 
+
+            <Grid item xs={2}>
+              <GridMarginItem elevation={0}></GridMarginItem>
+            </Grid>
+               <Grid item xs={10}>
+                 <GridMarginItem elevation={0}><RenderSearchCriteria  table={table} setTableFunc={setTable} setLoadingFunc={setLoading} url={props.flag}/></GridMarginItem>
+            </Grid>
             
             <Grid item xs={1}>
 	      <GridMarginItem>
@@ -105,7 +117,7 @@ export default function OperationLog(props) {
                           >
                             {
                                 row.map(cell => {
-                                    return   <TableCell component="th" scope="row"> {cell.value}</TableCell>;
+                                    return   <TableCell component="th" scope="row"> <RenderCellValue value={cell.value} type={cell.type}/></TableCell>;
                                 })
                             }
                           </TableRow>
@@ -115,7 +127,89 @@ export default function OperationLog(props) {
                 </TableContainer>
               </GridMarginItem>
 	    </Grid>
+              <Grid item xs={1}>
+	      <GridMarginItem>
+	      </GridMarginItem>
+	    </Grid>
           </Grid>
         </Box>
     );
+}
+
+export function RenderCellValue(props){
+    if(props.type.name==='unixtime'){
+        let date = moment(props.value).format('YYYY-MM-DD HH:mm:ss');
+        console.log(date); 
+        let  stillUtc = moment.utc(date).toDate();
+        let  local = moment(stillUtc).local().format('YYYY-MM-DD HH:mm:ss');
+        console.log(local); //
+        return (<Typography variant="body1" gutterBottom>
+              {local}
+      </Typography>);
+    }
+    return (<Typography variant="body1" gutterBottom>
+              {props.value}
+      </Typography>);
+}
+
+
+export function RenderSearchCriteria(props){
+    
+    const [searchCriteria, setSearchCriteria] = React.useState(collect_search_criteria(props.table).map(h => h));
+    console.info(collect_search_criteria(props.table));
+    useEffect(() => {
+        setSearchCriteria(collect_search_criteria(props.table).map(h => h));
+        console.log("Changed Flag: " + props.flag);
+    }, [props.table]);
+    const handleClick = () => {
+    console.info(props.url);
+  };
+
+    const handleDelete = (e,searchCriterion) => {
+        let body = removeSearchCriteriaFromTable(props.table, searchCriterion);
+        props.setLoadingFunc(true);
+        return axios.post(props.url, body)
+	    .then(res => {
+                let t = res.data;
+                let newTable = {...t};
+                props.setTableFunc(newTable);
+                props.setLoadingFunc(false);
+	    }).catch(e => console.log(e));
+        console.info(searchCriterion);
+        
+  };
+
+  return (
+      <Stack direction="row" spacing={1}>
+        { searchCriteria.map(s => {
+            return  <Chip
+                      label= {s.msg}
+                      onClick={handleClick}
+                      onDelete={e=> handleDelete(e,s)}
+                    />
+        })
+        }
+    
+    
+    </Stack>
+  );
+
+    function removeSearchCriteriaFromTable(table, obj_to_remove){
+        let t = {...table,rows: []};
+        t.pagination.page = 0;
+        t.columnHeaders =  table.columnHeaders.map(ch => {
+            if (ch.id===obj_to_remove.id){
+                delete ch.search;
+                return ch;
+            }
+            return ch;
+        });
+        return t;
+    }
+    
+    function collect_search_criteria(table){
+        return table.columnHeaders.filter(h => h.hasOwnProperty("search")).map(s => {
+            return    {msg:`${s.name} ${s.search.operator} ${s.search.value}`, id: s.id};
+        });  
+    }
 }

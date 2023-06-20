@@ -198,8 +198,8 @@ export function DateTimeControl(props){
         };
         setSelectionRange(nd);
         let searchValue = {
-            from: moment(ranges.selection.startDate).unix(),
-            to: moment(ranges.selection.endDate).unix()
+            from: moment(ranges.selection.startDate).unix() * 1000,
+            to: moment(ranges.selection.endDate).unix() * 1000
         };
         console.log(searchValue);
         props.setSearchValueFunc(searchValue);
