@@ -5,7 +5,7 @@ import * as React from 'react';
 import axios from 'axios';
 import OperationLogAuditView from '../../../views/syncModule/operationLogAudits/operations.js';
 import PimsAppBar from '../../.././PimsAppBar.js';
-
+import LinearProgress from '@mui/material/LinearProgress';
 
 const OperationLogAudtiContainer = (props) => {
     const url=  props.url ;
@@ -31,6 +31,7 @@ const OperationLogAudtiContainer = (props) => {
             <div >
             <PimsAppBar menus = {[{name: 'Operation Logs', url: "operation-logs"}, 'Audits']}/>
               {/* <OperationLogView operationLogs ={state}  breadcrumbs={[""]}/> */}
+              <LinearProgress /> 
             </div>
         );
     }

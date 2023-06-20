@@ -108,7 +108,7 @@ export default function OperationLog(props) {
                             })
                         }
                       </TableRow>
-                    </TableHead>h
+                    </TableHead>
                     <TableBody>
                       {table.rows.map((row, i) => (
                           <TableRow
