@@ -41,7 +41,7 @@ export default function Pagination (props){
     return (
 	<TablePagination
           rowsPerPageOptions={[5, 10, 15,  25, { label: 'All', value: -1 }]}
-          colSpan={3}
+          colSpan={12}
           count={table.pagination.total }
           rowsPerPage={table.pagination.rowsPerPage}
           page={table.pagination.page}
