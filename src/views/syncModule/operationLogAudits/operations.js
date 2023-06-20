@@ -66,14 +66,12 @@ export default function OperationLog(props) {
 	      <GridMarginItem  elevation={0}>
 	      </GridMarginItem>
 	    </Grid>
-            <Grid item xs={1}>
-              <GridMarginItem elevation={0}></GridMarginItem>
-            </Grid>
+          
             <Grid item xs={1}>
               <GridMarginItem elevation={0}> <Clear table={table} setTableFunc={setTable} setLoadingFunc={setLoading} url={props.flag}/></GridMarginItem>
             </Grid>
             
-            <Grid item xs={9}>
+            <Grid item xs={10}>
               <GridMarginItem elevation={0}></GridMarginItem>
             </Grid>
 
