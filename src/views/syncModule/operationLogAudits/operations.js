@@ -53,7 +53,7 @@ export default function OperationLog(props) {
 	    </Grid>
              <Grid item xs={10}>
 	      <GridMarginItem  elevation={0}>
-                  { loading && <LinearProgress />
+                  { loading && <LinearProgress /> 
                   }
 	      </GridMarginItem>
 	     </Grid>
@@ -117,7 +117,7 @@ export default function OperationLog(props) {
                           >
                             {
                                 row.map(cell => {
-                                    return   <TableCell component="th" scope="row"> <RenderCellValue value={cell.value} type={cell.type}/></TableCell>;
+                                    return   <TableCell component="th" scope="row" align="center"> <RenderCellValue value={cell.value} type={cell.type}/></TableCell>;
                                 })
                             }
                           </TableRow>
