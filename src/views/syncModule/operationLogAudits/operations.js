@@ -22,11 +22,23 @@ import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import axios from 'axios';
 import moment from 'moment';
+import styled from "@emotion/styled";
 
 function createData(name, calories, fat, carbs, protein) {
     return { name, calories, fat, carbs, protein };
 }
 
+const TableRowStyled = styled(TableRow)`
+  &:nth-of-type(odd) {
+    background-color: #DDDDDD;
+  }
+  &:nth-of-type(even) {
+    background-color: #999999;
+  }
+  & > td {
+    color: white;
+  }
+`;
 
 
 export default function OperationLog(props) {
@@ -72,7 +84,7 @@ export default function OperationLog(props) {
             </Grid>
             
             <Grid item xs={10}>
-              <GridMarginItem elevation={0}></GridMarginItem>
+              <GridMarginItem elevation={0}><RenderSearchCriteria  table={table} setTableFunc={setTable} setLoadingFunc={setLoading} url={props.flag}/></GridMarginItem>
             </Grid>
 
 
@@ -80,7 +92,7 @@ export default function OperationLog(props) {
               <GridMarginItem elevation={0}></GridMarginItem>
             </Grid>
                <Grid item xs={10}>
-                 <GridMarginItem elevation={0}><RenderSearchCriteria  table={table} setTableFunc={setTable} setLoadingFunc={setLoading} url={props.flag}/></GridMarginItem>
+                 <GridMarginItem elevation={0}></GridMarginItem>
             </Grid>
             
             <Grid item xs={1}>
@@ -99,7 +111,7 @@ export default function OperationLog(props) {
                         {
                             table.columnHeaders.map((h,i) => {
                                 if(h.searchable){
-                                    return  <TableCell align="center" key={`${h.name}_search_${i}` }>{h.name} <ColumnControl   columnName={h.name}  columnId={h.id} setTableFunc={setTable} table = {table}  setLoadingFunc={setLoading} url={props.flag} columnType={h.type}  /></TableCell>;
+                                    return  <TableCell align="center" key={`${h.name}_search_${i}` }> <ColumnControl   columnName={h.name}  columnId={h.id} setTableFunc={setTable} table = {table}  setLoadingFunc={setLoading} url={props.flag} columnType={h.type}  /></TableCell>;
                                 }else{
                                     return <TableCell align="center" key={`${h.name}_search_${i}` }>{h.name}</TableCell>;  
                                 }
@@ -109,7 +121,7 @@ export default function OperationLog(props) {
                     </TableHead>
                     <TableBody>
                       {table.rows.map((row, i) => (
-                          <TableRow
+                          <TableRowStyled
                              
                             sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
                           >
@@ -118,7 +130,7 @@ export default function OperationLog(props) {
                                     return   <TableCell component="th" scope="row" align="center"> <RenderCellValue value={cell.value} type={cell.type}/></TableCell>;
                                 })
                             }
-                          </TableRow>
+                          </TableRowStyled>
                       ))}
                     </TableBody>
                   </Table>

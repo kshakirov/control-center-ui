@@ -60,11 +60,10 @@ export default function ColumnControl (props){
     return (
         <div>
 	  <ButtonGroup variant="contained" aria-label="outlined primary button group">
-           
             <Tooltip title="Search">
-              <IconButton  color="primary" aria-label="resume" onClick={handleClickOpen}>
-                <SearchIcon/>
-              </IconButton>
+              <Button  variant="outlined"  aria-label="resume" onClick={handleClickOpen}  endIcon ={<SearchIcon/>}>
+                {props.columnName}
+              </Button>
             </Tooltip>
          
           </ButtonGroup>
