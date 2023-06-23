@@ -30,10 +30,10 @@ function createData(name, calories, fat, carbs, protein) {
 
 const TableRowStyled = styled(TableRow)`
   &:nth-of-type(odd) {
-    background-color: #DDDDDD;
+    background-color: #c4e0f9;
   }
   &:nth-of-type(even) {
-    background-color: #999999;
+    background-color: #77b2e0;
   }
   & > td {
     color: white;
@@ -80,7 +80,9 @@ export default function OperationLog(props) {
 	    </Grid>
           
             <Grid item xs={1}>
-              <GridMarginItem elevation={0}> <Clear table={table} setTableFunc={setTable} setLoadingFunc={setLoading} url={props.flag}/></GridMarginItem>
+              {/* <GridMarginItem elevation={0}> <Clear table={table} setTableFunc={setTable} setLoadingFunc={setLoading} url={props.flag}/></GridMarginItem> */}
+              <GridMarginItem  elevation={0}>
+	      </GridMarginItem>
             </Grid>
             
             <Grid item xs={10}>
@@ -111,9 +113,11 @@ export default function OperationLog(props) {
                         {
                             table.columnHeaders.map((h,i) => {
                                 if(h.searchable){
-                                    return  <TableCell align="center" key={`${h.name}_search_${i}` }> <ColumnControl   columnName={h.name}  columnId={h.id} setTableFunc={setTable} table = {table}  setLoadingFunc={setLoading} url={props.flag} columnType={h.type}  /></TableCell>;
+                                    return  <TableCell align="left" key={`${h.name}_search_${i}` }> <ColumnControl   columnName={h.name}  columnId={h.id} setTableFunc={setTable} table = {table}  setLoadingFunc={setLoading} url={props.flag} columnType={h.type}  /></TableCell>;
                                 }else{
-                                    return <TableCell align="center" key={`${h.name}_search_${i}` }>{h.name}</TableCell>;  
+                                    return <TableCell align="left" key={`${h.name}_search_${i}` }><Typography variant="body1" gutterBottom>
+                                                                                                    {h.name.toUpperCase()}
+      </Typography></TableCell>;  
                                 }
                             })
                         }
@@ -127,7 +131,7 @@ export default function OperationLog(props) {
                           >
                             {
                                 row.map(cell => {
-                                    return   <TableCell component="th" scope="row" align="center"> <RenderCellValue value={cell.value} type={cell.type}/></TableCell>;
+                                    return   <TableCell component="th" scope="row" align="left"> <RenderCellValue value={cell.value} type={cell.type}/></TableCell>;
                                 })
                             }
                           </TableRowStyled>

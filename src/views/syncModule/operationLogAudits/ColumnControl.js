@@ -61,7 +61,7 @@ export default function ColumnControl (props){
         <div>
 	  <ButtonGroup variant="contained" aria-label="outlined primary button group">
             <Tooltip title="Search">
-              <Button  variant="outlined"  aria-label="resume" onClick={handleClickOpen}  endIcon ={<SearchIcon/>}>
+              <Button  style={{minWidth: '120px', minHeight: '30px'}}  variant="outlined"   aria-label="resume" onClick={handleClickOpen}  startIcon ={<SearchIcon/>}>
                 {props.columnName}
               </Button>
             </Tooltip>
