@@ -218,18 +218,22 @@ export function RenderSearchCriteria(props){
     function collect_search_criteria(table){
         return table.columnHeaders.filter(h => h.hasOwnProperty("search")).map(s => {
             if(s.type.name==='enum'){
-                console.log("here we have it");
                 let name = resolve_enum_id_2_name(s.search.value, s.type.values);
                 return    {msg:`${s.name} ${s.search.operator} ${name}`, id: s.id};
             }
+            if(s.type.name==='unixtime'){
+                let name = resolve_unixtime_range_to_string(s.search.value);
+                return    {msg:`${s.name} ${s.search.operator} ${name}`, id: s.id};
+            }           
+
             return    {msg:`${s.name} ${s.search.operator} ${s.search.value}`, id: s.id};
         });  
     }
     function resolve_enum_id_2_name(id, values){
-        console.log(id);
         let e = values.find(vid => vid.id === id);
-        console.log(`found ${e.name}`);
         return e.name;
-        
-    } 
+    }
+    function resolve_unixtime_range_to_string(value){
+        return `${moment(value.from).format('MM/DD/YY')} - ${moment(value.to).format('MM/DD/YY')}`;
+    }
 }
