@@ -189,7 +189,6 @@ export function DateTimeControl(props){
         key: 'selection',
     });
     const handleSelect =(ranges) =>{
-        console.log(ranges.selection);
         let nd = {
             startDate: ranges.selection.startDate,
             endDate: ranges.selection.endDate ,

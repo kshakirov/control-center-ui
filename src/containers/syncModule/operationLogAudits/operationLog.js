@@ -15,7 +15,6 @@ const OperationLogAudtiContainer = (props) => {
 	axios.post(url, {})
 	    .then(res => {
 		setState({...res.data});
-                console.log("Requested data: " + url);
                 setFlag(props.url);
 	    }).catch(e => console.log(e));
     },[props.url]);

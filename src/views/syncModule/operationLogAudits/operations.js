@@ -46,7 +46,6 @@ export default function OperationLog(props) {
     const [loading, setLoading] = React.useState(false);
     useEffect(() => {
         setTable({...props.operationLogData});
-        console.log("Changed Flag: " + props.flag);
     }, [props.flag]);
     return (
         <Box sx={{ flexGrow: 1 }}>
@@ -153,10 +152,8 @@ export default function OperationLog(props) {
 export function RenderCellValue(props){
     if(props.type.name==='unixtime'){
         let date = moment(props.value).format('YYYY-MM-DD HH:mm:ss');
-        console.log(date); 
         let  stillUtc = moment.utc(date).toDate();
         let  local = moment(stillUtc).local().format('YYYY-MM-DD HH:mm:ss');
-        console.log(local); //
         return (<Typography variant="body1" gutterBottom>
               {local}
       </Typography>);
@@ -170,13 +167,10 @@ export function RenderCellValue(props){
 export function RenderSearchCriteria(props){
     
     const [searchCriteria, setSearchCriteria] = React.useState(collect_search_criteria(props.table).map(h => h));
-    console.info(collect_search_criteria(props.table));
     useEffect(() => {
         setSearchCriteria(collect_search_criteria(props.table).map(h => h));
-        console.log("Changed Flag: " + props.flag);
     }, [props.table]);
     const handleClick = () => {
-    console.info(props.url);
   };
 
     const handleDelete = (e,searchCriterion) => {
@@ -223,7 +217,19 @@ export function RenderSearchCriteria(props){
     
     function collect_search_criteria(table){
         return table.columnHeaders.filter(h => h.hasOwnProperty("search")).map(s => {
+            if(s.type.name==='enum'){
+                console.log("here we have it");
+                let name = resolve_enum_id_2_name(s.search.value, s.type.values);
+                return    {msg:`${s.name} ${s.search.operator} ${name}`, id: s.id};
+            }
             return    {msg:`${s.name} ${s.search.operator} ${s.search.value}`, id: s.id};
         });  
     }
+    function resolve_enum_id_2_name(id, values){
+        console.log(id);
+        let e = values.find(vid => vid.id === id);
+        console.log(`found ${e.name}`);
+        return e.name;
+        
+    } 
 }
