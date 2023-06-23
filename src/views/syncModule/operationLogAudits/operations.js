@@ -191,6 +191,15 @@ export function RenderSearchCriteria(props){
       <Stack direction="row" spacing={1}>
         { searchCriteria.map(s => {
             return  <Chip
+                       sx={{
+                           "& .MuiChip-label": {
+                               color: "black",
+                               "font-weight": "bold",
+                              
+                           },background: "#c4e0f9",
+                            hover: {background: "#77b2e0"}
+                          
+                       }}
                       label= {s.msg}
                       onClick={handleClick}
                       onDelete={e=> handleDelete(e,s)}
