@@ -18,9 +18,9 @@ const guessMethod = (ruleData) => {
 
 const guessUrl = (ruleData) => {
     if (ruleData.hasOwnProperty("id")){
-        return "/rules/" + ruleData.id;
+        return "/user-management/rules/" + ruleData.id;
     }
-    return "/rules";
+    return "/user-management/rules";
 
 };
 

@@ -159,7 +159,7 @@ export default function Rule(props){
 	            
                     <Grid item xs={6}>
                       <GridItem>
-	                <NameFormControlInput label = {"Name"} defaultValue = {ruleData.name} onChange={(name)=> ruleData.name= name } disabled={true}/>
+	                <NameFormControlInput label = {"Name"} defaultValue = {ruleData.name} onChange={(name)=> ruleData.name= name } disabled={false}/>
 	              </GridItem>
 	            </Grid>
 

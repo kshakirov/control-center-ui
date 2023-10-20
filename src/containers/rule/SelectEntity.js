@@ -35,7 +35,7 @@ const SelectEntity = (props) => {
           resources = props.resources,
           optionsAuthorizeBy =getAuthorizeByParameters(resourceId,resources );
     //http://aws-uat:3001/user-management/resources/:resourceId/items
-    const url = "/resources/" + resourceId + "/items";
+    const url = "/user-management/resources/" + resourceId + "/items";
     const [entityTypes, setEntityTypes] = useState([[],[]]);
     useEffect(()=>{
     	axios.get(url)

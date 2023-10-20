@@ -59,6 +59,14 @@ export function createFiltersIfVisibleAndEmpty(filters, filterByOptions){
 };
 
 
+export function removeFiltersIfEmpty(data){
+    if(data.filters.find(f => f.action != "")){
+        return data;
+    }
+    data.filters = []
+    return data;
+}
+
 export function  getAttributesOptionsIfAvailable(ruleData) {
     let rule = ruleData.rule,
 	filters = ruleData.filters;
