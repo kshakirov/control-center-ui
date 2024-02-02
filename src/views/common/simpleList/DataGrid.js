@@ -14,13 +14,19 @@ export default function PimsDataGrid(props, breadcrumbs) {
 	return (
 		<div style={{ height: 1000, width: '100%' }}>
 		<DataGrid
-	   autoHeight 
             rows={props.props.rows}
             columns={props.props.columns}
-            pageSize={10}
-            rowsPerPageOptions={[10, 25, 50]}
-        /*    checkboxSelection */
-	    components={{ Toolbar: GridToolbar }}
+	   		autoHeight
+			initialState={{
+				pagination: {
+				  	paginationModel: {
+						pageSize: 10, 
+						page: 0
+					},
+				},
+			}}
+            pageSizeOptions={[10, 25, 50]}
+	    	slots={{ Toolbar: GridToolbar }}
 		/>
 		</div>
 	);

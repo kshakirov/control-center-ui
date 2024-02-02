@@ -194,7 +194,7 @@ export function RenderSearchCriteria(props){
                        sx={{
                            "& .MuiChip-label": {
                                color: "black",
-                               "font-weight": "bold",
+                               "fontWeight": "bold",
                               
                            },background: "#c4e0f9",
                             hover: {background: "#77b2e0"}
