@@ -20,7 +20,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 export default function Controls(props) {
     const url = "/entity/products";
     const [open, setOpen] = React.useState(false);
-    const [searchValue, setSearchValue] = React.useState("");
+    const [searchValue, setSearchValue] = React.useState(null);
     
     let currentSearchColumnHeader = findColumnHeaderById(props.id, props.table.columnHeaders);
 
@@ -33,7 +33,6 @@ export default function Controls(props) {
     };
 
     const handleRemoveColumn=(id) =>{
-        //columnheaders and reload
         let body = {...props.table,  columnHeaders: props.table.columnHeaders.filter(c => c.id != id)};
         props.setLoadingFunc(true);
         return axios.post(url, body)
@@ -43,8 +42,6 @@ export default function Controls(props) {
                 props.setTableFunc(newTable);
                 props.setLoadingFunc(false);
 	    }).catch(e => console.log(e));
-        
-        
     };
 
     const handleClose = () => {
@@ -60,14 +57,20 @@ export default function Controls(props) {
 	    }).catch(e => console.log(e));
     };
 
-    const handleSearchInput = (evt) => {
-        setSearchValue(evt.target.value);
+    const handleSearchInput = (evt, value_type) => {
+        /*unfortunately we can rely on evt.target.value  type it's always string
+          for the time being it will work, later we'll add others
+         */
+        let value = evt.target.value;
+        if(value_type =='number'){
+            value = Number(value);
+        }
+        setSearchValue(value);
     };
 
     return (
         <div>
 	  <ButtonGroup variant="contained" aria-label="outlined primary button group">
-           
             <Tooltip title="Search">
               <IconButton  color="primary" aria-label="resume" onClick={handleClickOpen}>
                 <SearchIcon/>
@@ -85,7 +88,7 @@ export default function Controls(props) {
             </Tooltip>
           </ButtonGroup>
           <Dialog open={open} onClose={handleClose}>
-            <DialogTitle>Search</DialogTitle>
+            <DialogTitle>Search {currentSearchColumnHeader.input.type}</DialogTitle>
             <DialogContent>
               <DialogContentText>
                 Filter by: 
@@ -95,10 +98,10 @@ export default function Controls(props) {
                 margin="dense"
                 id="name"
                 label={currentSearchColumnHeader.name}
-                type="text"
+                type={currentSearchColumnHeader.input.type}
                 fullWidth
                 variant="standard"
-                onChange={handleSearchInput}
+                onChange={(evt)=>{handleSearchInput(evt, currentSearchColumnHeader.input.type)}}
               />
             </DialogContent>
             <DialogActions>
@@ -111,14 +114,11 @@ export default function Controls(props) {
 
 }
 
-
 function findColumnHeaderById (id, columnHeaders){
     return columnHeaders.find(c => c.id === id );
 };
 
-
 function createSearchRequestBody(id, table, value){
-    console.log("createSearchRequestBody");
     let requestTable = {...table, rows: []};
     requestTable.pagination = table.pagination;
     table.pagination.page = 0;
