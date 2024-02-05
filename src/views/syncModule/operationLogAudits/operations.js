@@ -12,21 +12,16 @@ import Grid from '@mui/material/Grid';
 import GridMarginItem from "../../common/GridMarginItem";
 import GridItem from "../../common/GridItem";
 import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
-import { FormControl  , Typography} from '@mui/material';
+import { Typography} from '@mui/material';
 import LinearProgress from '@mui/material/LinearProgress';
 import ColumnControl from "./ColumnControl";
-import Clear from '../../entity/product/catalog/./Clear';
 import Pagination from '../../entity/product/catalog/./Pagination';
-import  { useEffect } from "react";
+import { useEffect } from "react";
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import axios from 'axios';
 import moment from 'moment';
 import styled from "@emotion/styled";
-
-function createData(name, calories, fat, carbs, protein) {
-    return { name, calories, fat, carbs, protein };
-}
 
 const TableRowStyled = styled(TableRow)`
   &:nth-of-type(odd) {
@@ -46,7 +41,7 @@ export default function OperationLog(props) {
     const [loading, setLoading] = React.useState(false);
     useEffect(() => {
         setTable({...props.operationLogData});
-    }, [props.flag]);
+    }, [props.flag, props.operationLogData]);
     return (
         <Box sx={{ flexGrow: 1 }}>
           <Grid container spacing={4}>
@@ -165,13 +160,10 @@ export function RenderCellValue(props){
 
 
 export function RenderSearchCriteria(props){
-    
-    const [searchCriteria, setSearchCriteria] = React.useState(collect_search_criteria(props.table).map(h => h));
-    useEffect(() => {
-        setSearchCriteria(collect_search_criteria(props.table).map(h => h));
-    }, [props.table]);
+    const searchCriteria = React.useMemo(() => collect_search_criteria(props.table).map(h => h), [props.table]);
+
     const handleClick = () => {
-  };
+    };
 
     const handleDelete = (e,searchCriterion) => {
         let body = removeSearchCriteriaFromTable(props.table, searchCriterion);
@@ -183,8 +175,6 @@ export function RenderSearchCriteria(props){
                 props.setTableFunc(newTable);
                 props.setLoadingFunc(false);
 	    }).catch(e => console.log(e));
-        console.info(searchCriterion);
-        
   };
 
   return (
@@ -210,39 +200,41 @@ export function RenderSearchCriteria(props){
     
     </Stack>
   );
+}
 
-    function removeSearchCriteriaFromTable(table, obj_to_remove){
-        let t = {...table,rows: []};
-        t.pagination.page = 0;
-        t.columnHeaders =  table.columnHeaders.map(ch => {
-            if (ch.id===obj_to_remove.id){
-                delete ch.search;
-                return ch;
-            }
-            return ch;
-        });
-        return t;
-    }
-    
-    function collect_search_criteria(table){
-        return table.columnHeaders.filter(h => h.hasOwnProperty("search")).map(s => {
-            if(s.type.name==='enum'){
-                let name = resolve_enum_id_2_name(s.search.value, s.type.values);
-                return    {msg:`${s.name} ${s.search.operator} ${name}`, id: s.id};
-            }
-            if(s.type.name==='unixtime'){
-                let name = resolve_unixtime_range_to_string(s.search.value);
-                return    {msg:`${s.name} ${s.search.operator} ${name}`, id: s.id};
-            }           
+function removeSearchCriteriaFromTable(table, obj_to_remove){
+  let t = {...table,rows: []};
+  t.pagination.page = 0;
+  t.columnHeaders =  table.columnHeaders.map(ch => {
+      if (ch.id===obj_to_remove.id){
+          delete ch.search;
+          return ch;
+      }
+      return ch;
+  });
+  return t;
+}
 
-            return    {msg:`${s.name} ${s.search.operator} ${s.search.value}`, id: s.id};
-        });  
-    }
-    function resolve_enum_id_2_name(id, values){
-        let e = values.find(vid => vid.id === id);
-        return e.name;
-    }
-    function resolve_unixtime_range_to_string(value){
-        return `${moment(value.from).format('MM/DD/YY')} - ${moment(value.to).format('MM/DD/YY')}`;
-    }
+function collect_search_criteria(table){
+  return table.columnHeaders.filter(h => h.hasOwnProperty("search")).map(s => {
+      if(s.type.name==='enum'){
+          let name = resolve_enum_id_2_name(s.search.value, s.type.values);
+          return    {msg:`${s.name} ${s.search.operator} ${name}`, id: s.id};
+      }
+      if(s.type.name==='unixtime'){
+          let name = resolve_unixtime_range_to_string(s.search.value);
+          return    {msg:`${s.name} ${s.search.operator} ${name}`, id: s.id};
+      }           
+
+      return    {msg:`${s.name} ${s.search.operator} ${s.search.value}`, id: s.id};
+  });  
+}
+
+function resolve_enum_id_2_name(id, values){
+  let e = values.find(vid => vid.id === id);
+  return e.name;
+}
+
+function resolve_unixtime_range_to_string(value){
+  return `${moment(value.from).format('MM/DD/YY')} - ${moment(value.to).format('MM/DD/YY')}`;
 }

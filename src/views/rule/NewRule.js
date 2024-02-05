@@ -1,45 +1,27 @@
 import * as React from 'react';
-import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
-import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
-import { FormControl  , Typography} from '@mui/material';
-import FormLabel from '@mui/material/FormLabel';
-import FormGroup from '@mui/material/FormGroup';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import FormHelperText from '@mui/material/FormHelperText';
-import Checkbox from '@mui/material/Checkbox';
-import Input from '@mui/material/Input';
-import InputLabel from '@mui/material/InputLabel';
+import {  Typography} from '@mui/material';
 import LinearProgress from '@mui/material/LinearProgress';
-import DeletedCheckBox from '../common/./CheckBox';
 import Button from '@mui/material/Button';
 import NameFormControlInput from '../common/./FormControlInput';
-import MultipleSelectChip from '../common/./MultiSelect';
 import PimsBreadcrumbs from "../common/Breadcrumbs.js";
 import GridMarginItem from "../common/GridMarginItem";
 import GridItem from "../common/GridItem";
-import RuleSelectEntity from "./FormSelectGroup";
 import FilterSelectGroup from "./FilterSelectGroup";
 /*not very good provide some utils folder*/
 import SingleSelect  from '../common/./SingleSelect';
 import SelectOperation from '../../containers/rule/SelectOperation';
 import SelectEntityContainer from '../../containers/rule/SelectEntity';
 import RuleUpdateCreateContainer from '../../containers/rule/RuleUpdateCreate';
-import {getResourceById, getActionFromFilter, getFilterTypeFromFilter, getValueFromFilter, getFilterByFromFilter,createFiltersIfVisibleAndEmpty, removeFiltersIfEmpty, getAttributesOptionsIfAvailableMod} from "./Utils";
+import {getResourceById, getActionFromFilter, getFilterTypeFromFilter, getValueFromFilter, removeFiltersIfEmpty, getAttributesOptionsIfAvailableMod} from "./Utils";
 
 import '@fontsource/roboto/300.css';
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
 
-
-
-
-
-
-
-export default function NewRule(props){
+export default function NewRule(props) {
 
 
     const onSaveButton = (data)=>{
@@ -59,18 +41,9 @@ export default function NewRule(props){
     if(props  && props.ruleData && props.ruleData.rule ){
 	let ruleData =  props.ruleData.rule,
 	    resources = props.ruleData.resources,
-            operations = props.ruleData.operations,
             roles = props.ruleData.roles,
             resourceEntities = props.ruleData.resources,
-	    parametersOptions = [
-                {
-                    "id": "entityTypeId",
-                    "name": "entityTypeId"
-                }
-            ],
-            filterByOptions = props.ruleData.filterByOptions | [],
-            attributesOptions = props.ruleData.attributeOptions ,
-            allData = props.ruleData;
+            attributesOptions = props.ruleData.attributeOptions;
         
         
         return ( 
@@ -100,7 +73,7 @@ export default function NewRule(props){
 		    </Grid>
                     <Grid item xs={4}>
 		      <GridItem>
-		        <SingleSelect  label ={"Role"}  defaultValue={ruleData.roleId}  menuItems = {roles}  onChange= {(v) => ruleData.roleId = v[0] } label={"Role"} />
+		        <SingleSelect  label ={"Role"}  defaultValue={ruleData.roleId}  menuItems = {roles}  onChange= {(v) => ruleData.roleId = v[0] } />
 	    	      </GridItem>
 		    </Grid>
 
@@ -114,7 +87,7 @@ export default function NewRule(props){
                                            setResourceId(v[0]);
                                            setResource(getResourceById(resources, v[0]));
                                            setOperationsVisible(true);
-                                       } } label={"Resource"} />
+                                       } } />
 	    	      </GridItem>
 	         </Grid>
                     { operationsVisible   &&
@@ -157,7 +130,7 @@ export default function NewRule(props){
 	                                       defaultValueAllowed={ruleData.allowed} defaultValueType={ruleData.type}
 	                                       defaultValueParameterValue={ruleData.value}
 	                                       filterVisibleFunction = {()=> setFilterVisible(!filterVisible) }
-                                               filterButtonDisabled = { resource.filterByOptions.length == 0}
+                                               filterButtonDisabled = { resource.filterByOptions.length === 0}
 	                                       resourceEntities = {resourceEntities}
                                                resources={resources}
                                                resourceId ={resourceId}

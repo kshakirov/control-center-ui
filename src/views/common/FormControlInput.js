@@ -1,15 +1,10 @@
 import * as React from 'react';
 import { FormControl } from '@mui/material';
-import FormLabel from '@mui/material/FormLabel';
-import FormGroup from '@mui/material/FormGroup';
-import FormControlLabel from '@mui/material/FormControlLabel';
 import FormHelperText from '@mui/material/FormHelperText';
-import Input from '@mui/material/Input';
 import InputLabel from '@mui/material/InputLabel';
 import OutlinedInput from '@mui/material/OutlinedInput';
 
 const handleTextInput = (evt, onChange) => {
-    const name = evt.target.name;
     const newValue = evt.target.value;
     onChange(newValue);
 };

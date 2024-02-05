@@ -1,6 +1,5 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React from 'react';
 import ButtonGroup from '@mui/material/ButtonGroup';
-import IconButton from '@mui/material/IconButton';
 import axios from 'axios';
 import Tooltip from '@mui/material/Tooltip';
 import SearchIcon from '@mui/icons-material/Search';
@@ -70,7 +69,7 @@ export default function ColumnControl (props){
             <DialogContent>
               <DialogContentText>{props.columnName}</DialogContentText>
               { props.columnType.name==="string" && <OperatorSelect operator={operator} setOperatorFunc={setOperator}/>}
-              { props.columnType.name!="unixtime" && props.columnType.name!="enum" && 
+              { props.columnType.name!=="unixtime" && props.columnType.name!=="enum" && 
               <TextField
                 autoFocus
                 margin="dense"
@@ -82,7 +81,7 @@ export default function ColumnControl (props){
               />
               }
               { props.columnType.name==="enum" && <EnumValueSelect enumValue={enumValue} setEnumValueFunc={setSearchValue} values={props.columnType.values}/>  }
-              { props.columnType.name==="unixtime" && <DateTimeControl  setSearchValueFunc={setSearchValue} setOperatorFunc={setOperator}/>}
+              { props.columnType.name==="unixtime" && <DateTimeControl setSearchValueFunc={setSearchValue} setOperatorFunc={setOperator}/>}
             </DialogContent>
             <DialogActions>
               <Button onClick={handleCancel}>Cancel</Button>
@@ -100,7 +99,7 @@ export default function ColumnControl (props){
             if(c.id ===id){
                 if(c.hasOwnProperty("search")){
                     c.search.value = value;
-                    c. search.operator = operator;
+                    c.search.operator = operator;
                 }else{
                     c.search = {value: value, operator: operator};
                 }

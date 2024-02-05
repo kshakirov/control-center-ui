@@ -2,14 +2,10 @@ import * as React from 'react';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 
-import axios from 'axios';
-import { Wizard, useWizard } from 'react-use-wizard';
-
+import { useWizard } from 'react-use-wizard';
 
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import Modal from '@mui/material/Modal';
-import SendIcon from '@mui/icons-material/Send';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 import ButtonGroup from '@mui/material/ButtonGroup';
@@ -20,12 +16,10 @@ import "react-draft-wysiwyg/dist/react-draft-wysiwyg.css";
 import draftToHtml from 'draftjs-to-html';
 import htmlToDraft from 'html-to-draftjs';
 
-
 export default function  Step4  (props) {
     const html =props.product.longDescription ;// '<p>Hey this <strong>editor</strong> rocks 😀</p>';
     const contentBlock = htmlToDraft(html);
     const contentState = ContentState.createFromBlockArray(contentBlock.contentBlocks);
-    const [value, setValue] = React.useState('');
     const [editorState, setEditorState] = React.useState(EditorState.createWithContent(contentState));
     const editorChanged = (v) =>{
         if (typeof v.getCurrentContent === 'function' ) {

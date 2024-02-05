@@ -1,11 +1,6 @@
 import * as React from 'react';
-import Box from '@mui/material/Box';
-import FormLabel from '@mui/material/FormLabel';
 import FormControl from '@mui/material/FormControl';
-import FormGroup from '@mui/material/FormGroup';
-import FormControlLabel from '@mui/material/FormControlLabel';
 import FormHelperText from '@mui/material/FormHelperText';
-import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import InputLabel from '@mui/material/InputLabel';
@@ -73,7 +68,7 @@ export default function FormSelectGroup(props) {
 	    <FormHelperText></FormHelperText>
 	  </FormControl>
 
-	  {type == "SPECIFIC" && 
+	  {type === "SPECIFIC" && 
 	   <FormControl sx={{ p: 1 }} fullWidth>
 	     <Select  fullWidth       value={specificValue}       onChange={handleSpecificValue}       >
 	       {resourceEntities.map((e) =>  <MenuItem value={e.id} key={e.name + "_key"}> {e.name}</MenuItem> )}

@@ -1,13 +1,11 @@
 import * as React from 'react';
-import  { useEffect } from "react";
-import  {useState } from "react";
 import Grid from '@mui/material/Grid';
 import GridMarginItem from "../../../common/GridMarginItem";
 import PimsBreadcrumbs from "../../../common/Breadcrumbs.js";
-import { FormControl  , Typography} from '@mui/material';
+import { Typography} from '@mui/material';
 
 export default function Product(props){
-    const [entityData, setEntityData] = React.useState(props.entityData);
+    const entityData = props.entityData;
     console.log(props);
 
     return (

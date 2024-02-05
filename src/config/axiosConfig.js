@@ -21,7 +21,7 @@ axios.interceptors.response.use(function (response) {
     // Any status codes that falls outside the range of 2xx cause this function to trigger
       // Do something with response error
       if (error.hasOwnProperty("response") &&
-	  error.response.hasOwnProperty("status") && error.response.status == 401) {
+	  error.response.hasOwnProperty("status") && error.response.status === 401) {
 	  window.location = "/login"
       }
     return Promise.reject(error);

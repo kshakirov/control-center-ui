@@ -1,13 +1,9 @@
 import  { useEffect } from "react";
 import  {useState } from "react";
-import { useSearchParams, useParams } from "react-router-dom";
 import * as React from 'react';
 import axios from 'axios';
 import OperationView from '../../views/operation/./Operation.js';
 import PimsAppBar from '../.././PimsAppBar.js';
-
-
-
 
 const NewOperation = () => {
     const url = "/user-management/auth-operations/new";

@@ -1,11 +1,8 @@
 import  { useEffect } from "react";
 import  {useState } from "react";
-import { useSearchParams, useParams } from "react-router-dom";
 import * as React from 'react';
 import axios from 'axios';
 import NewRuleView from '../../views/rule/./NewRule.js';
-
-
 
 const  addFilters=()=>{
     return  [
@@ -19,7 +16,6 @@ const  addFilters=()=>{
 	}
 	    ];
 }
-
 
 const NewRule = () => {
     const url = "/user-management/rules/new";

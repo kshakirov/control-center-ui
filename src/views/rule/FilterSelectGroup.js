@@ -4,15 +4,14 @@ import MenuItem from '@mui/material/MenuItem';
 import FormHelperText from '@mui/material/FormHelperText';
 import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
-import FilterAttributesSelectView from "./FilterAttributesSelect";
 import FilterAttributesSelectContainer from "../../containers/rule/./FilterAttributesSelect";
 
 export default function FilterSelectGroup(props) {
     const [filterBy, setFilterBy] = React.useState(props.filterBy ? props.filterBy : '');
     const [filterType, setFilterType] = React.useState(props.filterType);
     const [action, setAction] = React.useState(props.action);
-    const [attribute, setAttribute] = React.useState(props.value ? props.value : '');
-    let setActionFunction = props.setActionFunction,
+    let attribute = props.value ? props.value : '',
+		setActionFunction = props.setActionFunction,
         setFilterTypeFunction = props.setFilterTypeFunction,
         attributesOptions = props.attributesOptions ,
         filterByOptions = props.filterByOptions,
@@ -22,7 +21,7 @@ export default function FilterSelectGroup(props) {
     console.log(props.filterBy);
 
     const handleFilterBy = (event) => {
-        let f = filterByOptions.find(e => e.id==event.target.value);
+        let f = filterByOptions.find(e => e.id === event.target.value);
         setFilterByFunction(event.target.value, f.name);
 	setFilterBy(event.target.value);
     };
@@ -70,7 +69,7 @@ export default function FilterSelectGroup(props) {
 	    <FormHelperText>Choose which attributes to filter</FormHelperText>
 	  </FormControl>
 
-	  { filterType=="SPECIFIC"  &&
+	  { filterType==="SPECIFIC"  &&
             <FilterAttributesSelectContainer
               attributeValue={attribute}
               attributesOptions = {attributesOptions}

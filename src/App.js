@@ -1,11 +1,6 @@
 import * as React from 'react';
 import CssBaseline from '@mui/material/CssBaseline';
-import logo from './logo.svg';
-import PimsAppBar from './PimsAppBar.js';
-import PimsMain from './views/common/simpleList/DataGridWrapper';
-import Button from '@mui/material/Button';
-import ReactDOM from "react-dom";
-import { Routes, Route, useParams } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import HomeContainer from './containers/Home.js';
 import UsersContainer from './containers/users/Users.js';
 import UserContainer from './containers/user/User.js';
@@ -30,7 +25,7 @@ import AboutContainer from './containers/system/topologies/About.js';
 import OperationLogContainer from './containers/syncModule/operationLogAudits/operationLog.js';
 import AuditLogContainer from './containers/syncModule/operationLogAudits/operationLog.js';
 import './App.css';
-import axiosConfig from './config/axiosConfig';
+import './config/axiosConfig';
 import Login from './Login';
 import Unauthorized from './Unauthorized';
 import ProductsContainer from './containers/entity/product/catalog/Product.js';
@@ -75,12 +70,5 @@ const App =() => {
 	</div>
     );
 }
-
-function BlogPost() {
-    let { slug } = useParams();
-    return <div>Now showing post {slug}</div>;
-}
-
-
 
 export default App;

@@ -1,7 +1,5 @@
 import * as React from 'react';
 
-import TableRow from '@mui/material/TableRow';
-import TableFooter from '@mui/material/TableFooter';
 import TablePagination from '@mui/material/TablePagination';
 import axios from 'axios';
 

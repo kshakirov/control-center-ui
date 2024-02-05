@@ -3,24 +3,16 @@ import Paper from '@mui/material/Paper';
 import InputBase from '@mui/material/InputBase';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
-import MenuIcon from '@mui/icons-material/Menu';
-import SearchIcon from '@mui/icons-material/Search';
-import DirectionsIcon from '@mui/icons-material/Directions';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveCircleIcon from '@mui/icons-material/RemoveCircle';
 
 export  function ParameterName(props) {
-    const [value, setValue] = React.useState();
-    let placeholder = props.placeholder,
-        defaultValue = props.defaultValue,
+    let defaultValue = props.defaultValue,
         index  = props.index,
         changeValueFunction = props.changeValueFunction,
         addFunction = props.addFunction,
         removeFunction = props.removeFunction;
-    const onChange =(e) =>{
-        setValue(e.target.value);
-        changeValueFunction(e.target.value);
-    };
+    const onChange =(e) => changeValueFunction(e.target.value);
     
     return (
         <Paper
@@ -63,8 +55,8 @@ export default function AddRemoveParameters(props){
                                              }}
                                              removeFunction = {(v, e) =>
                                                                {
-                                                                   setParameterKeys(parameterKeys.filter((p, i) => i !=v));
-                                                                   changeParameterKeysParentFunction(parameterKeys.filter((p, i) => i !=v));
+                                                                   setParameterKeys(parameterKeys.filter((p, i) => i !== v));
+                                                                   changeParameterKeysParentFunction(parameterKeys.filter((p, i) => i !== v));
                                                                }}
                                              changeValueFunction = {
                                                  newValue => {

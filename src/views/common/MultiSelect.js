@@ -31,7 +31,7 @@ function getStyles(name, personName, theme) {
 }
 
 function getMenuItemName(id, names){
-    return names.find(n => n.id == id).name;
+    return names.find(n => n.id === id).name;
 }
 
 export default function MultipleSelectChip(props) {

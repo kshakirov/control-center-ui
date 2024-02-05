@@ -1,21 +1,11 @@
 import * as React from 'react';
-import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
-import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
-import { FormControl  , Typography} from '@mui/material';
-import FormLabel from '@mui/material/FormLabel';
-import FormGroup from '@mui/material/FormGroup';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import FormHelperText from '@mui/material/FormHelperText';
-import Checkbox from '@mui/material/Checkbox';
-import Input from '@mui/material/Input';
-import InputLabel from '@mui/material/InputLabel';
+import { Typography} from '@mui/material';
 import LinearProgress from '@mui/material/LinearProgress';
 import DeletedCheckBox from '../common/./CheckBox';
 import Button from '@mui/material/Button';
 import NameFormControlInput from '../common/./FormControlInput';
-import MultipleSelectChip from '../common/./MultiSelect';
 import PimsBreadcrumbs from "../common/Breadcrumbs.js";
 import GridMarginItem from "../common/GridMarginItem";
 import GridItem from "../common/GridItem";
@@ -29,9 +19,6 @@ import '@fontsource/roboto/300.css';
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
-
-
-
 
 function getActionFromFilter(filters){
     if (filters && filters.length > 0){
@@ -54,15 +41,8 @@ function getValueFromFilter(filters){
     return "";
 }
 
-function getFilterByFromFilter(options){
-    if(options && options.length > 0){
-        return options[0].id;
-    }
-    return null;
-}
-
 function createFiltersIfVisibleAndEmpty(filters, filterByOptions){
-    if(filterByOptions.length > 0 && filters.length ==0){
+    if(filterByOptions.length > 0 && filters.length === 0){
         return [{
             
             "action": "",
@@ -98,8 +78,7 @@ export default function Rule(props){
             resource = props.ruleData.resource,
             operation = props.ruleData.operation,
             filterByOptions = props.ruleData.filterByOptions,
-            parameterValue = ruleData.value ? ruleData.value : '',
-            allData = props.ruleData;
+            parameterValue = ruleData.value ? ruleData.value : '';
         ruleData.filters = createFiltersIfVisibleAndEmpty(ruleData.filters, filterByOptions);
         
         return ( 
@@ -178,7 +157,7 @@ export default function Rule(props){
 	                                           defaultValueAllowed={ruleData.allowed} defaultValueType={ruleData.type}
 	                                           defaultValueParameterValue={parameterValue}
 	                                           filterVisibleFunction = {()=> setFilterVisible(!filterVisible) }
-                                                   filterButtonDisabled = { filterByOptions.length == 0}
+                                                   filterButtonDisabled = { filterByOptions.length === 0}
 	                                           resourceEntities = {resourceEntities} />}
 	              </GridItem>
 	            </Grid>

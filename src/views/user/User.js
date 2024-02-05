@@ -1,17 +1,8 @@
-import React, { useReducer } from "react";
-import { Button, Icon, TextField, Paper, Typography } from "@mui/material";
+import React from "react";
+import { Button, Typography } from "@mui/material";
 import Box from '@mui/material/Box';
 import LinearProgress from '@mui/material/LinearProgress';
-import { styled } from '@mui/material/styles';
 import Grid from '@mui/material/Grid';
-import Alert from '@mui/material/Alert';
-import Stack from '@mui/material/Stack';
-import FormGroup from '@mui/material/FormGroup';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Checkbox from '@mui/material/Checkbox';
-import MenuItem from '@mui/material/MenuItem';
-import Select from '@mui/material/Select';
-import axios from 'axios';
 import MultipleSelectChip from '../common/./MultiSelect';
 import PimsSingleSelect  from '../common/./SingleSelect';
 import PimsFormControlInput from '../common/./FormControlInput';
@@ -21,12 +12,10 @@ import GridMarginItem from "../common/GridMarginItem";
 import GridItem from "../common/GridItem";
 import UserUpdateCreateContainer from "../../containers/user/UserUpdateCreate";
 
-
 import '@fontsource/roboto/300.css';
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
-
 
 export default function UserView(props) {
   
@@ -81,7 +70,7 @@ export default function UserView(props) {
                     
 		    <Grid item xs={8}>
 		      <GridItem>
-		        <PimsSingleSelect  label ={"Auth Systems"}   menuItems = {authSystems} defaultValue = {defaultAuthSystem} onChange= {(v) => userData.authSystemIds = v} label={"Auth System"} />
+		        <PimsSingleSelect  label ={"Auth Systems"}   menuItems = {authSystems} defaultValue = {defaultAuthSystem} onChange= {(v) => userData.authSystemIds = v} />
 	    	      </GridItem>
 		    </Grid>
 

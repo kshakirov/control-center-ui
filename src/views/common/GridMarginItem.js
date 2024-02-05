@@ -1,10 +1,7 @@
-import * as React from 'react';
 import { styled } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
-import Card from '@mui/material/Card';
 
-const
-GridMarginItem = styled(Paper)(({ theme }) => ({
+const GridMarginItem = styled(Paper)(() => ({
     backgroundColor: 'transparent',
     boxShadow: '',
     elevation: 0,

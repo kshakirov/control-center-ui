@@ -1,11 +1,9 @@
 import  { useEffect } from "react";
 import  {useState } from "react";
-import { useSearchParams, useParams } from "react-router-dom";
 import * as React from 'react';
 import axios from 'axios';
 import TopologiesView from '../../../views/system/topologies/Topologies.js';
 import PimsAppBar from '../../.././PimsAppBar.js';
-
 
 const TopologiesContainer = () => {
     const url = "/system/topologies";

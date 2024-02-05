@@ -1,10 +1,7 @@
 import React from "react";
-import  { useEffect } from "react";
 import { DialogAuth } from "react-mui-auth-page";
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom'; // version 5.2.0
-
-
 
 const MyDialogAuthComponent = () => {
     let history = useNavigate();

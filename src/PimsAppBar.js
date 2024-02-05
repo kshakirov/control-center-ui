@@ -18,7 +18,6 @@ import { useNavigate } from 'react-router-dom'; // version 5.2.0
 const settings = ['Profile', 'Account', 'Dashboard', 'Logout'];
 
 export default function ResponsiveAppBar(props) {
-    const  [menus,SetMenus] = React.useState(props.menus);
     const [anchorElNav, setAnchorElNav] = React.useState(null);
     const [anchorElUser, setAnchorElUser] = React.useState(null);
     let history = useNavigate();
@@ -34,7 +33,6 @@ export default function ResponsiveAppBar(props) {
 	setAnchorElNav(null);
     };
     
-    const handleConsoleLog = (id) => {console.log("Hi" + id)};  
     const handleCloseUserMenu = ( event, key) => {
 	if(key==="Logout"){
             localStorage.removeItem("token");
@@ -43,7 +41,6 @@ export default function ResponsiveAppBar(props) {
 	console.log("Settings");
 	setAnchorElUser(null);
     };
-    function myHandle(){console.log("myHandle")};
 
     return (
         <AppBar position="static">
@@ -96,7 +93,7 @@ export default function ResponsiveAppBar(props) {
                       display: { xs: 'block', md: 'none' },
                   }}
                 >
-                  {menus.map(m => {
+                  {props.menus.map(m => {
                       if(m.hasOwnProperty('name')){
                           return         <MenuItem key={m.name.toLowerCase() + "m" } > <Typography textAlign="center">{m.name}</Typography> </MenuItem>;
                       }
@@ -125,7 +122,7 @@ export default function ResponsiveAppBar(props) {
               </Typography>
               <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
                 {
-                    menus.map(m =>
+                    props.menus.map(m =>
                               {
                                   if(m.hasOwnProperty('url')){
                                       return         <Link to={"/" + m.url} style={{ textDecoration: 'none' }} key={ m.name}><Button  key={m.name}  sx={{ my: 2, color: 'white', display: 'block' }}>{m.name}</Button></Link> ;

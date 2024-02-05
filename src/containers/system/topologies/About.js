@@ -1,12 +1,8 @@
-import  { useEffect } from "react";
-import  {useState } from "react";
-import { useSearchParams, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
 import * as React from 'react';
 import axios from 'axios';
 import AboutView from '../../../views/system/about/./About.js';
 import PimsAppBar from '../../.././PimsAppBar.js';
-
-
 
 const AboutContainer = () => {
     const url = "/system/about";
@@ -26,6 +22,5 @@ const AboutContainer = () => {
         </div>
     );
 }
-
 
 export default AboutContainer;

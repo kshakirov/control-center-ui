@@ -1,11 +1,9 @@
 import * as React from 'react';
-import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import GridMarginItem from "../common/GridMarginItem";
 import GridItem from "../common/GridItem";
 import { Typography} from '@mui/material';
 import DashboardCard from "./DashboardCard";
-import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
 import '@fontsource/roboto/300.css';
 import '@fontsource/roboto/400.css';
@@ -18,10 +16,6 @@ import attributesGroupImage from "./attributesGroup.png";
 import AssetsUsage from "./AssetsUsage";
 import AssetsUtilization from "./AssetsUtilization";
 import operationsImage from "./operations.png";
-
-
-import { Animation } from '@devexpress/dx-react-chart';
-
 
 export default function Dashboard(props){
 

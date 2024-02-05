@@ -1,5 +1,5 @@
 export function getResourceById(resources, id){
-    return resources.find(r=> r.resource.id == id);
+    return resources.find(r=> r.resource.id === id);
 }
 
 
@@ -41,7 +41,7 @@ export function getFilterByFromFilter(options){
 }
 
 export function createFiltersIfVisibleAndEmpty(filters, filterByOptions){
-    if(filterByOptions.length > 0 && filters.length ==0){
+    if(filterByOptions.length > 0 && filters.length === 0){
         return [{
             
             "action": "",
@@ -60,7 +60,7 @@ export function createFiltersIfVisibleAndEmpty(filters, filterByOptions){
 
 
 export function removeFiltersIfEmpty(data){
-    if(data.filters.find(f => f.action != "")){
+    if(data.filters.find(f => f.action !== "")){
         return data;
     }
     data.filters = []

@@ -1,4 +1,4 @@
-import React, { useReducer } from "react";
+import React from "react";
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import InputLabel from '@mui/material/InputLabel';
@@ -10,7 +10,7 @@ export default function SelectView(props){
     const handleSelectView = (event) => {
         // here will go request to use the new view, requesting products
         let body = {viewId: event.target.value};
-        let view = props.table.userViews.find(u => u.id == body.viewId);
+        let view = props.table.userViews.find(u => u.id === body.viewId);
         props.setLoadingFunc(true);
         axios.post(url, body)
 	    .then(res => {

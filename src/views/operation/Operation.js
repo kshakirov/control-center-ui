@@ -1,21 +1,10 @@
 import * as React from 'react';
-import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
-import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
-import { FormControl  , Typography} from '@mui/material';
-import FormLabel from '@mui/material/FormLabel';
-import FormGroup from '@mui/material/FormGroup';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import FormHelperText from '@mui/material/FormHelperText';
-import Checkbox from '@mui/material/Checkbox';
-import Input from '@mui/material/Input';
-import InputLabel from '@mui/material/InputLabel';
+import { Typography} from '@mui/material';
 import LinearProgress from '@mui/material/LinearProgress';
-import DeletedCheckBox from '../common/./CheckBox';
 import Button from '@mui/material/Button';
 import NameFormControlInput from '../common/./FormControlInput';
-import MultipleSelectChip from '../common/./MultiSelect';
 import PimsBreadcrumbs from "../common/Breadcrumbs.js";
 import GridMarginItem from "../common/GridMarginItem";
 import GridItem from "../common/GridItem";
@@ -27,19 +16,11 @@ import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
 
-
-
-
-
-
-
 export default function Operations(props){
     const [update, setUpdate] = React.useState(false);
-    const onSaveButton = (data)=>{
+    const onSaveButton = ()=>{
         setUpdate(true);
     };
-
-   
 
     if(props  && props.operationData && props.operationData.operation ){
 	let operationData =  props.operationData.operation,
@@ -70,7 +51,7 @@ export default function Operations(props){
 		    </Grid>
 	            <Grid item xs={6}>
                       <GridItem>
-                        <SingleSelect  label ={"Resource"}   menuItems = {resources} defaultValue = {operationData.resourceId} onChange= {(v) => operationData.resourceId = v[0]} label={"Resource"} />
+                        <SingleSelect  label ={"Resource"}   menuItems = {resources} defaultValue = {operationData.resourceId} onChange= {(v) => operationData.resourceId = v[0]} />
 	              </GridItem>
 	            </Grid>
 

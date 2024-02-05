@@ -1,19 +1,12 @@
 import * as React from 'react';
 import Button from '@mui/material/Button';
-import TextField from '@mui/material/TextField';
 
-import axios from 'axios';
-import { Wizard, useWizard } from 'react-use-wizard';
-
+import { useWizard } from 'react-use-wizard';
 
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import Modal from '@mui/material/Modal';
-import SendIcon from '@mui/icons-material/Send';
-import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 import ButtonGroup from '@mui/material/ButtonGroup';
-
 
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -25,7 +18,7 @@ import Paper from '@mui/material/Paper';
 import DOMPurify from "dompurify";
 
 export default function  Step10  (props) {
-    const { handleStep, previousStep, nextStep } = useWizard();
+    const { handleStep, previousStep } = useWizard();
     handleStep(() => {
         console.log('submitting');
     });

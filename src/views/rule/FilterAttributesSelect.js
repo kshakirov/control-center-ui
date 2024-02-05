@@ -6,13 +6,12 @@ import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
 
 export default function FilterAttributesSelect(props){
-    let attributeValue= props.attributeValue,
-        attributesOptions = props.attributesOptions,
+    let attributesOptions = props.attributesOptions,
         setValueFunction = props.setValueFunction;
 
     const [attribute, setAttribute] = React.useState(props.attributeValue);
     const handleAtribute = (event) => {
-        let item  = attributesOptions.find(a => a.id ==event.target.value);
+        let item  = attributesOptions.find(a => a.id === event.target.value);
         setValueFunction(event.target.value, item.name );
 	setAttribute(event.target.value);
     };

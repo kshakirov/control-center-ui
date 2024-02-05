@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React from 'react';
 import ButtonGroup from '@mui/material/ButtonGroup';
 import IconButton from '@mui/material/IconButton';
 import axios from 'axios';
@@ -13,9 +13,6 @@ import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import Button from '@mui/material/Button';
 import DeleteIcon from '@mui/icons-material/Delete';
-
-
-
 
 export default function Controls(props) {
     const url = "/entity/products";
@@ -33,7 +30,8 @@ export default function Controls(props) {
     };
 
     const handleRemoveColumn=(id) =>{
-        let body = {...props.table,  columnHeaders: props.table.columnHeaders.filter(c => c.id != id)};
+        //columnheaders and reload
+        let body = {...props.table,  columnHeaders: props.table.columnHeaders.filter(c => c.id !== id)};
         props.setLoadingFunc(true);
         return axios.post(url, body)
 	    .then(res => {
