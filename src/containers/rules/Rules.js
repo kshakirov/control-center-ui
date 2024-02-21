@@ -1,26 +1,41 @@
-import { useEffect } from "react";
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import * as React from 'react';
+import {
+    Container
+} from "@mui/material";
 import { Link } from "react-router-dom";
 import axios from 'axios';
-import PimsMain from '../../views/common/simpleList/DataGridWrapper.js';
+import DataGridWrapper from '../../views/common/simpleList/DataGridWrapper.js';
 import PimsAppBar from '../.././PimsAppBar.js';
 
-export default function PimsRules(props) {
-    const [state, setState] = useState([[], []]);
+export default function PimsRules({
+    newUrl, newEntity
+}) {
+    const [rulesLoading, setRulesLoading] = useState(true);
+    const [rules, setRules] = useState([]);
+
+    const ruleRows = useMemo(() => createTableRows(rules), [rules]);
 
     useEffect(() => {
+        setRulesLoading(true);
         axios.get("/user-management/rules")
-            .then(res => {
-                let rows = createTableRows(res.data);
-                setState({ columns: columns, rows: rows });
-            }).catch(e => console.log(e));
+            .then(res => setRules(res.data))
+            .catch(e => console.log(e))
+            .finally(() => setRulesLoading(false));
     }, []);
 
-    return <div >
+    return <>
         <PimsAppBar menus={['Users', 'Groups', 'Roles', 'Resources', "Operations", "Rules"]} />
-        <PimsMain data={state} breadcrumbs={["Rules"]} newUrl={props.newUrl} newEntity={props.newEntity} />
-    </div>;
+        <Container>
+            <DataGridWrapper
+                loading={rulesLoading}
+                columns={columns}
+                rows={ruleRows}
+                breadcrumbs={["Rules"]}
+                newUrl={newUrl}
+                newEntity={newEntity} />
+        </Container>
+    </>;
 }
 
 const columns = [

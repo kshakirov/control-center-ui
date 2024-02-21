@@ -1,28 +1,42 @@
-import { useEffect } from "react";
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import * as React from 'react';
+import {
+    Container
+} from "@mui/material";
 import { Link } from "react-router-dom";
 import axios from 'axios';
-import PimsMain from '../../views/common/simpleList/DataGridWrapper.js';
+import DataGridWrapper from '../../views/common/simpleList/DataGridWrapper.js';
 import PimsAppBar from '../.././PimsAppBar.js';
 
-export default function PimsOperations(props) {
-    const [state, setState] = useState([[], []]);
+export default function PimsOperations({
+    newUrl, newEntity
+}) {
+    const [operationsLoading, setOperationsLoading] = useState(true);
+    const [operationsData, setOperationsData] = useState({});
+
+    const operationRows = useMemo(
+        () => createTableRows(operationsData.operations || [], operationsData.resources || []), [operationsData]);
 
     useEffect(() => {
+        setOperationsLoading(true);
         axios.get("/user-management/auth-operations")
-            .then(res => {
-                let rows = createTableRows(res.data.operations, res.data.resources);
-                setState({ columns: columns, rows: rows });
-            }).catch(e => console.log(e));
+            .then(res => setOperationsData(res.data))
+            .catch(e => console.log(e))
+            .finally(() => setOperationsLoading(false));
     }, []);
 
-    return (
-        <div >
-            <PimsAppBar menus={['Users', 'Groups', 'Roles', 'Resources', "Operations", "Rules"]} />
-            <PimsMain data={state} breadcrumbs={["Operations"]} newUrl={props.newUrl} newEntity={props.newEntity} />
-        </div>
-    );
+    return <>
+        <PimsAppBar menus={['Users', 'Groups', 'Roles', 'Resources', "Operations", "Rules"]} />
+        <Container>
+            <DataGridWrapper
+                loading={operationsLoading}
+                columns={columns}
+                rows={operationRows}
+                breadcrumbs={["Operations"]}
+                newUrl={newUrl}
+                newEntity={newEntity} />
+        </Container>
+    </>;
 }
 
 const columns = [

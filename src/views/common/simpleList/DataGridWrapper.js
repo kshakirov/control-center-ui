@@ -1,51 +1,51 @@
 import * as React from 'react';
-import Grid from '@mui/material/Grid'; // Grid version 1
-import PimsDataGrid from './DataGrid.js';
 import { Link } from "react-router-dom";
+import {
+    Button,
+    Stack
+} from "@mui/material";
+
 import PimsBreadcrumbs from "../Breadcrumbs.js";
-import { Button } from "@mui/material";
 import GridItem from "../GridItem";
-import GridMarginItem from "../GridMarginItem";
 
-export default function PimsDataGridWrapper(props) {
-    let newUrl = props.newUrl,
-        newEntity = props.newEntity;
-    return (
-	
-	<Grid container 		    alignItems="center"  spacing={0}>
-	  <Grid 	alignItems="center" item  xs={2}>
-            <GridMarginItem/>
-          </Grid>
-	  <Grid item xs={8}>
-	    <GridItem>
-	      <PimsBreadcrumbs breadcrumbs={props.breadcrumbs}/>
-	    </GridItem>
-	  </Grid>
-	  <Grid item xs={2}>
-            <GridMarginItem/>
-          </Grid>
+import PimsDataGrid from './DataGrid.js';
 
-          <Grid item xs={2}>
-            <GridMarginItem/>
-          </Grid>
-          <Grid item xs={2}>
-            <GridItem>
-              <Button   component={Link}   variant="contained" color="primary" to={`/${newUrl}`} fullWidth>{`NEW ${newEntity}`} </Button>
-            </GridItem>
-          </Grid>
-          <Grid item xs={8}>
-            <GridMarginItem/>
-          </Grid>
+export default function PimsDataGridWrapper({
+    loading = false,
+    columns = [],
+    rows = [],
+    breadcrumbs,
+    newUrl, newEntity,
+    slots = {
+        topComponents: {
+            left: [],
+            right: []
+        }
+    }
+}) {
+    const showTopBar = slots?.topComponents?.left?.length || newUrl?.length || slots?.topComponents?.left?.right;
 
-          <Grid item xs={2}><GridMarginItem/></Grid>
-	  <Grid item xs={8}>
-            <GridItem>
-	      <PimsDataGrid props={props.data}/>
-            </GridItem>
-	  </Grid>
-	  <Grid item xs={2}></Grid>
-          <GridMarginItem/>
-          
-	</Grid>
-    );
+    return <Stack spacing={2}>
+        <GridItem>
+            <PimsBreadcrumbs breadcrumbs={breadcrumbs} />
+        </GridItem>
+        {showTopBar && <GridItem>
+            <Stack direction="row" spacing={2}>
+                {slots?.topComponents?.left || []}
+                {newUrl?.length && <Button
+                    key="new-element"
+                    variant="contained"
+                    color="primary"
+                    component={Link}
+                    sx={{
+                        textWrap: 'nowrap'
+                    }}
+                    to={`/${newUrl}`}>{newEntity ? `NEW ${newEntity}` : 'NEW'}</Button>}
+                {slots?.topComponents?.right || []}
+            </Stack>
+        </GridItem>}
+        <GridItem>
+            <PimsDataGrid loading={loading} columns={columns} rows={rows} />
+        </GridItem>
+    </Stack>;
 }

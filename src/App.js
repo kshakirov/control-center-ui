@@ -28,47 +28,50 @@ import './App.css';
 import './config/axiosConfig';
 import Login from './Login';
 import Unauthorized from './Unauthorized';
+import AttributesContainer from './containers/entity/attributes/Attributes';
+import NewAttributeContainer from './containers/entity/attributes/NewAttribute';
+import AttributeContainer from './containers/entity/attribute/Attribute';
 import ProductsContainer from './containers/entity/product/catalog/Product.js';
 import ProductContainer from './containers/entity/product/single/Product.js';
 
-const App =() => {
-    return (
-	<div className="App">
-	  <CssBaseline />
-	  {/* <PimsAppBar/> */}
-	  <Routes>
-	    <Route path ="/" element={<HomeContainer data ='test data'/>} />
-	    <Route path ="/users/:id" element={<UserContainer  />} />
-	    <Route path ="/users/new" element={<NewUserContainer  />} />
-	    <Route path ="/users" element={<UsersContainer newUrl={"users/new"} newEntity={"USER"}/>} />
-	    <Route path ="/groups" element={<GroupsContainer newUrl={"groups/new"} newEntity={"GROUP"} />} />
-            <Route path ="/groups/new" element={<NewGroupContainer  />} />
-	    <Route path ="/groups/:id" element={<GroupContainer />} />
-	    <Route path ="/roles" element={<RolesContainer  newUrl={"roles/new"} newEntity={"ROLE"}/>} />
-            <Route path ="/roles/new" element={<NewRoleContainer />} />
-	    <Route path ="/roles/:id" element={<RoleContainer />} />
-	    <Route path ="/resources" element={<ResourcesContainer newUrl={"resources/new"} newEntity={"RESOURCE"} />} />
-	    <Route path ="/resources/:id" element={<ResourceContainer />} />
-            <Route path ="/resources/new" element={<NewResourceContainer />} />
-	    <Route path ="/operations" element={<OperationsContainer newUrl={"operations/new"} newEntity={"OPERATION"} />} />
-            <Route path ="/operations/new" element={<NewOperationContainer />} />
-	    <Route path ="/operations/:id" element={<OperationContainer />} />
-	    <Route path ="/rules" element={<RulesContainer newUrl={"rules/new"} newEntity={"RULE"} />} />
-	    <Route path ="/rules/:id" element={<RuleContainer />} />
-            <Route path ="/rules/new" element={<NewRuleContainer />} />
-            <Route path ="/login" element={<Login />} />
-	    <Route path ="/systems" element={<TopologiesContainer />} />
-	    <Route path ="/topologies" element={<TopologiesContainer />} />
-	    <Route path ="/about" element={<AboutContainer />} />
-            <Route path ="/products" element={<ProductsContainer newUrl={"product/new"} newEntity={"PRODUCT"}/>} />
-            <Route path ="/products/:id" element={<ProductContainer />} />
-            <Route path ="/operation-logs" element={<OperationLogContainer url={"/sync-module/operation-logs"} /> } />
-            <Route path ="/audits" element={<AuditLogContainer url={"/sync-module/audits"} />} />
-	    <Route path ="/unauthorized" element={<Unauthorized />} />
-	  </Routes>
-	  
-	</div>
-    );
+const App = () => {
+    return <div className="App">
+        <CssBaseline />
+        {/* <PimsAppBar/> */}
+        <Routes>
+            <Route path="/" element={<HomeContainer data='test data' />} />
+            <Route path="/users/:id" element={<UserContainer />} />
+            <Route path="/users/new" element={<NewUserContainer />} />
+            <Route path="/users" element={<UsersContainer newUrl={"users/new"} newEntity={"USER"} />} />
+            <Route path="/groups" element={<GroupsContainer newUrl={"groups/new"} newEntity={"GROUP"} />} />
+            <Route path="/groups/new" element={<NewGroupContainer />} />
+            <Route path="/groups/:id" element={<GroupContainer />} />
+            <Route path="/roles" element={<RolesContainer newUrl={"roles/new"} newEntity={"ROLE"} />} />
+            <Route path="/roles/new" element={<NewRoleContainer />} />
+            <Route path="/roles/:id" element={<RoleContainer />} />
+            <Route path="/resources" element={<ResourcesContainer newUrl={"resources/new"} newEntity={"RESOURCE"} />} />
+            <Route path="/resources/:id" element={<ResourceContainer />} />
+            <Route path="/resources/new" element={<NewResourceContainer />} />
+            <Route path="/operations" element={<OperationsContainer newUrl={"operations/new"} newEntity={"OPERATION"} />} />
+            <Route path="/operations/new" element={<NewOperationContainer />} />
+            <Route path="/operations/:id" element={<OperationContainer />} />
+            <Route path="/rules" element={<RulesContainer newUrl={"rules/new"} newEntity={"RULE"} />} />
+            <Route path="/rules/:id" element={<RuleContainer />} />
+            <Route path="/rules/new" element={<NewRuleContainer />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/systems" element={<TopologiesContainer />} />
+            <Route path="/topologies" element={<TopologiesContainer />} />
+            <Route path="/about" element={<AboutContainer />} />
+            <Route path="/attributes" element={<AttributesContainer newUrl="attributes/new" />} />
+            <Route path="/attributes/new" element={<NewAttributeContainer />} />
+            <Route path="/attributes/:id" element={<AttributeContainer />} />
+            <Route path="/products" element={<ProductsContainer newUrl={"product/new"} newEntity={"PRODUCT"} />} />
+            <Route path="/products/:id" element={<ProductContainer />} />
+            <Route path="/operation-logs" element={<OperationLogContainer url={"/sync-module/operation-logs"} />} />
+            <Route path="/audits" element={<AuditLogContainer url={"/sync-module/audits"} />} />
+            <Route path="/unauthorized" element={<Unauthorized />} />
+        </Routes>
+    </div>;
 }
 
 export default App;

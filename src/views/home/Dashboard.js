@@ -47,7 +47,7 @@ export default function Dashboard(props){
                 </Grid>
                 <Grid item xs={2}>
                   <GridItem>
-                    <DashboardCard image= {attributeImage} title={'Attributes'}  url={'rules'}/>
+                    <DashboardCard image= {attributeImage} title={'Attributes'}  url={'attributes'}/>
                   </GridItem>
                 </Grid>
                 <Grid item xs={2}>

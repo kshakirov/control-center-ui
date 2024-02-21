@@ -1,26 +1,30 @@
 import React from "react";
+import { useMemo, useCallback } from "react";
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import InputLabel from '@mui/material/InputLabel';
 import FormControl from '@mui/material/FormControl';
 
-export default function SingleSelect(props) {
-    let label = props.label,
-        menuItems = props.menuItems,
-        defaultValue = props.defaultValue,
-        onChange = props.onChange;
-
-    const handleSelectChange = (event) => onChange([event.target.value]);
+export default function SingleSelect({
+    id = 'demo-simple-select',
+    label,
+    menuItems,
+    defaultValue,
+    onChange
+}) {
+    const labelId = useMemo(() => `${id}-label`, [id]);
+    const handleSelectChange = useCallback(
+        event => onChange && onChange([event.target.value]), [onChange]);
 
     return <FormControl fullWidth>
-        <InputLabel id="demo-simple-select-label">{label}</InputLabel>
+        <InputLabel id={labelId}>{label}</InputLabel>
         <Select
-            labelId="demo-simple-select-label"
-            id="demo-simple-select"
+            labelId={labelId}
+            id={id}
             defaultValue={defaultValue}
-            label="dfdfd"
-            onChange={(e) => handleSelectChange(e)}>
-            {menuItems.map((m) => <MenuItem key={m.name} value={m.id} >{m.name}</MenuItem>)}
+            label={label}
+            onChange={e => handleSelectChange(e)}>
+            {(menuItems || []).map((m) => <MenuItem key={m.name} value={m.id}>{m.name}</MenuItem>)}
         </Select>
     </FormControl>;
 }
