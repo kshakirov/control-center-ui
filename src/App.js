@@ -62,7 +62,7 @@ const App = () => {
             <Route path="/systems" element={<TopologiesContainer />} />
             <Route path="/topologies" element={<TopologiesContainer />} />
             <Route path="/about" element={<AboutContainer />} />
-            <Route path="/attributes" element={<AttributesContainer newUrl="attributes/new" />} />
+            <Route path="/attributes" element={<AttributesContainer />} />
             <Route path="/attributes/new" element={<NewAttributeContainer />} />
             <Route path="/attributes/:id" element={<AttributeContainer />} />
             <Route path="/products" element={<ProductsContainer newUrl={"product/new"} newEntity={"PRODUCT"} />} />

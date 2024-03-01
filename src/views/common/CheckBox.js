@@ -1,30 +1,44 @@
-import * as React from 'react';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import FormControl from '@mui/material/FormControl';
-import Checkbox from '@mui/material/Checkbox';
+import {
+	useState,
+	useEffect
+} from 'react';
 
-export default function DeletedRadioButton(props) {
-    let label = props.label;
-    let defaultValue = props.defaultValue;
-    const [checked, setChecked] = React.useState(defaultValue);
+import {
+	FormControlLabel,
+	FormControl,
+	Checkbox,
+	Skeleton
+} from '@mui/material';
 
-    const handleChange = (event) => {
-	props.onChange(event.target.checked);
-	setChecked(event.target.checked);
-    };
-    
-    
-    return (
-	    <FormControl fullWidth>
-	    <FormControlLabel
-	label={label}
-	control={
-		<Checkbox
-            checked={checked}
-            onChange={handleChange}
-		/>
-	}
-	    />
-	    </FormControl>
-    );
+export default function CheckBox({
+	loading = false,
+	disabled = false,
+	label,
+	defaultValue,
+	onChange = () => {}
+}) {
+	const [checked, setChecked] = useState(defaultValue);
+
+	useEffect(() => {
+		setChecked(defaultValue);
+	}, [defaultValue]);
+
+	const handleChange = event => {
+		onChange && onChange(event.target.checked);
+		setChecked(event.target.checked);
+	};
+
+	const innerComponent = loading ? <>
+		<Skeleton>
+			<FormControlLabel label={label} control={
+				<Checkbox />
+			} />
+		</Skeleton>
+	</> : <>
+		<FormControlLabel label={label} control={
+			<Checkbox disabled={disabled} checked={checked} onChange={handleChange} />
+		} />
+	</>;
+
+	return <FormControl fullWidth>{innerComponent}</FormControl>;
 }

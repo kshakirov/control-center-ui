@@ -51,7 +51,7 @@ export default function Operations(props){
 		    </Grid>
 	            <Grid item xs={6}>
                       <GridItem>
-                        <SingleSelect  label ={"Resource"}   menuItems = {resources} defaultValue = {operationData.resourceId} onChange= {(v) => operationData.resourceId = v[0]} />
+                        <SingleSelect  label ={"Resource"}   menuItems = {resources} defaultValue = {operationData.resourceId} onChange={v => operationData.resourceId = v} />
 	              </GridItem>
 	            </Grid>
 

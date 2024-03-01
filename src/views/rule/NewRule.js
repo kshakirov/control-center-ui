@@ -73,7 +73,7 @@ export default function NewRule(props) {
 		    </Grid>
                     <Grid item xs={4}>
 		      <GridItem>
-		        <SingleSelect  label ={"Role"}  defaultValue={ruleData.roleId}  menuItems = {roles}  onChange= {(v) => ruleData.roleId = v[0] } />
+		        <SingleSelect  label ={"Role"}  defaultValue={ruleData.roleId}  menuItems = {roles}  onChange= {v => ruleData.roleId = v } />
 	    	      </GridItem>
 		    </Grid>
 
@@ -82,10 +82,10 @@ export default function NewRule(props) {
 		        <SingleSelect  label ={"Resource"}
                                        defaultValue={resourceId}
                                        menuItems = {resources.map(r => r.resource)}
-                                       onChange= {(v) => {
+                                       onChange= {v => {
                                            setOperationsVisible(false);
-                                           setResourceId(v[0]);
-                                           setResource(getResourceById(resources, v[0]));
+                                           setResourceId(v);
+                                           setResource(getResourceById(resources, v));
                                            setOperationsVisible(true);
                                        } } />
 	    	      </GridItem>
@@ -96,10 +96,10 @@ export default function NewRule(props) {
 	                  <SelectOperation
                             resourceId={resourceId}
                             defaultValue={''}
-                            onChange={(v)=> {
+                            onChange={v=> {
                                 console.log(v);
-                                ruleData.operationId = v[0];
-                            } } / >
+                                ruleData.operationId = v;
+                            } } />
 	    	        </GridItem>
 		      </Grid>
                     }

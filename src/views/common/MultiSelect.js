@@ -19,75 +19,74 @@ const MenuProps = {
     },
 };
 
-
-
 function getStyles(name, personName, theme) {
     return {
-        fontWeight:
-        personName.indexOf(name) === -1
-            ? theme.typography.fontWeightRegular
-            : theme.typography.fontWeightMedium,
+        fontWeight: personName?.indexOf(name) === -1 ?
+            theme.typography.fontWeightRegular :
+            theme.typography.fontWeightMedium
     };
 }
 
-function getMenuItemName(id, names){
+function getMenuItemName(id, names) {
     return names.find(n => n.id === id).name;
 }
 
-export default function MultipleSelectChip(props) {
-    let roles = props.roles,
-	label = props.label,
-	selectedIds = props.ids;
+export default function MultipleSelectChip({
+    label,
+    ids,
+    roles,
+    onSelectChange = () => {}
+}) {
     const theme = useTheme();
-    const [role, setRole] = React.useState(selectedIds);
-    
+
+    const [role, setRole] = React.useState(ids);
+
     const handleChange = (event) => {
-	const {
-	    target: { value },
-	} = event;
-	props.onSelectChange(value);
-	selectedIds = value;
+        const {
+            target: { value },
+        } = event;
+        onSelectChange && onSelectChange(value);
+        ids = value;
         setRole(
             // On autofill we get a stringified value.
             typeof value === 'string' ? value.split(',') : value,
         );
     };
-    
-    
-    return (
 
-	<div>
-          <FormControl sx={{ m: 1}} fullWidth>
-            <InputLabel id={`demo-multiple-chip-label-${label}`}>{label}</InputLabel>
-            <Select
-              labelId="demo-multiple-chip-label"
-              id={`demo-multiple-chip-${label}`}
-              multiple
-              value={role}
-              onChange={handleChange}
-              input={<OutlinedInput id={`select-multiple-chip-${label}`} label="Chip" />}
-              renderValue={(selected) => (
-                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
-		    {selected.map((value) => (
-		        
-			<Chip key={value} label={getMenuItemName(value, roles)} />
-		        
+    return (
+        <div>
+            <FormControl sx={{ m: 1 }} fullWidth>
+                <InputLabel id={`demo-multiple-chip-label-${label}`}>{label}</InputLabel>
+                <Select
+                    labelId="demo-multiple-chip-label"
+                    label={label}
+                    id={`demo-multiple-chip-${label}`}
+                    multiple
+                    value={role}
+                    onChange={handleChange}
+                    input={<OutlinedInput id={`select-multiple-chip-${label}`} label={label} />}
+                    renderValue={(selected) => (
+                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+                            {selected.map((value) => (
+
+                                <Chip key={value} label={getMenuItemName(value, roles)} />
+
+                            ))}
+                        </Box>
+                    )}
+                    MenuProps={MenuProps}
+                >
+                    {roles.map((r) => (
+                        <MenuItem
+                            key={r.id}
+                            value={r.id}
+                            style={getStyles(r.name, role, theme)}
+                        >
+                            {r.name}
+                        </MenuItem>
                     ))}
-                  </Box>
-              )}
-              MenuProps={MenuProps}
-            >
-              {roles.map((r) => (
-                  <MenuItem
-                    key={r.id}
-                    value={r.id}
-                    style={getStyles(r.name, role, theme)}
-                  >
-                    {r.name}
-                  </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
+                </Select>
+            </FormControl>
         </div>
     );
 }

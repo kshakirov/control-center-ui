@@ -10,9 +10,7 @@ import AttributesView, {
     ALL_ENTITY_TYPE
 }  from '../../../views/entity/attributes/Attributes';
 
-export default function Attributes({
-    newUrl
-}) {
+export default function Attributes() {
     const [searchParams, setSearchParams] = useSearchParams();
 
     const [defaultEntityTypeId] = useState(
@@ -36,7 +34,6 @@ export default function Attributes({
         <AppBar menus={['Attributes']} />
         <Container>
             <AttributesView
-                newUrl={newUrl}
                 defaultEntityTypeId={defaultEntityTypeId}
                 onEntityTypeIdChange={onEntityTypeIdChange} />
         </Container>

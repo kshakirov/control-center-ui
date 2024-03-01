@@ -1,5 +1,14 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
-import { Link } from 'react-router-dom';
+import {
+    useState,
+    useEffect,
+    useMemo,
+    useCallback
+} from 'react';
+
+import {
+    Link
+} from 'react-router-dom';
+
 import axios from 'axios';
 
 import {
@@ -14,74 +23,76 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import SingleSelect  from '../../common/SingleSelect';
 import DataGridWrapper from '../../common/simpleList/DataGridWrapper';
 
-const COLUMNS = [
-    {
-        field: 'id',
-        headerName: 'ID',
-        width: 90,
-        renderCell: ({ id, formattedValue }) => <Link to={"/attributes/" + id}>{formattedValue}</Link>
-    },
-    {
-        field: 'name',
-        headerName: 'Name',
-        width: 150,
-        renderCell: ({ id, formattedValue }) => <Link to={"/attributes/" + id}>{formattedValue}</Link>
-    },
-    {
-        field: 'type',
-        headerName: 'Type',
-        width: 130
-    },
-    {
-        field: 'frontend',
-        headerName: 'Frontend',
-        width: 130
-    },
-    {
-        field: 'constraints',
-        headerName: 'Constraints',
-        width: 120,
-        filterable: false,
-        sortable: false,
-        renderCell: ({ value }) => <>
-            {value.indexed && <Tooltip title="Indexed"><StorageIcon /></Tooltip>}
-            {value.unique && <Tooltip title="Unique"><StarRateIcon /></Tooltip>}
-            {value.required && <Tooltip title="Required"><PriorityHighIcon /></Tooltip>}
-            {value.readOnly && <Tooltip title="Read-Only"><VisibilityIcon /></Tooltip>}
-        </>
-    },
-    {
-        field: 'entityTypes',
-        headerName: 'Entity types',
-        width: 250,
-        valueGetter: ({ value }) => {
-            if (!value?.length) {
-                return value;
-            }
-            
-            return value.map(v => v.name || v.id);
-        },
-        valueFormatter: ({ value }) => {
-            if (!value?.length) {
-                return '';
-            }
-
-            return value.join(', ');
-          }
-    }
-];
-
 const ALL_ENTITY_TYPE = {
     id: -1,
     name: 'All'
 };
 
-const createNewUrl = (newUrlBase, entityTypeId) => {
+const createUrl = (urlBase, entityTypeId) => {
     if (entityTypeId !== ALL_ENTITY_TYPE.id) {
-        return newUrlBase + '?entityTypeId=' + entityTypeId;
+        return urlBase + '?entityTypeId=' + entityTypeId;
     }
 
-    return newUrlBase;
+    return urlBase;
+};
+
+const createColumns = entityTypeId => {
+    return [
+        {
+            field: 'id',
+            headerName: 'ID',
+            width: 90,
+            renderCell: ({ id, formattedValue }) => <Link to={createUrl(`/attributes/${id}`, entityTypeId)}>{formattedValue}</Link>
+        },
+        {
+            field: 'name',
+            headerName: 'Name',
+            width: 150,
+            renderCell: ({ id, formattedValue }) => <Link to={createUrl(`/attributes/${id}`, entityTypeId)}>{formattedValue}</Link>
+        },
+        {
+            field: 'type',
+            headerName: 'Type',
+            width: 130
+        },
+        {
+            field: 'frontend',
+            headerName: 'Frontend',
+            width: 130
+        },
+        {
+            field: 'constraints',
+            headerName: 'Constraints',
+            width: 120,
+            filterable: false,
+            sortable: false,
+            renderCell: ({ value }) => <>
+                {value.indexed && <Tooltip title="Indexed"><StorageIcon /></Tooltip>}
+                {value.unique && <Tooltip title="Unique"><StarRateIcon /></Tooltip>}
+                {value.required && <Tooltip title="Required"><PriorityHighIcon /></Tooltip>}
+                {value.readOnly && <Tooltip title="Read-Only"><VisibilityIcon /></Tooltip>}
+            </>
+        },
+        {
+            field: 'entityTypes',
+            headerName: 'Entity types',
+            width: 250,
+            valueGetter: ({ value }) => {
+                if (!value?.length) {
+                    return value;
+                }
+                
+                return value.map(v => v.name || v.id);
+            },
+            valueFormatter: ({ value }) => {
+                if (!value?.length) {
+                    return '';
+                }
+    
+                return value.join(', ');
+              }
+        }
+    ];
 };
 
 export {
@@ -89,7 +100,6 @@ export {
 };
 
 export default function Attributes({
-    newUrl,
     defaultEntityTypeId = ALL_ENTITY_TYPE.id,
     onEntityTypeIdChange = () => {}
 }) {
@@ -102,6 +112,13 @@ export default function Attributes({
     const [initialEntityTypeId] = useState(
         () => defaultEntityTypeId && !isNaN(defaultEntityTypeId) ? defaultEntityTypeId : ALL_ENTITY_TYPE.id);
     const [entityTypeId, setEntityTypeId] = useState(initialEntityTypeId);
+
+    const entityTypeItems = useMemo(() => [
+        ALL_ENTITY_TYPE,
+        ...entityTypes
+    ], [entityTypes]);
+
+    const columns = useMemo(() => createColumns(entityTypeId), [entityTypeId]);
 
     const updateEntityTypeId = useCallback(newEntityTypeId => {
         setEntityTypeId(newEntityTypeId);
@@ -118,23 +135,18 @@ export default function Attributes({
 
     useEffect(() => {
         setAttributesLoading(true);
-        axios.get(entityTypeId !== ALL_ENTITY_TYPE.id ? `/entity-types/${entityTypeId}/attributes` : '/entity-types/attributes')
+        axios.get(entityTypeId !== ALL_ENTITY_TYPE.id ? `/attributes/entity-type/${entityTypeId}` : '/attributes')
             .then(res => setAttributes(res.data))
             .catch(e => console.log(e))
             .finally(() => setAttributesLoading(false));
     }, [entityTypeId]);
 
-    const entityTypeItems = useMemo(() => [
-        ALL_ENTITY_TYPE,
-        ...entityTypes
-    ], [entityTypes]);
-
     return <DataGridWrapper
         loading={entityTypesLoading || attributesLoading}
-        columns={COLUMNS}
+        columns={columns}
         rows={attributes}
         breadcrumbs={["Attributes"]}
-        newUrl={createNewUrl(newUrl, entityTypeId)}
+        newUrl={createUrl('attributes/new', entityTypeId)}
         newEntity="Attribute"
         slots={({
             topComponents: {
@@ -145,7 +157,7 @@ export default function Attributes({
                         label="Entity type"
                         defaultValue={initialEntityTypeId}
                         menuItems={entityTypeItems}
-                        onChange={([entityTypeId]) => updateEntityTypeId(entityTypeId)} />
+                        onChange={entityTypeId => updateEntityTypeId(entityTypeId)} />
                 ]
             }
         })} />;

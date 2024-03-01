@@ -67,7 +67,7 @@ export default function Resource(props){
 		    </Grid>
                      <Grid item xs={12}>
                       <GridItem>
-                        <SingleSelect  label ={"System"}   menuItems = {systems} defaultValue = {resourceData.systemId} onChange= {(v) => resourceData.systemId = v[0]} />
+                        <SingleSelect  label ={"System"}   menuItems = {systems} defaultValue = {resourceData.systemId} onChange= {v => resourceData.systemId = v} />
 	              </GridItem>
 	            </Grid>
                     <Grid item xs={12}>

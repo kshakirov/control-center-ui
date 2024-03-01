@@ -1,27 +1,55 @@
 import * as React from 'react';
-import { FormControl } from '@mui/material';
-import FormHelperText from '@mui/material/FormHelperText';
-import InputLabel from '@mui/material/InputLabel';
-import OutlinedInput from '@mui/material/OutlinedInput';
+
+import {
+	FormControl,
+	InputLabel,
+	OutlinedInput,
+	FormHelperText,
+	Skeleton
+} from '@mui/material';
 
 const handleTextInput = (evt, onChange) => {
-    const newValue = evt.target.value;
-    onChange(newValue);
+	const newValue = evt.target.value;
+	onChange(newValue);
 };
 
-export default function FormControInput(props ){
-    let label = props.label,
-	defaultValue = props.defaultValue,
-	onChange = props.onChange,
-	helper = props.helper,
-	disabled = props.disabled ? props.disabled : false,
-	type = props.type ? props.type : "text";
-    return (
-	<FormControl fullWidth >
-	  <InputLabel htmlFor="my-input">{label}</InputLabel>
-	  <OutlinedInput type={type} defaultValue ={defaultValue} id={`my-input-${label}`} aria-describedby="my-helper-text" onChange={(e) => handleTextInput(e, onChange)}  disabled={disabled} variant="filled"/>
-	  <FormHelperText id={`my-helper-text-${label}`}>{helper}</FormHelperText>
-	</FormControl>
-	
-    );
+export default function FormControInput({
+	id,
+	type = 'text',
+	multiline = false,
+	label,
+	helper,
+	loading = false,
+	disabled = false,
+	error = false,
+	value,
+	defaultValue,
+	onChange = () => {}
+}) {
+	const realId = id || `input-${label}`;
+	const helperTextId = `${realId}-helper-text`;
+
+	// 56 - current input height
+	const innerComponents = loading ? <>
+		<Skeleton variant="rounded" height={56} />
+	</> : <>
+		<InputLabel htmlFor={realId}>{label}</InputLabel>
+		<OutlinedInput
+			id={realId}
+			aria-describedby={helperTextId} 
+			type={type}
+			multiline={multiline}
+			label={label}
+			value={value}
+			defaultValue={defaultValue}
+			onChange={e => handleTextInput(e, onChange)}
+			disabled={disabled}
+			error={error}
+			variant="filled" />
+	</>;
+
+	return <FormControl fullWidth>
+		{innerComponents}
+		{helper && <FormHelperText id={helperTextId} error={error}>{helper}</FormHelperText>}
+	</FormControl>;
 }
