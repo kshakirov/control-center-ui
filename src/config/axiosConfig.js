@@ -1,17 +1,18 @@
 import axios from 'axios';
+
+const backendPath = (window.CONFIGURATION || {}).backendPath || 'http://control-center-backend:3001';
+
 axios.interceptors.request.use(function (config) {
     // Do something before request is sent
     let token = localStorage.getItem("token");
     config.headers["Authorization"] = `Bearer ${token}`
-    let newUrl = `http://aws-stg:3001${config.url}`;
+    let newUrl = backendPath + config.url;
     config.url = newUrl;
     return config;
   }, function (error) {
     // Do something with request error
     return Promise.reject(error);
   });
-
-
 
 axios.interceptors.response.use(function (response) {
     // Any status code that lie within the range of 2xx cause this function to trigger
