@@ -17,7 +17,6 @@ import GridItem from '../../common/GridItem.js';
 
 import Main from "./main/Main";
 import EntityTypes from "./entityTypes/EntityTypes";
-import AdvancedSearch from "./advancedSearch/AdvancedSearch";
 
 import attributeUtils from './utils/attribute';
 
@@ -95,7 +94,6 @@ export default function Attribute({
                     <Tabs value={tabIndex} onChange={(_event, newTabIndex) => setTabIndex(newTabIndex)}>
                         <Tab label="Main" />
                         <Tab label="Entity types" />
-                        <Tab label="Advanced search" />
                     </Tabs>
                     {tabIndex === 0 && <Main
                         loading={localLoading}
@@ -113,7 +111,6 @@ export default function Attribute({
                         attribute={unsavedAttribute}
                         entityTypes={entityTypes}
                         onChange={changeUnsavedAttribute} />}
-                    {tabIndex === 2 && <AdvancedSearch />}
                     {onSave || onClose ? <Stack direction="row" spacing={2}>
                         {onSave && <Button variant="contained" disabled={localLoading || saving} onClick={save}>Save</Button>}
                         {onClose && <Button variant="outlined" disabled={saving} onClick={() => onClose()}>Close</Button>}
