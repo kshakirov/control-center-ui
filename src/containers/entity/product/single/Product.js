@@ -3,41 +3,40 @@ import  {useState } from "react";
 import * as React from 'react';
 import { Link } from "react-router-dom";
 import axios from 'axios';
-import ProductsView from '../../../views/entity/product/Product.js';
-import PimsAppBar from '../../.././PimsAppBar.js';
+import ProductView from '../../../../views/entity/product/single/Product.js';
+import PimsAppBar from '../../../.././PimsAppBar.js';
 import LinearProgress from '@mui/material/LinearProgress';
 import Box from '@mui/material/Box';
 
 export default function PimsGroups(props) {
-    const groups = {data: "From Pims Groups"};
-    const url = "/entity/products";
+    let id = (window.location.pathname.split('/')[2]);
+    const url = "/entity/products/" + id;
     const [state, setState] = useState([[],[]]);
     useEffect(()=>{
 	axios.post(url, {})
 	    .then(res => {
                 let t = JSON.parse(JSON.stringify(res.data));
-                t.timestamp= Date.now();
 		setState(t);
 	    }).catch(e => console.log(e));
     },[]);
 
-    if(state.hasOwnProperty("rows")){
+    if(state.hasOwnProperty("entity")){
         return (
 	    <div >
-              <PimsAppBar menus = {['Products']}/>
-              <ProductsView table={state} breadcrumbs={["Products"]}/>
+              <PimsAppBar menus = {["Single"]}/>
+              <ProductView entityData={state}  breadcrumbs={["Products", id]} />
 	    </div>
         );
     }else {
 	return  (
             <div >
-              <PimsAppBar menus = {['Products']}/> 
+              <PimsAppBar menus = {[]}/> 
 	      <Box sx={{ width: '100%' }}>
 	        <LinearProgress />
-	    </Box>
+	      </Box>
             </div>
-          );
-      }
+        );
+    }
 }
 
 

@@ -12,22 +12,17 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import Button from '@mui/material/Button';
-
-
+import DeleteIcon from '@mui/icons-material/Delete';
 
 
 
 
 export default function Controls(props) {
+    const url = "/entity/products";
     const [open, setOpen] = React.useState(false);
-    const [searchValue, setSearchValue] = React.useState("");
-   
-    let id = props.id,
-        setTableFunc = props.setTableFunc,
-        table = props.table,
-        setLoadingFunc = props.setLoadingFunc,
-        name = props.name,
-        currentSearchColumnHeader = findColumnHeaderById(id, table.columnHeaders);
+    const [searchValue, setSearchValue] = React.useState(null);
+    
+    let currentSearchColumnHeader = findColumnHeaderById(props.id, props.table.columnHeaders);
 
     const handleClickOpen = () => {
         setOpen(true);
@@ -37,56 +32,45 @@ export default function Controls(props) {
         setOpen(false);
     };
 
-    const handleClose = () => {
-        let body = createSearchRequestBody(id, table, searchValue);
-        setOpen(false);
-        setLoadingFunc(true);
-        return axios.post("/entity/products",body)
+    const handleRemoveColumn=(id) =>{
+        let body = {...props.table,  columnHeaders: props.table.columnHeaders.filter(c => c.id != id)};
+        props.setLoadingFunc(true);
+        return axios.post(url, body)
 	    .then(res => {
                 let t = res.data;
-                let newTable = {};
-                newTable.columnHeaders= t.columnHeaders; 
-                newTable.rows = t.rows;
-                newTable.pagination = t.pagination;
-                setTableFunc(newTable);
-                setLoadingFunc(false);
+                let newTable = {...t};
+                props.setTableFunc(newTable);
+                props.setLoadingFunc(false);
 	    }).catch(e => console.log(e));
     };
 
-    const handleSearchInput = (evt) => {
-        setSearchValue(evt.target.value);
-};
-    
-  
-    function sendCommand (id, segment){
-        return axios.get("/user-management/groups")
+    const handleClose = () => {
+        let body = createSearchRequestBody(props.id, props.table, searchValue);
+        setOpen(false);
+        props.setLoadingFunc(true);
+        return axios.post(url, body)
 	    .then(res => {
-                let newTable = {};
-                newTable.columnHeaders= table.columnHeaders; 
-                let rows = [11,22,33,44,55,66,77,8,9,10].map(i => ([{value:1}, {value: "Searched " + i }]));
-                let pagination = {page: 0, rowsPerPage: table.pagination.rowsPerPage , total: 100};
-                newTable.rows = rows;
-                newTable.pagination = pagination;
-                setTableFunc(newTable);
+                let t = res.data;
+                let newTable = {...t};
+                props.setTableFunc(newTable);
+                props.setLoadingFunc(false);
 	    }).catch(e => console.log(e));
     };
 
-    
+    const handleSearchInput = (evt, value_type) => {
+        /*unfortunately we can rely on evt.target.value  type it's always string
+          for the time being it will work, later we'll add others
+         */
+        let value = evt.target.value;
+        if(value_type =='number'){
+            value = Number(value);
+        }
+        setSearchValue(value);
+    };
 
     return (
         <div>
 	  <ButtonGroup variant="contained" aria-label="outlined primary button group">
-            <Button variant="text"  disableElevation
-            disableRipple
-            size="small"
-            sx={{
-              ml: 1,
-              "&.MuiButtonBase-root:hover": {
-                bgcolor: "transparent"
-              }
-            }}>
-              {name}
-            </Button>
             <Tooltip title="Search">
               <IconButton  color="primary" aria-label="resume" onClick={handleClickOpen}>
                 <SearchIcon/>
@@ -97,9 +81,14 @@ export default function Controls(props) {
                 <SortIcon />
               </IconButton>
             </Tooltip>
+            <Tooltip title="Remove Column">
+              <IconButton color="secondary" aria-label="pause" onClick={()=>{handleRemoveColumn(props.id)}}>
+                <DeleteIcon />
+              </IconButton>
+            </Tooltip>
           </ButtonGroup>
           <Dialog open={open} onClose={handleClose}>
-            <DialogTitle>Search</DialogTitle>
+            <DialogTitle>Search {currentSearchColumnHeader.input.type}</DialogTitle>
             <DialogContent>
               <DialogContentText>
                 Filter by: 
@@ -109,10 +98,10 @@ export default function Controls(props) {
                 margin="dense"
                 id="name"
                 label={currentSearchColumnHeader.name}
-                type="text"
+                type={currentSearchColumnHeader.input.type}
                 fullWidth
                 variant="standard"
-                onChange={handleSearchInput}
+                onChange={(evt)=>{handleSearchInput(evt, currentSearchColumnHeader.input.type)}}
               />
             </DialogContent>
             <DialogActions>
@@ -125,14 +114,12 @@ export default function Controls(props) {
 
 }
 
-
 function findColumnHeaderById (id, columnHeaders){
     return columnHeaders.find(c => c.id === id );
 };
 
-
 function createSearchRequestBody(id, table, value){
-    let requestTable = {rows: []};
+    let requestTable = {...table, rows: []};
     requestTable.pagination = table.pagination;
     table.pagination.page = 0;
     requestTable.columnHeaders = table.columnHeaders.map(c => {

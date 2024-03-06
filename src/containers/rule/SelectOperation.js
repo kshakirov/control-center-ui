@@ -10,7 +10,7 @@ import SingleSelect  from '../../views/common/./SingleSelect';
 
 const SelectOperation = (props) => {
     const resourceId = props.resourceId;
-    const url = "/resources/" + resourceId;
+    const url = "/user-management/resources/" + resourceId;
     const [state, setState] = useState([[],[]]);
     useEffect(()=>{
 	axios.get(url)

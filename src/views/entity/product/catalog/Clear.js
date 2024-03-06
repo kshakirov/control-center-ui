@@ -5,18 +5,16 @@ import axios from 'axios';
 export default function Clear (props) {
     let table = props.table,
         setTableFunc = props.setTableFunc,
-        setLoadingFunc = props.setLoadingFunc;
+        setLoadingFunc = props.setLoadingFunc,
+        url = props.url ? props.url : "/entity/products";
 
     function handleClear(){
         let body = createClearRequestBody(table);
         setLoadingFunc(true);
-        return axios.post("/entity/products",body)
+        return axios.post(url, body)
 	    .then(res => {
                 let t = res.data;
-                let newTable = {};
-                newTable.columnHeaders= t.columnHeaders; 
-                newTable.rows = t.rows;
-                newTable.pagination = t.pagination;
+                let newTable = {...t};
                 setTableFunc(newTable);
                 setLoadingFunc(false);
 	    }).catch(e => console.log(e));
@@ -33,15 +31,12 @@ export default function Clear (props) {
 
 
 function createClearRequestBody(table){
-    let t = {};
-    t.pagination = table.pagination;
+    
+    let t = {...table,rows: []};
     t.pagination.page = 0;
     t.columnHeaders = table.columnHeaders.map(c => {
-        
         delete c.search;
         return c;
-        
     });
-    t.rows = [];
     return t;
 }

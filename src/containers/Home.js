@@ -11,7 +11,7 @@ const PimsHome = (input) => {
     
     return (
 	<div>
-	  <PimsAppBar menus = {['Products',  'Users', 'Systems']}/> 
+	  <PimsAppBar menus = {['Products',  'Users', 'Systems', {name: 'Sync Module', url: "operation-logs"}]}/> 
 	  <Dashboard/>
 	</div>
     );

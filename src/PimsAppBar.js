@@ -97,6 +97,9 @@ export default function ResponsiveAppBar(props) {
                   }}
                 >
                   {menus.map(m => {
+                      if(m.hasOwnProperty('name')){
+                          return         <MenuItem key={m.name.toLowerCase() + "m" } > <Typography textAlign="center">{m.name}</Typography> </MenuItem>;
+                      }
                       return         <MenuItem key={m.toLowerCase() + "m" } > <Typography textAlign="center">{m}</Typography> </MenuItem>;
                   })}
                 </Menu>
@@ -121,7 +124,15 @@ export default function ResponsiveAppBar(props) {
                 PIMS
               </Typography>
               <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
-                {menus.map(m => <Link to={"/" + m.toLowerCase()} style={{ textDecoration: 'none' }} key={ m.toLowerCase()}><Button  key={m.toLowerCase()}  sx={{ my: 2, color: 'white', display: 'block' }}>{m}</Button></Link> )}
+                {
+                    menus.map(m =>
+                              {
+                                  if(m.hasOwnProperty('url')){
+                                      return         <Link to={"/" + m.url} style={{ textDecoration: 'none' }} key={ m.name}><Button  key={m.name}  sx={{ my: 2, color: 'white', display: 'block' }}>{m.name}</Button></Link> ;
+                                  }
+                                  return         <Link to={"/" + m.toLowerCase()} style={{ textDecoration: 'none' }} key={ m.toLowerCase()}><Button  key={m.toLowerCase()}  sx={{ my: 2, color: 'white', display: 'block' }}>{m}</Button></Link> }
+                             )}
+                             
               </Box>
 
 	      <Box sx={{ flexGrow: 0 }}>

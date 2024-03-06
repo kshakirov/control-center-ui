@@ -17,8 +17,8 @@ import RolesContainer from './containers/roles/Roles.js';
 import RoleContainer from './containers/role/Role.js';
 import NewRoleContainer from './containers/role/NewRole.js';
 import ResourcesContainer from './containers/resources/Resources.js';
-import ResourceContainer from './containers/resource/Resource.js';
-import NewResourceContainer from './containers/resource/NewResource.js';
+import ResourceContainer from './containers/userManagement/resource/Resource.js';
+import NewResourceContainer from './containers/userManagement/resource/NewResource.js';
 import OperationsContainer from './containers/operations/Operations.js';
 import OperationContainer from './containers/operation/Operation.js';
 import NewOperationContainer from './containers/operations/NewOperation';
@@ -27,12 +27,14 @@ import RuleContainer from './containers/rule/Rule.js';
 import NewRuleContainer from './containers/rule/NewRule.js';
 import TopologiesContainer from './containers/system/topologies/Topologies.js';
 import AboutContainer from './containers/system/topologies/About.js';
+import OperationLogContainer from './containers/syncModule/operationLogAudits/operationLog.js';
+import AuditLogContainer from './containers/syncModule/operationLogAudits/operationLog.js';
 import './App.css';
 import axiosConfig from './config/axiosConfig';
 import Login from './Login';
 import Unauthorized from './Unauthorized';
-import ProductsContainer from './containers/entity/product/Product.js';
-
+import ProductsContainer from './containers/entity/product/catalog/Product.js';
+import ProductContainer from './containers/entity/product/single/Product.js';
 
 const App =() => {
     return (
@@ -64,6 +66,9 @@ const App =() => {
 	    <Route path ="/topologies" element={<TopologiesContainer />} />
 	    <Route path ="/about" element={<AboutContainer />} />
             <Route path ="/products" element={<ProductsContainer newUrl={"product/new"} newEntity={"PRODUCT"}/>} />
+            <Route path ="/products/:id" element={<ProductContainer />} />
+            <Route path ="/operation-logs" element={<OperationLogContainer url={"/sync-module/operation-logs"} /> } />
+            <Route path ="/audits" element={<AuditLogContainer url={"/sync-module/audits"} />} />
 	    <Route path ="/unauthorized" element={<Unauthorized />} />
 	  </Routes>
 	  

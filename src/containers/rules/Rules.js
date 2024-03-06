@@ -47,7 +47,7 @@ function createTableRows(rules){
 	return {
 	    
 	    id: r.id,
-	    name: r.role + "/ " + r.resource + "/ " + r.operation , 
+	    name: r.role + "/ " + r.resource + "/ " + r.operation + "/ " + r.name , 
 	    role: r.role,
 	    resource: r.resource,
 	    operation: r.operation

@@ -26,7 +26,7 @@ import SingleSelect  from '../common/./SingleSelect';
 import SelectOperation from '../../containers/rule/SelectOperation';
 import SelectEntityContainer from '../../containers/rule/SelectEntity';
 import RuleUpdateCreateContainer from '../../containers/rule/RuleUpdateCreate';
-import {getResourceById, getActionFromFilter, getFilterTypeFromFilter, getValueFromFilter, getFilterByFromFilter,createFiltersIfVisibleAndEmpty, getAttributesOptionsIfAvailableMod} from "./Utils";
+import {getResourceById, getActionFromFilter, getFilterTypeFromFilter, getValueFromFilter, getFilterByFromFilter,createFiltersIfVisibleAndEmpty, removeFiltersIfEmpty, getAttributesOptionsIfAvailableMod} from "./Utils";
 
 import '@fontsource/roboto/300.css';
 import '@fontsource/roboto/400.css';
@@ -43,6 +43,8 @@ export default function NewRule(props){
 
 
     const onSaveButton = (data)=>{
+        console.log(data);
+        removeFiltersIfEmpty(data);
         console.log(data);
         setUpdate(true);
     };
@@ -146,6 +148,7 @@ export default function NewRule(props){
                                                }}
                                                setParameterValue={(v)=> {
                                                    ruleData.value = v;
+                                                   console.log(ruleData.value);
                                                    setFilterVisible(false);
                                                }}
 	                                       setType = {(v)=> ruleData.type = v}

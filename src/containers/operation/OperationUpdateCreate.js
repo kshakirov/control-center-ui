@@ -40,6 +40,7 @@ const OperationUpdateCreate = (props) => {
     const [state, setState] = useState([[],[]]);
     
     let operationData = props.operationData ;
+    operationData.patterns = _change_empty_object_to_empty_array(operationData.patterns);
     useEffect(()=>{
 	axios[guessMethod(operationData)](guessUrl(operationData), operationData)
 	    .then(response => {
@@ -60,3 +61,14 @@ const OperationUpdateCreate = (props) => {
 };
 
 export default OperationUpdateCreate;
+
+
+
+//temporal solution
+
+function _change_empty_object_to_empty_array(patterns){
+    if(JSON.stringify(patterns) == "{}"){
+        return [] ;
+    }
+    return patterns;
+}
