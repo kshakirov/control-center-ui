@@ -10,6 +10,19 @@ import AttributesView, {
     ALL_ENTITY_TYPE
 }  from '../../../views/entity/attributes/Attributes';
 
+const MENUS = [{
+    name: 'Attributes',
+    url: 'attributes'
+}, {
+    name: 'Attribute Sets',
+    url: 'attribute-sets'
+}];
+
+const BREADCRUMBS = [{
+    key: 'attributes',
+    title: 'Attributes'
+}];
+
 export default function Attributes() {
     const [searchParams, setSearchParams] = useSearchParams();
 
@@ -31,9 +44,10 @@ export default function Attributes() {
     }, [setSearchParams]);
 
     return <>
-        <AppBar menus={['Attributes']} />
+        <AppBar menus={MENUS} />
         <Container>
             <AttributesView
+                breadcrumbs={BREADCRUMBS}
                 defaultEntityTypeId={defaultEntityTypeId}
                 onEntityTypeIdChange={onEntityTypeIdChange} />
         </Container>

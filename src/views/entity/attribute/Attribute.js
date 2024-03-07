@@ -21,7 +21,7 @@ import EntityTypes from "./entityTypes/EntityTypes";
 import attributeUtils from './utils/attribute';
 
 export default function Attribute({
-    breadcrumbs,
+    breadcrumbs = [],
     loading = false,
     attribute = {},
     validators = [],

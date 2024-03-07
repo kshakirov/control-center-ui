@@ -77,20 +77,8 @@ const createColumns = entityTypeId => {
             field: 'entityTypes',
             headerName: 'Entity types',
             width: 250,
-            valueGetter: ({ value }) => {
-                if (!value?.length) {
-                    return value;
-                }
-                
-                return value.map(v => v.name || v.id);
-            },
-            valueFormatter: ({ value }) => {
-                if (!value?.length) {
-                    return '';
-                }
-    
-                return value.join(', ');
-              }
+            valueGetter: ({ value }) => value?.map(v => v.name || v.id) || [],
+            valueFormatter: ({ value }) => value?.join(', ')
         }
     ];
 };
@@ -100,6 +88,7 @@ export {
 };
 
 export default function Attributes({
+    breadcrumbs = [],
     defaultEntityTypeId = ALL_ENTITY_TYPE.id,
     onEntityTypeIdChange = () => {}
 }) {
@@ -145,7 +134,7 @@ export default function Attributes({
         loading={entityTypesLoading || attributesLoading}
         columns={columns}
         rows={attributes}
-        breadcrumbs={["Attributes"]}
+        breadcrumbs={breadcrumbs}
         newUrl={createUrl('attributes/new', entityTypeId)}
         newEntity="Attribute"
         slots={({

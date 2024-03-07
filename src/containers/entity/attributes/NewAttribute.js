@@ -19,6 +19,23 @@ import axios from 'axios';
 import AppBar from '../../../PimsAppBar.js';
 import AttributeView from '../../../views/entity/attribute/Attribute';
 
+const MENUS = [{
+    name: 'Attributes',
+    url: 'attributes'
+}, {
+    name: 'Attribute Sets',
+    url: 'attribute-sets'
+}];
+
+const BREADCRUMBS = [{
+    key: 'attributes',
+    title: 'Attributes',
+    url: 'attributes'
+}, {
+    key: 'attributeNew',
+    title: 'New'
+}];
+
 export default function NewAttribute() {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
@@ -64,9 +81,9 @@ export default function NewAttribute() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={['Attributes']} />
+        <AppBar menus={MENUS} />
         <AttributeView
-            breadcrumbs={['Attributes', 'New']}
+            breadcrumbs={BREADCRUMBS}
             loading={loading}
             attribute={initialAttribute}
             validators={validators}

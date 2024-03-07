@@ -1,6 +1,7 @@
 import {
     useState,
     useEffect,
+    useMemo,
     useCallback
 } from 'react';
 
@@ -19,6 +20,14 @@ import axios from 'axios';
 
 import AppBar from '../../../PimsAppBar.js';
 import AttributeView from '../../../views/entity/attribute/Attribute';
+
+const MENUS = [{
+    name: 'Attributes',
+    url: 'attributes'
+}, {
+    name: 'Attribute Sets',
+    url: 'attribute-sets'
+}];
 
 export default function Attribute() {
     const {
@@ -53,6 +62,17 @@ export default function Attribute() {
             .finally(() => setLoading(false));
     }, [id]);
 
+    const breadcrumbs = useMemo(() => {
+        return [{
+            key: 'attributes',
+            title: 'Attributes',
+            url: 'attributes'
+        }, {
+            key: 'attribute',
+            title: attribute.name || attribute.id
+        }];
+    }, [attribute]);
+
     const save = useCallback(data => {
         return axios.post('/attributes', data)
             .then(({
@@ -69,9 +89,9 @@ export default function Attribute() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={['Attributes']} />
+        <AppBar menus={MENUS} />
         <AttributeView
-            breadcrumbs={['Attributes', id]}
+            breadcrumbs={breadcrumbs}
             loading={loading}
             attribute={attribute}
             validators={validators}

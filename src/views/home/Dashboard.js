@@ -52,7 +52,7 @@ export default function Dashboard(props){
                 </Grid>
                 <Grid item xs={2}>
                   <GridItem>
-                    <DashboardCard image= {attributesGroupImage} title={'Attribute Groups'}  url={'rules'}/>
+                    <DashboardCard image= {attributesGroupImage} title="Attribute Sets"  url="attribute-sets" />
                   </GridItem>
                 </Grid>
                 <Grid item xs={2}>
