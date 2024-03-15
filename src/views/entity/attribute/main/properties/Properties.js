@@ -15,7 +15,7 @@ import DragDropList from '../../../../common/DragDropList';
 
 import PropertyRow from './PropertyRow';
 
-import propertyUtils from '../../utils/properties';
+import propertyUtils from '../../utils/property';
 
 const propertiesForLoading = Array.from({
     length: 2

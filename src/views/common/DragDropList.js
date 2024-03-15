@@ -20,15 +20,21 @@ const ItemsWrapper = styled('div')(() => ({
 }));
 
 const ItemWrapper = styled('div')(({
-    theme
+    theme,
+    separator = false
 }) => ({
     background: 'white',
-    marginBottom: theme.spacing(1)
+    marginBottom: theme.spacing(1),
+    ...(separator && {
+        borderBottom: '1px solid lightgray',
+        paddingBottom: theme.spacing(1),
+    })
 }));
 
 export default function DraggableList({
     droppableId = 'droppable',
     emptyMessage = 'The item list is empty',
+    separator = false,
     loading = false,
     disabled = false,
     items = [],
@@ -68,6 +74,7 @@ export default function DraggableList({
                                     {...provided.draggableProps}
                                     {...provided.dragHandleProps}
                                     ref={provided.innerRef}
+                                    separator={separator}
                                 >
                                     {itemRenderer(item)}
                                 </ItemWrapper>

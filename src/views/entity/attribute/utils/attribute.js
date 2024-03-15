@@ -1,10 +1,8 @@
-import VALUE_TYPES, {
-    findById as findValueTypeById
-} from './valueTypes';
-import ARRAY_DATA_TYPES from './arrayDataTypes';
-import FRONTEND_TYPES from './frontendTypes';
-import createEnumValueIndex from './enumValues';
-import propertyUtils from './properties';
+import valueTypeUtils from './valueType';
+import arrayDataTypeUtils from './arrayDataType';
+import frontendTypeUtils from './frontendType';
+import enumValueUtils from './enumValue';
+import propertyUtils from './property';
 import vbrUtils from './vbr';
 
 const createUnsavedAttribute = (
@@ -13,7 +11,7 @@ const createUnsavedAttribute = (
     const unsavedAttribute = JSON.parse(JSON.stringify(attribute));
 
     unsavedAttribute.enumValues && (unsavedAttribute.enumValues = unsavedAttribute.enumValues.map(enumValue => ({
-        id: createEnumValueIndex(),
+        id: enumValueUtils.createIndex(),
         value: enumValue
     })));
 
@@ -49,25 +47,25 @@ const normalizeProperties = (
 ) => {
     !attribute.name && (attribute.name = '');
     !attribute.description && (attribute.description = '');
-    !attribute.type && (attribute.type = VALUE_TYPES.STRING.id);
+    !attribute.type && (attribute.type = valueTypeUtils.TYPES.STRING.id);
 
     if (!attribute.frontend || !!metadata.typeChanged) {
-        attribute.frontend = (findValueTypeById(attribute.type)?.frontendType || FRONTEND_TYPES.TEXT).id;
+        attribute.frontend = (valueTypeUtils.findById(attribute.type)?.frontendType || frontendTypeUtils.TYPES.TEXT).id;
     }
 
-    const arrayType = attribute.type === VALUE_TYPES.ARRAY.id;
+    const arrayType = attribute.type === valueTypeUtils.TYPES.ARRAY.id;
     if (arrayType) {
-        !attribute.arrayDataType && (attribute.arrayDataType = ARRAY_DATA_TYPES.BINARY_BASE64.id);
+        !attribute.arrayDataType && (attribute.arrayDataType = arrayDataTypeUtils.TYPES.BINARY_BASE64.id);
     } else {
         delete attribute.arrayDataType;
     }
 
-    const arrayOfReferencesType = arrayType && attribute.arrayDataType === ARRAY_DATA_TYPES.REFERENCE.id;
-    if (attribute.type !== VALUE_TYPES.REFERENCE.id && attribute.type !== VALUE_TYPES.VIRTUAL_BACK_REFERENCE.id && !arrayOfReferencesType) {
+    const referenceType = valueTypeUtils.isReferenceType(attribute.type, attribute.arrayDataType);
+    if (!referenceType && attribute.type !== valueTypeUtils.TYPES.VIRTUAL_BACK_REFERENCE.id) {
         delete attribute.referencedEntityTypeId;
     }
 
-    if (attribute.type === VALUE_TYPES.REFERENCE.id || arrayOfReferencesType) {
+    if (referenceType) {
         if (attribute.referencedEntityTypeId) {
             const referencedEntityType = entityTypes.find(entityType => entityType.id === attribute.referencedEntityTypeId);
             attribute.referencedEntityTypeId = referencedEntityType ? referencedEntityType.id : undefined;
@@ -76,7 +74,7 @@ const normalizeProperties = (
         !attribute.referencedEntityTypeId && (attribute.referencedEntityTypeId = entityTypes.length ? entityTypes[0].id : '');
     }
     
-    if (attribute.type === VALUE_TYPES.VIRTUAL_BACK_REFERENCE.id) {
+    if (attribute.type === valueTypeUtils.TYPES.VIRTUAL_BACK_REFERENCE.id) {
         const vbrAvailableEntityTypes = vbrUtils.getAvailableEntityTypes(attribute.entityTypeIds, vbrEntityTypes);
 
         // Entity type
@@ -106,8 +104,8 @@ const normalizeProperties = (
         delete attribute.validatorIds;
     }
 
-    const arrayOfEnumsType = arrayType && attribute.arrayDataType === ARRAY_DATA_TYPES.ENUM.id;
-    if (attribute.type === VALUE_TYPES.ENUM.id || arrayOfEnumsType) {
+    const arrayOfEnumsType = arrayType && attribute.arrayDataType === arrayDataTypeUtils.TYPES.ENUM.id;
+    if (attribute.type === valueTypeUtils.TYPES.ENUM.id || arrayOfEnumsType) {
         if (attribute.enumValues && !attribute.enumValues.length) {
             delete attribute.enumValues;
         }
@@ -131,17 +129,15 @@ const validate = (
     !attribute.type && (result.type = 'Type is required');
     !attribute.frontend && (result.frontend = 'Frontend is required');
 
-    const arrayType = attribute.type === VALUE_TYPES.ARRAY.id;
-    if (arrayType) {
+    if (attribute.type === valueTypeUtils.TYPES.ARRAY.id) {
         !attribute.arrayDataType && (result.arrayDataType = 'Array data type is required');
     }
 
-    const arrayOfReferencesType = arrayType && attribute.arrayDataType === ARRAY_DATA_TYPES.REFERENCE.id;
-    if (attribute.type === VALUE_TYPES.REFERENCE.id || arrayOfReferencesType) {
+    if (valueTypeUtils.isReferenceType(attribute.type, attribute.arrayDataType)) {
         !attribute.referencedEntityTypeId && (result.referencedEntityType = 'Referenced entity type is required');
     }
 
-    if (attribute.type === VALUE_TYPES.VIRTUAL_BACK_REFERENCE.id) {
+    if (attribute.type === valueTypeUtils.TYPES.VIRTUAL_BACK_REFERENCE.id) {
         !attribute.referencedEntityTypeId && (result.vbrReferencedEntityType = 'Referenced entity type is required');
         !attribute.referencedAttributeId && (result.vbrReferencedAttribute = 'Referenced attribute is required');
     }

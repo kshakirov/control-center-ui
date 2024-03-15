@@ -9,8 +9,8 @@ import {
     Stack
 } from '@mui/material';
 
-import VALUE_TYPES from '../utils/valueTypes';
-import ARRAY_DATA_TYPES from '../utils/arrayDataTypes';
+import valueTypeUtils from '../utils/valueType';
+import arrayDataTypeUtils from '../utils/arrayDataType';
 
 import GridItem from '../../../common/GridItem';
 
@@ -74,7 +74,7 @@ export default function Main({
                             validators={validators}
                             onChange={onChange} />
                     </GridItem>
-                    {(attribute.type === VALUE_TYPES.ENUM.id || (attribute.type === VALUE_TYPES.ARRAY.id && attribute.arrayDataType === ARRAY_DATA_TYPES.ENUM.id)) && <GridItem>
+                    {(attribute.type === valueTypeUtils.TYPES.ENUM.id || (attribute.type === valueTypeUtils.TYPES.ARRAY.id && attribute.arrayDataType === arrayDataTypeUtils.TYPES.ENUM.id)) && <GridItem>
                         <Enums
                             loading={loading}
                             disabled={disabled}

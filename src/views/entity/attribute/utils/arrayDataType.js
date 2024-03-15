@@ -69,4 +69,8 @@ const TYPES = {
     }
 };
 
-export default TYPES;
+const utils = {
+    TYPES
+};
+
+export default utils;

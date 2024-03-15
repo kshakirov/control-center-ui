@@ -2,16 +2,16 @@ import {
     Stack
 } from '@mui/material';
 
-import VALUE_TYPES from '../../utils/valueTypes';
-import FRONTEND_TYPES from '../../utils/frontendTypes';
+import valueTypeUtils from '../../utils/valueType';
+import frontendTypeUtils from '../../utils/frontendType';
 
 import FormControInput from '../../../../common/FormControlInput';
 import SingleSelect from '../../../../common/SingleSelect';
 
 import TypeRelated from './TypeRelated';
 
-const VALUE_TYPES_AS_MENU_ITEMS = Object.values(VALUE_TYPES);
-const FRONTEND_TYPES_AS_MENU_ITEMS = Object.values(FRONTEND_TYPES);
+const VALUE_TYPES_AS_MENU_ITEMS = Object.values(valueTypeUtils.TYPES);
+const FRONTEND_TYPES_AS_MENU_ITEMS = Object.values(frontendTypeUtils.TYPES);
 
 export default function General({
     loading = false,

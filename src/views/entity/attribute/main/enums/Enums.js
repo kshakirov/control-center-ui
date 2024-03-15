@@ -15,12 +15,12 @@ import DragDropList from '../../../../common/DragDropList';
 
 import EnumRow from './EnumRow';
 
-import createEnumValueIndex from '../../utils/enumValues';
+import enumValueUtils from '../../utils/enumValue';
 
 const enumValuesForLoading = Array.from({
     length: 2
 }, () => ({
-    id: createEnumValueIndex(),
+    id: enumValueUtils.createIndex(),
     value: ''
 }));
 
@@ -43,7 +43,7 @@ export default function Enums({
     const create = useCallback(() => changeEnumValues([
         ...enumValues,
         {
-            id: createEnumValueIndex(),
+            id: enumValueUtils.createIndex(),
             value: ''
         }
     ]), [enumValues, changeEnumValues]);

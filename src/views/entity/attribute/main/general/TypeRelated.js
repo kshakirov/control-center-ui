@@ -6,13 +6,13 @@ import {
     Button
 } from '@mui/material';
 
-import VALUE_TYPES from '../../utils/valueTypes';
-import ARRAY_DATA_TYPES from '../../utils/arrayDataTypes';
+import valueTypeUtils from '../../utils/valueType';
+import arrayDataTypeUtils from '../../utils/arrayDataType';
 import vbrUtils from '../../utils/vbr';
 
 import SingleSelect from '../../../../common/SingleSelect';
 
-const ARRAY_DATA_TYPES_AS_MENU_ITEMS = Object.values(ARRAY_DATA_TYPES);
+const ARRAY_DATA_TYPES_AS_MENU_ITEMS = Object.values(arrayDataTypeUtils.TYPES);
 
 const renderVBRReferencedAttributeHelper = (
     vbrAvailableEntityTypes = [],
@@ -40,25 +40,22 @@ export default function TypeRelated({
     onChange = () => {},
     onTabChange = () => {}
 }) {
-    const arrayType = attribute.type === VALUE_TYPES.ARRAY.id;
-    const arrayOfReferencesType = arrayType && attribute.arrayDataType === ARRAY_DATA_TYPES.REFERENCE.id;
-
     const vbrAvailableEntityTypes = useMemo(
         () => vbrUtils.getAvailableEntityTypes(attribute.entityTypeIds, vbrEntityTypes),
         [attribute.entityTypeIds, vbrEntityTypes]);
 
     const vbrAvailableEntityTypeAttributes = useMemo(
-        () => attribute.type === VALUE_TYPES.VIRTUAL_BACK_REFERENCE.id ? vbrUtils.getAvailableEntityTypeAttributes(
+        () => attribute.type === valueTypeUtils.TYPES.VIRTUAL_BACK_REFERENCE.id ? vbrUtils.getAvailableEntityTypeAttributes(
             vbrAvailableEntityTypes, attribute.referencedEntityTypeId) : [],
         [attribute.type, vbrAvailableEntityTypes, attribute.referencedEntityTypeId]);
 
     const vbrReferencedAttributeHelper = useMemo(
-        () => attribute.type === VALUE_TYPES.VIRTUAL_BACK_REFERENCE.id ?
+        () => attribute.type === valueTypeUtils.TYPES.VIRTUAL_BACK_REFERENCE.id ?
             renderVBRReferencedAttributeHelper(vbrAvailableEntityTypes, validationState, onTabChange) : undefined,
         [attribute.type, vbrAvailableEntityTypes, validationState, onTabChange]);
 
     return <>
-        {arrayType && <SingleSelect
+        {attribute.type === valueTypeUtils.TYPES.ARRAY.id && <SingleSelect
             id="attribute-array-data-type"
             label="Array data type"
             loading={loading}
@@ -70,7 +67,7 @@ export default function TypeRelated({
             onChange={arrayDataType => onChange({
                 arrayDataType: arrayDataType
             })} />}
-        {(attribute.type === VALUE_TYPES.REFERENCE.id || arrayOfReferencesType) && <SingleSelect
+        {valueTypeUtils.isReferenceType(attribute.type, attribute.arrayDataType) && <SingleSelect
             id="attribute-referenced-entity-type"
             label="Referenced entity type"
             loading={loading}
@@ -82,7 +79,7 @@ export default function TypeRelated({
             onChange={referencedEntityTypeId => onChange({
                 referencedEntityTypeId: referencedEntityTypeId
             })} />}
-        {attribute.type === VALUE_TYPES.VIRTUAL_BACK_REFERENCE.id && <>
+        {attribute.type === valueTypeUtils.TYPES.VIRTUAL_BACK_REFERENCE.id && <>
             <SingleSelect
                 id="attribute-vbr-referenced-entity-type"
                 label="Referenced entity type"

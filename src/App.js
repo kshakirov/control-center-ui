@@ -32,6 +32,8 @@ import AttributesContainer from './containers/entity/attributes/Attributes';
 import NewAttributeContainer from './containers/entity/attributes/NewAttribute';
 import AttributeContainer from './containers/entity/attribute/Attribute';
 import AttributeSetsContainer from './containers/entity/attributeSets/AttributeSets';
+import NewAttributeSetContainer from './containers/entity/attributeSets/NewAttributeSet';
+import AttributeSetContainer from './containers/entity/attributeSet/AttributeSet';
 import ProductsContainer from './containers/entity/product/catalog/Product.js';
 import ProductContainer from './containers/entity/product/single/Product.js';
 
@@ -67,6 +69,8 @@ const App = () => {
             <Route path="/attributes/new" element={<NewAttributeContainer />} />
             <Route path="/attributes/:id" element={<AttributeContainer />} />
             <Route path="/attribute-sets" element={<AttributeSetsContainer />} />
+            <Route path="/attribute-sets/new" element={<NewAttributeSetContainer />} />
+            <Route path="/attribute-sets/:id" element={<AttributeSetContainer />} />
             <Route path="/products" element={<ProductsContainer newUrl={"product/new"} newEntity={"PRODUCT"} />} />
             <Route path="/products/:id" element={<ProductContainer />} />
             <Route path="/operation-logs" element={<OperationLogContainer url={"/sync-module/operation-logs"} />} />

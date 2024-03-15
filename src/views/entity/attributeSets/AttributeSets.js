@@ -21,9 +21,9 @@ const ALL_ENTITY_TYPE = {
     name: 'All'
 };
 
-const createUrl = (urlBase, entityTypeId) => {
+const createUrl = (urlBase, entityTypeId, edit = false) => {
     if (entityTypeId === ALL_ENTITY_TYPE.id) {
-        return undefined; // Ignore for ALL entity type
+        return edit ? urlBase : undefined; // Ignore new for ALL entity type
     }
 
     return urlBase + '?entityTypeId=' + entityTypeId;
@@ -35,13 +35,13 @@ const createColumns = entityTypeId => {
             field: 'id',
             headerName: 'ID',
             width: 90,
-            renderCell: ({ id, formattedValue }) => <Link to={createUrl(`/attribute-sets/${id}`, entityTypeId)}>{formattedValue}</Link>
+            renderCell: ({ id, formattedValue }) => <Link to={createUrl(`/attribute-sets/${id}`, entityTypeId, true)}>{formattedValue}</Link>
         },
         {
             field: 'name',
             headerName: 'Name',
             width: 150,
-            renderCell: ({ id, formattedValue }) => <Link to={createUrl(`/attribute-sets/${id}`, entityTypeId)}>{formattedValue}</Link>
+            renderCell: ({ id, formattedValue }) => <Link to={createUrl(`/attribute-sets/${id}`, entityTypeId, true)}>{formattedValue}</Link>
         },
         {
             field: 'role',
