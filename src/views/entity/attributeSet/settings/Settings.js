@@ -7,6 +7,7 @@ import roleUtils from '../utils/role';
 import FormControInput from '../../../common/FormControlInput';
 import SingleSelect from '../../../common/SingleSelect';
 
+import ConstraintsUniqueStatus from './ConstraintsUniqueStatus';
 import TypeRelated from './TypeRelated';
 
 const ROLES_AS_MENU_ITEMS = Object.values(roleUtils.ROLES);
@@ -54,7 +55,7 @@ export default function Settings({
             onChange={role => onChange({
                 role: role
             })} />
-        <TypeRelated attributeSet={attributeSet} />
+        <ConstraintsUniqueStatus attributeSet={attributeSet} />
         <FormControInput
             id="attribute-set-order"
             type="number"
@@ -67,5 +68,10 @@ export default function Settings({
             onChange={order => onChange({
                 order: order
             })} />
+        <TypeRelated
+            loading={loading}
+            disabled={disabled}
+            attributeSet={attributeSet}
+            onChange={onChange} />
     </Stack>;
 }

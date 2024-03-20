@@ -3,10 +3,6 @@ const ROLES = {
         id: 'base_search',
         name: 'Search'
     },
-    SEARCH: {
-        id: 'search',
-        name: 'Advanced Search'
-    },
     TAB: {
         id: 'tab',
         name: 'Catalog Tab'
@@ -20,9 +16,13 @@ const ROLES = {
         id: 'entity_catalog_view',
         name: 'Entity Catalog View'
     },
-    ENTITY_DETAILS_VIEW: {
-        id: 'entity_details_view',
-        name: 'Entity Details View'
+    ENTITY_DETAILS_TAB: {
+        id: 'entity_details_tab',
+        name: 'Entity Details Tab'
+    },
+    ENTITY_DETAILS_TABS_GROUP: {
+        id: 'entity_details_tabs_group',
+        name: 'Entity Details Tabs Group'
     }
 };
 

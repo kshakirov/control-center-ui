@@ -1,0 +1,29 @@
+import {
+    Stack,
+    IconButton,
+    Typography,
+    Skeleton
+} from '@mui/material';
+
+import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
+import DeleteIcon from '@mui/icons-material/Delete';
+
+export default function FilterRow({
+    loading = false,
+    disabled = false,
+    filterRow = {},
+    onRemove = () => {}
+}) {
+    const innerComponent = <Typography flexGrow={1}>{filterRow.name || filterRow.id}</Typography>;
+
+    return <Stack direction="row" alignItems="center" spacing={1}>
+        <DragIndicatorIcon />
+        {loading ? <Skeleton variant="rounded" width="100%">{innerComponent}</Skeleton> : innerComponent}
+        <IconButton
+            color="error"
+            disabled={loading || disabled}
+            onClick={() => onRemove(filterRow.id)}>
+            <DeleteIcon />
+        </IconButton>
+    </Stack>;
+}

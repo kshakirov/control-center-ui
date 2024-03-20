@@ -1,4 +1,5 @@
 import roleUtils from './role';
+import shareUtils from './share';
 
 const createUnsavedAttributeSet = (
     attributeSet = {}
@@ -39,6 +40,23 @@ const normalizeProperties = (
     !attributeSet.role && (attributeSet.role = roleUtils.ROLES.BASE_SEARCH.id);
     (!attributeSet.order || attributeSet.order < 0) && (attributeSet.order = 0);
 
+    const view = attributeSet.role === roleUtils.ROLES.ENTITY_CATALOG_VIEW.id || attributeSet.role === roleUtils.ROLES.ENTITY_DETAILS_TABS_GROUP.id;
+    if (view) {
+        !attributeSet.shareMode && (attributeSet.shareMode = shareUtils.MODES.PUBLIC.id);
+        !attributeSet.hasOwnProperty('isDefault') && (attributeSet.isDefault = false);
+    } else {
+        delete attributeSet.shareMode;
+        delete attributeSet.isDefault;
+    }
+
+    if (attributeSet.role === roleUtils.ROLES.ENTITY_DETAILS_TABS_GROUP.id) {
+        !attributeSet.tabIds && (attributeSet.tabIds = []);
+        !attributeSet.filterIds && (attributeSet.filterIds = []);
+    } else {
+        delete attributeSet.tabIds;
+        delete attributeSet.filterIds;
+    }
+    
     return attributeSet;
 };
 

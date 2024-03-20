@@ -40,13 +40,13 @@ const createColumns = entityTypeId => {
         {
             field: 'name',
             headerName: 'Name',
-            width: 150,
+            width: 250,
             renderCell: ({ id, formattedValue }) => <Link to={createUrl(`/attribute-sets/${id}`, entityTypeId, true)}>{formattedValue}</Link>
         },
         {
             field: 'role',
             headerName: 'Role',
-            width: 130,
+            width: 180,
             valueFormatter: ({ value }) => roleUtils.findById(value)?.name || value
         },
         {

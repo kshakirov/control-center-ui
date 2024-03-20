@@ -17,7 +17,10 @@ import GridItem from '../../common/GridItem.js';
 
 import Settings from "./settings/Settings";
 import Attributes from "./attributes/Attributes";
+import Tabs from "./tabs/Tabs";
+import Filters from "./filters/Filters";
 
+import roleUtils from './utils/role';
 import attributeSetUtils from './utils/attributeSet';
 
 export default function AttributeSet({
@@ -25,6 +28,8 @@ export default function AttributeSet({
     loading = false,
     attributeSet = {},
     attributes = [],
+    tabs = [],
+    filters = [],
     onSave,
     onClose
 }) {
@@ -98,14 +103,34 @@ export default function AttributeSet({
                                 </GridItem>
                             </Grid>
                             <Grid item xs={12} md={6}>
-                                <GridItem>
-                                    <Attributes
-                                        loading={localLoading}
-                                        disabled={saving}
-                                        attributeSet={unsavedAttributeSet}
-                                        availableAttributes={attributes}
-                                        onChange={changeUnsavedAttributeSet} />
-                                </GridItem>
+                                <Stack spacing={2}>
+                                    {unsavedAttributeSet.role !== roleUtils.ROLES.ENTITY_DETAILS_TABS_GROUP.id && <GridItem>
+                                        <Attributes
+                                            loading={localLoading}
+                                            disabled={saving}
+                                            attributeSet={unsavedAttributeSet}
+                                            availableAttributes={attributes}
+                                            onChange={changeUnsavedAttributeSet} />
+                                    </GridItem>}
+                                    {unsavedAttributeSet.role === roleUtils.ROLES.ENTITY_DETAILS_TABS_GROUP.id && <>
+                                        <GridItem>
+                                            <Tabs
+                                                loading={localLoading}
+                                                disabled={saving}
+                                                attributeSet={unsavedAttributeSet}
+                                                tabs={tabs}
+                                                onChange={changeUnsavedAttributeSet} />
+                                        </GridItem>
+                                        <GridItem>
+                                            <Filters
+                                                loading={localLoading}
+                                                disabled={saving}
+                                                attributeSet={unsavedAttributeSet}
+                                                filters={filters}
+                                                onChange={changeUnsavedAttributeSet} />
+                                        </GridItem>
+                                    </>}
+                                </Stack>
                             </Grid>
                         </Grid>
                     </Box>

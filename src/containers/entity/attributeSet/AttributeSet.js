@@ -42,6 +42,8 @@ export default function AttributeSet() {
         id: id
     }));
     const [attributes, setAttributes] = useState([]);
+    const [tabs, setTabs] = useState([]);
+    const [filters, setFilters] = useState([]);
     
     useEffect(() => {
         setLoading(true);
@@ -54,6 +56,8 @@ export default function AttributeSet() {
                     id: id
                 });
                 setAttributes(data?.attributes || []);
+                setTabs(data?.tabs || []);
+                setFilters(data?.filters || []);
             })
             .catch(e => setError(e.response?.data?.error || e.message))
             .finally(() => setLoading(false));
@@ -97,6 +101,8 @@ export default function AttributeSet() {
             loading={loading}
             attributeSet={attributeSet}
             attributes={attributes}
+            tabs={tabs}
+            filters={filters}
             onSave={save}
             onClose={close} />
         <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
