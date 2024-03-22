@@ -13,6 +13,13 @@ import {
     Skeleton
 } from '@mui/material';
 
+const loadingMenuItem = {
+    id: 'skeleton',
+    name: 'Skeleton'
+};
+
+const defaultItemFormatter = item => item.name || item.id;
+
 export default function SingleSelect({
     id = 'demo-simple-select',
     label,
@@ -23,17 +30,26 @@ export default function SingleSelect({
     menuItems,
     value,
     defaultValue,
-    onChange
+    onChange,
+    itemFormatter = defaultItemFormatter
 }) {
     const labelId = useMemo(() => `${id}-label`, [id]);
     const helperTextId = useMemo(() => `${id}-helper-text`, [id]);
 
+    const renderedLoadingMenuItem = useMemo(
+        () => <MenuItem value={loadingMenuItem.id}>{itemFormatter(loadingMenuItem)}</MenuItem>, [itemFormatter]);
+
+    const renderedItems = useMemo(
+        () => (menuItems || []).map(item => <MenuItem key={item.name} value={item.id}>{itemFormatter(item)}</MenuItem>), [menuItems, itemFormatter]);
+
     const handleSelectChange = useCallback(
         event => onChange && onChange(event.target.value), [onChange]);
 
-    // 56 - current input height
 	const innerComponents = loading ? <>
-        <Skeleton variant="rounded" height={56} />
+        <Skeleton variant="rounded" width="100%">
+            <InputLabel id={labelId}>{label}</InputLabel>
+            <Select labelId={labelId} label={label} defaultValue={loadingMenuItem.id}>{renderedLoadingMenuItem}</Select>
+        </Skeleton>
     </> : <>
         <InputLabel id={labelId}>{label}</InputLabel>
         <Select
@@ -45,9 +61,7 @@ export default function SingleSelect({
             label={label}
             disabled={disabled}
             error={error}
-            onChange={e => handleSelectChange(e)}>
-            {(menuItems || []).map((m) => <MenuItem key={m.name} value={m.id}>{m.name}</MenuItem>)}
-        </Select>
+            onChange={e => handleSelectChange(e)}>{renderedItems}</Select>
     </>;
 
     return <FormControl fullWidth>

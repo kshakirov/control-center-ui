@@ -13,7 +13,7 @@ export default function TypeRelated({
     attributeSet = {},
     onChange = () => {}
 }) {
-    const view = attributeSet.role === roleUtils.ROLES.ENTITY_CATALOG_VIEW.id || attributeSet.role === roleUtils.ROLES.ENTITY_DETAILS_TABS_GROUP.id;
+    const view = attributeSet.role === roleUtils.ROLES.ENTITY_CATALOG_VIEW.id || attributeSet.role === roleUtils.ROLES.ENTITY_DETAILS_TABS_COLLECTION.id;
 
     return <>
         {view && <>

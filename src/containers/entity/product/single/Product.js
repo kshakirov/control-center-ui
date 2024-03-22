@@ -1,40 +1,92 @@
-import { useEffect } from "react";
-import { useState } from "react";
-import * as React from 'react';
+import {
+    useState,
+    useEffect,
+    useMemo,
+    useCallback
+} from 'react';
+
+import {
+    useParams
+} from 'react-router-dom';
+
+import {
+    Alert,
+    Snackbar
+} from '@mui/material';
+
 import axios from 'axios';
-import ProductView from '../../../../views/entity/product/single/Product.js';
-import PimsAppBar from '../../../.././PimsAppBar.js';
-import LinearProgress from '@mui/material/LinearProgress';
-import Box from '@mui/material/Box';
 
-export default function PimsGroups() {
-    const id = (window.location.pathname.split('/')[2]);
-    
-    const [state, setState] = useState([[], []]);
-    
+import AppBar from '../../../.././PimsAppBar';
+import ProductView from '../../../../views/entity/product/single/Product';
+
+const MENUS = [{
+    name: 'Products',
+    url: 'products'
+}];
+
+export default function Product() {
+    const {
+        id
+    } = useParams();
+
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(undefined);
+    const [entity, setEntity] = useState(() => ({
+        id: id
+    }));
+    const [attributeSets, setAttributeSets] = useState([]);
+
+    const currentAttributeSetId = useMemo(
+        () => attributeSets.find(attributeSet => attributeSet.selected)?.id, [attributeSets]);
+
+    const loadData = useCallback((id, attributeSetId) => {
+        setLoading(true);
+        axios.post(`/entity/products/v2/${id}`, {
+            attributeSetId
+        })
+            .then(({
+                data
+            }) => {
+                setEntity(data?.entity || {
+                    id: id
+                });
+                setAttributeSets(data?.attributeSets || []);
+            })
+            .catch(e => setError(e.response?.data?.error || e.message))
+            .finally(() => setLoading(false));
+    }, []);
+
     useEffect(() => {
-        axios.post("/entity/products/" + id, {})
-            .then(res => {
-                let t = JSON.parse(JSON.stringify(res.data));
-                setState(t);
-            }).catch(e => console.log(e));
-    }, [id]);
+        loadData(id);
+    }, [id, loadData]);
 
-    if (state.hasOwnProperty("entity")) {
-        return (
-            <div >
-                <PimsAppBar menus={["Single"]} />
-                <ProductView entityData={state} breadcrumbs={["Products", id]} />
-            </div>
-        );
-    } else {
-        return (
-            <div >
-                <PimsAppBar menus={[]} />
-                <Box sx={{ width: '100%' }}>
-                    <LinearProgress />
-                </Box>
-            </div>
-        );
-    }
+    const breadcrumbs = useMemo(() => {
+        return [{
+            key: 'products',
+            title: 'Products',
+            url: 'products'
+        }, {
+            key: 'product',
+            title: entity.name || entity.id
+        }];
+    }, [entity]);
+
+    const changeCurrentAttributeSetId = useCallback(
+        attributeSetId => loadData(id, attributeSetId), [id, loadData]);
+
+    const closeError = useCallback(() => setError(undefined), []);
+
+    return <>
+        <AppBar menus={MENUS} />
+        <ProductView
+            breadcrumbs={breadcrumbs}
+            loading={loading}
+            entity={entity}
+            attributeSets={attributeSets}
+            currentAttributeSetId={currentAttributeSetId}
+            onCurrentAttributeSetIdChange={changeCurrentAttributeSetId} />
+        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
+            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
+        </Snackbar>
+    </>;
 }

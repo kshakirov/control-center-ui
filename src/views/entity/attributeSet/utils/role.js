@@ -20,9 +20,9 @@ const ROLES = {
         id: 'entity_details_tab',
         name: 'Entity Details Tab'
     },
-    ENTITY_DETAILS_TABS_GROUP: {
-        id: 'entity_details_tabs_group',
-        name: 'Entity Details Tabs Group'
+    ENTITY_DETAILS_TABS_COLLECTION: {
+        id: 'entity_details_tabs_collection',
+        name: 'Entity Details Tabs Collection'
     }
 };
 

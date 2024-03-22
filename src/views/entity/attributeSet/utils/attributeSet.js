@@ -40,7 +40,7 @@ const normalizeProperties = (
     !attributeSet.role && (attributeSet.role = roleUtils.ROLES.BASE_SEARCH.id);
     (!attributeSet.order || attributeSet.order < 0) && (attributeSet.order = 0);
 
-    const view = attributeSet.role === roleUtils.ROLES.ENTITY_CATALOG_VIEW.id || attributeSet.role === roleUtils.ROLES.ENTITY_DETAILS_TABS_GROUP.id;
+    const view = attributeSet.role === roleUtils.ROLES.ENTITY_CATALOG_VIEW.id || attributeSet.role === roleUtils.ROLES.ENTITY_DETAILS_TABS_COLLECTION.id;
     if (view) {
         !attributeSet.shareMode && (attributeSet.shareMode = shareUtils.MODES.PUBLIC.id);
         !attributeSet.hasOwnProperty('isDefault') && (attributeSet.isDefault = false);
@@ -49,7 +49,7 @@ const normalizeProperties = (
         delete attributeSet.isDefault;
     }
 
-    if (attributeSet.role === roleUtils.ROLES.ENTITY_DETAILS_TABS_GROUP.id) {
+    if (attributeSet.role === roleUtils.ROLES.ENTITY_DETAILS_TABS_COLLECTION.id) {
         !attributeSet.tabIds && (attributeSet.tabIds = []);
         !attributeSet.filterIds && (attributeSet.filterIds = []);
     } else {

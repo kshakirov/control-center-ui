@@ -104,7 +104,7 @@ export default function AttributeSet({
                             </Grid>
                             <Grid item xs={12} md={6}>
                                 <Stack spacing={2}>
-                                    {unsavedAttributeSet.role !== roleUtils.ROLES.ENTITY_DETAILS_TABS_GROUP.id && <GridItem>
+                                    {unsavedAttributeSet.role !== roleUtils.ROLES.ENTITY_DETAILS_TABS_COLLECTION.id && <GridItem>
                                         <Attributes
                                             loading={localLoading}
                                             disabled={saving}
@@ -112,7 +112,7 @@ export default function AttributeSet({
                                             availableAttributes={attributes}
                                             onChange={changeUnsavedAttributeSet} />
                                     </GridItem>}
-                                    {unsavedAttributeSet.role === roleUtils.ROLES.ENTITY_DETAILS_TABS_GROUP.id && <>
+                                    {unsavedAttributeSet.role === roleUtils.ROLES.ENTITY_DETAILS_TABS_COLLECTION.id && <>
                                         <GridItem>
                                             <Tabs
                                                 loading={localLoading}
