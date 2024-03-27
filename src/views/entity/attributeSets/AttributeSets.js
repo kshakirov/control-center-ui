@@ -6,6 +6,11 @@ import {
 } from 'react';
 
 import {
+    Badge,
+    Tooltip
+} from '@mui/material';
+
+import {
     Link
 } from 'react-router-dom';
 
@@ -46,8 +51,18 @@ const createColumns = entityTypeId => {
         {
             field: 'role',
             headerName: 'Role',
-            width: 180,
-            valueFormatter: ({ value }) => roleUtils.findById(value)?.name || value
+            width: 250,
+            valueFormatter: ({ value }) => roleUtils.findById(value)?.name || value,
+            renderCell: ({ formattedValue, row }) => {
+                const filtersCount = row.filtersCount || 0;
+                if (filtersCount > 0) {
+                    return <Tooltip arrow title={`${filtersCount} filter(s) enabled`}>
+                        <Badge color="warning" badgeContent={filtersCount}>{formattedValue}</Badge>
+                    </Tooltip>;
+                }
+
+                return formattedValue;
+            }
         },
         {
             field: 'order',
