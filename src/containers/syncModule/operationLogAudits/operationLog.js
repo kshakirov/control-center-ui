@@ -19,14 +19,14 @@ const OperationLogAudtiContainer = (props) => {
     if(state.hasOwnProperty('columnHeaders')){
         return (
             <div >
-              <PimsAppBar menus = {['OperationsLog', 'Audits']}/>
+              <PimsAppBar menus = {['Converters', {name: 'Operation Logs', url: "operation-logs"}, 'Audits']}/>
               <OperationLogAuditView operationLogData ={state}  breadcrumbs={[""] } flag= {flag}/>
             </div>
         )}
     else{
         return (
             <div >
-            <PimsAppBar menus = {[{name: 'Operation Logs', url: "operation-logs"}, 'Audits']}/>
+            <PimsAppBar menus = {['Converters', {name: 'Operation Logs', url: "operation-logs"}, 'Audits']}/>
               {/* <OperationLogView operationLogs ={state}  breadcrumbs={[""]}/> */}
               <LinearProgress /> 
             </div>
