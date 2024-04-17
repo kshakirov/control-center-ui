@@ -29,9 +29,17 @@ export default function FormControInput({
 	const realId = id || `input-${label}`;
 	const helperTextId = `${realId}-helper-text`;
 
-	// 56 - current input height
 	const innerComponents = loading ? <>
-		<Skeleton variant="rounded" height={56} />
+		<Skeleton variant="rounded" width="100%">
+			<InputLabel htmlFor={realId}>{label}</InputLabel>
+			<OutlinedInput
+				id={realId}
+				type={type}
+				multiline={multiline}
+				minRows="3"
+				label={label}
+				variant="filled" />
+		</Skeleton>
 	</> : <>
 		<InputLabel htmlFor={realId}>{label}</InputLabel>
 		<OutlinedInput
@@ -39,6 +47,7 @@ export default function FormControInput({
 			aria-describedby={helperTextId} 
 			type={type}
 			multiline={multiline}
+			minRows="3"
 			label={label}
 			value={value}
 			defaultValue={defaultValue}

@@ -14,7 +14,7 @@ const LANGUAGES_AS_MAP = Object.values(LANGUAGES).reduce((result, language) => {
     return result;
 }, new Map());
 
-const findById = id => id ? LANGUAGES_AS_MAP.get(id.toLowerCase()) : undefined;
+const findById = id => LANGUAGES_AS_MAP.get(id);
 
 const utils = {
     LANGUAGES,

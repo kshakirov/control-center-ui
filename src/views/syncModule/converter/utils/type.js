@@ -1,26 +1,27 @@
+// 'Converter', 'Validator', 'File Validator' - old id style, all other new style
 const TYPES = {
     CONVERTER: {
-        id: 'converter',
+        id: 'Converter',
         name: 'Converter'
     },
     POST_RESOLVING_CONVERTER: {
-        id: 'post_resolving_converter',
+        id: 'POST_RESOLVING_CONVERTER',
         name: 'Post Resolving Converter'
     },
     PRE_RESOLVING_CONVERTER: {
-        id: 'pre_resolving_converter',
+        id: 'PRE_RESOLVING_CONVERTER',
         name: 'Pre Resolving Converter'
     },
     VALIDATOR: {
-        id: 'validator',
+        id: 'Validator',
         name: 'Validator'
     },
     FILE_VALIDATOR: {
-        id: 'file validator',
+        id: 'File Validator',
         name: 'File Validator'
     },
     RULE_TRANSFORMER: {
-        id: 'rule_transformer',
+        id: 'RULE_TRANSFORMER',
         name: 'Rule Transformer'
     }
 };
@@ -30,7 +31,7 @@ const TYPES_AS_MAP = Object.values(TYPES).reduce((result, type) => {
     return result;
 }, new Map());
 
-const findById = id => id ? TYPES_AS_MAP.get(id.toLowerCase()) : undefined;
+const findById = id => TYPES_AS_MAP.get(id);
 
 const utils = {
     TYPES,

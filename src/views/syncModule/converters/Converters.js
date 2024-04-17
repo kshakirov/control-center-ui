@@ -21,13 +21,13 @@ const createColumns = () => {
             field: 'id',
             headerName: 'ID',
             width: 90,
-            renderCell: ({ id, formattedValue }) => <Link to={`/converter/${id}`}>{formattedValue}</Link>
+            renderCell: ({ id, formattedValue }) => <Link to={`/converters/${id}`}>{formattedValue}</Link>
         },
         {
             field: 'name',
             headerName: 'Name',
             width: 250,
-            renderCell: ({ id, formattedValue }) => <Link to={`/converter/${id}`}>{formattedValue}</Link>
+            renderCell: ({ id, formattedValue }) => <Link to={`/converters/${id}`}>{formattedValue}</Link>
         },
         {
             field: 'language',

@@ -39,7 +39,7 @@ export default function DraggableList({
     disabled = false,
     items = [],
     itemsForLoading = [],
-    itemRenderer = item => <span>{item.id}</span>,
+    itemRenderer = (item, index) => <span>{index} - {item.id}</span>,
     onChange = () => {}
 }) {
     const onDragEnd = useCallback(event => {
@@ -76,7 +76,7 @@ export default function DraggableList({
                                     ref={provided.innerRef}
                                     separator={separator}
                                 >
-                                    {itemRenderer(item)}
+                                    {itemRenderer(item, index)}
                                 </ItemWrapper>
                             )}
                         </Draggable>

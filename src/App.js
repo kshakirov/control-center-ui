@@ -23,6 +23,8 @@ import NewRuleContainer from './containers/rule/NewRule.js';
 import TopologiesContainer from './containers/system/topologies/Topologies.js';
 import AboutContainer from './containers/system/topologies/About.js';
 import ConvertersContainer from './containers/syncModule/converters/Converters.js';
+import NewConverterContainer from './containers/syncModule/converters/NewConverter.js';
+import ConverterContainer from './containers/syncModule/converter/Converter.js';
 import OperationLogContainer from './containers/syncModule/operationLogAudits/operationLog.js';
 import AuditLogContainer from './containers/syncModule/operationLogAudits/operationLog.js';
 import './App.css';
@@ -75,6 +77,8 @@ const App = () => {
             <Route path="/products" element={<ProductsContainer newUrl={"product/new"} newEntity={"PRODUCT"} />} />
             <Route path="/products/:id" element={<ProductContainer />} />
             <Route path="/converters" element={<ConvertersContainer />} />
+            <Route path="/converters/new" element={<NewConverterContainer />} />
+            <Route path="/converters/:id" element={<ConverterContainer />} />
             <Route path="/operation-logs" element={<OperationLogContainer url={"/sync-module/operation-logs"} />} />
             <Route path="/audits" element={<AuditLogContainer url={"/sync-module/audits"} />} />
             <Route path="/unauthorized" element={<Unauthorized />} />
