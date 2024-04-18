@@ -4,17 +4,18 @@ import {
 } from 'react';
 
 import {
-    Box,
     Stack,
     Button
 } from '@mui/material';
 
 import AddIcon from '@mui/icons-material/Add';
 
+import FileUploadButton from '../../../../common/FileUploadButton';
 import DragDropList from '../../../../common/DragDropList';
 
 import EnumRow from './EnumRow';
 
+import fileUtils from '../../../../common/utils/file';
 import enumValueUtils from '../../utils/enumValue';
 
 const enumValuesForLoading = Array.from({
@@ -65,13 +66,34 @@ export default function Enums({
         changeEnumValues(newEnumValues);
     }, [enumValues, changeEnumValues]);
 
+    const uploadFromCSVFile = useCallback(file => fileUtils
+        .readFile(file)
+        .then(csvAsText => fileUtils.parseCSV(csvAsText, false))
+        .then(csvResult => {
+            const existEnumValues = new Set(enumValues.map(enumValue => enumValue.value));
+            changeEnumValues([
+                ...enumValues,
+                ...(Object.values(csvResult)[0] || []).filter(csvValue => !existEnumValues.has(csvValue)).map(csvValue => ({
+                    id: enumValueUtils.createIndex(),
+                    value: csvValue
+                }))
+            ]);
+        })
+        .catch(error => console.error(error)), [enumValues, changeEnumValues]);
+
     return <Stack spacing={2}>
-        <Box alignSelf="flex-start">
+        <Stack spacing={1} direction="row">
             <Button
-                startIcon={<AddIcon />}
                 disabled={loading || disabled}
+                startIcon={<AddIcon />}
                 onClick={create}>Enum value</Button>
-        </Box>
+            <FileUploadButton
+                disabled={loading || disabled}
+                label="Upload enum values (CSV)"
+                variant="outlined"
+                accept=".csv"
+                onSelect={uploadFromCSVFile} />
+        </Stack>
         <DragDropList
             droppableId="enums"
             emptyMessage="The list of enum values is empty. Use the button above to add new value"
