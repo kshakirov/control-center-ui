@@ -17,19 +17,10 @@ import {
 
 import axios from 'axios';
 
+import MENUS from '../menus';
+
 import AppBar from '../../../PimsAppBar';
 import ConverterView from '../../../views/syncModule/converter/Converter';
-
-const MENUS = [{
-    name: 'Converters',
-    url: 'converters'
-}, {
-    name: 'Operation Logs',
-    url: 'operation-logs'
-}, {
-    name: 'Audits',
-    url: 'audits'
-}];
 
 export default function Converter() {
     const {

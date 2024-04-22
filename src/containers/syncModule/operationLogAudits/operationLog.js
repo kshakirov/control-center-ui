@@ -2,6 +2,9 @@ import  { useEffect } from "react";
 import  {useState } from "react";
 import * as React from 'react';
 import axios from 'axios';
+
+import MENUS from '../menus';
+
 import OperationLogAuditView from '../../../views/syncModule/operationLogAudits/operations.js';
 import PimsAppBar from '../../.././PimsAppBar.js';
 import LinearProgress from '@mui/material/LinearProgress';
@@ -19,14 +22,14 @@ const OperationLogAudtiContainer = (props) => {
     if(state.hasOwnProperty('columnHeaders')){
         return (
             <div >
-              <PimsAppBar menus = {['Converters', {name: 'Operation Logs', url: "operation-logs"}, 'Audits']}/>
+              <PimsAppBar menus = {MENUS}/>
               <OperationLogAuditView operationLogData ={state}  breadcrumbs={[""] } flag= {flag}/>
             </div>
         )}
     else{
         return (
             <div >
-            <PimsAppBar menus = {['Converters', {name: 'Operation Logs', url: "operation-logs"}, 'Audits']}/>
+            <PimsAppBar menus = {MENUS}/>
               {/* <OperationLogView operationLogs ={state}  breadcrumbs={[""]}/> */}
               <LinearProgress /> 
             </div>

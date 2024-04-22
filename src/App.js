@@ -25,6 +25,7 @@ import AboutContainer from './containers/system/topologies/About.js';
 import ConvertersContainer from './containers/syncModule/converters/Converters.js';
 import NewConverterContainer from './containers/syncModule/converters/NewConverter.js';
 import ConverterContainer from './containers/syncModule/converter/Converter.js';
+import FiltersContainer from './containers/syncModule/filters/Filters.js';
 import OperationLogContainer from './containers/syncModule/operationLogAudits/operationLog.js';
 import AuditLogContainer from './containers/syncModule/operationLogAudits/operationLog.js';
 import './App.css';
@@ -79,6 +80,7 @@ const App = () => {
             <Route path="/converters" element={<ConvertersContainer />} />
             <Route path="/converters/new" element={<NewConverterContainer />} />
             <Route path="/converters/:id" element={<ConverterContainer />} />
+            <Route path="/filters" element={<FiltersContainer />} />
             <Route path="/operation-logs" element={<OperationLogContainer url={"/sync-module/operation-logs"} />} />
             <Route path="/audits" element={<AuditLogContainer url={"/sync-module/audits"} />} />
             <Route path="/unauthorized" element={<Unauthorized />} />
