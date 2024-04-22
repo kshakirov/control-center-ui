@@ -15,7 +15,7 @@ import {
 import AddIcon from '@mui/icons-material/Add';
 import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutline';
 
-import DragDropList from '../../../../common/DragDropList';
+import DragDropList from '../../../../common/dragDropList/DragDropList';
 
 import TestArgRow from './TestArgRow';
 

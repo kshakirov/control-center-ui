@@ -74,13 +74,6 @@ export default function Main({
                             validators={validators}
                             onChange={onChange} />
                     </GridItem>
-                    {(attribute.type === valueTypeUtils.TYPES.ENUM.id || (attribute.type === valueTypeUtils.TYPES.ARRAY.id && attribute.arrayDataType === arrayDataTypeUtils.TYPES.ENUM.id)) && <GridItem>
-                        <Enums
-                            loading={loading}
-                            disabled={disabled}
-                            attribute={attribute}
-                            onChange={onChange} />
-                    </GridItem>}
                     <GridItem>
                         <Properties
                             loading={loading}
@@ -88,6 +81,13 @@ export default function Main({
                             attribute={attribute}
                             onChange={onChange} />
                     </GridItem>
+                    {(attribute.type === valueTypeUtils.TYPES.ENUM.id || (attribute.type === valueTypeUtils.TYPES.ARRAY.id && attribute.arrayDataType === arrayDataTypeUtils.TYPES.ENUM.id)) && <GridItem>
+                        <Enums
+                            loading={loading}
+                            disabled={disabled}
+                            attribute={attribute}
+                            onChange={onChange} />
+                    </GridItem>}
                 </Stack>
             </Grid>
         </Grid>

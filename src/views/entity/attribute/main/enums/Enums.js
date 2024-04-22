@@ -11,7 +11,7 @@ import {
 import AddIcon from '@mui/icons-material/Add';
 
 import FileUploadButton from '../../../../common/FileUploadButton';
-import DragDropList from '../../../../common/DragDropList';
+import DragDropList from '../../../../common/dragDropList/DragDropList';
 
 import EnumRow from './EnumRow';
 
@@ -97,6 +97,7 @@ export default function Enums({
         <DragDropList
             droppableId="enums"
             emptyMessage="The list of enum values is empty. Use the button above to add new value"
+            virtualize
             loading={loading}
             disabled={disabled}
             items={enumValues}

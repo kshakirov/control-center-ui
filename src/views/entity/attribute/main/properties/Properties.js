@@ -11,7 +11,7 @@ import {
 
 import AddIcon from '@mui/icons-material/Add';
 
-import DragDropList from '../../../../common/DragDropList';
+import DragDropList from '../../../../common/dragDropList/DragDropList';
 
 import PropertyRow from './PropertyRow';
 
