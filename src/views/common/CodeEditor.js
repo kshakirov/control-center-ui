@@ -10,6 +10,7 @@ import "ace-builds/webpack-resolver";
 import "ace-builds/src-noconflict/theme-cobalt";
 
 import "ace-builds/src-noconflict/mode-javascript";
+import "ace-builds/src-noconflict/mode-json";
 import "ace-builds/src-noconflict/mode-python";
 
 import "ace-builds/src-noconflict/ext-language_tools";

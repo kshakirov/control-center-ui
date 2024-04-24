@@ -1,0 +1,33 @@
+import {
+    useMemo
+} from "react";
+
+import {
+    Button,
+    Dialog,
+    DialogTitle,
+    DialogActions,
+    DialogContent
+} from '@mui/material';
+
+import CodeEditor from '../../../common/CodeEditor';
+
+export default function JsonViewer({
+    json,
+    onClose = () => {}
+}) {
+    const formattedJson = useMemo(() => JSON.stringify(json, null, '\t'), [json]);
+
+    return <Dialog open onClose={onClose} fullWidth>
+        <DialogTitle>JSON Viewer</DialogTitle>
+        <DialogContent>
+            <CodeEditor
+                readOnly
+                mode='json'
+                value={formattedJson} />
+        </DialogContent>
+        <DialogActions>
+            <Button onClick={onClose}>Cancel</Button>
+        </DialogActions>
+    </Dialog>
+};

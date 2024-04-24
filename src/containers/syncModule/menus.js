@@ -9,7 +9,10 @@ const MENUS = [{
     url: 'operation-logs'
 }, {
     name: 'Audits',
-    url: 'audits'
+    url: 'audit-logs'
+}, {
+    name: 'Error Logs',
+    url: 'error-logs'
 }];
 
 export default MENUS;

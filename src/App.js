@@ -26,8 +26,9 @@ import ConvertersContainer from './containers/syncModule/converters/Converters.j
 import NewConverterContainer from './containers/syncModule/converters/NewConverter.js';
 import ConverterContainer from './containers/syncModule/converter/Converter.js';
 import FiltersContainer from './containers/syncModule/filters/Filters.js';
-import OperationLogContainer from './containers/syncModule/operationLogAudits/operationLog.js';
-import AuditLogContainer from './containers/syncModule/operationLogAudits/operationLog.js';
+import OperationLogsContainer from './containers/syncModule/logs/OperationLogs';
+import AuditLogsContainer from './containers/syncModule/logs/AuditLogs';
+import ErrorLogsContainer from './containers/syncModule/logs/ErrorLogs';
 import './App.css';
 import './config/axiosConfig';
 import Login from './Login';
@@ -81,8 +82,9 @@ const App = () => {
             <Route path="/converters/new" element={<NewConverterContainer />} />
             <Route path="/converters/:id" element={<ConverterContainer />} />
             <Route path="/filters" element={<FiltersContainer />} />
-            <Route path="/operation-logs" element={<OperationLogContainer url={"/sync-module/operation-logs"} />} />
-            <Route path="/audits" element={<AuditLogContainer url={"/sync-module/audits"} />} />
+            <Route path="/operation-logs" element={<OperationLogsContainer />} />
+            <Route path="/audit-logs" element={<AuditLogsContainer />} />
+            <Route path="/error-logs" element={<ErrorLogsContainer />} />
             <Route path="/unauthorized" element={<Unauthorized />} />
         </Routes>
     </div>;
