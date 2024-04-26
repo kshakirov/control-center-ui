@@ -101,7 +101,7 @@ export default function ColumnControl({
                 startIcon={<SearchIcon />}
                 onClick={handleClickOpen}>{columnName}</Button>
         </Tooltip>
-        <Dialog open={open} onClose={handleCancel} fullWidth PaperProps={{ sx: { width: "50%", height: "60%" } }}>
+        <Dialog open={open} onClose={handleCancel} fullWidth>
             <DialogTitle>Search</DialogTitle>
             <DialogContent>
                 <DialogContentText>{columnName}</DialogContentText>

@@ -1,34 +1,25 @@
-import {
-    useState,
-} from 'react';
-
-import {
-    Typography,
-    Button
-} from '@mui/material';
-
-import moment from 'moment';
-
-import JsonViewer from './JsonViewer';
+import UuidValue from './UuidValue';
+import JsonValue from './JsonValue';
+import TimeValue from './TimeValue';
+import OperationStatsValue from './OperationStatsValue';
+import OperationStatusValue from './OperationStatusValue';
+import DefaultValue from './DefaultValue';
 
 export default function Value({
     cell = {}
 }) {
-    const [openJsonViewer, setOpenJsonViewer] = useState(false);
-
-    if (cell.type.name === 'unixtime') {
-        let date = moment(cell.value).format('YYYY-MM-DD HH:mm:ss');
-        let stillUtc = moment.utc(date).toDate();
-        let local = moment(stillUtc).local().format('YYYY-MM-DD HH:mm:ss');
-        return <Typography variant="body1" gutterBottom>{local}</Typography>;
+    switch (cell.type.name) {
+        case 'uuid':
+            return <UuidValue>{cell.value}</UuidValue>;
+        case 'json':
+            return <JsonValue>{cell.value}</JsonValue>;
+        case 'unixtime':
+            return <TimeValue>{cell.value}</TimeValue>;
+        case 'operation_stats':
+            return <OperationStatsValue>{cell.value}</OperationStatsValue>;
+        case 'operation_status':
+            return <OperationStatusValue>{cell.value}</OperationStatusValue>;
+        default:
+            return <DefaultValue>{cell.value?.toString()}</DefaultValue>;
     }
-
-    if (cell.type.name === 'json') {
-        return <>
-            <Button onClick={() => setOpenJsonViewer(true)}>More</Button>
-            {openJsonViewer && <JsonViewer json={cell.diff || cell.value} onClose={() => setOpenJsonViewer(false)} />}
-        </>;
-    }
-
-    return <Typography variant="body1" gutterBottom>{cell.value?.toString()}</Typography>;
 }

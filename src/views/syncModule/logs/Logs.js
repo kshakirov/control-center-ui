@@ -1,13 +1,18 @@
-
 import {
     useState,
     useEffect
 } from "react";
 
-import styled from "@emotion/styled";
+import {
+    styled
+} from '@mui/material/styles';
 
 import {
-    Typography,
+    blue,
+    grey
+} from '@mui/material/colors';
+
+import {
     TableContainer,
     Table,
     TableHead,
@@ -34,17 +39,14 @@ const TableHeaderCell = styled(TableCell)(() => ({
     textWrap: 'nowrap'
 }));
 
-const TableRowStyled = styled(TableRow)`
-    &:nth-of-type(odd) {
-        background-color: #c4e0f9;
+const TableRowStyled = styled(TableRow)(() => ({
+    '&:nth-of-type(odd)': {
+        backgroundColor: blue[50]
+    },
+    '&:nth-of-type(even)': {
+        backgroundColor: grey[50]
     }
-    &:nth-of-type(even) {
-        background-color: #77b2e0;
-    }
-    & > td {
-        color: white;
-    }
-`;
+}));
 
 const DEFAULT_TABLE = {
     columnHeaders: [],
@@ -58,13 +60,19 @@ const DEFAULT_TABLE = {
 
 export default function OperationLog({
     url = '',
+    searchParams = [],
     breadcrumbs = []
 }) {
     const [initialLoading, setInitialLoading] = useState(true);
     const [loading, setLoading] = useState(false);
+    const [initialSearchParams] = useState(() => searchParams);
     const [table, setTable] = useState(DEFAULT_TABLE);
 
     useEffect(() => {
+        if (initialSearchParams?.length > 0) {
+            console.log(initialSearchParams, 'initialSearchParams');
+        }
+
         setLoading(true);
         axios.post(url, {})
             .then(({
@@ -77,7 +85,7 @@ export default function OperationLog({
                 setInitialLoading(false);
                 setLoading(false);
             });
-    }, [url]);
+    }, [url, initialSearchParams]);
 
     return <Stack spacing={1}>
         <GridItem>
@@ -90,7 +98,7 @@ export default function OperationLog({
             setLoadingFunc={setLoading}
             setTableFunc={setTable} />}
         {!initialLoading && <TableContainer component={Paper}>
-            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+            <Table size="small">
                 <TableHead>
                     <TableRow>
                         <Pagination table={table} setTableFunc={setTable} setLoadingFunc={setLoading} url={url} />
@@ -109,9 +117,7 @@ export default function OperationLog({
                                         setTableFunc={setTable} />
                                 </TableHeaderCell>;
                             } else {
-                                return <TableHeaderCell align="left" key={columnHeader.id}>
-                                    <Typography variant="body1" gutterBottom>{columnHeader.name.toUpperCase()}</Typography>
-                                </TableHeaderCell>;
+                                return <TableHeaderCell align="left" key={columnHeader.id}>{columnHeader.name.toUpperCase()}</TableHeaderCell>;
                             }
                         })}
                     </TableRow>

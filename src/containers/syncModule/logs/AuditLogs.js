@@ -1,4 +1,12 @@
 import {
+    useState
+} from "react";
+
+import {
+    useSearchParams
+} from 'react-router-dom';
+
+import {
     Container,
 } from '@mui/material';
 
@@ -13,11 +21,18 @@ const BREADCRUMBS = [{
 }];
 
 export default function AuditLogs() {
+    const [searchParams] = useSearchParams();
+    const [logsSearchParams] = useState(() => Array.from(searchParams.entries()).map(([key, value]) => ({
+        key,
+        value
+    })));
+
     return <>
         <AppBar menus={MENUS} />
-        <Container maxWidth="xl">
+        <Container maxWidth={false}>
             <LogsView 
                 url="/sync-module/audits"
+                searchParams={logsSearchParams}
                 breadcrumbs={BREADCRUMBS} />
         </Container>
     </>;
