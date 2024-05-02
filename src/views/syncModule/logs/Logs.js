@@ -69,12 +69,20 @@ export default function OperationLog({
     const [table, setTable] = useState(DEFAULT_TABLE);
 
     useEffect(() => {
+        const requestBody = {};
+
         if (initialSearchParams?.length > 0) {
-            console.log(initialSearchParams, 'initialSearchParams');
+            requestBody.search = initialSearchParams.reduce((result, initialSearchParam) => {
+                result[initialSearchParam.key] = {
+                    operator: 'equals',
+                    value: initialSearchParam.value
+                };
+                return result;
+            }, {});
         }
 
         setLoading(true);
-        axios.post(url, {})
+        axios.post(url, requestBody)
             .then(({
                 data
             }) => setTable({
