@@ -7,7 +7,8 @@ import {
 } from '@mui/material/styles';
 
 import {
-    Button
+    Button,
+    Tooltip
 } from '@mui/material';
 
 import {
@@ -40,10 +41,12 @@ export default function OperationStatsValue({
         {hasProcessed && <Row>Processed: {children.processed}</Row>}
         {hasFailed && <Row>
             <span>Failed: </span>
-            <ButtonText
-                color="error"
-                component={linkComponentRenderer(operationId ? `/error-logs?operationid=${operationId}` : '/error-logs')}
-            >{children.failed}</ButtonText>
+            <Tooltip title="See errors">
+                <ButtonText
+                    color="error"
+                    component={linkComponentRenderer(operationId ? `/error-logs?operationid=${operationId}` : '/error-logs')}
+                >{children.failed}</ButtonText>
+            </Tooltip>
         </Row>}
     </>;
 }

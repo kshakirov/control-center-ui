@@ -4,15 +4,20 @@ import {
 
 import {
     Stack,
-    IconButton
+    IconButton,
+    Tooltip
 } from '@mui/material';
+
+import {
+    yellow
+} from '@mui/material/colors';
 
 import {
     Link
 } from 'react-router-dom';
 
 import {
-    Warning as WarningIcon,
+    Help as HelpIcon,
     CheckCircle as CheckCircleIcon
 } from '@mui/icons-material';
 
@@ -27,15 +32,21 @@ export default function OperationStatusValue({
     const operationId = children?.operationId;
 
     return <Stack direction="row">
-        {children?.requiredApproval && <IconButton
-            component={linkComponentRenderer(operationId ? `/unapproved-updates/${operationId}` : '/unapproved-updates')}
-        >
-            <WarningIcon color="warning" />
-        </IconButton>}
-        {children?.completed && <IconButton
-            component={linkComponentRenderer(operationId ? `/audit-logs?operationid=${operationId}` : '/audit-logs')}
-        >
-            <CheckCircleIcon color="success" />
-        </IconButton>}
+        {children?.requiredApproval && <Tooltip title="Review unapproved updates">
+            <IconButton
+                component={linkComponentRenderer(operationId ? `/unapproved-updates/${operationId}` : '/unapproved-updates')}
+            >
+                <HelpIcon sx={{
+                    color: yellow[800]
+                }} />
+            </IconButton>
+        </Tooltip>}
+        {children?.completed && <Tooltip title="Go to audit log">
+            <IconButton
+                component={linkComponentRenderer(operationId ? `/audit-logs?operationid=${operationId}` : '/audit-logs')}
+            >
+                <CheckCircleIcon color="success" />
+            </IconButton>
+        </Tooltip>}
     </Stack>;
 }
