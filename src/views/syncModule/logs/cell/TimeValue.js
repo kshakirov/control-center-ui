@@ -12,9 +12,7 @@ export default function JsonValue({
             return undefined;
         }
 
-        const date = moment(children).format('YYYY-MM-DD HH:mm:ss');
-        const stillUtc = moment.utc(date).toDate();
-        return moment(stillUtc).local().format('YYYY-MM-DD HH:mm:ss');
+        return moment(children).local().format('YYYY-MM-DD HH:mm:ss');
     }, [children]);
 
     return <span>{formattedChildren}</span>;
