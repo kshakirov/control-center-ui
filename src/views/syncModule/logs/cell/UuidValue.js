@@ -2,6 +2,8 @@ import {
     useState,
 } from 'react';
 
+import copy from 'copy-to-clipboard';
+
 import {
     styled
 } from '@mui/material/styles';
@@ -22,12 +24,15 @@ const StyledSpan = styled('span')(() => ({
     textTransform: 'initial'
 }));
 
-const copyTextToClipboard = async text => {
-    if ('clipboard' in navigator) {
+const copyTextToClipboard = text => {
+    copy(text);
+
+    // Native browser solution
+    /* if ('clipboard' in navigator) {
         return await navigator.clipboard.writeText(text);
     } else {
         return document.execCommand('copy', true, text);
-    }
+    } */
 }
 
 export default function UuidValue({
