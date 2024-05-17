@@ -31,6 +31,7 @@ import FilterContainer from './containers/syncModule/filter/Filter.js';
 import OperationLogsContainer from './containers/syncModule/logs/OperationLogs';
 import AuditLogsContainer from './containers/syncModule/logs/AuditLogs';
 import ErrorLogsContainer from './containers/syncModule/logs/ErrorLogs';
+import UnapprovedUpdatesContainer from './containers/syncModule/unapprovedUpdates/UnapprovedUpdates';
 import './App.css';
 import './config/axiosConfig';
 import Login from './Login';
@@ -89,6 +90,7 @@ const App = () => {
             <Route path="/operation-logs" element={<OperationLogsContainer />} />
             <Route path="/audit-logs" element={<AuditLogsContainer />} />
             <Route path="/error-logs" element={<ErrorLogsContainer />} />
+            <Route path="/unapproved-updates/:id" element={<UnapprovedUpdatesContainer />} />
             <Route path="/unauthorized" element={<Unauthorized />} />
         </Routes>
     </div>;

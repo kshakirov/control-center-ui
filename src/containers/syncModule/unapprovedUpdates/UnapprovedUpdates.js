@@ -1,0 +1,109 @@
+import {
+    useState,
+    useEffect,
+    useCallback
+} from 'react';
+
+import {
+    useParams,
+} from 'react-router-dom';
+
+import {
+    Container,
+    Alert,
+    Snackbar
+} from '@mui/material';
+
+import axios from 'axios';
+
+import MENUS from '../menus';
+
+import AppBar from '../../../PimsAppBar';
+import UnapprovedUpdatesView from '../../../views/syncModule/unapprovedUpdates/UnapprovedUpdates';
+
+const BREADCRUMBS = [{
+    key: 'unapprovedUpdates',
+    title: 'Unapproved updates'
+}];
+
+export default function UnapprovedUpdates() {
+    const {
+        id
+    } = useParams();
+
+    const [loading, setLoading] = useState(true);
+    const [auditLoading, setAuditLoading] = useState(false);
+    
+    const [message, setMessage] = useState(undefined);
+    const [error, setError] = useState(undefined);
+
+    const [unapprovedUpdates, setUnapprovedUpdates] = useState(() => ({
+        id: id
+    }));
+    
+    useEffect(() => {
+        setLoading(true);
+
+        axios.post(`/operations/pending_updates/${id}`, {})
+            .then(({
+                data
+            }) => {
+                setUnapprovedUpdates(data || {
+                    id: id
+                });
+            })
+            .catch(e => setError(e.response?.data?.error || e.message))
+            .finally(() => setLoading(false));
+    }, [id]);
+
+    const fetchAudits = useCallback(query => {
+        setAuditLoading(true);
+
+        axios.post(`/operations/pending_updates/${unapprovedUpdates.id}`, query)
+            .then(({
+                data
+            }) => {
+                setUnapprovedUpdates(data || {
+                    id: unapprovedUpdates.id
+                });
+            })
+            .catch(e => setError(e.response?.data?.error || e.message))
+            .finally(() => setAuditLoading(false));
+    }, [unapprovedUpdates.id]);
+
+    const process = useCallback(action => {
+        return axios.post(`/operations/pending_updates/${action}`, {
+            operationId: unapprovedUpdates.id
+        })
+            .then(({
+                data
+            }) => setMessage(data?.message || 'Success'))
+            .catch(e => setError(e.response?.data?.error || e.message));
+    }, [unapprovedUpdates.id]);
+
+    const approve = useCallback(() => process('approve'), [process]);
+    const decline = useCallback(() => process('reject'), [process]);
+
+    const closeMessage = useCallback(() => setMessage(undefined), []);
+    const closeError = useCallback(() => setError(undefined), []);
+
+    return <>
+        <AppBar menus={MENUS} />
+        <Container maxWidth={false}>
+            <UnapprovedUpdatesView
+                breadcrumbs={BREADCRUMBS}
+                loading={loading}
+                auditLoading={auditLoading}
+                unapprovedUpdates={unapprovedUpdates}
+                onQueryChange={fetchAudits}
+                onApprove={approve}
+                onDecline={decline} />
+        </Container>
+        <Snackbar open={!!message} autoHideDuration={6000} onClose={closeMessage}>
+            <Alert severity="info" variant="filled" onClose={closeMessage}>{message}</Alert>
+        </Snackbar>
+        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
+            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
+        </Snackbar>
+    </>;
+};

@@ -1,5 +1,11 @@
-import * as React from 'react';
-import { Link } from "react-router-dom";
+import {
+    useState
+} from 'react';
+
+import {
+    Link
+} from "react-router-dom";
+
 import {
     Button,
     Stack
@@ -8,7 +14,9 @@ import {
 import PimsBreadcrumbs from "../Breadcrumbs.js";
 import GridItem from "../GridItem";
 
-import PimsDataGrid from './DataGrid.js';
+import PimsDataGrid, {
+    DEFAULT_PAGINATION
+} from './DataGrid.js';
 
 export default function PimsDataGridWrapper({
     loading = false,
@@ -24,6 +32,8 @@ export default function PimsDataGridWrapper({
     }
 }) {
     const showTopBar = slots?.topComponents?.left?.length || newUrl?.length || slots?.topComponents?.left?.right;
+
+    const [pagination, setPagination] = useState(() => DEFAULT_PAGINATION);
 
     return <Stack spacing={2}>
         <GridItem>
@@ -45,7 +55,12 @@ export default function PimsDataGridWrapper({
             </Stack>
         </GridItem>}
         <GridItem>
-            <PimsDataGrid loading={loading} columns={columns} rows={rows} />
+            <PimsDataGrid
+                loading={loading}
+                columns={columns}
+                rows={rows}
+                pagination={pagination}
+                onPaginationChange={setPagination} />
         </GridItem>
     </Stack>;
 }
