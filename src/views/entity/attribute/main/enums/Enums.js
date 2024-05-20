@@ -5,17 +5,17 @@ import {
 
 import {
     Stack,
-    Button
+    Button,
+    FormHelperText
 } from '@mui/material';
 
 import AddIcon from '@mui/icons-material/Add';
 
-import FileUploadButton from '../../../../common/FileUploadButton';
 import DragDropList from '../../../../common/dragDropList/DragDropList';
 
+import UploadFromCSVFile from './UploadFromCSVFile';
 import EnumRow from './EnumRow';
 
-import fileUtils from '../../../../common/utils/file';
 import enumValueUtils from '../../utils/enumValue';
 
 const enumValuesForLoading = Array.from({
@@ -29,6 +29,7 @@ export default function Enums({
     loading = false,
     disabled = false,
     attribute = {},
+    validationState = {},
     onChange = () => {}
 }) {
     const enumValues = useMemo(() => attribute.enumValues || [], [attribute.enumValues]);
@@ -66,20 +67,16 @@ export default function Enums({
         changeEnumValues(newEnumValues);
     }, [enumValues, changeEnumValues]);
 
-    const uploadFromCSVFile = useCallback(file => fileUtils
-        .readFile(file)
-        .then(csvAsText => fileUtils.parseCSV(csvAsText, false))
-        .then(csvResult => {
-            const existEnumValues = new Set(enumValues.map(enumValue => enumValue.value));
-            changeEnumValues([
-                ...enumValues,
-                ...(Object.values(csvResult)[0] || []).filter(csvValue => !existEnumValues.has(csvValue)).map(csvValue => ({
-                    id: enumValueUtils.createIndex(),
-                    value: csvValue
-                }))
-            ]);
-        })
-        .catch(error => console.error(error)), [enumValues, changeEnumValues]);
+    const uploadFromCSVFile = useCallback(newEnumValues => {
+        const existEnumValues = new Set(enumValues.map(enumValue => enumValue.value));
+        changeEnumValues([
+            ...enumValues,
+            ...newEnumValues.filter(newEnumValue => !existEnumValues.has(newEnumValue)).map(newEnumValue => ({
+                id: enumValueUtils.createIndex(),
+                value: newEnumValue
+            }))
+        ]);
+    }, [enumValues, changeEnumValues]);
 
     return <Stack spacing={2}>
         <Stack spacing={1} direction="row">
@@ -87,13 +84,12 @@ export default function Enums({
                 disabled={loading || disabled}
                 startIcon={<AddIcon />}
                 onClick={create}>Enum value</Button>
-            <FileUploadButton
+            <UploadFromCSVFile
                 disabled={loading || disabled}
-                label="Upload enum values (CSV)"
-                variant="outlined"
-                accept=".csv"
-                onSelect={uploadFromCSVFile} />
+                searchHeaderName={attribute.name}
+                onUpload={uploadFromCSVFile} />
         </Stack>
+        {validationState.enumValues && <FormHelperText error>{validationState.enumValues}</FormHelperText>}
         <DragDropList
             droppableId="enums"
             emptyMessage="The list of enum values is empty. Use the button above to add new value"

@@ -129,7 +129,8 @@ const validate = (
     !attribute.type && (result.type = 'Type is required');
     !attribute.frontend && (result.frontend = 'Frontend is required');
 
-    if (attribute.type === valueTypeUtils.TYPES.ARRAY.id) {
+    const arrayType = attribute.type === valueTypeUtils.TYPES.ARRAY.id;
+    if (arrayType) {
         !attribute.arrayDataType && (result.arrayDataType = 'Array data type is required');
     }
 
@@ -140,6 +141,32 @@ const validate = (
     if (attribute.type === valueTypeUtils.TYPES.VIRTUAL_BACK_REFERENCE.id) {
         !attribute.referencedEntityTypeId && (result.vbrReferencedEntityType = 'Referenced entity type is required');
         !attribute.referencedAttributeId && (result.vbrReferencedAttribute = 'Referenced attribute is required');
+    }
+
+    const arrayOfEnumsType = arrayType && attribute.arrayDataType === arrayDataTypeUtils.TYPES.ENUM.id;
+    if ((attribute.type === valueTypeUtils.TYPES.ENUM.id || arrayOfEnumsType) && attribute.enumValues) {
+        const hasEmpty = attribute.enumValues.some(enumValue => (enumValue.value?.length || 0) === 0);
+
+        const enumValuesDuplicates = Object
+            .entries(attribute.enumValues.reduce((result, enumValue) => {
+                result[enumValue.value] = (result[enumValue.value] || 0) + 1
+                return result;
+            }, []))
+            .filter(([_value, count]) => count > 1)
+            .map(([value, count]) => ({
+                value,
+                count
+            }));
+        
+        let enumValuesMessages = [];
+
+        hasEmpty && (enumValuesMessages.push('An empty value is not allowed'));
+
+        enumValuesDuplicates.length > 0 && (enumValuesMessages.push(`Values duplicates found (${enumValuesDuplicates.map(({
+            value
+        }) => value).join(', ')})`));
+
+        enumValuesMessages.length > 0 && (result.enumValues = enumValuesMessages.join('. '));
     }
 
     return result;

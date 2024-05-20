@@ -86,6 +86,7 @@ export default function Main({
                             loading={loading}
                             disabled={disabled}
                             attribute={attribute}
+                            validationState={validationState}
                             onChange={onChange} />
                     </GridItem>}
                 </Stack>

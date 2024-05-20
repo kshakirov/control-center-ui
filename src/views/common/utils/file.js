@@ -28,15 +28,13 @@ const parseCSV = (
 
     return headers.reduce((result, header, index) => {
         const headerValues = values.map(items => items[index]);
-        if (headerValues.length > 0) {
-            if (useHeader) {
-                result[header] = headerValues;
-            } else {
-                result[counter++] = [
-                    header,
-                    ...headerValues
-                ];
-            }
+        if (useHeader) {
+            result[header] = headerValues;
+        } else {
+            result[counter++] = [
+                header,
+                ...headerValues
+            ];
         }
 
         return result;
