@@ -31,7 +31,7 @@ import GridItem from '../../common/GridItem.js';
 
 import Pagination from '../../entity/product/catalog/./Pagination';
 
-import SearchCriteria from './SearchCriteria';
+import LogsToolbar from './LogsToolbar';
 import ColumnControl from "./column/Control";
 import CellValue from './cell/Value';
 
@@ -100,9 +100,10 @@ export default function OperationLog({
             <PimsBreadcrumbs breadcrumbs={breadcrumbs} />
         </GridItem>
         {(initialLoading || loading) && <LinearProgress />}
-        {!initialLoading && <SearchCriteria
+        {!initialLoading && <LogsToolbar
             table={table}
             url={url}
+            loading={loading}
             setLoadingFunc={setLoading}
             setTableFunc={setTable} />}
         {!initialLoading && <TableContainer component={Paper}>
