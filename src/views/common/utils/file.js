@@ -1,3 +1,5 @@
+import Papa from 'papaparse';
+
 const readFile = async file => {
     if (!file) {
         throw new Error('File not found');
@@ -6,23 +8,29 @@ const readFile = async file => {
     return await file.text();
 };
 
-const CSV_FILE_LINES_SEPARATOR = '\n';
-const CSV_FILE_LINE_SEPARATOR = ',';
-
 const parseCSV = (
     text = '',
     useHeader = true
 ) => {
-    const lines = text
-        .split(CSV_FILE_LINES_SEPARATOR)
-        .map(line => line.trim());
+    const csv = Papa.parse(text, {
+        delimiter: ',',
+        skipEmptyLines: 'greedy'
+    });
 
-    if (lines.length === 0) {
+    if (csv.errors.length > 0) {
+        console.warn(`Found ${csv.errors.length} error(s) during CSV parsing`);
+        csv.errors.forEach(({
+            code,
+            message
+        }) => console.warn(`[${code}]: ${message}`));
+    }
+
+    if (csv.data.length === 0) {
         return {};
     }
 
-    const headers = lines[0].split(CSV_FILE_LINE_SEPARATOR);
-    const values = lines.slice(1).map(line => line.split(CSV_FILE_LINE_SEPARATOR));
+    const headers = csv.data[0];
+    const values = csv.data.slice(1);
 
     let counter = 0;
 

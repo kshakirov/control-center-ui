@@ -26,7 +26,10 @@ const createCSVData = (csv, searchHeaderName) => {
     const columns = Object.entries(csv).map(([index, csvRow]) => ({
         id: parseInt(index),
         name: csvRow && csvRow.length > 0 ? csvRow[0] : '',
-        values: csvRow?.splice(1),
+        values: (csvRow?.splice(1) || [])
+            .filter(value => !!value)
+            .map(value => value.trim())
+            .filter(value => value.length > 0),
     }));
 
     if (columns.length === 0) {
@@ -76,10 +79,7 @@ export default function UploadFromCSVFile({
         const dataToUpload = (csvData.hasHeader ? csvData.values[csvData.selectedHeader] : [
             csvData.headers[0].name,
             ...csvData.values[0]
-        ])
-        .filter(value => !!value)
-        .map(value => value.trim())
-        .filter(value => value.length > 0);
+        ]);
 
         onUpload([...new Set(dataToUpload)]);
 

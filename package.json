@@ -28,6 +28,7 @@
     "install": "^0.13.0",
     "moment": "^2.30.1",
     "moment-timezone": "^0.5.44",
+    "papaparse": "^5.4.1",
     "react": "^18.2.0",
     "react-ace": "^11.0.1",
     "react-beautiful-dnd": "^13.1.1",
