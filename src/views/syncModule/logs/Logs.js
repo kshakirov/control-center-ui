@@ -32,12 +32,8 @@ import GridItem from '../../common/GridItem.js';
 import Pagination from '../../entity/product/catalog/./Pagination';
 
 import LogsToolbar from './LogsToolbar';
-import ColumnControl from "./column/Control";
+import HeaderCell from "./column/HeaderCell";
 import CellValue from './cell/Value';
-
-const TableHeaderCell = styled(TableCell)(() => ({
-    textWrap: 'nowrap'
-}));
 
 const TableRowStyled = styled(TableRow)(() => ({
     '&:nth-of-type(odd)': {
@@ -113,22 +109,14 @@ export default function OperationLog({
                         <Pagination table={table} setTableFunc={setTable} setLoadingFunc={setLoading} url={url} />
                     </TableRow>
                     <TableRow>
-                        {table.columnHeaders.map(columnHeader => {
-                            if (columnHeader.searchable) {
-                                return <TableHeaderCell align="left" key={columnHeader.id}>
-                                    <ColumnControl
-                                        columnId={columnHeader.id}
-                                        columnType={columnHeader.type}
-                                        columnName={columnHeader.name}
-                                        table={table}
-                                        url={url}
-                                        setLoadingFunc={setLoading}
-                                        setTableFunc={setTable} />
-                                </TableHeaderCell>;
-                            } else {
-                                return <TableHeaderCell align="left" key={columnHeader.id}>{columnHeader.name.toUpperCase()}</TableHeaderCell>;
-                            }
-                        })}
+                        {table.columnHeaders.map(columnHeader => <HeaderCell
+                            key={columnHeader.id}
+                            disabled={loading}
+                            columnHeader={columnHeader}
+                            table={table}
+                            url={url}
+                            setLoadingFunc={setLoading}
+                            setTableFunc={setTable} />)}
                     </TableRow>
                 </TableHead>
                 <TableBody>

@@ -3,7 +3,6 @@ import {
     useCallback
 } from 'react';
 
-
 import {
     InputLabel,
     FormControl,
@@ -16,14 +15,14 @@ export default function EnumValueSelect({
     enumValue = '',
     setEnumValueFunc = () => {}
 }) {
-    const [localEnumValue, setLocalEnumValue] = useState(() => enumValue /*() => values.length > 0 ? values[0].id : undefined*/);
+    const [localEnumValue, setLocalEnumValue] = useState(() => enumValue);
 
     const handleChange = useCallback(event => {
         setLocalEnumValue(event.target.value);
         setEnumValueFunc(event.target.value);
     }, [setEnumValueFunc]);
 
-    return <FormControl fullWidth>
+    return <FormControl fullWidth margin="dense">
         <InputLabel id="enum-value-select-label">Options</InputLabel>
         <Select
             labelId="enum-value-select-label"

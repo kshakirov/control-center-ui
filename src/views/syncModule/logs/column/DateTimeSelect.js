@@ -13,14 +13,15 @@ import 'react-date-range/dist/styles.css'; // main style file
 import 'react-date-range/dist/theme/default.css';
 
 export default function DateTimeSelect({
+    defaultRange,
     setSearchValueFunc = () => {},
     setOperatorFunc = () => {}
 }) {
-    const [selectionRange, setSelectionRange] = useState({
-        startDate: new Date(),
-        endDate: new Date(),
+    const [selectionRange, setSelectionRange] = useState(() => ({
+        startDate: defaultRange?.from ? new Date(defaultRange.from) : new Date(),
+        endDate: defaultRange?.to ? new Date(defaultRange.to) : new Date(),
         key: 'selection'
-    });
+    }));
 
     const handleSelect = useCallback(ranges => {
         setSelectionRange({

@@ -33,12 +33,11 @@ export default function OperationStatsValue({
         failed: 0
     }
 }) {
-    const hasProcessed = (children?.processed || 0) > 0;
     const hasFailed = (children?.failed || 0) > 0;
     const operationId = children?.operationId;
 
     return <>
-        {hasProcessed && <Row>Processed: {children.processed}</Row>}
+        <Row>Processed: {children.processed || 0}</Row>
         {hasFailed && <Row>
             <span>Failed: </span>
             <Tooltip title="See errors">
