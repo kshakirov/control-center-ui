@@ -13,6 +13,9 @@ const MENUS = [{
 }, {
     name: 'Error Logs',
     url: 'error-logs'
+}, {
+    name: 'Online logs',
+    url: 'online-logs'
 }];
 
 export default MENUS;

@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const backendPath = (window.CONFIGURATION || {}).backendPath || 'http://control-center-backend:3001';
+import config from './config';
+
+const backendPath = config.backendPath;
 
 axios.interceptors.request.use(function (config) {
     // Do something before request is sent
