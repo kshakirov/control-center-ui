@@ -20,6 +20,7 @@ import PimsDataGrid, {
 
 export default function PimsDataGridWrapper({
     loading = false,
+    initialState = {},
     columns = [],
     rows = [],
     breadcrumbs,
@@ -57,6 +58,7 @@ export default function PimsDataGridWrapper({
         <GridItem>
             <PimsDataGrid
                 loading={loading}
+                initialState={initialState}
                 columns={columns}
                 rows={rows}
                 pagination={pagination}

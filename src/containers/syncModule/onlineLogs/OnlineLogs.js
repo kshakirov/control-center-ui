@@ -1,6 +1,7 @@
 import {
     useState,
-    useEffect
+    useEffect,
+    useCallback
 } from 'react';
 
 import useWebSocket, {
@@ -9,7 +10,11 @@ import useWebSocket, {
 
 import {
     Container,
+    Alert,
+    Snackbar
 } from '@mui/material';
+
+import axios from 'axios';
 
 import config from '../../../config/config';
 
@@ -32,12 +37,15 @@ const processNewLog = (
     }
 
     return [
-        newLog,
-        ...logs.filter(log => log.id !== newLog.id)
+        ...logs.filter(log => log.id !== newLog.id),
+        newLog
     ];
 };
 
 export default function OnlineLogs() {
+    const [message, setMessage] = useState(undefined);
+    const [error, setError] = useState(undefined);
+
     const [logs, setLogs] = useState([]);
 
     const {
@@ -51,13 +59,40 @@ export default function OnlineLogs() {
         }
     }, [lastMessage]);
 
+    const process = useCallback((action, log) => {
+        return axios.post(`/operations/${action}`, {
+            pid: log.id,
+            operationId: log.operationId
+        })
+            .then(({
+                data
+            }) => setMessage(data?.message || 'Success'))
+            .catch(e => setError(e.response?.data?.error || e.message));
+    }, []);
+
+    const resume = useCallback(log => process('resume', log), [process]);
+    const pause = useCallback(log => process('pause', log), [process]);
+    const stop = useCallback(log => process('stop', log), [process]);
+
+    const closeMessage = useCallback(() => setMessage(undefined), []);
+    const closeError = useCallback(() => setError(undefined), []);
+
     return <>
         <AppBar menus={MENUS} />
         <Container maxWidth={false}>
             <OnlineLogsView
                 loading={readyState === ReadyState.CONNECTING}
                 breadcrumbs={BREADCRUMBS}
-                logs={logs} />
+                logs={logs}
+                onResume={resume}
+                onPause={pause}
+                onStop={stop} />
         </Container>
+        <Snackbar open={!!message} autoHideDuration={6000} onClose={closeMessage}>
+            <Alert severity="info" variant="filled" onClose={closeMessage}>{message}</Alert>
+        </Snackbar>
+        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
+            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
+        </Snackbar>
     </>;
 };

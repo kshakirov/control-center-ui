@@ -1,5 +1,7 @@
 import {
-    useMemo
+    useState,
+    useMemo,
+    useCallback
 } from 'react';
 
 import {
@@ -13,25 +15,45 @@ import {
     PauseCircleFilled as PauseCircleFilledIcon
 } from '@mui/icons-material';
 
-const createActions = log => {
-    if (log.finished) {
+const createActions = (
+    status,
+    processing = false,
+    onResume = () => {},
+    onPause = () => {},
+    onStop = () => {}
+) => {
+    if (status === 'finished' || status === 'stopped') {
         return [];
-    }
-
-    if (log.status === 'stopped') {
-        return [];
-    } else if (log.status === 'paused') {
+    } else if (status === 'paused') {
         return [
-            <IconButton key="resume" title="Resume" color="success">
+            <IconButton
+                key="resume"
+                title="Resume"
+                color="success"
+                disabled={processing}
+                onClick={onResume}
+            >
                 <PlayCircleFilledWhiteIcon />
             </IconButton>
         ];
     } else {
         return [
-            <IconButton key="pause" title="Pause" color="warning">
+            <IconButton
+                key="pause"
+                title="Pause"
+                color="warning"
+                disabled={processing}
+                onClick={onPause}
+            >
                 <PauseCircleFilledIcon />
             </IconButton>,
-            <IconButton key="stop" title="Stop" color="error">
+            <IconButton
+                key="stop"
+                title="Stop"
+                color="error"
+                disabled={processing}
+                onClick={onStop}
+            >
                 <StopCircleIcon />
             </IconButton>
         ]
@@ -39,11 +61,35 @@ const createActions = log => {
 };
 
 export default function Actions({
-    log = {
-        status: ''
-    }
+    log = {},
+    onResume = () => {},
+    onPause = () => {},
+    onStop = () => {}
 }) {
-    const actions = useMemo(() => createActions(log.status), [log.status]);
+    const [processing, setProcessing] = useState(false);
+
+    const process = useCallback(callback => {
+        if (!callback) {
+            return;
+        }
+
+        setProcessing(true);
+
+        const result = callback(log);
+        if (result instanceof Promise) {
+            result.finally(() => setProcessing(false));
+        } else {
+            setProcessing(false);
+        }
+    }, [log]);
+
+    const resume = useCallback(() => process(onResume), [process, onResume]);
+    const pause = useCallback(() => process(onPause), [process, onPause]);
+    const stop = useCallback(() => process(onStop), [process, onStop]);
+
+    const actions = useMemo(
+        () => createActions(log.status, processing, resume, pause, stop),
+        [log.status, processing, resume, pause, stop]);
 
     return <ButtonGroup variant="text">
         {actions}

@@ -18,6 +18,7 @@ export {
 export default function PimsDataGrid({
     server = false,
     loading = false,
+    initialState = {},
     columns = [],
     columnGrouping = undefined,
     rows = [],
@@ -34,6 +35,7 @@ export default function PimsDataGrid({
             }}
             autoHeight
             loading={loading}
+            initialState={initialState}
             columns={columns || []}
             columnGroupingModel={columnGrouping}
             rows={safeRows}
