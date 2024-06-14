@@ -28,17 +28,21 @@ const BREADCRUMBS = [{
     title: 'Online logs'
 }];
 
-const processNewLog = (
+const processLogs = (
     logs = [],
-    newLog = undefined
+    newData = undefined
 ) => {
-    if (!newLog) {
+    if (!newData) {
         return logs;
     }
 
+    if (Array.isArray(newData)) {
+        return newData;
+    }
+
     return [
-        ...logs.filter(log => log.id !== newLog.id),
-        newLog
+        ...logs.filter(log => log.id !== newData.id),
+        newData
     ];
 };
 
@@ -55,7 +59,7 @@ export default function OnlineLogs() {
     
     useEffect(() => {
         if (lastMessage !== null) {
-            setLogs(oldLogs => processNewLog(oldLogs, JSON.parse(lastMessage.data)));
+            setLogs(oldLogs => processLogs(oldLogs, JSON.parse(lastMessage.data)));
         }
     }, [lastMessage]);
 
