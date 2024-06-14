@@ -1,7 +1,8 @@
 import {
     useState,
     useEffect,
-    useCallback
+    useCallback,
+    useDeferredValue
 } from 'react';
 
 import useWebSocket, {
@@ -51,6 +52,7 @@ export default function OnlineLogs() {
     const [error, setError] = useState(undefined);
 
     const [logs, setLogs] = useState([]);
+    const deferredLogs = useDeferredValue(logs);
 
     const {
         lastMessage,
@@ -62,6 +64,8 @@ export default function OnlineLogs() {
             setLogs(oldLogs => processLogs(oldLogs, JSON.parse(lastMessage.data)));
         }
     }, [lastMessage]);
+
+    const refresh = useCallback(() => setLogs([]), []);
 
     const process = useCallback((action, log) => {
         return axios.post(`/operations/${action}`, {
@@ -87,7 +91,8 @@ export default function OnlineLogs() {
             <OnlineLogsView
                 loading={readyState === ReadyState.CONNECTING}
                 breadcrumbs={BREADCRUMBS}
-                logs={logs}
+                logs={deferredLogs}
+                onRefresh={refresh}
                 onResume={resume}
                 onPause={pause}
                 onStop={stop} />

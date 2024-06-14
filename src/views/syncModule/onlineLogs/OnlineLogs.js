@@ -1,6 +1,15 @@
 import {
-    useMemo
+    useMemo,
+    useCallback
 } from 'react';
+
+import {
+    Button
+} from '@mui/material';
+
+import {
+    Refresh as RefreshIcon
+} from '@mui/icons-material';
 
 import Uuid from '../../common/Uuid';
 import DateTime from '../../common/DateTime';
@@ -97,16 +106,31 @@ export default function OnlineLogs({
     breadcrumbs = [],
     loading = false,
     logs = [],
+    onRefresh = () => {},
     onResume = () => {},
     onPause = () => {},
     onStop = () => {}
 }) {
     const columns = useMemo(() => createColumns(onResume, onPause, onStop), [onResume, onPause, onStop]);
 
+    const refresh = useCallback(onRefresh, [onRefresh]);
+
     return <DataGridWrapper
         loading={loading}
         initialState={gridInitialState}
         columns={columns}
         rows={logs}
-        breadcrumbs={breadcrumbs} />;
+        breadcrumbs={breadcrumbs}
+        slots={{
+            topComponents: {
+                left: [
+                    <Button
+                        key="refresh"
+                        startIcon={<RefreshIcon />}
+                        disabled={loading}
+                        onClick={refresh}
+                    >Refresh</Button>
+                ]
+            }
+        }} />;
 }
