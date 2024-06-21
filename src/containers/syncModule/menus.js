@@ -4,14 +4,17 @@ const MENUS = [{
 }, {
     name: 'Filters',
     url: 'filters'
+},{
+    name: 'Sync operations',
+    url: 'sync-operations'
 }, {
-    name: 'Operation Logs',
+    name: 'Operation logs',
     url: 'operation-logs'
 }, {
     name: 'Audits',
     url: 'audit-logs'
 }, {
-    name: 'Error Logs',
+    name: 'Error logs',
     url: 'error-logs'
 }, {
     name: 'Online logs',
