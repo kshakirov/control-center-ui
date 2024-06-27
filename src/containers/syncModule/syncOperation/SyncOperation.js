@@ -48,9 +48,7 @@ export default function SyncOperation() {
                 setSyncOperation(data?.operation || {
                     id: id
                 });
-                const pipes = data?.pipes || [];
-                pipes[pipes.length -1].hasAttachments = true;
-                setPipes(pipes);
+                setPipes(data?.pipes || []);
                 setEntityTypes(data?.entityTypes || []);
                 setSchemas(data?.schemas || []);
                 setFilters(data?.filters || []);

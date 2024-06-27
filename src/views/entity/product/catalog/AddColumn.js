@@ -27,7 +27,7 @@ const MenuProps = {
 
 
 export default function AddColumns(props) {
-    const [addedColumns, setAddedColumns] = React.useState(props.table.attributes.filter(c=> c.selected));
+    const [, setAddedColumns] = React.useState(props.table.attributes.filter(c=> c.selected));
     let ac = props.table.attributes.filter(c=> c.selected);
     const url = "/entity/products";
     const [open, setOpen] = React.useState(false);

@@ -1,0 +1,91 @@
+import {
+    useState,
+    useEffect,
+    useCallback
+} from 'react';
+
+import {
+    useNavigate
+} from 'react-router-dom';
+
+import {
+    Alert,
+    Snackbar
+} from '@mui/material';
+
+import axios from 'axios';
+
+import MENUS from '../menus';
+
+import AppBar from '../../../PimsAppBar';
+import SyncOperationView from '../../../views/syncModule/syncOperation/SyncOperation';
+
+const BREADCRUMBS = [{
+    key: 'syncOperations',
+    title: 'Sync operations',
+    url: 'sync-operations'
+}, {
+    key: 'syncOperationNew',
+    title: 'New'
+}];
+
+export default function NewSyncOperation() {
+    const navigate = useNavigate();
+
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(undefined);
+    const [initialSyncOperation] = useState({});
+    const [pipes, setPipes] = useState([]);
+    const [entityTypes, setEntityTypes] = useState([]);
+    const [schemas, setSchemas] = useState([]);
+    const [filters, setFilters] = useState([]);
+    
+    useEffect(() => {
+        setLoading(true);
+
+        axios.get(`/operations/new`)
+            .then(({
+                data
+            }) => {
+                setPipes(data?.pipes || []);
+                setEntityTypes(data?.entityTypes || []);
+                setSchemas(data?.schemas || []);
+                setFilters(data?.filters || []);
+            })
+            .catch(e => setError(e.response?.data?.error || e.message))
+            .finally(() => setLoading(false));
+    }, []);
+
+    const save = useCallback(data => {
+        return axios.post('/operations', data)
+            .then(({
+                data
+            }) => navigate({
+                pathname: `/sync-operations/${data?.operation?.id || ''}`
+            }))
+            .catch(e => setError(e.response?.data?.error || e.message));
+    }, [navigate]);
+
+    const close = useCallback(() => navigate({
+        pathname: '/sync-operations'
+    }), [navigate]);
+
+    const closeError = useCallback(() => setError(undefined), []);
+
+    return <>
+        <AppBar menus={MENUS} />
+        <SyncOperationView
+            breadcrumbs={BREADCRUMBS}
+            loading={loading}
+            syncOperation={initialSyncOperation}
+            pipes={pipes}
+            entityTypes={entityTypes}
+            schemas={schemas}
+            filters={filters}
+            onSave={save}
+            onClose={close} />
+        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
+            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
+        </Snackbar>
+    </>;
+};

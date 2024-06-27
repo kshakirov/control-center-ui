@@ -60,7 +60,7 @@ export default function Controls(props) {
           for the time being it will work, later we'll add others
          */
         let value = evt.target.value;
-        if(value_type =='number'){
+        if(value_type === 'number'){
             value = Number(value);
         }
         setSearchValue(value);
