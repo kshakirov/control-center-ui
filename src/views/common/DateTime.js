@@ -2,18 +2,12 @@ import {
     useMemo,
 } from 'react';
 
-import moment from 'moment';
+import dateUtils from './utils/date';
 
 export default function DateTime({
     children = undefined
 }) {
-    const formattedChildren = useMemo(() => {
-        if (!children) {
-            return undefined;
-        }
-
-        return moment(children).local().format('YYYY-MM-DD HH:mm:ss');
-    }, [children]);
+    const formattedChildren = useMemo(() => dateUtils.formatDateTime(children), [children]);
 
     return <span>{formattedChildren}</span>;
 }

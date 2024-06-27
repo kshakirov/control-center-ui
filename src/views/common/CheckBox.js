@@ -14,6 +14,7 @@ export default function CheckBox({
 	loading = false,
 	disabled = false,
 	label,
+	title,
 	defaultValue,
 	onChange = () => {}
 }) {
@@ -35,7 +36,7 @@ export default function CheckBox({
 			} />
 		</Skeleton>
 	</> : <>
-		<FormControlLabel label={label} control={
+		<FormControlLabel label={label} title={title} control={
 			<Checkbox disabled={disabled} checked={checked} onChange={handleChange} />
 		} />
 	</>;

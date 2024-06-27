@@ -29,6 +29,7 @@ import FiltersContainer from './containers/syncModule/filters/Filters.js';
 import NewFilterContainer from './containers/syncModule/filters/NewFilter.js';
 import FilterContainer from './containers/syncModule/filter/Filter.js';
 import SyncOperationsContainer from './containers/syncModule/syncOperations/SyncOperations';
+import SyncOperationContainer from './containers/syncModule/syncOperation/SyncOperation';
 import OperationLogsContainer from './containers/syncModule/logs/OperationLogs';
 import AuditLogsContainer from './containers/syncModule/logs/AuditLogs';
 import ErrorLogsContainer from './containers/syncModule/logs/ErrorLogs';
@@ -90,6 +91,7 @@ const App = () => {
             <Route path="/filters/new" element={<NewFilterContainer />} />
             <Route path="/filters/:id" element={<FilterContainer />} />
             <Route path="/sync-operations" element={<SyncOperationsContainer />} />
+            <Route path="/sync-operations/:id" element={<SyncOperationContainer />} />
             <Route path="/operation-logs" element={<OperationLogsContainer />} />
             <Route path="/audit-logs" element={<AuditLogsContainer />} />
             <Route path="/error-logs" element={<ErrorLogsContainer />} />

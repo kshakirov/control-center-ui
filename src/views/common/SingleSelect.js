@@ -5,6 +5,8 @@ import {
 } from "react";
 
 import {
+    Box,
+    Chip,
     Select,
     MenuItem,
     InputLabel,
@@ -19,11 +21,33 @@ const loadingMenuItem = {
 };
 
 const defaultItemFormatter = item => item.name || item.id;
+const defaultValueFormatter = value => value.name || value.id;
+
+const renderValue = (
+    multiple = false,
+    menuItems = [],
+    value,
+    valueFormatter = defaultValueFormatter
+) => {
+    if (multiple) {
+        const valueItems = (menuItems || []).filter(menuItem => value.includes(menuItem.id));
+    
+        return <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+            {valueItems.map(valueItem => <Chip
+                key={valueItem.id}
+                label={valueFormatter(valueItem)} />)}
+        </Box>;
+    }
+    
+    const valueItem = (menuItems || []).find(menuItem => value === menuItem.id);
+    return valueItem ? valueFormatter(valueItem) : undefined;
+};
 
 export default function SingleSelect({
     id = 'demo-simple-select',
     label,
 	helper,
+    multiple = false,
 	loading = false,
 	disabled = false,
 	error = false,
@@ -31,16 +55,20 @@ export default function SingleSelect({
     value,
     defaultValue,
     onChange,
-    itemFormatter = defaultItemFormatter
+    itemFormatter = defaultItemFormatter,
+    valueFormatter = defaultValueFormatter
 }) {
     const labelId = useMemo(() => `${id}-label`, [id]);
     const helperTextId = useMemo(() => `${id}-helper-text`, [id]);
+
+    const valueRenderer = useCallback(
+        value => renderValue(multiple, menuItems, value, valueFormatter), [multiple, menuItems, valueFormatter]);
 
     const renderedLoadingMenuItem = useMemo(
         () => <MenuItem value={loadingMenuItem.id}>{itemFormatter(loadingMenuItem)}</MenuItem>, [itemFormatter]);
 
     const renderedItems = useMemo(
-        () => (menuItems || []).map(item => <MenuItem key={item.name} value={item.id}>{itemFormatter(item)}</MenuItem>), [menuItems, itemFormatter]);
+        () => (menuItems || []).map(item => <MenuItem key={item.id} value={item.id}>{itemFormatter(item)}</MenuItem>), [menuItems, itemFormatter]);
 
     const handleSelectChange = useCallback(
         event => onChange && onChange(event.target.value), [onChange]);
@@ -53,14 +81,16 @@ export default function SingleSelect({
     </> : <>
         <InputLabel id={labelId}>{label}</InputLabel>
         <Select
-            labelId={labelId}
             id={id}
+            labelId={labelId}
 			aria-describedby={helperTextId} 
-            value={value}
-            defaultValue={defaultValue}
             label={label}
+            multiple={multiple}
             disabled={disabled}
             error={error}
+            renderValue={valueRenderer}
+            value={value}
+            defaultValue={defaultValue}
             onChange={e => handleSelectChange(e)}>{renderedItems}</Select>
     </>;
 

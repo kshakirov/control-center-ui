@@ -1,0 +1,168 @@
+import argumentUtils from './argument';
+import pipeUtils from './pipe';
+import schemaUtils from './schema';
+import sinceUtils from './since';
+import typeUtils from './type';
+
+const createUnsaved = (
+    original
+) => {
+    const unsaved = JSON.parse(JSON.stringify(original));
+
+    unsaved.customArgs && (unsaved.customArgs = Object.entries(unsaved.customArgs).map(([name, value]) => ({
+        id: argumentUtils.createIndex(),
+        typeId: (argumentUtils.parseType(value) || argumentUtils.TYPES.NONE).id,
+        name: name,
+        value: value
+    })));
+
+    unsaved.runSince = sinceUtils.create(unsaved.lastRun);
+
+    return unsaved;
+};
+
+const create = (
+    unsaved
+) => {
+    const forCreate = JSON.parse(JSON.stringify(unsaved));
+
+    forCreate.customArgs && (forCreate.customArgs = forCreate.customArgs.reduce((result, argument) => {
+        result[argument.name] = argumentUtils.convertValueToType(
+            argumentUtils.findTypeById(argument.typeId), argument.value);
+        return result;
+    }, {}));
+
+    delete forCreate.lastRun;
+    delete forCreate.runSince;
+
+    return forCreate;
+};
+
+const convertArgumentValue = (
+    converter = () => undefined,
+    defaultValue = undefined
+) => {
+    try {
+        return converter();
+    } catch (error) {
+        return defaultValue;
+    }
+};
+
+const normalizeProperties = (
+    element = {},
+    pipes = [],
+    entityTypes = [],
+    schemas = [],
+    filters = [],
+    metadata = {}
+) => {
+    !element.type && (element.type = typeUtils.TYPES.OPERATION.id);
+    !element.name && (element.name = '');
+    
+    // Operation
+    if (element.type === typeUtils.TYPES.OPERATION.id) {
+        let pipe = pipeUtils.getOneById(pipes, element.pipeId);
+        if (!pipe && pipes.length > 0) {
+            pipe = pipes[0];
+        }
+    
+        element.pipeId = pipe ? pipe.id : '';
+
+        if (element.entityTypeId) {
+            const entityType = entityTypes.find(entityType => entityType.id === element.entityTypeId);
+            element.entityTypeId = entityType ? entityType.id : undefined;
+        }
+    
+        !element.entityTypeId && (element.entityTypeId = entityTypes.length ? entityTypes[0].id : '');
+
+        if (!element.schemaIds) {
+            element.schemaIds = [];
+        } else {
+            const availableSchemaIds = schemaUtils.getAllByEntityTypeId(schemas, element.entityTypeId).map(schema => schema.id);
+            element.schemaIds = element.schemaIds.filter(schemaId => availableSchemaIds.includes(schemaId));
+        }
+
+        (!element.batchSize || element.batchSize <= 0) && (element.batchSize = 1);
+
+        if (!element.filterIds) {
+            element.filterIds = [];
+        } else {
+            const availableFilterIds = filters.map(filter => filter.id);
+            element.filterIds = element.filterIds.filter(filterId => availableFilterIds.includes(filterId));
+        }
+
+        if (!pipe || pipe.direction !== pipeUtils.DIRECTIONS.IMPORT.id) {
+            delete element.updateOnly;
+            delete element.joinArrays;
+            delete element.requireApproval;
+        }
+
+        if (!pipe?.hasAttachments) {
+            // Attachments
+        }
+    } else {
+        delete element.pipeId;
+        delete element.entityTypeId;
+        delete element.schemaIds;
+        delete element.batchSize;
+        delete element.filterIds;
+        delete element.updateOnly;
+        delete element.joinArrays;
+        delete element.requireApproval;
+        // Attachments
+    }
+
+    // TODO Operations
+
+    element.customArgs && element.customArgs.forEach(argument => {
+        if (argument.typeId === argumentUtils.TYPES.JSON.id) {
+            argument.value = convertArgumentValue(() => {
+                if (!argument.value) {
+                    return '';
+                }
+
+                return typeof argument.value === 'string' ? argument.value : JSON.stringify(argument.value);
+            }, '');
+        } else if (argument.typeId === argumentUtils.TYPES.STRING.id) {
+            argument.value = convertArgumentValue(() => argument.value.toString(), '');
+        } else if (argument.typeId === argumentUtils.TYPES.NUMBER.id) {
+            argument.value = convertArgumentValue(() => parseInt(argument.value), 0);
+            isNaN(argument.value) && (argument.value = 0);
+        } else if (argument.typeId === argumentUtils.TYPES.BOOLEAN.id) {
+            argument.value = convertArgumentValue(() => argument.value.toString().toLowerCase() === 'true', false);
+        } else {
+            delete argument.value;
+        }
+    });
+
+    return element;
+};
+
+const validate = (
+    element = {}
+) => {
+    const result = {};
+
+    !element.type && (result.type = 'Type is required');
+    !element.name && (result.name = 'Name is required');
+
+    // Operation
+    if (element.type === typeUtils.TYPES.OPERATION.id) {
+        !element.pipeId && (result.pipeId = 'Pipe is required');
+        !element.entityTypeId && (result.entityTypeId = 'Entity type is required');
+        (!element.schemaIds || element.schemaIds.length === 0) && (result.schemaIds = 'At least one transformation schema is required');
+        (!element.batchSize || element.batchSize <= 0) && (result.batchSize = 'Batch size must be greater than 0');
+    }
+
+    return result;
+};
+
+const utils = {
+    createUnsaved,
+    create,
+    normalizeProperties,
+    validate
+};
+
+export default utils;
