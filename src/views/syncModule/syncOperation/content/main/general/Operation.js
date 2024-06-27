@@ -6,10 +6,10 @@ import {
     Stack
 } from '@mui/material';
 
-import SingleSelect from '../../../../common/SingleSelect';
-import FormControlInput from '../../../../common/FormControlInput';
+import SingleSelect from '../../../../../common/SingleSelect';
+import FormControlInput from '../../../../../common/FormControlInput';
 
-import schemaUtils from '../../utils/schema';
+import schemaUtils from '../../../utils/schema';
 
 export default function Operation({
     loading = false,

@@ -7,10 +7,10 @@ import {
     Box
 } from '@mui/material';
 
-import FormControlInput from '../../../../common/FormControlInput';
-import CheckBox from '../../../../common/CheckBox';
+import FormControlInput from '../../../../../common/FormControlInput';
+import CheckBox from '../../../../../common/CheckBox';
 
-import pipeUtils from '../../utils/pipe';
+import pipeUtils from '../../../utils/pipe';
 
 export default function General({
     loading = false,

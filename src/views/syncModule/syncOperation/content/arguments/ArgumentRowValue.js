@@ -2,10 +2,10 @@ import {
     styled
 } from '@mui/material/styles';
 
-import FormControInput from '../../../common/FormControlInput';
-import CheckBox from '../../../common/CheckBox';
+import FormControInput from '../../../../common/FormControlInput';
+import CheckBox from '../../../../common/CheckBox';
 
-import argumentUtils from '../utils/argument';
+import argumentUtils from '../../utils/argument';
 
 const EmptyElement = styled('div')(() => ({
     flex: 1

@@ -10,12 +10,12 @@ import {
     styled
 } from '@mui/material/styles';
 
-import SingleSelect from '../../../common/SingleSelect';
-import FormControlInput from '../../../common/FormControlInput';
+import SingleSelect from '../../../../common/SingleSelect';
+import FormControlInput from '../../../../common/FormControlInput';
 
 import ArgumentRowValue from './ArgumentRowValue';
 
-import argumentUtils from '../utils/argument';
+import argumentUtils from '../../utils/argument';
 
 const NameWrapper = styled('div')(() => ({
     minWidth: '200px',

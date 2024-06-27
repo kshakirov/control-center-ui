@@ -3,7 +3,7 @@ import {
     Grid
 } from '@mui/material';
 
-import GridItem from '../../../common/GridItem';
+import GridItem from '../../../../common/GridItem';
 
 import General from './general/General';
 import Additional from './additional/Additional';

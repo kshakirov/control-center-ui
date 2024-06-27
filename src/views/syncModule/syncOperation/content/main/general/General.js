@@ -2,10 +2,10 @@ import {
     Stack
 } from '@mui/material';
 
-import typeUtils from '../../utils/type';
+import typeUtils from '../../../utils/type';
 
-import FormControlInput from '../../../../common/FormControlInput';
-import SingleSelect from '../../../../common/SingleSelect';
+import FormControlInput from '../../../../../common/FormControlInput';
+import SingleSelect from '../../../../../common/SingleSelect';
 
 import Operation from './Operation';
 

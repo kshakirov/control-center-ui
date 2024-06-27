@@ -1,0 +1,109 @@
+import Main from './main/Main';
+import Operations from './operations/Operations';
+import Arguments from './arguments/Arguments';
+import Attachments from './attachments/Attachments';
+import Schedule from './schedule/Schedule';
+
+import pipeUtils from '../utils/pipe';
+import typeUtils from '../utils/type';
+
+const TABS = [
+    {
+        id: 'main',
+        title: 'Main',
+        show: true,
+        render: ({
+            loading = false,
+            processing = false,
+            syncOperation = {},
+            pipes = [],
+            entityTypes = [],
+            schemas = [],
+            filters = [],
+            validationState = {},
+            onChange = () => {}
+        }) => <Main
+            loading={loading}
+            disabled={processing}
+            syncOperation={syncOperation}
+            pipes={pipes}
+            entityTypes={entityTypes}
+            schemas={schemas}
+            filters={filters}
+            validationState={validationState}
+            onChange={onChange} />
+    },
+    {
+        id: 'operations',
+        title: 'Operations',
+        show: ({
+            syncOperation = {}
+        }) => syncOperation.type === typeUtils.TYPES.OPERATIONS_LIST.id,
+        render: ({
+            loading = false,
+            processing = false,
+            syncOperation = {},
+            onChange = () => {}
+        }) => <Operations
+            loading={loading}
+            disabled={processing}
+            syncOperation={syncOperation}
+            onChange={onChange} />
+    },
+    {
+        id: 'custom-arguments',
+        title: 'Custom arguments',
+        show: true,
+        render: ({
+            loading = false,
+            processing = false,
+            syncOperation = {},
+            onChange = () => {}
+        }) => <Arguments
+            loading={loading}
+            disabled={processing}
+            syncOperation={syncOperation}
+            onChange={onChange} />
+    },
+    {
+        id: 'attachments',
+        title: 'Attachments',
+        show: ({
+            syncOperation = {},
+            pipes = []
+        }) => {
+            if (syncOperation.type !== typeUtils.TYPES.OPERATION.id) {
+                return false;
+            }
+        
+            return pipeUtils.getOneById(pipes, syncOperation.pipeId)?.hasAttachments || false;
+        },
+        render: ({
+            loading = false,
+            processing = false,
+            syncOperation = {},
+            onChange = () => {}
+        }) => <Attachments
+            loading={loading}
+            disabled={processing}
+            syncOperation={syncOperation}
+            onChange={onChange} />
+    },
+    {
+        id: 'schedule',
+        title: 'Schedule',
+        show: true,
+        render: ({
+            loading = false,
+            processing = false,
+            syncOperation = {},
+            onChange = () => {}
+        }) => <Schedule
+            loading={loading}
+            disabled={processing}
+            syncOperation={syncOperation}
+            onChange={onChange} />
+    }
+];
+
+export default TABS;

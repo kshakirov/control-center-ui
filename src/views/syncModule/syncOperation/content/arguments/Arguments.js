@@ -11,11 +11,11 @@ import {
 
 import AddIcon from '@mui/icons-material/Add';
 
-import DragDropList from '../../../common/dragDropList/DragDropList';
+import DragDropList from '../../../../common/dragDropList/DragDropList';
 
 import ArgumentRow from './ArgumentRow';
 
-import argumentUtils from '../utils/argument';
+import argumentUtils from '../../utils/argument';
 
 const argumentsForLoading = Array.from({
     length: 2
