@@ -1,0 +1,31 @@
+import {
+    useCallback
+} from 'react';
+
+import {
+    Dialog,
+    DialogTitle,
+    DialogContent,
+    DialogContentText,
+    DialogActions,
+    Button
+} from '@mui/material';
+
+export default function RunFullApproveDialog({
+    onRun,
+    onClose
+}) {
+    const run = useCallback(() => onRun && onRun(), [onRun]);
+    const close = useCallback(() => onClose && onClose(), [onClose]);
+
+    return <Dialog open onClose={close}>
+        <DialogTitle>Run full operation?</DialogTitle>
+        <DialogContent>
+            <DialogContentText>Operation will synchronize all the entities, which can be time consuming</DialogContentText>
+        </DialogContent>
+        <DialogActions>
+            <Button color="error" onClick={run}>Yes, run full</Button>
+            <Button onClick={close}>Close</Button>
+        </DialogActions>
+    </Dialog>;
+}

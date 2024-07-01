@@ -1,4 +1,5 @@
 import {
+    useState,
     useCallback
 } from 'react';
 
@@ -6,6 +7,8 @@ import {
     Stack,
     Button
 } from '@mui/material';
+
+import RunFullApproveDialog from './RunFullApproveDialog';
 
 import syncOperationUtils from '../utils/syncOperation';
 
@@ -19,6 +22,8 @@ export default function Actions({
     onRun,
     onClose
 }) {
+    const [fullRunRequireApprove, setFullRunRequireApprove] = useState(false);
+
     const process = useCallback((
         callback,
         data
@@ -48,24 +53,29 @@ export default function Actions({
         () => validate() && process(onSave, syncOperationUtils.create(syncOperation)),
         [validate, process, syncOperation, onSave]);
 
-    // TODO
+    // TODO Remove offset
     const runSince = useCallback(
         () => validate() && process(onRun, Object.assign(syncOperationUtils.create(syncOperation), {
-            runSince: {
-
-            }
+            runSince: syncOperation.runSince?.date?.utc()?.valueOf(),
         })),
         [validate, process, syncOperation, onRun]);
 
-    // TODO Ask with dialog
-    const runFull = useCallback(
-        () => validate() && process(onRun, syncOperationUtils.create(syncOperation)),
-        [validate, process, syncOperation, onRun]);
+    const runFull = useCallback(() => validate() && setFullRunRequireApprove(true), [validate]);
+    
+    const runFullApprove = useCallback(() => {
+        setFullRunRequireApprove(false);
+        process(onRun, syncOperationUtils.create(syncOperation));
+    }, [process, syncOperation, onRun]);
 
     return onSave || onRun || onClose ? <Stack direction="row" spacing={2}>
         {onSave && <Button variant="contained" disabled={loading || processing} onClick={save}>Save</Button>}
-        {onRun && <Button variant="outlined" color="success" disabled={loading || processing} onClick={runSince}>Run since</Button>}
-        {onRun && <Button variant="outlined" color="warning" disabled={loading || processing} onClick={runFull}>Run full</Button>}
+        {onRun && <>
+            <Button variant="outlined" color="success" disabled={loading || processing} onClick={runSince}>Run since</Button>
+            <Button variant="outlined" color="warning" disabled={loading || processing} onClick={runFull}>Run full</Button>
+            {fullRunRequireApprove && <RunFullApproveDialog
+                onRun={runFullApprove}
+                onClose={() => setFullRunRequireApprove(false)} />}
+        </>}
         {onClose && <Button variant="outlined" disabled={processing} onClick={() => onClose()}>Close</Button>}
     </Stack> : <></>;
 }

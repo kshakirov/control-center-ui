@@ -29,6 +29,7 @@ export default function SyncOperation() {
     const navigate = useNavigate();
 
     const [loading, setLoading] = useState(true);
+    const [message, setMessage] = useState(undefined);
     const [error, setError] = useState(undefined);
     const [syncOperation, setSyncOperation] = useState(() => ({
         id: id
@@ -79,15 +80,20 @@ export default function SyncOperation() {
     }, []);
 
     const run = useCallback(data => {
-        // TODO
+        // TODO Remove
         console.log(data, 'data for run');
-        return 'OK';
+        return axios.post('/operations/run', data)
+            .then(({
+                data
+            }) => setMessage(data?.message || 'Success'))
+            .catch(e => setError(e.response?.data?.error || e.message));
     }, []);
 
     const close = useCallback(() => navigate({
         pathname: '/sync-operations'
     }), [navigate]);
 
+    const closeMessage = useCallback(() => setMessage(undefined), []);
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
@@ -103,6 +109,9 @@ export default function SyncOperation() {
             onSave={save}
             onRun={run}
             onClose={close} />
+        <Snackbar open={!!message} autoHideDuration={6000} onClose={closeMessage}>
+            <Alert severity="info" variant="filled" onClose={closeMessage}>{message}</Alert>
+        </Snackbar>
         <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
             <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
         </Snackbar>
