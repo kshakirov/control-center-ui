@@ -39,6 +39,7 @@ export default function NewSyncOperation() {
     const [entityTypes, setEntityTypes] = useState([]);
     const [schemas, setSchemas] = useState([]);
     const [filters, setFilters] = useState([]);
+    const [operations, setOperations] = useState([]);
     
     useEffect(() => {
         setLoading(true);
@@ -51,6 +52,7 @@ export default function NewSyncOperation() {
                 setEntityTypes(data?.entityTypes || []);
                 setSchemas(data?.schemas || []);
                 setFilters(data?.filters || []);
+                setOperations(data?.operations || []);
             })
             .catch(e => setError(e.response?.data?.error || e.message))
             .finally(() => setLoading(false));
@@ -82,6 +84,7 @@ export default function NewSyncOperation() {
             entityTypes={entityTypes}
             schemas={schemas}
             filters={filters}
+            operations={operations}
             onSave={save}
             onClose={close} />
         <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>

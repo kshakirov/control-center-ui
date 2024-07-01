@@ -32,6 +32,7 @@ export default function Content({
     entityTypes = [],
     schemas = [],
     filters = [],
+    operations = [],
     validationState = {},
     onChange = () => {}
 }) {
@@ -43,6 +44,7 @@ export default function Content({
         entityTypes,
         schemas,
         filters,
+        operations,
         validationState,
         onChange
     }), [
@@ -53,6 +55,7 @@ export default function Content({
         entityTypes,
         schemas,
         filters,
+        operations,
         validationState,
         onChange
     ]);
@@ -62,7 +65,13 @@ export default function Content({
     const tabContext = useMemo(() => getTabsContext(properties, selectedTabIdentifier), [properties, selectedTabIdentifier]);
 
     return <>
-        <Tabs value={tabContext.currentIndex} onChange={event => setSelectedTabIdentifier(event.target.dataset.tabId)}>
+        <Tabs
+            variant="scrollable"
+            scrollButtons
+            allowScrollButtonsMobile
+            value={tabContext.currentIndex}
+            onChange={event => setSelectedTabIdentifier(event.target.dataset.tabId)}
+        >
             {tabContext.available.map(tab => <Tab key={tab.id} data-tab-id={tab.id} label={tab.title} />)}
         </Tabs>
         {tabContext.current?.render(properties)}

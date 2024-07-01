@@ -38,6 +38,7 @@ export default function SyncOperation() {
     const [entityTypes, setEntityTypes] = useState([]);
     const [schemas, setSchemas] = useState([]);
     const [filters, setFilters] = useState([]);
+    const [operations, setOperations] = useState([]);
     
     useEffect(() => {
         setLoading(true);
@@ -53,6 +54,7 @@ export default function SyncOperation() {
                 setEntityTypes(data?.entityTypes || []);
                 setSchemas(data?.schemas || []);
                 setFilters(data?.filters || []);
+                setOperations(data?.operations || []);
             })
             .catch(e => setError(e.response?.data?.error || e.message))
             .finally(() => setLoading(false));
@@ -70,8 +72,6 @@ export default function SyncOperation() {
     }, [syncOperation]);
 
     const save = useCallback(data => {
-        // TODO Remove
-        console.log(data, 'data for save');
         return axios.post('/operations', data)
             .then(({
                 data
@@ -80,8 +80,6 @@ export default function SyncOperation() {
     }, []);
 
     const run = useCallback(data => {
-        // TODO Remove
-        console.log(data, 'data for run');
         return axios.post('/operations/run', data)
             .then(({
                 data
@@ -106,6 +104,7 @@ export default function SyncOperation() {
             entityTypes={entityTypes}
             schemas={schemas}
             filters={filters}
+            operations={operations}
             onSave={save}
             onRun={run}
             onClose={close} />

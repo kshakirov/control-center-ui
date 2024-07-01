@@ -61,6 +61,7 @@ export default function CustomDateTimePicker({
             onChange={handleChange} />
 	</>;
 
+    // TODO Auto localize or custom
     return <LocalizationProvider dateAdapter={AdapterMoment}>
         {innerComponents}
     </LocalizationProvider>;

@@ -25,6 +25,7 @@ export default function SyncOperation({
     entityTypes = [],
     schemas = [],
     filters = [],
+    operations = [],
     onSave,
     onRun,
     onClose
@@ -51,7 +52,7 @@ export default function SyncOperation({
                 ...(changedProperties instanceof Function ? changedProperties(unsavedSyncOperation) : changedProperties)
             };
             
-            return syncOperationUtils.normalizeProperties(newSyncOperation, pipes, entityTypes, schemas, filters, {});
+            return syncOperationUtils.normalizeProperties(newSyncOperation, pipes, entityTypes, schemas, filters);
         });
     }, [entityTypes, pipes, schemas, filters, setUnsavedSyncOperation]);
 
@@ -70,6 +71,7 @@ export default function SyncOperation({
                         entityTypes={entityTypes}
                         schemas={schemas}
                         filters={filters}
+                        operations={operations}
                         validationState={validationState}
                         onChange={changeUnsavedSyncOperation} />
                     <Actions

@@ -113,7 +113,12 @@ const normalizeProperties = (
         // Attachments
     }
 
-    // TODO Operations
+    // Operations
+    if (element.type === typeUtils.TYPES.OPERATIONS_LIST.id) {
+        !element.operationIds && (element.operationIds = []);
+    } else {
+        delete element.operationIds;
+    }
 
     element.customArgs && element.customArgs.forEach(argument => {
         if (argument.typeId === argumentUtils.TYPES.JSON.id) {
