@@ -60,6 +60,8 @@ const resolveType = (
     return lastRun ? TYPES.LAST_RUN : TYPES.FROM_BEGINNING;
 };
 
+const HOURS_24_IN_MILLISECONDS = 24 * 60 * 60 * 1000;
+
 const resolveDate = (
     lastRun = undefined,
     type = TYPES.FROM_BEGINNING,
@@ -82,7 +84,8 @@ const resolveDate = (
         case TYPES.LAST_DAY:
             return dateUtils.now().subtract(1, 'day');
         case TYPES.TODAY:
-            return dateUtils.now().startOf('day');
+            const now = dateUtils.now();
+            return now.subtract(dateUtils.valueOf(now) % HOURS_24_IN_MILLISECONDS, 'milliseconds');
         default:
             return dateUtils.UNIX_START_DATE;
     }

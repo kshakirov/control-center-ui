@@ -10,6 +10,7 @@ import {
 
 import RunFullApproveDialog from './RunFullApproveDialog';
 
+import dateUtils from '../../../common/utils/date';
 import syncOperationUtils from '../utils/syncOperation';
 
 export default function Actions({
@@ -53,10 +54,9 @@ export default function Actions({
         () => validate() && process(onSave, syncOperationUtils.create(syncOperation)),
         [validate, process, syncOperation, onSave]);
 
-    // TODO Remove offset
     const runSince = useCallback(
         () => validate() && process(onRun, Object.assign(syncOperationUtils.create(syncOperation), {
-            runSince: syncOperation.runSince?.date?.utc()?.valueOf(),
+            runSince: dateUtils.valueOf(syncOperation.runSince?.date),
         })),
         [validate, process, syncOperation, onRun]);
 

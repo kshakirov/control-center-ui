@@ -92,11 +92,12 @@ const normalizeProperties = (
             element.filterIds = element.filterIds.filter(filterId => availableFilterIds.includes(filterId));
         }
 
-        if (!pipe || pipe.direction !== pipeUtils.DIRECTIONS.IMPORT.id) {
+        // We allow these options for all types (temporary solution)
+        /* if (!pipe || pipe.direction !== pipeUtils.DIRECTIONS.IMPORT.id) {
             delete element.updateOnly;
             delete element.joinArrays;
             delete element.requireApproval;
-        }
+        } */
 
         if (!pipe?.hasAttachments) {
             // Attachments

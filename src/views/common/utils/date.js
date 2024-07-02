@@ -1,8 +1,22 @@
 import moment from 'moment';
 
+import 'moment/min/locales';
+
+import localeUtils from './locale';
+
+const initLocale = () => {
+    const momentAvailableLocales = moment.locales();
+    
+    const bestLocale = localeUtils.getAvailable({
+        codeOnly: true
+    }).find(localeCode => momentAvailableLocales.includes(localeCode));
+    
+    return moment.locale(bestLocale);
+};
+
 const now = () => moment().local();
 
-const UNIX_START_DATE = now().year(1970).dayOfYear(1).startOf('day');
+const UNIX_START_DATE = moment.utc('1970-01-01', 'YYYY-MM-DD').local();
 
 const parse = value => {
     if (!value) {
@@ -12,16 +26,31 @@ const parse = value => {
     return moment(value).local();
 };
 
-const DATE_TIME_FORMAT = 'YYYY-MM-DD HH:mm:ss';
+const valueOf = value => {
+    if (!value) {
+        return undefined;
+    }
 
-const formatDateTime = value => parse(value)?.format(DATE_TIME_FORMAT) || '';
+    return value.valueOf();
+};
+
+const formatDateTime = value => {
+    const dateTime = parse(value);
+    if (!dateTime) {
+        return '';
+    }
+
+    return `${dateTime.format('L')} ${dateTime.format('LTS')}`;
+};
 
 const utils = {
     UNIX_START_DATE,
-    DATE_TIME_FORMAT,
     now,
     parse,
+    valueOf,
     formatDateTime
 };
+
+initLocale();
 
 export default utils;

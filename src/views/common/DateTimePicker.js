@@ -18,8 +18,6 @@ import {
     DateTimePicker
 } from '@mui/x-date-pickers/DateTimePicker';
 
-import dateUtils from './utils/date';
-
 const DATE_TIME_PICKER_SX = {
     width: '100%'
 };
@@ -44,13 +42,11 @@ export default function CustomDateTimePicker({
 		<Skeleton variant="rounded" width="100%">
             <DateTimePicker
                 sx={DATE_TIME_PICKER_SX}
-                format={dateUtils.DATE_TIME_FORMAT}
                 label={label} />
 		</Skeleton>
 	</> : <>
         <DateTimePicker
             sx={DATE_TIME_PICKER_SX}
-            format={dateUtils.DATE_TIME_FORMAT}
             label={label}
             loading={loading}
             disabled={disabled}
@@ -61,7 +57,6 @@ export default function CustomDateTimePicker({
             onChange={handleChange} />
 	</>;
 
-    // TODO Auto localize or custom
     return <LocalizationProvider dateAdapter={AdapterMoment}>
         {innerComponents}
     </LocalizationProvider>;

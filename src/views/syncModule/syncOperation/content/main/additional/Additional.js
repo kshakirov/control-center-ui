@@ -1,26 +1,24 @@
 import {
-    useMemo
-} from 'react';
-
-import {
     Stack,
-    Box
+    Box,
+    Typography
 } from '@mui/material';
 
 import FormControlInput from '../../../../../common/FormControlInput';
 import CheckBox from '../../../../../common/CheckBox';
 
-import pipeUtils from '../../../utils/pipe';
+// import pipeUtils from '../../../utils/pipe';
 
 export default function General({
     loading = false,
     disabled = false,
     syncOperation = {},
-    pipes = [],
+    // pipes = [],
     onChange = () => {}
 }) {
-    const pipe = useMemo(
-        () => pipeUtils.getOneById(pipes, syncOperation.pipeId), [pipes, syncOperation.pipeId]);
+    // We allow these options for all types (temporary solution)
+    /*const pipe = useMemo(
+        () => pipeUtils.getOneById(pipes, syncOperation.pipeId), [pipes, syncOperation.pipeId]);*/
 
     return <Stack spacing={2}>
         <FormControlInput
@@ -33,7 +31,8 @@ export default function General({
             onChange={description => onChange({
                 description: description
             })} />
-        {pipe?.direction === pipeUtils.DIRECTIONS.IMPORT.id && <Box>
+        <Box>
+            <Typography variant="caption">Please note that the options below only work for importing into PIMS</Typography>
             <CheckBox
                 label="Update only"
                 title="No new entities will be created, only existing ones will be updated. Exclusive with 'register futures'."
@@ -61,6 +60,6 @@ export default function General({
                 onChange={requireApproval => onChange({
                     requireApproval: requireApproval
                 })} />
-        </Box>}
+        </Box>
     </Stack>;
 }
