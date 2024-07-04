@@ -122,16 +122,20 @@ const TABS = [
             syncOperation = {},
             pipes = [],
             onChange = () => {},
+            onRefreshFiles,
             onUploadFile,
-            onDownloadFile
+            onDownloadFile,
+            onDeleteFile
         }) => <Attachments
             loading={loading}
             disabled={processing}
             syncOperation={syncOperation}
             pipes={pipes}
             onChange={onChange}
+            onRefreshFiles={onRefreshFiles}
             onUploadFile={onUploadFile}
-            onDownloadFile={onDownloadFile} />
+            onDownloadFile={onDownloadFile}
+            onDeleteFile={onDeleteFile} />
     },
     {
         id: 'schedule',

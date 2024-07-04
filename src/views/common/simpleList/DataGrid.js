@@ -21,6 +21,7 @@ export default function PimsDataGrid({
     initialState = {},
     columns = [],
     columnGrouping = undefined,
+    getRowId,
     rows = [],
     rowCount = -1,
     pagination = DEFAULT_PAGINATION,
@@ -38,6 +39,7 @@ export default function PimsDataGrid({
             initialState={initialState}
             columns={columns || []}
             columnGroupingModel={columnGrouping}
+            getRowId={getRowId}
             rows={safeRows}
             {...(server && {
                 rowCount: rowCount < 0 ? safeRows.length : rowCount,

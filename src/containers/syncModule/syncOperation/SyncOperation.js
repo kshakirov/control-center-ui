@@ -76,7 +76,10 @@ export default function SyncOperation() {
             .then(({
                 data
             }) => data?.operation && setSyncOperation(data.operation))
-            .catch(e => setError(e.response?.data?.error || e.message));
+            .catch(error => {
+                setError(error.response?.data?.error || error.message);
+                throw error;
+            });
     }, []);
 
     const run = useCallback(data => {
@@ -84,12 +87,26 @@ export default function SyncOperation() {
             .then(({
                 data
             }) => setMessage(data?.message || 'Success'))
-            .catch(e => setError(e.response?.data?.error || e.message));
+            .catch(error => {
+                setError(error.response?.data?.error || error.message);
+                throw error;
+            });
     }, []);
 
     const close = useCallback(() => navigate({
         pathname: '/sync-operations'
     }), [navigate]);
+
+    const refreshFiles = useCallback(() => {
+        return axios.get(`/files/operation/exported-files/${syncOperation.id}`)
+            .then(({
+                data
+            }) => data?.files || [])
+            .catch(error => {
+                setError(error.response?.data?.error || error.message);
+                throw error;
+            });
+    }, [syncOperation.id]);
 
     const uploadFile = useCallback((
         file,
@@ -103,11 +120,11 @@ export default function SyncOperation() {
                 data
             }) => data?.fileName)
             .catch(error => {
-                if (error.response?.status === 409) {
-                    throw error;
+                if (error.response?.status !== 409) {
+                    setError(error.response?.data?.error || error.message);
                 }
 
-                setError(error.response?.data?.error || error.message);
+                throw error;
             });
     }, []);
 
@@ -123,7 +140,18 @@ export default function SyncOperation() {
                 data: data,
                 fileName: fileName
             }))
-            .catch(error => setError(error.response?.data?.error || error.message));
+            .catch(error => {
+                setError(error.response?.data?.error || error.message);
+                throw error;
+            });
+    }, []);
+
+    const deleteFile = useCallback(fileName => {
+        return axios.delete(`/files/download/operation-attachment/${fileName}`)
+            .catch(error => {
+                setError(error.response?.data?.error || error.message);
+                throw error;
+            });
     }, []);
 
     const closeMessage = useCallback(() => setMessage(undefined), []);
@@ -143,8 +171,10 @@ export default function SyncOperation() {
             onSave={save}
             onRun={run}
             onClose={close}
+            onRefreshFiles={refreshFiles}
             onUploadFile={uploadFile}
-            onDownloadFile={downloadFile} />
+            onDownloadFile={downloadFile}
+            onDeleteFile={deleteFile} />
         <Snackbar open={!!message} autoHideDuration={6000} onClose={closeMessage}>
             <Alert severity="info" variant="filled" onClose={closeMessage}>{message}</Alert>
         </Snackbar>

@@ -35,8 +35,10 @@ export default function Content({
     operations = [],
     validationState = {},
     onChange = () => {},
+    onRefreshFiles,
     onUploadFile,
-    onDownloadFile
+    onDownloadFile,
+    onDeleteFile
 }) {
     const properties = useMemo(() => ({
         loading,
@@ -49,8 +51,10 @@ export default function Content({
         operations,
         validationState,
         onChange,
+        onRefreshFiles,
         onUploadFile,
-        onDownloadFile
+        onDownloadFile,
+        onDeleteFile
     }), [
         loading,
         processing,
@@ -62,8 +66,10 @@ export default function Content({
         operations,
         validationState,
         onChange,
+        onRefreshFiles,
         onUploadFile,
-        onDownloadFile
+        onDownloadFile,
+        onDeleteFile
     ]);
 
     const [selectedTabIdentifier, setSelectedTabIdentifier] = useState(undefined);

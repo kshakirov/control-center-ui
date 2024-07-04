@@ -8,6 +8,7 @@ import FormControlInput from '../../../../../common/FormControlInput';
 import CheckBox from '../../../../../common/CheckBox';
 
 // import pipeUtils from '../../../utils/pipe';
+import typeUtils from '../../../utils/type';
 
 export default function General({
     loading = false,
@@ -31,7 +32,7 @@ export default function General({
             onChange={description => onChange({
                 description: description
             })} />
-        <Box>
+        {syncOperation.type === typeUtils.TYPES.OPERATION.id && <Box>
             <Typography variant="caption">Please note that the options below only work for importing into PIMS</Typography>
             <CheckBox
                 label="Update only"
@@ -60,6 +61,6 @@ export default function General({
                 onChange={requireApproval => onChange({
                     requireApproval: requireApproval
                 })} />
-        </Box>
+        </Box>}
     </Stack>;
 }

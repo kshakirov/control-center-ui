@@ -1,4 +1,5 @@
 import {
+    useState,
     useMemo
 } from 'react';
 
@@ -6,7 +7,9 @@ import {
     Link
 } from 'react-router-dom';
 
-import DataGrid from '../../../../../common/simpleList/DataGrid';
+import DataGrid, {
+    DEFAULT_PAGINATION
+} from '../../../../../common/simpleList/DataGrid';
 
 const GRID_INITIAL_STATE = {
     sorting: {
@@ -45,6 +48,7 @@ export default function TableOperations({
     loading = false,
     operations = []
 }) {
+    const [pagination, setPagination] = useState(() => DEFAULT_PAGINATION);
     const rows = useMemo(() => operations.map((operation, index) => ({
         ...operation,
         number: index + 1
@@ -54,5 +58,7 @@ export default function TableOperations({
         loading={loading}
         initialState={GRID_INITIAL_STATE}
         columns={COLUMNS}
-        rows={rows} />;
+        rows={rows}
+        pagination={pagination}
+        onPaginationChange={setPagination} />;
 }

@@ -14,8 +14,10 @@ export default function Attrachments({
     syncOperation = {},
     pipes = [],
     onChange = () => {},
+    onRefreshFiles,
     onUploadFile,
-    onDownloadFile
+    onDownloadFile,
+    onDeleteFile
 }) {
     const pipe = useMemo(() => {
         if (syncOperation.type !== typeUtils.TYPES.OPERATION.id) {
@@ -37,6 +39,9 @@ export default function Attrachments({
             loading={loading}
             disabled={disabled}
             syncOperation={syncOperation}
-            onChange={onChange} />}
+            onChange={onChange}
+            onRefreshFiles={onRefreshFiles}
+            onDownloadFile={onDownloadFile}
+            onDeleteFile={onDeleteFile} />}
     </>;
 }

@@ -37,7 +37,9 @@ export default function Actions({
 
         const processResult = callback(data);
         if (processResult instanceof Promise) {
-            processResult.finally(() => onProcessing(false));
+            processResult
+                .catch(() => {}) // Ignore errors
+                .finally(() => onProcessing(false));
         } else {
             onProcessing(false);
         }

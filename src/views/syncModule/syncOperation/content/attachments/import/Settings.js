@@ -28,9 +28,23 @@ export default function Settings({
     onUploadFile,
     onDownloadFile
 }) {
-    const [uploading, setUploading] = useState(false);
-    const [downloading, setDownloading] = useState(false);
+    const [processing, setProcessing] = useState(false);
     const [fileAlreadyExists, setFileAlreadyExists] = useState(undefined);
+
+    const process = useCallback((
+        execute = () => {}
+    ) => {
+        setProcessing(true);
+
+        const result = execute();
+        if (result instanceof Promise) {
+            return result
+                .finally(() => setProcessing(false));
+        } else {
+            setProcessing(false);
+            return Promise.resolve(result);
+        }
+    }, []);
 
     const uploadFile = useCallback((
         file,
@@ -47,69 +61,47 @@ export default function Settings({
             return;
         }
 
-        setUploading(true);
-
-        const uploadResult = onUploadFile(file, options);
-        if (uploadResult instanceof Promise) {
-            uploadResult
-                .then(fileName => onChange({
-                    fileName: fileName
-                }))
-                .catch(error => {
-                    if (error.response?.status === 409) {
-                        setFileAlreadyExists({
-                            file: file,
-                            fileName: error.response.data?.fileName || file.name
-                        });
-                    }
-                })
-                .finally(() => setUploading(false));
-        } else {
-            onChange({
-                fileName: uploadResult
+        process(() => onUploadFile(file, options))
+            .then(fileName => onChange({
+                fileName: fileName
+            }))
+            .catch(error => {
+                if (error.response?.status === 409) {
+                    setFileAlreadyExists({
+                        file: file,
+                        fileName: error.response.data?.fileName || file.name
+                    });
+                }
             });
-            setUploading(false);
-        }
-    }, [onChange, onUploadFile]);
+    }, [process, onChange, onUploadFile]);
 
     const downloadFile = useCallback(fileName => {
         if (!onDownloadFile) {
             return;
         }
 
-        setDownloading(true);
-
-        const downloadResult = onDownloadFile(fileName);
-        if (downloadResult instanceof Promise) {
-            downloadResult
-                .then(({
-                    data,
-                    fileName
-                }) => new JsFileDownloader({
-                    url: window.URL.createObjectURL(data),
-                    filename: fileName
-                }))
-                .finally(() => setDownloading(false));
-        } else {
-            new JsFileDownloader({
-                url: downloadResult
-            });
-            setDownloading(false);
-        }
-    }, [onDownloadFile]);
+        process(() => onDownloadFile(fileName))
+            .then(result => result.data && result.fileName ? new JsFileDownloader({
+                url: window.URL.createObjectURL(result.data),
+                filename: result.fileName
+            }) : new JsFileDownloader({
+                url: result
+            }))
+            .catch(() => {}); // Ignore errors
+    }, [process, onDownloadFile]);
 
     return <Stack spacing={1}>
         {syncOperation.fileName && <Stack direction="row" alignItems="center">
             <Typography noWrap flex={1}>{syncOperation.fileName}</Typography>
             <IconButton
-                disabled={loading || disabled || uploading || downloading}
+                disabled={loading || disabled || processing}
                 onClick={() => downloadFile(syncOperation.fileName)}
             >
                 <DownloadIcon />
             </IconButton>
         </Stack>}
         {onUploadFile && <FileUploadButton
-            disabled={loading || disabled || uploading || downloading}
+            disabled={loading || disabled || processing}
             label="Upload file"
             variant="outlined"
             onSelect={file => uploadFile(file)} />}

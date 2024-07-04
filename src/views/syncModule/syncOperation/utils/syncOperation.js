@@ -34,6 +34,7 @@ const create = (
 
     delete forCreate.lastRun;
     delete forCreate.runSince;
+    delete forCreate.files;
 
     return forCreate;
 };
@@ -103,6 +104,7 @@ const normalizeProperties = (
             delete element.fileName;
             delete element.fileSheet;
             delete element.fileStartCell;
+            delete element.files;
         }
     } else {
         delete element.pipeId;
@@ -118,6 +120,7 @@ const normalizeProperties = (
         delete element.fileName;
         delete element.fileSheet;
         delete element.fileStartCell;
+        delete element.files;
     }
 
     // Operations

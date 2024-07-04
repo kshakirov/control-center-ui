@@ -1,5 +1,8 @@
 import Papa from 'papaparse';
 
+const BYTES_IN_KB = 1024;
+const BYTES_IN_MB = BYTES_IN_KB * 1024;
+
 const readFile = async file => {
     if (!file) {
         throw new Error('File not found');
@@ -49,9 +52,44 @@ const parseCSV = (
     }, {});
 };
 
+const formatSize = (
+    size = 0
+) => {
+    if (size >= BYTES_IN_MB) {
+        return (size / BYTES_IN_MB).toFixed(2);
+    }
+
+    if (size >= BYTES_IN_KB) {
+        return (size / BYTES_IN_KB).toFixed(2);
+    }
+
+    return size;
+};
+
+const formatSizeUnit = (
+    size = 0
+) => {
+    if (size >= BYTES_IN_MB) {
+        return "MB";
+    }
+
+    if (size >= BYTES_IN_KB) {
+        return "KB";
+    }
+
+    return "B"
+};
+
+const formatSizeWithUnit = (
+    size = 0
+) => `${formatSize(size)} ${formatSizeUnit(size)}`;
+
 const utils = {
     readFile,
-    parseCSV
+    parseCSV,
+    formatSize,
+    formatSizeUnit,
+    formatSizeWithUnit
 };
 
 export default utils;
