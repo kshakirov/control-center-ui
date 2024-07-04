@@ -28,7 +28,7 @@ export default function OperationsSelectionDialog({
 
     return <Dialog open fullWidth onClose={handleClose}>
         <DialogTitle>Select operations</DialogTitle>
-        <DialogContent>
+        <DialogContent dividers>
             <MultiSelect
                 label="Operations"
                 roles={operations}

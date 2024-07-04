@@ -24,7 +24,7 @@ const VisuallyHiddenInput = styled('input')({
     width: 1,
 });
 
-export default function InputFileUpload({
+export default function FileUploadButton({
     disabled = false,
     label = 'Upload file',
     icon = <CloudUploadIcon />,

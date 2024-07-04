@@ -1,13 +1,42 @@
 import {
-    Box
-} from '@mui/material';
+    useMemo
+} from 'react';
+
+import Import from './import/Import';
+import Export from './export/Export';
+
+import typeUtils from '../../utils/type';
+import pipeUtils from '../../utils/pipe';
 
 export default function Attrachments({
     loading = false,
     disabled = false,
     syncOperation = {},
-    validationState = {},
-    onChange = () => {}
+    pipes = [],
+    onChange = () => {},
+    onUploadFile,
+    onDownloadFile
 }) {
-    return <Box>Attachments</Box>;
+    const pipe = useMemo(() => {
+        if (syncOperation.type !== typeUtils.TYPES.OPERATION.id) {
+            return false;
+        }
+    
+        return pipeUtils.getOneById(pipes, syncOperation.pipeId);
+    }, [syncOperation, pipes]);
+
+    return <>
+        {pipe?.direction === pipeUtils.DIRECTIONS.IMPORT.id && <Import
+            loading={loading}
+            disabled={disabled}
+            syncOperation={syncOperation}
+            onChange={onChange}
+            onUploadFile={onUploadFile}
+            onDownloadFile={onDownloadFile} />}
+        {pipe?.direction === pipeUtils.DIRECTIONS.EXPORT.id && <Export
+            loading={loading}
+            disabled={disabled}
+            syncOperation={syncOperation}
+            onChange={onChange} />}
+    </>;
 }

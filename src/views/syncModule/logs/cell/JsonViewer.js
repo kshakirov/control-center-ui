@@ -20,7 +20,7 @@ export default function JsonViewer({
 
     return <Dialog open onClose={onClose} fullWidth>
         <DialogTitle>JSON Viewer</DialogTitle>
-        <DialogContent>
+        <DialogContent dividers>
             <CodeEditor
                 readOnly
                 mode='json'

@@ -87,7 +87,7 @@ export default function Controls(props) {
           </ButtonGroup>
           <Dialog open={open} onClose={handleClose}>
             <DialogTitle>Search {currentSearchColumnHeader.input.type}</DialogTitle>
-            <DialogContent>
+            <DialogContent dividers>
               <DialogContentText>
                 Filter by: 
               </DialogContentText>

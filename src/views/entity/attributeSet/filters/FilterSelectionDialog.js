@@ -28,7 +28,7 @@ export default function FilterSelectionDialog({
 
     return <Dialog open fullWidth onClose={handleClose}>
         <DialogTitle>Select filters</DialogTitle>
-        <DialogContent>
+        <DialogContent dividers>
             <MultiSelect
                 label="Filters"
                 roles={filters}

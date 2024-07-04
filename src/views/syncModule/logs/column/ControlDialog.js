@@ -58,7 +58,7 @@ export default function ControlDialog({
 
     return <Dialog open fullWidth onClose={handleCancel}>
         <DialogTitle>Search by {columnHeader?.name?.toLowerCase()}</DialogTitle>
-        <DialogContent>
+        <DialogContent dividers>
             <ControlDialogContent
                 columnHeader={columnHeader}
                 operator={operator}

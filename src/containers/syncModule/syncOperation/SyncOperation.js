@@ -91,6 +91,41 @@ export default function SyncOperation() {
         pathname: '/sync-operations'
     }), [navigate]);
 
+    const uploadFile = useCallback((
+        file,
+        options = {}
+    ) => {
+        return axios.postForm('/files/upload/operation-attachment', {
+            ...options,
+            file: file
+        })
+            .then(({
+                data
+            }) => data?.fileName)
+            .catch(error => {
+                if (error.response?.status === 409) {
+                    throw error;
+                }
+
+                setError(error.response?.data?.error || error.message);
+            });
+    }, []);
+
+    const downloadFile = useCallback(fileName => {
+        return axios.post('/files/download/operation-attachment', {
+            fileName: fileName
+        }, {
+            responseType: 'blob'
+        })
+            .then(({
+                data
+            }) => ({
+                data: data,
+                fileName: fileName
+            }))
+            .catch(error => setError(error.response?.data?.error || error.message));
+    }, []);
+
     const closeMessage = useCallback(() => setMessage(undefined), []);
     const closeError = useCallback(() => setError(undefined), []);
 
@@ -107,7 +142,9 @@ export default function SyncOperation() {
             operations={operations}
             onSave={save}
             onRun={run}
-            onClose={close} />
+            onClose={close}
+            onUploadFile={uploadFile}
+            onDownloadFile={downloadFile} />
         <Snackbar open={!!message} autoHideDuration={6000} onClose={closeMessage}>
             <Alert severity="info" variant="filled" onClose={closeMessage}>{message}</Alert>
         </Snackbar>

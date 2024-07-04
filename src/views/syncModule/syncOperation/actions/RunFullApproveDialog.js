@@ -20,7 +20,7 @@ export default function RunFullApproveDialog({
 
     return <Dialog open onClose={close}>
         <DialogTitle>Run full operation?</DialogTitle>
-        <DialogContent>
+        <DialogContent dividers>
             <DialogContentText>Operation will synchronize all the entities, which can be time consuming</DialogContentText>
         </DialogContent>
         <DialogActions>

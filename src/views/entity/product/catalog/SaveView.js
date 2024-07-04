@@ -71,7 +71,7 @@ export default function SaveView(props) {
           </Button>
           <Dialog open={open} >
             <DialogTitle>Creating/Updating View</DialogTitle>
-            <DialogContent>
+            <DialogContent dividers>
               <DialogContentText>
                 <FormGroup>
                   <FormControlLabel control={<Checkbox onChange={toggleCreate} />}  label="Create" />

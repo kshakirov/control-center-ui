@@ -28,7 +28,7 @@ export default function ValidatorSelectionDialog({
 
     return <Dialog open fullWidth onClose={handleClose}>
         <DialogTitle>Select validators</DialogTitle>
-        <DialogContent>
+        <DialogContent dividers>
             <MultiSelect
                 label="Validators"
                 roles={validators}

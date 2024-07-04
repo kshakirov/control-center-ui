@@ -56,6 +56,5 @@ export default function Main({
                 </GridItem>
             </Grid>
         </Grid>
-
     </Box>;
 }

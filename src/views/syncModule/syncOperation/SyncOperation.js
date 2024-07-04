@@ -28,7 +28,9 @@ export default function SyncOperation({
     operations = [],
     onSave,
     onRun,
-    onClose
+    onClose,
+    onUploadFile,
+    onDownloadFile
 }) {
     const [localLoading, setLocalLoading] = useState(loading);
     const [unsavedSyncOperation, setUnsavedSyncOperation] = useState(() => syncOperationUtils.normalizeProperties(
@@ -73,7 +75,9 @@ export default function SyncOperation({
                         filters={filters}
                         operations={operations}
                         validationState={validationState}
-                        onChange={changeUnsavedSyncOperation} />
+                        onChange={changeUnsavedSyncOperation}
+                        onUploadFile={onUploadFile}
+                        onDownloadFile={onDownloadFile} />
                     <Actions
                         loading={localLoading}
                         syncOperation={unsavedSyncOperation}

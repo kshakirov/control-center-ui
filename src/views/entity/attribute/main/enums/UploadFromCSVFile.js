@@ -95,7 +95,7 @@ export default function UploadFromCSVFile({
             onSelect={uploadFromCSVFile} />
         {!!csvData && <Dialog open fullWidth onClose={handleClose}>
             <DialogTitle>Upload enum values (CSV)</DialogTitle>
-            <DialogContent>
+            <DialogContent dividers>
                 <Stack spacing={1}>
                     <CheckBox
                         label="Has header"

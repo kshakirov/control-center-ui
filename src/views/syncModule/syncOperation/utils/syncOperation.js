@@ -54,8 +54,7 @@ const normalizeProperties = (
     pipes = [],
     entityTypes = [],
     schemas = [],
-    filters = [],
-    metadata = {}
+    filters = []
 ) => {
     !element.type && (element.type = typeUtils.TYPES.OPERATION.id);
     !element.name && (element.name = '');
@@ -99,8 +98,11 @@ const normalizeProperties = (
             delete element.requireApproval;
         } */
 
+        // Attachments
         if (!pipe?.hasAttachments) {
-            // Attachments
+            delete element.fileName;
+            delete element.fileSheet;
+            delete element.fileStartCell;
         }
     } else {
         delete element.pipeId;
@@ -111,7 +113,11 @@ const normalizeProperties = (
         delete element.updateOnly;
         delete element.joinArrays;
         delete element.requireApproval;
+        
         // Attachments
+        delete element.fileName;
+        delete element.fileSheet;
+        delete element.fileStartCell;
     }
 
     // Operations

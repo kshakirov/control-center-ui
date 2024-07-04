@@ -28,7 +28,7 @@ export default function TabSelectionDialog({
 
     return <Dialog open fullWidth onClose={handleClose}>
         <DialogTitle>Select tabs</DialogTitle>
-        <DialogContent>
+        <DialogContent dividers>
             <MultiSelect
                 label="Tabs"
                 roles={tabs}

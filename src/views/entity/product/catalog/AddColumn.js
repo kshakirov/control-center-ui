@@ -67,7 +67,7 @@ export default function AddColumns(props) {
           <Button textSizeSmall  variant="contained"  fullWidth onClick={handleClickOpen}  >ADD</Button>
           <Dialog open={open}  fullWidth>
             <DialogTitle>Search</DialogTitle>
-            <DialogContent>
+            <DialogContent dividers>
               <DialogContentText>
                 Select Column: 
               </DialogContentText>

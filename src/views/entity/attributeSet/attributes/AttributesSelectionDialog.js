@@ -28,7 +28,7 @@ export default function AttribuesSelectionDialog({
 
     return <Dialog open fullWidth onClose={handleClose}>
         <DialogTitle>Select attributes</DialogTitle>
-        <DialogContent>
+        <DialogContent dividers>
             <MultiSelect
                 label="Attributes"
                 roles={attributes}
