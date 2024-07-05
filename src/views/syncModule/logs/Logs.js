@@ -33,7 +33,7 @@ import Pagination from '../../entity/product/catalog/./Pagination';
 
 import LogsToolbar from './LogsToolbar';
 import HeaderCell from "./column/HeaderCell";
-import CellValue from './cell/Value';
+import Cell from './cell/Cell';
 
 const TableRowStyled = styled(TableRow)(() => ({
     '&:nth-of-type(odd)': {
@@ -133,7 +133,7 @@ export default function OperationLog({
                                 scope="row"
                                 align="left"
                             >
-                                <CellValue cell={cell} />
+                                <Cell cell={cell} />
                             </TableCell>)}
                         </TableRowStyled>
                     ))}
