@@ -47,12 +47,18 @@ const createColumns = (
     {
         field: 'operationId',
         headerName: 'Operation',
+        minWidth: 300,
         flex: 1
+    },
+    {
+        field: 'entityType',
+        headerName: 'Entity type',
+        width: 200
     },
     {
         field: 'userId',
         headerName: 'User',
-        width: 150
+        width: 100
     },
     {
         field: 'completedAt',
@@ -63,7 +69,7 @@ const createColumns = (
     {
         field: 'size',
         headerName: 'Size',
-        width: 150,
+        width: 100,
         valueFormatter: ({ value }) => fileUtils.formatSizeWithUnit(value)
     },
     {
@@ -139,7 +145,7 @@ export default function Export({
             return;
         }
 
-        process(() => onDownloadFile(fileName))
+        process(() => onDownloadFile(fileName, 'export'))
             .then(result => result.data && result.fileName ? new JsFileDownloader({
                 url: window.URL.createObjectURL(result.data),
                 filename: result.fileName
@@ -156,7 +162,7 @@ export default function Export({
             return;
         }
 
-        process(() => onDeleteFile(fileName))
+        process(() => onDeleteFile(fileName, 'export'))
             .then(() => onChange(syncOperation => ({
                 files: (syncOperation.files || []).filter(file => file.fileName !== fileName)
             })))

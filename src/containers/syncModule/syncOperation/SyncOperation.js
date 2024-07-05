@@ -47,7 +47,12 @@ export default function SyncOperation() {
             .then(({
                 data
             }) => {
-                setSyncOperation(data?.operation || {
+                setSyncOperation(data?.operation ? {
+                    ...data.operation,
+                    ...(data.operationExportedFiles && {
+                        files: data.operationExportedFiles
+                    })
+                } : {
                     id: id
                 });
                 setPipes(data?.pipes || []);
@@ -128,8 +133,11 @@ export default function SyncOperation() {
             });
     }, []);
 
-    const downloadFile = useCallback(fileName => {
-        return axios.post('/files/download/operation-attachment', {
+    const downloadFile = useCallback((
+        fileName, 
+        type = 'attachment'
+    ) => {
+        return axios.post(`/files/download/operation-${type}`, {
             fileName: fileName
         }, {
             responseType: 'blob'
@@ -146,8 +154,15 @@ export default function SyncOperation() {
             });
     }, []);
 
-    const deleteFile = useCallback(fileName => {
-        return axios.delete(`/files/download/operation-attachment/${fileName}`)
+    const deleteFile = useCallback((
+        fileName, 
+        type = 'attachment'
+    ) => {
+        return axios.delete(`/files/delete/operation-${type}`, {
+            data: {
+                fileName: fileName
+            }
+        })
             .catch(error => {
                 setError(error.response?.data?.error || error.message);
                 throw error;

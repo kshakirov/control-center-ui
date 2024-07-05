@@ -80,7 +80,7 @@ export default function Settings({
             return;
         }
 
-        process(() => onDownloadFile(fileName))
+        process(() => onDownloadFile(fileName, 'attachment'))
             .then(result => result.data && result.fileName ? new JsFileDownloader({
                 url: window.URL.createObjectURL(result.data),
                 filename: result.fileName
