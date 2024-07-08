@@ -1,6 +1,7 @@
 import {
     useState,
-    useCallback
+    useCallback,
+    useMemo
 } from 'react';
 
 import {
@@ -10,12 +11,42 @@ import {
 
 import RunFullApproveDialog from './RunFullApproveDialog';
 
+import TABS from '../content/ContentTabs';
+
 import dateUtils from '../../../common/utils/date';
 import syncOperationUtils from '../utils/syncOperation';
+
+const SAVE_MODE = {
+    SAVE: 'save',
+    SCHEDULE: 'schedule'
+};
+
+const getSaveActionColor = (
+    saveMode = SAVE_MODE.SAVE,
+    syncOperation = {}
+) => {
+    if (saveMode === SAVE_MODE.SCHEDULE && syncOperation.schedule.scheduled) {
+        return 'error';
+    }
+
+    return 'primary';
+};
+
+const renderSaveActionText = (
+    saveMode = SAVE_MODE.SAVE,
+    syncOperation = {}
+) => {
+    if (saveMode === SAVE_MODE.SCHEDULE) {
+        return syncOperation.schedule.scheduled ? 'Unschedule' : 'Schedule';
+    }
+
+    return 'Save';
+};
 
 export default function Actions({
     loading = false,
     syncOperation = {},
+    selectedTabIdentifier,
     onValidation = () => {},
     processing = false,
     onProcessing = () => {},
@@ -25,9 +56,13 @@ export default function Actions({
 }) {
     const [fullRunRequireApprove, setFullRunRequireApprove] = useState(false);
 
+    const saveMode = useMemo(
+        () => selectedTabIdentifier === TABS.SCHEDULE.id && syncOperation.id ? SAVE_MODE.SCHEDULE : SAVE_MODE.SAVE,
+        [selectedTabIdentifier, syncOperation]);
+
     const process = useCallback((
         callback,
-        data
+        ...data
     ) => {
         if (!callback) {
             return;
@@ -35,7 +70,7 @@ export default function Actions({
 
         onProcessing(true);
 
-        const processResult = callback(data);
+        const processResult = callback(...data);
         if (processResult instanceof Promise) {
             processResult
                 .catch(() => {}) // Ignore errors
@@ -45,16 +80,29 @@ export default function Actions({
         }
     }, [onProcessing]);
 
-    const validate = useCallback(() => {
-        const validationResult = syncOperationUtils.validate(syncOperation);
+    const validate = useCallback(validateSchedule => {
+        const validationResult = syncOperationUtils.validate(syncOperation, validateSchedule);
         onValidation(validationResult);
 
         return Object.keys(validationResult).length === 0;
     }, [syncOperation, onValidation]);
 
-    const save = useCallback(
-        () => validate() && process(onSave, syncOperationUtils.create(syncOperation)),
-        [validate, process, syncOperation, onSave]);
+    const save = useCallback(() => {
+        if (!validate(saveMode === SAVE_MODE.SCHEDULE)) {
+            return;
+        }
+
+        const syncOperationForSave = syncOperationUtils.create(syncOperation);
+
+        process(onSave, Object.assign(syncOperationForSave, {
+            ...(saveMode === SAVE_MODE.SCHEDULE && {
+                schedule: {
+                    ...syncOperationForSave.schedule,
+                    scheduled: !syncOperationForSave.schedule.scheduled
+                }
+            })
+        }), syncOperation);
+    }, [validate, process, syncOperation, onSave, saveMode]);
 
     const runSince = useCallback(
         () => validate() && process(onRun, Object.assign(syncOperationUtils.create(syncOperation), {
@@ -70,7 +118,12 @@ export default function Actions({
     }, [process, syncOperation, onRun]);
 
     return onSave || onRun || onClose ? <Stack direction="row" spacing={2}>
-        {onSave && <Button variant="contained" disabled={loading || processing} onClick={save}>Save</Button>}
+        {onSave && <Button
+            variant="contained"
+            color={getSaveActionColor(saveMode, syncOperation)}
+            disabled={loading || processing}
+            onClick={save}
+        >{renderSaveActionText(saveMode, syncOperation)}</Button>}
         {onRun && <>
             <Button variant="outlined" color="success" disabled={loading || processing} onClick={runSince}>Run since</Button>
             <Button variant="outlined" color="warning" disabled={loading || processing} onClick={runFull}>Run full</Button>

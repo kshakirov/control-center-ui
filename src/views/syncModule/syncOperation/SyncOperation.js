@@ -39,6 +39,7 @@ export default function SyncOperation({
         syncOperationUtils.createUnsaved(syncOperation), pipes, entityTypes, schemas, filters));
     const [validationState, setValidationState] = useState({});
     const [processing, setProcessing] = useState(false);
+    const [selectedTabIdentifier, setSelectedTabIdentifier] = useState(undefined);
 
     useEffect(() => {
         setUnsavedSyncOperation(syncOperationUtils.normalizeProperties(
@@ -77,6 +78,8 @@ export default function SyncOperation({
                         filters={filters}
                         operations={operations}
                         validationState={validationState}
+                        selectedTabIdentifier={selectedTabIdentifier}
+                        onSelectedTabIdentifier={setSelectedTabIdentifier}
                         onChange={changeUnsavedSyncOperation}
                         onRefreshFiles={onRefreshFiles}
                         onUploadFile={onUploadFile}
@@ -85,6 +88,7 @@ export default function SyncOperation({
                     <Actions
                         loading={localLoading}
                         syncOperation={unsavedSyncOperation}
+                        selectedTabIdentifier={selectedTabIdentifier}
                         onValidation={setValidationState}
                         processing={processing}
                         onProcessing={setProcessing}

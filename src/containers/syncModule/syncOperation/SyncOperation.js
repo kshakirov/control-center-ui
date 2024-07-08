@@ -76,11 +76,14 @@ export default function SyncOperation() {
         }];
     }, [syncOperation]);
 
-    const save = useCallback(data => {
+    const save = useCallback((data, rawData) => {
         return axios.post('/operations', data)
             .then(({
-                data
-            }) => data?.operation && setSyncOperation(data.operation))
+                data: responseData
+            }) => responseData?.operation && setSyncOperation({
+                ...(rawData || {}),
+                ...responseData.operation
+            }))
             .catch(error => {
                 setError(error.response?.data?.error || error.message);
                 throw error;

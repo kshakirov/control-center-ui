@@ -1,5 +1,4 @@
 import {
-    useState,
     useMemo
 } from 'react';
 
@@ -10,11 +9,13 @@ import {
 
 import TABS from './ContentTabs';
 
+const TABS_AS_ARRAY = Object.values(TABS);
+
 const getTabsContext = (
     properties = {},
     selectedTabIdentifier
 ) => {
-    const tabs = TABS.filter(tab => typeof tab.show === 'function' ? tab.show(properties) : tab.show);
+    const tabs = TABS_AS_ARRAY.filter(tab => typeof tab.show === 'function' ? tab.show(properties) : tab.show);
     const current = (selectedTabIdentifier ? tabs.find(tab => tab.id === selectedTabIdentifier) : undefined) || tabs[0];
 
     return {
@@ -34,6 +35,8 @@ export default function Content({
     filters = [],
     operations = [],
     validationState = {},
+    selectedTabIdentifier,
+    onSelectedTabIdentifier = () => {},
     onChange = () => {},
     onRefreshFiles,
     onUploadFile,
@@ -71,8 +74,6 @@ export default function Content({
         onDownloadFile,
         onDeleteFile
     ]);
-
-    const [selectedTabIdentifier, setSelectedTabIdentifier] = useState(undefined);
     
     const tabContext = useMemo(() => getTabsContext(properties, selectedTabIdentifier), [properties, selectedTabIdentifier]);
 
@@ -82,7 +83,7 @@ export default function Content({
             scrollButtons
             allowScrollButtonsMobile
             value={tabContext.currentIndex}
-            onChange={event => setSelectedTabIdentifier(event.target.dataset.tabId)}
+            onChange={event => onSelectedTabIdentifier(event.target.dataset.tabId)}
         >
             {tabContext.available.map(tab => <Tab key={tab.id} data-tab-id={tab.id} label={tab.title} />)}
         </Tabs>

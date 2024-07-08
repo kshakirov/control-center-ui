@@ -9,8 +9,8 @@ import Schedule from './schedule/Schedule';
 import pipeUtils from '../utils/pipe';
 import typeUtils from '../utils/type';
 
-const TABS = [
-    {
+const TABS = {
+    MAIN: {
         id: 'main',
         title: 'Main',
         show: true,
@@ -35,7 +35,7 @@ const TABS = [
             validationState={validationState}
             onChange={onChange} />
     },
-    {
+    OPERATIONS: {
         id: 'operations',
         title: 'Operations',
         show: ({
@@ -54,7 +54,7 @@ const TABS = [
             operations={operations}
             onChange={onChange} />
     },
-    {
+    OPERATIONS_EDIT: {
         id: 'operations-edit',
         title: 'Operations (Edit)',
         show: ({
@@ -73,7 +73,7 @@ const TABS = [
             operations={operations}
             onChange={onChange} />
     },
-    {
+    OPERATIONS_VIEW: {
         id: 'operations-view',
         title: 'Operations (View)',
         show: ({
@@ -88,7 +88,7 @@ const TABS = [
             syncOperation={syncOperation}
             operations={operations} />
     },
-    {
+    CUSTOM_ARGUMENTS: {
         id: 'custom-arguments',
         title: 'Custom arguments',
         show: true,
@@ -103,7 +103,7 @@ const TABS = [
             syncOperation={syncOperation}
             onChange={onChange} />
     },
-    {
+    ATTACHMENTS: {
         id: 'attachments',
         title: 'Attachments',
         show: ({
@@ -137,7 +137,7 @@ const TABS = [
             onDownloadFile={onDownloadFile}
             onDeleteFile={onDeleteFile} />
     },
-    {
+    SCHEDULE: {
         id: 'schedule',
         title: 'Schedule',
         show: true,
@@ -145,13 +145,15 @@ const TABS = [
             loading = false,
             processing = false,
             syncOperation = {},
+            validationState = {},
             onChange = () => {}
         }) => <Schedule
             loading={loading}
             disabled={processing}
             syncOperation={syncOperation}
+            validationState={validationState}
             onChange={onChange} />
     }
-];
+};
 
 export default TABS;

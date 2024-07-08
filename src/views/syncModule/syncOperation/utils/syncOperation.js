@@ -16,7 +16,7 @@ const createUnsaved = (
         value: value
     })));
 
-    unsaved.runSince = sinceUtils.create(unsaved.lastRun);
+    unsaved.runSince = sinceUtils.create(unsaved.lastRun, unsaved.runSince);
 
     return unsaved;
 };
@@ -151,11 +151,18 @@ const normalizeProperties = (
         }
     });
 
+    // Schedule
+    !element.schedule && (element.schedule = {});
+    !element.schedule.cron && (element.schedule.cron = '');
+    !element.schedule.scheduled && (element.schedule.scheduled = false);
+    !element.schedule.incremental && (element.schedule.incremental = false);
+
     return element;
 };
 
 const validate = (
-    element = {}
+    element = {},
+    validateSchedule = false
 ) => {
     const result = {};
 
@@ -168,6 +175,13 @@ const validate = (
         !element.entityTypeId && (result.entityTypeId = 'Entity type is required');
         (!element.schemaIds || element.schemaIds.length === 0) && (result.schemaIds = 'At least one transformation schema is required');
         (!element.batchSize || element.batchSize <= 0) && (result.batchSize = 'Batch size must be greater than 0');
+    }
+
+    // Schedule
+    if (validateSchedule) {
+        !element.schedule?.cron && (result.schedule = {
+            cron: 'Cron is required'
+        });
     }
 
     return result;
