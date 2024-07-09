@@ -11,7 +11,7 @@ import {
     Button
 } from '@mui/material';
 
-import MultiSelect from '../../../../common/MultiSelect';
+import Autocomplete from '../../../../common/Autocomplete';
 
 export default function OperationsSelectionDialog({
     operations = [],
@@ -26,14 +26,16 @@ export default function OperationsSelectionDialog({
         handleClose();
     }, [selectedIds, onSelect, handleClose]);
 
-    return <Dialog open fullWidth onClose={handleClose}>
+    return <Dialog open fullWidth maxWidth="md" onClose={handleClose}>
         <DialogTitle>Select operations</DialogTitle>
         <DialogContent dividers>
-            <MultiSelect
+            <Autocomplete
+                id="operations-selection-dialog-field"
                 label="Operations"
-                roles={operations}
-                ids={selectedIds}
-                onSelectChange={setSelectedIds} />
+                multiple
+                options={operations}
+                value={selectedIds}
+                onChange={setSelectedIds} />
         </DialogContent>
         <DialogActions>
             <Button variant="contained" onClick={handleSelect}>Select</Button>
