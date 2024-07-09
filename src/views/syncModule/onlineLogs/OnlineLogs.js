@@ -4,6 +4,10 @@ import {
 } from 'react';
 
 import {
+    Link
+} from 'react-router-dom';
+
+import {
     Button
 } from '@mui/material';
 
@@ -44,7 +48,11 @@ const createColumns = (
     {
         field: 'name',
         headerName: 'Name',
-        width: 200
+        width: 200,
+        renderCell: ({
+            formattedValue,
+            row
+        }) => row.operationId ? <Link to={`/sync-operations/${row.operationId}`}>{formattedValue}</Link> : formattedValue
     },
     {
         field: 'type',
