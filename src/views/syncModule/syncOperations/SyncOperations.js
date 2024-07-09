@@ -28,7 +28,8 @@ const createColumns = (
         {
             field: 'name',
             headerName: 'Name',
-            width: 400,
+            minWidth: 400,
+            flex: 1,
             renderCell: ({ id, formattedValue }) => <Link to={`/sync-operations/${id}`}>{formattedValue}</Link>
         },
         {

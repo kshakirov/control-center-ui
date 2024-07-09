@@ -25,7 +25,8 @@ const createColumns = () => {
         {
             field: 'name',
             headerName: 'Name',
-            width: 250,
+            minWidth: 250,
+            flex: 1,
             renderCell: ({ id, formattedValue }) => <Link to={`/filters/${id}`}>{formattedValue}</Link>
         },
         {

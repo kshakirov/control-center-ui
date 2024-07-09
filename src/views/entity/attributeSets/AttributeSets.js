@@ -45,7 +45,8 @@ const createColumns = entityTypeId => {
         {
             field: 'name',
             headerName: 'Name',
-            width: 250,
+            minWidth: 250,
+            flex: 1,
             renderCell: ({ id, formattedValue }) => <Link to={createUrl(`/attribute-sets/${id}`, entityTypeId, true)}>{formattedValue}</Link>
         },
         {

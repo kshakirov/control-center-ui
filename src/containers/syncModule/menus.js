@@ -4,7 +4,10 @@ const MENUS = [{
 }, {
     name: 'Filters',
     url: 'filters'
-},{
+}, {
+    name: 'Transformation schemes',
+    url: 'transformation-schemes'
+}, {
     name: 'Sync operations',
     url: 'sync-operations'
 }, {
