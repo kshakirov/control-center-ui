@@ -48,16 +48,12 @@ const createColumns = (
     {
         field: 'name',
         headerName: 'Name',
-        width: 200,
+        minWidth: 200,
+        flex: 1,
         renderCell: ({
             formattedValue,
             row
         }) => row.operationId ? <Link to={`/sync-operations/${row.operationId}`}>{formattedValue}</Link> : formattedValue
-    },
-    {
-        field: 'type',
-        headerName: 'Type',
-        width: 150
     },
     {
         field: 'processed',
