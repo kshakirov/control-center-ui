@@ -46,7 +46,8 @@ import FiltersContainer from '../containers/syncModule/filters/Filters.js';
 import NewFilterContainer from '../containers/syncModule/filters/NewFilter.js';
 import FilterContainer from '../containers/syncModule/filter/Filter.js';
 
-import TransformationSchemesContainer from '../containers/syncModule/transformationSchemes/TransformationSchemes';
+import TransformationSchemasContainer from '../containers/syncModule/transformationSchemas/TransformationSchemas';
+import TransformationSchemaContainer from '../containers/syncModule/transformationSchema/TransformationSchema';
 
 import SyncOperationsContainer from '../containers/syncModule/syncOperations/SyncOperations';
 import NewSyncOperationContainer from '../containers/syncModule/syncOperations/NewSyncOperation';
@@ -239,9 +240,14 @@ const ROUTES = [
         component: <FilterContainer />
     },
     {
-        id: 'transformation-schemes',
-        path: '/transformation-schemes',
-        component: <TransformationSchemesContainer />
+        id: 'transformation-schemas',
+        path: '/transformation-schemas',
+        component: <TransformationSchemasContainer />
+    },
+    {
+        id: 'transformation-schema',
+        path: '/transformation-schemas/:id',
+        component: <TransformationSchemaContainer />
     },
     {
         id: 'sync-operations',

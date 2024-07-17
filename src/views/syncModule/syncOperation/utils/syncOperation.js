@@ -1,3 +1,5 @@
+import dataUtils from '../../../common/utils/data';
+
 import argumentUtils from './argument';
 import pipeUtils from './pipe';
 import schemaUtils from './schema';
@@ -37,17 +39,6 @@ const create = (
     delete forCreate.files;
 
     return forCreate;
-};
-
-const convertArgumentValue = (
-    converter = () => undefined,
-    defaultValue = undefined
-) => {
-    try {
-        return converter();
-    } catch (error) {
-        return defaultValue;
-    }
 };
 
 const normalizeProperties = (
@@ -132,20 +123,13 @@ const normalizeProperties = (
 
     element.customArgs && element.customArgs.forEach(argument => {
         if (argument.typeId === argumentUtils.TYPES.JSON.id) {
-            argument.value = convertArgumentValue(() => {
-                if (!argument.value) {
-                    return '';
-                }
-
-                return typeof argument.value === 'string' ? argument.value : JSON.stringify(argument.value);
-            }, '');
+            argument.value = dataUtils.convert(dataUtils.CONVERT_TYPES.JSON, argument.value);
         } else if (argument.typeId === argumentUtils.TYPES.STRING.id) {
-            argument.value = convertArgumentValue(() => argument.value.toString(), '');
+            argument.value = dataUtils.convert(dataUtils.CONVERT_TYPES.STRING, argument.value);
         } else if (argument.typeId === argumentUtils.TYPES.NUMBER.id) {
-            argument.value = convertArgumentValue(() => parseInt(argument.value), 0);
-            isNaN(argument.value) && (argument.value = 0);
+            argument.value = dataUtils.convert(dataUtils.CONVERT_TYPES.NUMBER, argument.value);
         } else if (argument.typeId === argumentUtils.TYPES.BOOLEAN.id) {
-            argument.value = convertArgumentValue(() => argument.value.toString().toLowerCase() === 'true', false);
+            argument.value = dataUtils.convert(dataUtils.CONVERT_TYPES.BOOLEAN, argument.value);
         } else {
             delete argument.value;
         }

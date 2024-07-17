@@ -10,10 +10,9 @@ import {
     styled
 } from '@mui/material/styles';
 
-import SingleSelect from '../../../../common/SingleSelect';
 import FormControlInput from '../../../../common/FormControlInput';
-
-import ArgumentRowValue from './ArgumentRowValue';
+import CheckBox from '../../../../common/CheckBox';
+import TypeValue from '../../../../common/type/TypeValue';
 
 import argumentUtils from '../../utils/argument';
 
@@ -22,16 +21,65 @@ const NameWrapper = styled('div')(() => ({
     maxWidth: '200px'
 }));
 
-const TypeWrapper = styled('div')(() => ({
-    minWidth: '140px',
-    maxWidth: '140px'
-}));
+const TYPES = [
+    argumentUtils.TYPES.NONE,
+    Object.assign({
+        render: ({
+            loading = false,
+            disabled = false,
+            value = '',
+            onChange = () => {}
+        }) => <FormControlInput
+            loading={loading}
+            disabled={disabled}
+            value={value}
+            onChange={onChange} />
+    }, argumentUtils.TYPES.STRING),
+    Object.assign({
+        render: ({
+            loading = false,
+            disabled = false,
+            value = '',
+            onChange = () => {}
+        }) => <FormControlInput
+            type="number"
+            loading={loading}
+            disabled={disabled}
+            value={value}
+            onChange={onChange} />
+    }, argumentUtils.TYPES.NUMBER),
+    Object.assign({
+        render: ({
+            loading = false,
+            disabled = false,
+            value = '',
+            onChange = () => {}
+        }) => <CheckBox
+            loading={loading}
+            disabled={disabled}
+            defaultValue={value || false}
+            onChange={onChange} />
+    }, argumentUtils.TYPES.BOOLEAN),
+    Object.assign({
+        render: ({
+            loading = false,
+            disabled = false,
+            value = '',
+            onChange = () => {}
+        }) => <FormControlInput
+            multiline
+            loading={loading}
+            disabled={disabled}
+            value={value}
+            onChange={onChange} />
+    }, argumentUtils.TYPES.JSON),
+    argumentUtils.TYPES.EMPTY_STRING,
+    argumentUtils.TYPES.NULL
+];
 
-const EmptyElement = styled('div')(() => ({
-    flex: 1
-}));
-
-const TYPES_AS_MENU_ITEMS = Object.values(argumentUtils.TYPES);
+const ALIGN_SELF_CENTER_SX = {
+    alignSelf: 'center'
+};
 
 export default function ArgumentRow({
     loading = false,
@@ -40,54 +88,32 @@ export default function ArgumentRow({
     onUpdate = () => {},
     onRemove = () => {}
 }) {
-    return <Stack spacing={1}>
-        <Stack direction="row" alignItems="center" spacing={1}>
-            <DragIndicatorIcon />
-            <NameWrapper>
-                <FormControlInput
-                    loading={loading}
-                    disabled={disabled}
-                    value={argumentRow.name}
-                    onChange={newName => onUpdate({
-                        ...argumentRow,
-                        name: newName
-                    })} />
-            </NameWrapper>
-            <TypeWrapper>
-                <SingleSelect
-                    loading={loading}
-                    disabled={disabled}
-                    menuItems={TYPES_AS_MENU_ITEMS}
-                    value={argumentRow.typeId}
-                    onChange={newTypeId => onUpdate({
-                        ...argumentRow,
-                        typeId: newTypeId
-                    })} />
-            </TypeWrapper>
-            {argumentRow.typeId !== argumentUtils.TYPES.JSON.id ? <ArgumentRowValue
+    return <Stack direction="row" /*alignItems="center"*/ spacing={1}>
+        <DragIndicatorIcon sx={ALIGN_SELF_CENTER_SX} />
+        <NameWrapper>
+            <FormControlInput
                 loading={loading}
                 disabled={disabled}
-                typeId={argumentRow.typeId}
-                value={argumentRow.value}
-                onChange={newValue => onUpdate({
+                value={argumentRow.name}
+                onChange={newName => onUpdate({
                     ...argumentRow,
-                    value: newValue
-                })} /> : <EmptyElement />}
-            <IconButton
-                color="error"
-                disabled={loading || disabled}
-                onClick={() => onRemove(argumentRow.id)}>
-                <DeleteIcon />
-            </IconButton>
-        </Stack>
-        {argumentRow.typeId === argumentUtils.TYPES.JSON.id && (<ArgumentRowValue
+                    name: newName
+                })} />
+        </NameWrapper>
+        <TypeValue
+            direction="row"
+            fullWidth
             loading={loading}
             disabled={disabled}
-            typeId={argumentRow.typeId}
-            value={argumentRow.value}
-            onChange={newValue => onUpdate({
-                ...argumentRow,
-                value: newValue
-            })} />)}
+            types={TYPES}
+            value={argumentRow}
+            onChange={onUpdate} />
+        <IconButton
+            sx={ALIGN_SELF_CENTER_SX}
+            color="error"
+            disabled={loading || disabled}
+            onClick={() => onRemove(argumentRow.id)}>
+            <DeleteIcon />
+        </IconButton>
     </Stack>;
 }

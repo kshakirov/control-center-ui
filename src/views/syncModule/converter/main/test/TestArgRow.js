@@ -11,28 +11,78 @@ import {
     styled
 } from '@mui/material/styles';
 
-import SingleSelect from '../../../../common/SingleSelect';
-
-import TestArgRowValue from './TestArgRowValue';
+import FormControlInput from '../../../../common/FormControlInput';
+import CheckBox from '../../../../common/CheckBox';
+import TypeValue from '../../../../common/type/TypeValue';
 
 import testUtils from '../../utils/test';
 
 const NumberWrapper = styled('div')(() => ({
+    alignSelf: 'center',
     textAlign: 'left',
     minWidth: '40px',
     maxWidth: '40px'
 }));
 
-const TypeWrapper = styled('div')(() => ({
-    minWidth: '140px',
-    maxWidth: '140px'
-}));
+const TYPES = [
+    testUtils.TYPES.NONE,
+    Object.assign({
+        render: ({
+            loading = false,
+            disabled = false,
+            value = '',
+            onChange = () => {}
+        }) => <FormControlInput
+            loading={loading}
+            disabled={disabled}
+            value={value}
+            onChange={onChange} />
+    }, testUtils.TYPES.STRING),
+    Object.assign({
+        render: ({
+            loading = false,
+            disabled = false,
+            value = '',
+            onChange = () => {}
+        }) => <FormControlInput
+            type="number"
+            loading={loading}
+            disabled={disabled}
+            value={value}
+            onChange={onChange} />
+    }, testUtils.TYPES.NUMBER),
+    Object.assign({
+        render: ({
+            loading = false,
+            disabled = false,
+            value = '',
+            onChange = () => {}
+        }) => <CheckBox
+            loading={loading}
+            disabled={disabled}
+            defaultValue={value || false}
+            onChange={onChange} />
+    }, testUtils.TYPES.BOOLEAN),
+    Object.assign({
+        render: ({
+            loading = false,
+            disabled = false,
+            value = '',
+            onChange = () => {}
+        }) => <FormControlInput
+            multiline
+            loading={loading}
+            disabled={disabled}
+            value={value}
+            onChange={onChange} />
+    }, testUtils.TYPES.JSON),
+    testUtils.TYPES.EMPTY_STRING,
+    testUtils.TYPES.NULL
+];
 
-const EmptyElement = styled('div')(() => ({
-    flex: 1
-}));
-
-const TYPES_AS_MENU_ITEMS = Object.values(testUtils.TYPES);
+const ALIGN_SELF_CENTER_SX = {
+    alignSelf: 'center'
+};
 
 export default function TestArgRow({
     loading = false,
@@ -42,47 +92,25 @@ export default function TestArgRow({
     onUpdate = () => {},
     onRemove = () => {}
 }) {
-    return <Stack spacing={1}>
-        <Stack direction="row" alignItems="center" spacing={1}>
-            <DragIndicatorIcon />
-            <NumberWrapper>
-                <Typography variant="h6">#{number}</Typography>
-            </NumberWrapper>
-            <TypeWrapper>
-                <SingleSelect
-                    loading={loading}
-                    disabled={disabled}
-                    menuItems={TYPES_AS_MENU_ITEMS}
-                    value={testArgRow.typeId}
-                    onChange={newTypeId => onUpdate({
-                        ...testArgRow,
-                        typeId: newTypeId
-                    })} />
-            </TypeWrapper>
-            {testArgRow.typeId !== testUtils.TYPES.JSON.id ? <TestArgRowValue
-                loading={loading}
-                disabled={disabled}
-                typeId={testArgRow.typeId}
-                value={testArgRow.value}
-                onChange={newValue => onUpdate({
-                    ...testArgRow,
-                    value: newValue
-                })} /> : <EmptyElement />}
-            <IconButton
-                color="error"
-                disabled={loading || disabled}
-                onClick={() => onRemove(testArgRow.id)}>
-                <DeleteIcon />
-            </IconButton>
-        </Stack>
-        {testArgRow.typeId === testUtils.TYPES.JSON.id && (<TestArgRowValue
+    return <Stack direction="row" spacing={1}>
+        <DragIndicatorIcon sx={ALIGN_SELF_CENTER_SX} />
+        <NumberWrapper>
+            <Typography variant="h6">#{number}</Typography>
+        </NumberWrapper>
+        <TypeValue
+            direction="row"
+            fullWidth
             loading={loading}
             disabled={disabled}
-            typeId={testArgRow.typeId}
-            value={testArgRow.value}
-            onChange={newValue => onUpdate({
-                ...testArgRow,
-                value: newValue
-            })} />)}
+            types={TYPES}
+            value={testArgRow}
+            onChange={onUpdate} />
+        <IconButton
+            sx={ALIGN_SELF_CENTER_SX}
+            color="error"
+            disabled={loading || disabled}
+            onClick={() => onRemove(testArgRow.id)}>
+            <DeleteIcon />
+        </IconButton>
     </Stack>;
 }

@@ -1,0 +1,79 @@
+import {
+    useCallback
+} from 'react';
+
+import {
+    Box,
+    Stack,
+    Button
+} from '@mui/material';
+
+import {
+    Add as AddIcon
+} from '@mui/icons-material';
+
+import DragDropList from '../../../../common/dragDropList/DragDropList';
+
+import Input from './Input';
+
+import inputUtils from '../../utils/input';
+
+const inputsForLoading = Array.from({
+    length: 2
+}, () => inputUtils.create());
+
+export default function Inputs({
+    id = 'unknown',
+    loading = false,
+    disabled = false,
+    inputs = [],
+    onChange = () => {}
+}) {
+    const changeInputs = useCallback(
+        changeInputsFunction => onChange && onChange(changeInputsFunction(inputs || [])), [inputs, onChange]);
+
+    const create = useCallback(() => changeInputs(inputs => [
+        ...inputs,
+        inputUtils.create()
+    ]), [changeInputs]);
+
+    const update = useCallback(
+        changedInput => changeInputs(inputs => inputs.map(input => input.id === changedInput.id ? changedInput : input)), [changeInputs]);
+
+    const remove = useCallback(
+        id => changeInputs(inputs => inputs.filter(input => input.id !== id)), [changeInputs]);
+
+    const reorder = useCallback((sourceIndex, destinationIndex) => changeInputs(inputs => {
+        const newInputs = [
+            ...inputs
+        ];
+
+        const [inputsToMove] = newInputs.splice(sourceIndex, 1);
+        newInputs.splice(destinationIndex, 0, inputsToMove);
+
+        return newInputs;
+    }), [changeInputs]);
+
+    return <Stack spacing={1}>
+        <DragDropList
+            droppableId={`inputs-${id}`}
+            emptyMessage="The list of inputs is empty. Use the button below to add new rule"
+            loading={loading}
+            disabled={disabled}
+            items={inputs || []}
+            itemsForLoading={inputsForLoading}
+            itemRenderer={input => <Input
+                loading={loading}
+                disabled={disabled}
+                input={input}
+                onUpdate={update}
+                onRemove={remove} />}
+            onChange={reorder} />
+        <Box key="add" alignSelf="flex-start">
+            <Button
+                startIcon={<AddIcon />}
+                disabled={loading || disabled}
+                onClick={create}>Input</Button>
+        </Box>
+    </Stack>;
+};

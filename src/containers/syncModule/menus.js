@@ -5,8 +5,8 @@ const MENUS = [{
     name: 'Filters',
     url: 'filters'
 }, {
-    name: 'Transformation schemes',
-    url: 'transformation-schemes'
+    name: 'Transformation schemas',
+    url: 'transformation-schemas'
 }, {
     name: 'Sync operations',
     url: 'sync-operations'

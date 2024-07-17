@@ -18,14 +18,14 @@ const createColumns = (
             field: 'id',
             headerName: 'ID',
             width: 90,
-            renderCell: ({ id, formattedValue }) => <Link to={`/transformation-schemes/${id}`}>{formattedValue}</Link>
+            renderCell: ({ id, formattedValue }) => <Link to={`/transformation-schemas/${id}`}>{formattedValue}</Link>
         },
         {
             field: 'name',
             headerName: 'Name',
             minWidth: 400,
             flex: 1,
-            renderCell: ({ id, formattedValue }) => <Link to={`/transformation-schemes/${id}`}>{formattedValue}</Link>
+            renderCell: ({ id, formattedValue }) => <Link to={`/transformation-schemas/${id}`}>{formattedValue}</Link>
         },
         {
             type: 'singleSelect',
@@ -46,10 +46,10 @@ const createColumns = (
     ];
 };
 
-export default function TransformationSchemes({
+export default function TransformationSchemas({
     breadcrumbs = [],
     loading = false,
-    transformationSchemes = [],
+    transformationSchemas = [],
     entityTypes = [],
     directions = []
 }) {
@@ -58,8 +58,8 @@ export default function TransformationSchemes({
     return <DataGridWrapper
         loading={loading}
         columns={columns}
-        rows={transformationSchemes}
+        rows={transformationSchemas}
         breadcrumbs={breadcrumbs}
-        newUrl="transformation-schemes/new"
+        newUrl="transformation-schemas/new"
         newEntity="Transformation schema" />;
 };

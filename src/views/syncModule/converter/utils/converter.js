@@ -1,3 +1,5 @@
+import dataUtils from '../../../common/utils/data';
+
 import languageUtils from './language';
 import typeUtils from './type';
 import testUtils from './test';
@@ -30,17 +32,6 @@ const createConverter = (
     return converter;
 };
 
-const convertTestArgValue = (
-    converter = () => undefined,
-    defaultValue = undefined
-) => {
-    try {
-        return converter();
-    } catch (error) {
-        return defaultValue;
-    }
-};
-
 const normalizeProperties = (
     converter = {}
 ) => {
@@ -49,13 +40,14 @@ const normalizeProperties = (
     !converter.type && (converter.type = typeUtils.TYPES.CONVERTER.id);
     
     converter.testArgs && converter.testArgs.forEach(testArg => {
-        if (testArg.typeId === testUtils.TYPES.STRING.id || testArg.typeId === testUtils.TYPES.JSON.id) {
-            testArg.value = convertTestArgValue(() => testArg.value.toString(), '');
+        if (testArg.typeId === testUtils.TYPES.JSON.id) {
+            testArg.value = dataUtils.convert(dataUtils.CONVERT_TYPES.JSON, testArg.value);
+        } else if (testArg.typeId === testUtils.TYPES.STRING.id) {
+            testArg.value = dataUtils.convert(dataUtils.CONVERT_TYPES.STRING, testArg.value);
         } else if (testArg.typeId === testUtils.TYPES.NUMBER.id) {
-            testArg.value = convertTestArgValue(() => parseInt(testArg.value), 0);
-            isNaN(testArg.value) && (testArg.value = 0);
+            testArg.value = dataUtils.convert(dataUtils.CONVERT_TYPES.NUMBER, testArg.value);
         } else if (testArg.typeId === testUtils.TYPES.BOOLEAN.id) {
-            testArg.value = convertTestArgValue(() => testArg.value.toString().toLowerCase() === 'true', false);
+            testArg.value = dataUtils.convert(dataUtils.CONVERT_TYPES.BOOLEAN, testArg.value);
         } else {
             delete testArg.value;
         }

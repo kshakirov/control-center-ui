@@ -12,38 +12,38 @@ import axios from 'axios';
 import MENUS from '../menus';
 
 import AppBar from '../../../PimsAppBar.js';
-import TransformationSchemesView from '../../../views/syncModule/transformationSchemes/TransformationSchemes';
+import TransformationSchemasView from '../../../views/syncModule/transformationSchemas/TransformationSchemas';
 
 const BREADCRUMBS = [{
-    key: 'transformationSchemes',
-    title: 'Transformation schemes'
+    key: 'transformationSchemas',
+    title: 'Transformation schemas'
 }];
 
-export default function TransformationSchemes() {
-    const [transformationSchemesLoading, setTransformationSchemesLoading] = useState(true);
-    const [transformationSchemes, setTransformationSchemes] = useState([]);
+export default function TransformationSchemas() {
+    const [transformationSchemasLoading, setTransformationSchemasLoading] = useState(true);
+    const [transformationSchemas, setTransformationSchemas] = useState([]);
     const [entityTypes, setEntityTypes] = useState([]);
     const [directions, setDirections] = useState([]);
 
     useEffect(() => {
-        setTransformationSchemesLoading(true);
+        setTransformationSchemasLoading(true);
         axios.get('/sync-module/transformation-schemas')
             .then(res => {
-                setTransformationSchemes(res.data?.schemas || []);
+                setTransformationSchemas(res.data?.schemas || []);
                 setEntityTypes(res.data?.entityTypes || []);
                 setDirections(res.data?.directions || []);
             })
             .catch(e => console.log(e))
-            .finally(() => setTransformationSchemesLoading(false));
+            .finally(() => setTransformationSchemasLoading(false));
     }, []);
 
     return <>
         <AppBar menus={MENUS} />
         <Container>
-            <TransformationSchemesView
+            <TransformationSchemasView
                 breadcrumbs={BREADCRUMBS}
-                loading={transformationSchemesLoading}
-                transformationSchemes={transformationSchemes}
+                loading={transformationSchemasLoading}
+                transformationSchemas={transformationSchemas}
                 entityTypes={entityTypes}
                 directions={directions} />
         </Container>
