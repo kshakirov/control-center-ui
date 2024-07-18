@@ -8,7 +8,7 @@ import Grid from '@mui/material/Grid';
 
 
 import ResourceSelect from "./ResourceSelect"
-import OperationList from "./OperationLlist"
+import OperationList from "./OperationList"
 
 const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',

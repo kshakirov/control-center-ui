@@ -17,7 +17,7 @@ import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 
-import RuleStack from "./Rules"
+import RuleStack from "./RulesTab"
 
 
 import '@fontsource/roboto/300.css';
