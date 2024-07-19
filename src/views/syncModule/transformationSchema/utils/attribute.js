@@ -1,0 +1,108 @@
+let attributeCounter = 0;
+
+const createIndex = () => `attribute-${attributeCounter++}`;
+
+const createAvailableAttributes = (
+    availableAttributes = []
+) => [
+    {
+        id: 'id',
+        name: 'PIMS ID'
+    },
+    ...availableAttributes
+];
+
+const processChain = (
+    attributesResolver = () => Promise.resolve([]),
+    chain = {},
+    attribute = {}
+) => {
+    if (attribute.referencedEntityTypeId) {
+        return attributesResolver(attribute.referencedEntityTypeId)
+            .then(data => {
+                const referencedEntityTypeAvailableAttributes = createAvailableAttributes(data);
+
+                chain.chain.push({
+                    attributeId: referencedEntityTypeAvailableAttributes[0].id, // Always at least one element
+                    availableAttributes: referencedEntityTypeAvailableAttributes
+                });
+
+                return chain;
+            });
+    }
+
+    return Promise.resolve(chain);
+};
+
+const createChainsForLoading = length => Array.from({
+    length: length
+}, () => ({
+    id: createIndex(),
+    chain: []
+}));
+
+const createChain = (
+    attributesResolver = () => Promise.resolve([]),
+    availableAttributes = [],
+    attributeId
+) => {
+    const localAvailableAttributes = createAvailableAttributes(availableAttributes);
+
+    const attribute = localAvailableAttributes.find(attribute => attribute.id === attributeId) || localAvailableAttributes[0];
+
+    return processChain(attributesResolver, {
+        id: createIndex(),
+        chain: [
+            {
+                attributeId: attribute.id,
+                availableAttributes: localAvailableAttributes
+            }
+        ]
+    }, attribute)
+};
+
+const createChains = (
+    attributesResolver = () => Promise.resolve([]),
+    availableAttributes = [],
+    attributeIds
+) => Promise.all(attributeIds.map(attributeId => createChain(attributesResolver, availableAttributes, attributeId)));
+
+const updateChain = (
+    attributesResolver = () => Promise.resolve([]),
+    chain = {},
+    chainItemIndex,
+    newAttributeId
+) => {
+    if (!chain.chain && chainItemIndex >= chain.chain.length) {
+        return Promise.reject(new Error('Invalid chain item index'));
+    }
+
+    const chainItem = chain.chain[chainItemIndex];
+
+    const newAttribute = (chainItem.availableAttributes || []).find(attribute => attribute.id === newAttributeId);
+    if (!newAttribute) {
+        return Promise.reject(new Error('Invalid new attribute id'));
+    }
+
+    return processChain(attributesResolver, {
+        ...chain,
+        chain: [
+            ...chain.chain.slice(0, chainItemIndex),
+            {
+                ...chainItem,
+                attributeId: newAttribute.id
+            }
+        ]
+    }, newAttribute);
+};
+
+const utils = {
+    createIndex,
+    createAvailableAttributes,
+    createChainsForLoading,
+    createChain,
+    createChains,
+    updateChain
+};
+
+export default utils;

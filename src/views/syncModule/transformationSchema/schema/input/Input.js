@@ -7,6 +7,8 @@ import {
 } from '@mui/material/styles';
 
 import {
+    Box,
+    Grid,
     Stack,
     IconButton
 } from '@mui/material';
@@ -19,18 +21,17 @@ import {
 import Point from '../point/Point';
 import Default from '../default/Default';
 
-const Wrapper = styled(Stack)(() => ({
-    '& > *': {
-        flex: 1
-    } 
-}));
+import directionUtils from '../../utils/direction';
 
 export default function Input({
     loading = false,
     disabled = false,
+    direction = directionUtils.TYPES.IMPORT.id,
     input = {},
+    availableAttributes = [],
     onUpdate = () => {},
-    onRemove = () => {}
+    onRemove = () => {},
+    attributesResolver = () => Promise.resolve([])
 }) {
     const changeValue = useCallback(changedValue => onUpdate && onUpdate({
         ...input,
@@ -53,18 +54,27 @@ export default function Input({
                 <DeleteIcon />
             </IconButton>
         </Stack>
-        <Wrapper direction="row" spacing={1} flex={1}>
-            <Point
-                loading={loading}
-                disabled={disabled}
-                label="Input"
-                value={input.value}
-                onChange={changeValue} />
-            <Default
-                loading={loading}
-                disabled={disabled}
-                defaultValue={input.default}
-                onChange={changeDefault} />
-        </Wrapper>
+        <Box flex={1}>
+            <Grid container spacing={1}>
+                <Grid item xs={6}>
+                    <Point
+                        loading={loading}
+                        disabled={disabled}
+                        entityTypesAvailable={direction === directionUtils.TYPES.EXPORT.id || direction === directionUtils.TYPES.INTERNAL.id}
+                        label="Input"
+                        value={input.value}
+                        availableAttributes={availableAttributes}
+                        onChange={changeValue}
+                        attributesResolver={attributesResolver} />
+                </Grid>
+                <Grid item xs={6}>
+                    <Default
+                        loading={loading}
+                        disabled={disabled}
+                        defaultValue={input.default}
+                        onChange={changeDefault} />
+                </Grid>
+            </Grid>
+        </Box>
     </Stack>;
 };

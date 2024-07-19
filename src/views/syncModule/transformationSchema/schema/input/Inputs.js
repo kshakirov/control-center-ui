@@ -16,6 +16,7 @@ import DragDropList from '../../../../common/dragDropList/DragDropList';
 
 import Input from './Input';
 
+import directionUtils from '../../utils/direction';
 import inputUtils from '../../utils/input';
 
 const inputsForLoading = Array.from({
@@ -26,8 +27,11 @@ export default function Inputs({
     id = 'unknown',
     loading = false,
     disabled = false,
+    direction = directionUtils.TYPES.IMPORT.id,
     inputs = [],
-    onChange = () => {}
+    availableAttributes = [],
+    onChange = () => {},
+    attributesResolver = () => Promise.resolve([])
 }) {
     const changeInputs = useCallback(
         changeInputsFunction => onChange && onChange(changeInputsFunction(inputs || [])), [inputs, onChange]);
@@ -58,6 +62,7 @@ export default function Inputs({
         <DragDropList
             droppableId={`inputs-${id}`}
             emptyMessage="The list of inputs is empty. Use the button below to add new rule"
+            separator
             loading={loading}
             disabled={disabled}
             items={inputs || []}
@@ -65,9 +70,12 @@ export default function Inputs({
             itemRenderer={input => <Input
                 loading={loading}
                 disabled={disabled}
+                direction={direction}
                 input={input}
+                availableAttributes={availableAttributes}
                 onUpdate={update}
-                onRemove={remove} />}
+                onRemove={remove}
+                attributesResolver={attributesResolver} />}
             onChange={reorder} />
         <Box key="add" alignSelf="flex-start">
             <Button

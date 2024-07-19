@@ -1,6 +1,6 @@
 import dataUtils from '../../../common/utils/data';
 
-import entityPropertyUtils from './entityProperty';
+import directionUtils from './direction';
 import pointUtils from './point';
 import defaultUtils from './default';
 import inputUtils from './input';
@@ -42,28 +42,13 @@ const create = (
     return forCreate;
 };
 
-const normalizePointProperties = (
-    value = {}
-) => {
-    if (value.typeId === pointUtils.TYPES.ATTRIBUTE.id) {
-        delete value.value; // TODO
-    } else if (value.typeId === pointUtils.TYPES.JSON_PATH.id) {
-        value.value = dataUtils.convert(dataUtils.CONVERT_TYPES.STRING, value.value);
-    } else if (value.typeId === pointUtils.TYPES.REFERENCE.id) {
-        delete value.value; // TODO
-    } else if (value.typeId === pointUtils.TYPES.ENTITY_PROPERTY.id) {
-        value.value = (entityPropertyUtils.findById(value.value) || entityPropertyUtils.TYPES.UUID).id;
-    } else {
-        delete value.value;
-    }
-};
-
 const normalizeProperties = (
     element = {},
     entityTypes = [],
     converters = []
 ) => {
     !element.name && (element.name = '');
+    !element.direction && (element.direction = directionUtils.TYPES.IMPORT.id);
 
     if (element.entityTypeId) {
         const entityType = entityTypes.find(entityType => entityType.id === element.entityTypeId);
@@ -72,7 +57,23 @@ const normalizeProperties = (
 
     !element.entityTypeId && (element.entityTypeId = entityTypes.length ? entityTypes[0].id : '');
 
+    if (element.direction === directionUtils.TYPES.INTERNAL.id) {
+        if (element.targetEntityTypeId) {
+            const entityType = entityTypes.find(entityType => entityType.id === element.targetEntityTypeId);
+            element.targetEntityTypeId = entityType ? entityType.id : undefined;
+        }
+    
+        !element.targetEntityTypeId && (element.targetEntityTypeId = entityTypes.length ? entityTypes[0].id : '');
+    } else {
+        delete element.targetEntityTypeId;
+    }
+    
     !element.schema?.length && (element.schema = []);
+
+    const isEntityTypesAvailableForInput = 
+        element.direction === directionUtils.TYPES.EXPORT.id || element.direction === directionUtils.TYPES.INTERNAL.id;
+    const isEntityTypesAvailableForOutput = 
+        element.direction === directionUtils.TYPES.IMPORT.id || element.direction === directionUtils.TYPES.INTERNAL.id;
 
     element.schema.forEach(rule => {
         // Inputs
@@ -80,8 +81,7 @@ const normalizeProperties = (
 
         rule.inputs.forEach(input => {
             // Value
-            !input.value && (input.value = pointUtils.create());
-            normalizePointProperties(input.value);
+            input.value = input.value ? pointUtils.normalize(input.value, isEntityTypesAvailableForInput) : pointUtils.create();
 
             // Default
             !input.default && (input.default = defaultUtils.create());
@@ -107,8 +107,7 @@ const normalizeProperties = (
         }
 
         // Output
-        !rule.output && (rule.output = pointUtils.create());
-        normalizePointProperties(rule.output);
+        rule.output = rule.output ? pointUtils.normalize(rule.output, isEntityTypesAvailableForOutput) : pointUtils.create();
     });
 
     return element;
@@ -120,7 +119,13 @@ const validate = (
     const result = {};
 
     !element.name && (result.name = 'Name is required');
+    !element.direction && (result.direction = 'Direction is required');
+
     !element.entityTypeId && (result.entityTypeId = 'Entity type is required');
+
+    if (element.direction === directionUtils.TYPES.INTERNAL.id) {
+        !element.targetEntityTypeId && (result.targetEntityTypeId = 'Target entity type is required');
+    }
 
     return result;
 };

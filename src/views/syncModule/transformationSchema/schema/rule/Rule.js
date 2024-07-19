@@ -18,13 +18,19 @@ import Inputs from '../input/Inputs';
 import Converters from '../converter/Converters';
 import Output from '../output/Output';
 
+import directionUtils from '../../utils/direction';
+
 export default function Rule({
     loading = false,
     disabled = false,
+    direction = directionUtils.TYPES.IMPORT.id,
     rule = {},
+    inputAvailableAttributes = [],
+    outputAvailableAttributes = [],
     converters = [],
     onUpdate = () => {},
-    onRemove = () => {}
+    onRemove = () => {},
+    attributesResolver = () => Promise.resolve([])
 }) {
     const changeInputs = useCallback(changedInputs => onUpdate && onUpdate({
         ...rule,
@@ -49,8 +55,11 @@ export default function Rule({
                         id={rule.id}
                         loading={loading}
                         disabled={disabled}
+                        direction={direction}
                         inputs={rule.inputs || []}
-                        onChange={changeInputs} />
+                        availableAttributes={inputAvailableAttributes}
+                        onChange={changeInputs}
+                        attributesResolver={attributesResolver} />
                 </Grid>
                 <Grid item xs={12} md={3}>
                     <Converters
@@ -65,8 +74,11 @@ export default function Rule({
                     <Output
                         loading={loading}
                         disabled={disabled}
+                        direction={direction}
                         output={rule.output}
-                        onChange={changeOutput} />
+                        availableAttributes={outputAvailableAttributes}
+                        onChange={changeOutput}
+                        attributesResolver={attributesResolver} />
                 </Grid>
             </Grid>
         </Box>

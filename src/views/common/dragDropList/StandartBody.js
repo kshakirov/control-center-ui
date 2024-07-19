@@ -13,7 +13,7 @@ const ItemsWrapper = styled('div')(() => ({
 
 export default function StandartBody({
     provided,
-    separator = false,
+    separator,
     dragDisabled = false,
     items = [],
     itemRenderer = (item, index) => <span>{index} - {item.id}</span>
@@ -27,6 +27,7 @@ export default function StandartBody({
         {provided => <Item
             provided={provided}
             separator={separator}
+            last={index === items.length - 1}
         >
             {itemRenderer(item, index)}
         </Item>}

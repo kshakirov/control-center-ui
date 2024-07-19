@@ -18,15 +18,16 @@ const Main = styled('div')(({
 }));
 
 const Separator = styled('div')(({
-    theme
+    theme,
+    separator = 'normal'
 }) => ({
-    borderTop: '1px solid lightgray',
+    borderTop: separator === 'primary' ? '1px solid gray' : '1px solid lightgray',
     marginBottom: theme.spacing(1)
 }));
 
 export default function Item({
     provided,
-    separator = false,
+    separator,
     children
 }) {
     return <Wrapper
@@ -36,6 +37,6 @@ export default function Item({
         ref={provided.innerRef}
     >
         <Main>{children}</Main>
-        {separator && (<Separator />)}
+        {separator && (<Separator separator={separator} />)}
     </Wrapper>;
 };

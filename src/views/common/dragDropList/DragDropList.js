@@ -23,7 +23,7 @@ export default function DraggableList({
     droppableId = 'droppable',
     emptyMessage = 'The item list is empty',
     virtualize = false,
-    separator = false,
+    separator,
     loading = false,
     disabled = false,
     items = [],
@@ -58,6 +58,7 @@ export default function DraggableList({
             renderClone={virtualize ? (provided, _snapshot, rubric) => <Item
                 provided={provided}
                 separator={separator}
+                last={rubric.source.index === itemsToUse.length - 1}
             >
                 {itemRenderer(itemsToUse[rubric.source.index], rubric.source.index)}
             </Item> : undefined}

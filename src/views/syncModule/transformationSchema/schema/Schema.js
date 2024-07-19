@@ -26,8 +26,11 @@ export default function Schema({
     loading = false,
     disabled = false,
     transformationSchema = {},
+    inputAvailableAttributes = [],
+    outputAvailableAttributes = [],
     converters = [],
-    onChange = () => {}
+    onChange = () => {},
+    attributesResolver = () => Promise.resolve([])
 }) {
     const changeSchema = useCallback(changeSchemaFunction => onChange && onChange(transformationSchema => ({
         ...transformationSchema,
@@ -67,7 +70,7 @@ export default function Schema({
         <DragDropList
             droppableId="rules"
             emptyMessage="The list of rules is empty. Use the button above to add new rule"
-            separator
+            separator="primary"
             loading={loading}
             disabled={disabled}
             items={transformationSchema.schema || []}
@@ -75,10 +78,14 @@ export default function Schema({
             itemRenderer={rule => <Rule
                 loading={loading}
                 disabled={disabled}
+                direction={transformationSchema.direction}
                 rule={rule}
+                inputAvailableAttributes={inputAvailableAttributes}
+                outputAvailableAttributes={outputAvailableAttributes}
                 converters={converters}
                 onUpdate={update}
-                onRemove={remove} />}
+                onRemove={remove}
+                attributesResolver={attributesResolver} />}
             onChange={reorder} />
     </Stack>;
 };

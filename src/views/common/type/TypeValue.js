@@ -31,6 +31,7 @@ export default function TypeValue({
         typeId: undefined,
         value: undefined
     },
+    additionalTypeRenderParameters = {},
     onChange
 }) {
     const typesAsMap = useMemo(() => (types || []).reduce((result, type) => {
@@ -53,8 +54,9 @@ export default function TypeValue({
         loading,
         disabled,
         value: value.value,
-        onChange: changeValue
-    }), [loading, disabled, value.value, changeValue]);
+        onChange: changeValue,
+        ...(additionalTypeRenderParameters || {})
+    }), [loading, disabled, value.value, changeValue, additionalTypeRenderParameters]);
 
     return <Stack
         alignItems={alignItems}

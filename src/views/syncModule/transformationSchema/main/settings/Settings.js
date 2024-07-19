@@ -5,6 +5,10 @@ import {
 import FormControInput from '../../../../common/FormControlInput';
 import SingleSelect from '../../../../common/SingleSelect';
 
+import directionUtils from '../../utils/direction';
+
+const TYPES_AS_MENU_ITEMS = Object.values(directionUtils.TYPES);
+
 export default function Settings({
     loading = false,
     disabled = false,
@@ -26,8 +30,20 @@ export default function Settings({
                 name: name
             })} />
         <SingleSelect
-            id="transformation-echema-entity-type"
-            label="Entity type"
+            id="transformation-schema-direction"
+            label="Direction"
+            loading={loading}
+            disabled={disabled}
+            error={!!validationState.direction}
+            helper={validationState.direction}
+            menuItems={TYPES_AS_MENU_ITEMS}
+            value={transformationSchema.direction}
+            onChange={direction => onChange({
+                direction: direction
+            })} />
+        <SingleSelect
+            id="transformation-schema-entity-type"
+            label={transformationSchema.direction === directionUtils.TYPES.INTERNAL.id ? "Source entity type" : "Entity type"}
             loading={loading}
             disabled={disabled}
             error={!!validationState.entityTypeId}
@@ -37,5 +53,17 @@ export default function Settings({
             onChange={entityTypeId => onChange({
                 entityTypeId: entityTypeId
             })} />
+        {transformationSchema.direction === directionUtils.TYPES.INTERNAL.id && <SingleSelect
+            id="transformation-schema-target-entity-type"
+            label="Target entity type"
+            loading={loading}
+            disabled={disabled}
+            error={!!validationState.targetEntityTypeId}
+            helper={validationState.targetEntityTypeId}
+            menuItems={entityTypes}
+            value={transformationSchema.targetEntityTypeId}
+            onChange={targetEntityTypeId => onChange({
+                targetEntityTypeId: targetEntityTypeId
+            })} />}
     </Stack>;
 }
