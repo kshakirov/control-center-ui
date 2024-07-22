@@ -35,15 +35,15 @@ function add_fake_rules_data(){
             "operations":[
                 {
                     "id":3,
-                    "name":"View/Search ALL",
+                    "name":"UPDATE",
                     "rule":{
                         "id":78,
-                        "name":"ALLOW View/Search ALL"
+                        "name":"DENY View/Search ALL"
                     }
                 },
                 {
                     "id":4,
-                    "name":"READ",
+                    "name":"CREATE",
                     "rule":{
                         "id":79,
                         "name":"ALLOW CREATE "
@@ -66,7 +66,8 @@ const Role = () => {
         axios.get("/user-management/roles/" + id)
             .then(res => {
                 let roleData = res.data;
-                roleData.resources = add_fake_rules_data();
+                let resources = add_fake_rules_data()
+                roleData.resources = resources;
                 setState(roleData);
             }).catch(e => console.log(e));
     }, [id]);

@@ -20,7 +20,6 @@ const Item = styled(Paper)(({ theme }) => ({
 }));
 
 export default function RuleStack(resources) {
-    console.log(resources);
     return (
         <Box sx={{ flexGrow: 1 }}>
 

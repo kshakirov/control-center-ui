@@ -43,10 +43,16 @@ const Item = styled(Paper)(({ theme }) => ({
 export default function RulesStack(props){
     let {resources: {resources}} = props,
         defaultResourceValue = resources[0].name,
-        operations = resources[0].operations;
+        defaultOperations = resources[0].operations;
     const [resourceValue, setResourceValue] = React.useState(defaultResourceValue);
+    const[operations, setOperations] = React.useState(defaultOperations);
     const selectResource  = (event) => {
+        console.log(resources);
 	setResourceValue(event.target.value);
+        console.log(event.target.value);
+        let ops = resources.find(r => r.name == event.target.value).operations;
+        console.log(ops);
+        setOperations(ops.map(op => op));
     };
     
     return (
