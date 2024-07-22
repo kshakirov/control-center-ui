@@ -9,7 +9,8 @@ import Grid from '@mui/material/Grid';
 
 import ResourceSelect from "./ResourceSelect"
 import OperationList from "./OperationList"
-
+import RuleEdit from "../rule/FormSelectGroup"
+import RulesStack from "./RulesStack"
 const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
     ...theme.typography.body2,
@@ -18,22 +19,23 @@ const Item = styled(Paper)(({ theme }) => ({
     color: theme.palette.text.secondary,
 }));
 
-export default function RuleStack() {
+export default function RuleStack(resources) {
+    console.log(resources);
     return (
         <Box sx={{ flexGrow: 1 }}>
 
           <Grid container spacing={1}>
             <Grid item xs={6}>
+              <RulesStack resources = {resources}/>
+            </Grid>
+            <Grid item xs={6}>
               <Stack spacing={2}>
                 <Item>
-                  <ResourceSelect/>
-                </Item>
-                <Item>
-                  <OperationList/>
+                  
                 </Item>
               </Stack>
             </Grid>
           </Grid>
         </Box>
-    );
+);
 }

@@ -5,23 +5,23 @@ import Select from '@mui/material/Select';
 import FormHelperText from '@mui/material/FormHelperText';
 import FormControl from '@mui/material/FormControl';
 
-export default function ResourceSelect(){
+export default function ResourceSelect(props){
+    let {resources: {resources}} = props;
+    //const [resource, setResource] = React.useState(defaultValueType);
 
-    return (  <FormControl sx={{ m: 1, minWidth: 120 }}>
-                <InputLabel id="demo-simple-select-helper-label">Age</InputLabel>
+    return (  <FormControl sx={{ p: 1 }} fullWidth>
+                <InputLabel id="">Resource</InputLabel>
                 <Select
-                  labelId="demo-simple-select-label"
-                  id="demo-simple-select"
-                  fullwidth
-                  value="10"
-                  label="Age"
+                  labelId=""
+                  id="resource-select"
+                  fullWidth
+                  value="Entity"
+                  label="Resource"
                   
-                >
-                  <MenuItem value={10}>Ten</MenuItem>
-                  <MenuItem value={20}>Twenty</MenuItem>
-                  <MenuItem value={30}>Thirty</MenuItem>
+                > {resources.map((r) => <MenuItem id = {r.id} value={r.name}  key={r.name + "_key"}>{r.name}</MenuItem>)}
+                  
                 </Select>
-                <FormHelperText>Without label</FormHelperText>
+                <FormHelperText>Select Resource</FormHelperText>
               </FormControl>
 	   )
 }

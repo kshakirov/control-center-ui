@@ -40,15 +40,18 @@ export default function Group(props){
     };
     if(props  && props.roleData && props.roleData.role ){
 	let roleData =  props.roleData.role,
+            resources = props.roleData.resources,
 	    users = props.roleData.users;
         return (
             
 	    <Box sx={{ flexGrow: 1 }}>
               <TabContext value={value}>
+                <Box sx={{ p: 2, m: 2,borderBottom: 1, borderColor: 'divider' }}>
                 <TabList onChange={handleTab} aria-label="lab API tabs example">
                   <Tab label="Item One" value="1"></Tab>
                   <Tab label="Item 2" value="2"></Tab>
-                </TabList>
+            </TabList>
+            </Box>
                 <TabPanel value="1">
 	          <Grid container spacing={1}>
 	            <Grid item xs={12}>
@@ -108,7 +111,7 @@ export default function Group(props){
 	          </Grid>
                 </TabPanel>
                 <TabPanel value="2">
-                  <RuleStack/>
+                  <RuleStack resources = {resources}/>
                 </TabPanel>
               </TabContext>
 	    </Box>
