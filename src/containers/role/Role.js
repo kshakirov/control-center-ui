@@ -9,44 +9,172 @@ function add_fake_rules_data(){
     return [
         {
             "id":1,
-            "name":"Entity",
+            "name":"Search Filter",
             "operations":[
                 {
                     "id":1,
                     "name":"View/Search ALL",
-                    "rule":{
-                        "id":76,
-                        "name":"ALLOW View/Search ALL"
+                    "ruleData" :{
+                        "rule":{
+                            "allowed":true,
+                            "createdDate":1704885682743,
+                            "filters":[
+                                
+                            ],
+                            "hasFilters":false,
+                            "id":68,
+                            "lastModifiedDate":1704885745718,
+                            "name":"ALLOW ALL",
+                            "operationId":1,
+                            "parameterId":"searchFilterId",
+                            "position":0,
+                            "roleId":1,
+                            "type":"ALL",
+                            "version":0
+
+                        },
+                        "parameters": [
+                            {
+                                "id": "searchFilterId",
+                                "name": "searchFilterId"
+                            }
+                        ],
+                        "filters": [],
+                        "filterByOptions": [],
+                        "attributesOptions": [],
+                        
+                        "resources": [
+                            {
+                                "id": 7,
+                                "name": "Wrapper For Variations Only"
+                            },
+                            {
+                                "id": 8,
+                                "name": "woo_parent_id_not_null"
+                            }]
                     }
                 },
                 {
                     "id":2,
                     "name":"READ",
-                    "rule":{
-                        "id":77,
-                        "name":"ALLOW READ ALL"
-                    }
+                    "ruleData":{
+                        "rule": {
+                            "allowed": true,
+                            "createdDate": 1704885707455,
+                            "filters": [],
+                            "hasFilters": false,
+                            "id": 69,
+                            "lastModifiedDate": 1704885745717,
+                            "name": "ALLOW ALL",
+                            "operationId": 2,
+                            "parameterId": "searchFilterId",
+                            "position": 0,
+                            "roleId": 1,
+                            "type": "ALL",
+                            "version": 0
+                        },
+                        "parameters": [
+                            {
+                                "id": "searchFilterId",
+                                "name": "searchFilterId"
+                            }
+                        ],
+                        "filters": [],
+                        "filterByOptions": [],
+                        "attributesOptions": [],
+                        
+                        "resources": [
+                            {
+                                "id": 7,
+                                "name": "Wrapper For Variations Only"
+                            },
+                            {
+                                "id": 8,
+                                "name": "woo_parent_id_not_null"
+                            }]}
                 }
             ]
         },
         {
             "id":2,
-            "name":"SearchFilter",
+            "name":"External systems",
             "operations":[
                 {
                     "id":3,
-                    "name":"UPDATE",
-                    "rule":{
-                        "id":78,
-                        "name":"DENY View/Search ALL"
+                    "name":"READ EXT SYS",
+                    "ruleData" :{
+                        "rule":{
+                            "allowed": true,
+                            "createdDate": 1705663964349,
+                            "filters": [],
+                            "hasFilters": false,
+                            "id": 88,
+                            "lastModifiedDate": 1705664264053,
+                            "name": "ALLOW ALL",
+                            "operationId": 15,
+                            "parameterId": "externalSystemId",
+                            "position": 0,
+                            "roleId": 1,
+                            "type": "ALL",
+                            "version": 0
+                        },
+                        "parameters": [
+                            {
+                                "id": "externalSystemId",
+                                "name": "externalSystemId"
+                            }
+                        ],
+                        "filters": [],
+                        "filterByOptions": [],
+                        "attributesOptions": [],
+                        "resources": [
+                            {
+                                "id": 1,
+                                "name": "New Csv/XLS"
+                            },
+                            {
+                                "id": 3,
+                                "name": "Old CSV"
+                            }]
                     }
                 },
                 {
                     "id":4,
-                    "name":"CREATE",
-                    "rule":{
-                        "id":79,
-                        "name":"ALLOW CREATE "
+                    "name":"VIEW ALL EXT  SYS ",
+                    "ruleData" :{
+                        "rule":{
+                            "allowed": true,
+                            "createdDate": 1705507243674,
+                            "filters": [],
+                            "hasFilters": false,
+                            "id": 86,
+                            "lastModifiedDate": 1705664264054,
+                            "name": "ALLOW ALL",
+                            "operationId": 14,
+                            "parameterId": "externalSystemId",
+                            "position": 0,
+                            "roleId": 1,
+                            "type": "ALL",
+                            "version": 0
+                        },
+                        "parameters": [
+                            {
+                                "id": "externalSystemId",
+                                "name": "externalSystemId"
+                            }
+                        ],
+                        "filters": [],
+                        "filterByOptions": [],
+                        "attributesOptions": [],
+                        "resources": [
+                            {
+                                "id": 1,
+                                "name": "New Csv/XLS"
+                            },
+                            {
+                                "id": 3,
+                                "name": "Old CSV"
+                            }]
                     }
                 }
             ]
@@ -73,9 +201,9 @@ const Role = () => {
     }, [id]);
 
     return <div >
-             <PimsAppBar menus={['Users', 'Groups', 'Roles', 'Resources', "Operations", "Rules"]} />
-             <RoleView roleData={state} breadcrumbs={["Roles", id]} />
-           </div>;
+               <PimsAppBar menus={['Users', 'Groups', 'Roles', 'Resources', "Operations", "Rules"]} />
+               <RoleView roleData={state} breadcrumbs={["Roles", id]} />
+             </div>;
 };
 
 export default Role;

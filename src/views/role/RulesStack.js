@@ -76,7 +76,7 @@ export default function RulesStack(props){
           <Item>
             <div>
               {operations.map((op) =>  {return ( 
-              <Accordion>
+                  <Accordion  key={op.id + "_key_a"}>
                 <AccordionSummary
                   expandIcon={<ArrowDownwardIcon />}
                   aria-controls="panel1-content"
@@ -85,7 +85,7 @@ export default function RulesStack(props){
                                      </AccordionSummary>
                 <AccordionDetails>
                   test me
-                  <RuleEditForm props = {ruleData}/>
+                  <RuleEditForm props = {op}/>
                 </AccordionDetails>
               </Accordion>
               )}  )}  
