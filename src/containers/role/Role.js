@@ -51,7 +51,15 @@ function add_fake_rules_data(){
                             {
                                 "id": 8,
                                 "name": "woo_parent_id_not_null"
-                            }]
+                            }],
+                        "operation": {
+                            "id": 1,
+                            "name": "VIEW ALL / SEARCH"
+                        },
+                        "resource": {
+                            "id": 1,
+                            "name": "Search Filter"
+                        }
                     }
                 },
                 {
@@ -91,7 +99,16 @@ function add_fake_rules_data(){
                             {
                                 "id": 8,
                                 "name": "woo_parent_id_not_null"
-                            }]}
+                            }],
+                        "operation": {
+                            "id": 2,
+                            "name": "READ"
+                        },
+                        "resource": {
+                            "id": 1,
+                            "name": "Search Filter"
+                        }
+                    }
                 }
             ]
         },
@@ -135,7 +152,15 @@ function add_fake_rules_data(){
                             {
                                 "id": 3,
                                 "name": "Old CSV"
-                            }]
+                            }],
+                        "operation": {
+                            "id": 15,
+                            "name": "READ"
+                        },
+                        "resource": {
+                            "id": 3,
+                            "name": "External System"
+                        }
                     }
                 },
                 {
@@ -174,7 +199,16 @@ function add_fake_rules_data(){
                             {
                                 "id": 3,
                                 "name": "Old CSV"
-                            }]
+                            }],
+                        "operation": {
+                            "id": 14,
+                            "name": "View ALL"
+                        },
+                        "resource": {
+                            "id": 3,
+                            "name": "External System"
+                        }
+                        
                     }
                 }
             ]
@@ -201,9 +235,9 @@ const Role = () => {
     }, [id]);
 
     return <div >
-               <PimsAppBar menus={['Users', 'Groups', 'Roles', 'Resources', "Operations", "Rules"]} />
-               <RoleView roleData={state} breadcrumbs={["Roles", id]} />
-             </div>;
+                <PimsAppBar menus={['Users', 'Groups', 'Roles', 'Resources', "Operations", "Rules"]} />
+                <RoleView roleData={state} breadcrumbs={["Roles", id]} />
+              </div>;
 };
 
 export default Role;
