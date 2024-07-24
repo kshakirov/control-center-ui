@@ -168,19 +168,7 @@ function add_fake_rules_data(){
                     "name":"VIEW ALL EXT  SYS ",
                     "ruleData" :{
                         "rule":{
-                            "allowed": true,
-                            "createdDate": 1705507243674,
-                            "filters": [],
-                            "hasFilters": false,
-                            "id": 86,
-                            "lastModifiedDate": 1705664264054,
-                            "name": "ALLOW ALL",
-                            "operationId": 14,
-                            "parameterId": "externalSystemId",
-                            "position": 0,
-                            "roleId": 1,
-                            "type": "ALL",
-                            "version": 0
+                          
                         },
                         "parameters": [
                             {

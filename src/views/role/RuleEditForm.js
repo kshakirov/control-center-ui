@@ -30,7 +30,7 @@ export default function RuleEditForm(prop) {
               ruleData.value = v;
               setFilterVisible(false);
           }}
-	  setType = {(v)=> ruleData.type = v}
+	  setType = {(v)=> ruleData.rule.type = v}
           defaultValueAuthorizedBy = {defaultValueAuthorizedBy}
           optionsAuthorizeBy= {parametersOptions}
 	  defaultValueAllowed={ruleData.rule.allowed}
@@ -39,7 +39,7 @@ export default function RuleEditForm(prop) {
 	  filterVisibleFunction = {()=> setFilterVisible(!filterVisible) }
           filterButtonDisabled = { filterByOptions.length === 0}
 	  resourceEntities = {resourceEntities} />
-        <Button onClick={()=>console.log("test")} variant="contained">Save</Button>
+        <Button onClick={()=>console.log(ruleData.rule)} variant="contained">Save</Button>
         </div>)
     }
     
