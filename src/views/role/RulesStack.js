@@ -14,22 +14,9 @@ import Typography from '@mui/material/Typography';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import RuleEditForm from "./RuleEditForm"
+import { useEffect } from "react";
+import axios from 'axios';
 
-const ruleData = {ruleData:
-                      {
-                          rule:
-                          {
-                              "allowed": false, "parametrId": "id", "value": '',  "type": "ALL"
-                          },
-                          resources: [],
-                          resourceEntities: [],
-                          filterByOptions: [],
-                          optionsAuthorizeBy:[],
-                          defaultValueAuthorizedBy: "",
-                          parameterId: "id",
-                          parameters: []
-                      
-                      }}
 
 const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
@@ -43,17 +30,35 @@ const Item = styled(Paper)(({ theme }) => ({
 export default function RulesStack(props){
     let {resources: {resources}} = props,
         defaultResourceValue = resources[0].name,
+        defaultResourceId = resources[0].id,
         defaultOperations = resources[0].operations;
     const [resourceValue, setResourceValue] = React.useState(defaultResourceValue);
+    const [resourceId, setResourceId] = React.useState(defaultResourceId);
     const[operations, setOperations] = React.useState(defaultOperations);
+    const[resourceEntities, setResourceEntities] = React.useState(defaultOperations);
     const selectResource  = (event) => {
-        console.log(resources);
-	setResourceValue(event.target.value);
-        console.log(event.target.value);
-        let ops = resources.find(r => r.name == event.target.value).operations;
-        console.log(ops);
-        setOperations(ops.map(op => op));
+        let r_name = event.target.value;
+	setResourceValue(r_name);
+        let r = resources.find(rs => rs.name == r_name);
+        let ops = r.operations;
+        setOperations(r.operations.map(op => op));
+        setResourceId(r.id);
     };
+
+    useEffect(() => {
+        axios.get("/user-management/resources/" + resourceId + "/items")
+            .then(res => {
+                let entities = res.data;
+                setOperations(operations.map(
+                    op => {
+                        op.ruleData.resources = entities;
+                        return op;
+                    }
+                ));
+            }).catch(e => {
+                console.log(e);
+            });
+    }, [resourceId]);
     
     return (
         <Stack spacing={2}>
@@ -77,17 +82,17 @@ export default function RulesStack(props){
             <div>
               {operations.map((op) =>  {return ( 
                   <Accordion  key={op.id + "_key_a"}>
-                <AccordionSummary
-                  expandIcon={<ArrowDownwardIcon />}
-                  aria-controls="panel1-content"
-                  id="panel1-header"
-                >   <Typography>{op.name}</Typography>
-                                     </AccordionSummary>
-                <AccordionDetails>
-                  test me
-                  <RuleEditForm props = {op}/>
-                </AccordionDetails>
-              </Accordion>
+                    <AccordionSummary
+                      expandIcon={<ArrowDownwardIcon />}
+                      aria-controls="panel1-content"
+                      id="panel1-header"
+                    >   <Typography>{op.name}</Typography>
+                    </AccordionSummary>
+                    <AccordionDetails>
+                      test me
+                      <RuleEditForm props = {op}/>
+                    </AccordionDetails>
+                  </Accordion>
               )}  )}  
             </div>
           </Item>
