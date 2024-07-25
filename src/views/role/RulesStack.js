@@ -28,7 +28,7 @@ const Item = styled(Paper)(({ theme }) => ({
 
 
 export default function RulesStack(props){
-    let {resources: {resources}} = props,
+    let {resources} = props,
         defaultResourceValue = resources[0].name,
         defaultResourceId = resources[0].id,
         defaultOperations = resources[0].operations;

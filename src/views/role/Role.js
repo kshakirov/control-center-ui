@@ -17,7 +17,7 @@ import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 
-import RuleStack from "./RulesTab"
+import RulesStack from "./RulesStack"
 
 
 import '@fontsource/roboto/300.css';
@@ -111,7 +111,7 @@ export default function Group(props){
 	          </Grid>
                 </TabPanel>
                 <TabPanel value="2">
-                  <RuleStack resources = {resources}/>
+                  <RulesStack resources = {resources}/>
                 </TabPanel>
               </TabContext>
 	    </Box>
