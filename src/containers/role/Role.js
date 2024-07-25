@@ -216,8 +216,9 @@ const Role = () => {
         axios.get("/user-management/roles/" + id)
             .then(res => {
                 let roleData = res.data;
-                let resources = add_fake_rules_data()
-                roleData.resources = resources;
+                //let resources = add_fake_rules_data()
+                //roleData.resources = resources;
+                console.log(roleData);
                 setState(roleData);
             }).catch(e => console.log(e));
     }, [id]);

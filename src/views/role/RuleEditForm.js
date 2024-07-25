@@ -5,16 +5,16 @@ import RuleEdit from "../rule/FormSelectGroup"
 export default function RuleEditForm(prop) {
     const [filterVisible, setFilterVisible] = React.useState(false);
     if(prop  ){
-	let props =prop.props,
-         ruleData =  props.ruleData,
-	    resourceEntities = props.ruleData.resources,
-	    parametersOptions = props.ruleData.parameters,
+	let {props} =prop,
+            {ruleData} =  props,
+	    {resources} = ruleData,
+	    {parameters} = ruleData,
             attributesOptions = props.ruleData.attributesOptions ,
             resource = props.ruleData.resource,
             operation = props.ruleData.operation,
             filterByOptions = props.ruleData.filterByOptions,
             defaultValueAuthorizedBy = props.ruleData.rule.parameterId,
-            parameterValue = ruleData.rule.parameterId;
+            parameterValue = ruleData.rule.value;
         //ruleData.filters = createFiltersIfVisibleAndEmpty(ruleData.filters, filterByOptions);
         ruleData.filters = [];
 
@@ -27,18 +27,18 @@ export default function RuleEditForm(prop) {
               
           }}
           setParameterValue={(v)=> {
-              ruleData.value = v;
+              ruleData.rule.value = v;
               setFilterVisible(false);
           }}
 	  setType = {(v)=> ruleData.rule.type = v}
           defaultValueAuthorizedBy = {defaultValueAuthorizedBy}
-          optionsAuthorizeBy= {parametersOptions}
+          optionsAuthorizeBy= {parameters}
 	  defaultValueAllowed={ruleData.rule.allowed}
           defaultValueType={ruleData.rule.type}
 	  defaultValueParameterValue={parameterValue}
 	  filterVisibleFunction = {()=> setFilterVisible(!filterVisible) }
           filterButtonDisabled = { filterByOptions.length === 0}
-	  resourceEntities = {resourceEntities} />
+	  resourceEntities = {resources} />
         <Button onClick={()=>console.log(ruleData.rule)} variant="contained">Save</Button>
         </div>)
     }
