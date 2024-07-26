@@ -39,9 +39,7 @@ export default function Group(props){
         setValue(newValue);
     };
     if(props  && props.roleData && props.roleData.role ){
-	let roleData =  props.roleData.role,
-            resources = props.roleData.resources,
-	    users = props.roleData.users;
+	let {role, resources, users} =  props.roleData;
         return (
             
 	    <Box sx={{ flexGrow: 1 }}>
@@ -72,12 +70,12 @@ export default function Group(props){
 	              <Grid container item spacing={3}>
                         <Grid item xs={12}>
 		          <GridMarginItem>
-		            {update && <RoleUpdateCreateContainer roleData={roleData}/>}
+		            {update && <RoleUpdateCreateContainer roleData={role}/>}
 		          </GridMarginItem>
 		        </Grid>
                         <Grid item xs={4}>
                           <GridItem>
-	                    <NameFormControlInput label = {"Name"} defaultValue = {roleData.name} onChange={(name)=> roleData.name= name }/>
+	                    <NameFormControlInput label = {"Name"} defaultValue = {role.name} onChange={(name)=> role.name= name }/>
 	                  </GridItem>
 	                </Grid>
 	                
@@ -85,17 +83,17 @@ export default function Group(props){
 	                <Grid item xs={4}>
 	                  
                           <GridItem>
-	                    <DeletedCheckBox label={"Deleted"} defaultValue={roleData.deleted} onChange={(newValue) => roleData.deleted = newValue}/>
+	                    <DeletedCheckBox label={"Deleted"} defaultValue={role.deleted} onChange={(newValue) => role.deleted = newValue}/>
 	                  </GridItem>
 	                </Grid>
 
 	                <Grid item xs={8}>
-                          <GridItem><MultipleSelectChip roles = {users} ids = {roleData.userIds} onSelectChange= {(newValue) => roleData.userIds = newValue}  label={"Users"} /></GridItem>
+                          <GridItem><MultipleSelectChip roles = {users} ids = {role.userIds} onSelectChange= {(newValue) => role.userIds = newValue}  label={"Users"} /></GridItem>
 	                </Grid>
 	                
 	                <Grid item xs={8}>
                           <GridItem>
-	                    <Button onClick={()=>onSaveButton(roleData)} variant="contained">Save</Button>
+	                    <Button onClick={()=>onSaveButton(role)} variant="contained">Save</Button>
 	                  </GridItem>
 	                </Grid>
                       </Grid>
@@ -111,7 +109,7 @@ export default function Group(props){
 	          </Grid>
                 </TabPanel>
                 <TabPanel value="2">
-                  <RulesStack resources = {resources}/>
+                  <RulesStack resources = {resources} role={role}/>
                 </TabPanel>
               </TabContext>
 	    </Box>

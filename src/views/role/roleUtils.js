@@ -6,10 +6,12 @@ export function is_empty_rule(prop){
     return true;
 }
 
-export function create_rule(roleData){
+export function create_rule(roleData, role){
     let {operation, resource, rule} = roleData;
     rule.operationId = operation.id;
+    rule.roleId = role.id;
     let permission = rule.allowed ? 'ALLOW' : 'DENY'
-    rule.name = `/${resource.name}/${operation.name}/${permission} ${rule.type}`
+    rule.name = `${role.name}/${resource.name}/${operation.name}/${permission} ${rule.type}`
+    rule.hasFilters = rule.hasFilters ? rule.hasFilters : false
     
 }

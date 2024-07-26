@@ -28,7 +28,7 @@ const Item = styled(Paper)(({ theme }) => ({
 
 
 export default function RulesStack(props){
-    let {resources} = props,
+    let {resources, role} = props,
         defaultResourceValue = resources[0].name,
         defaultResourceId = resources[0].id,
         defaultOperations = resources[0].operations;
@@ -90,10 +90,10 @@ export default function RulesStack(props){
                     </AccordionSummary>
                     <AccordionDetails>
                       test me
-                      <RuleEditForm props = {op}/>
+                      <RuleEditForm props = {op} role = {role}/>
                     </AccordionDetails>
                   </Accordion>
-              )}  )}  
+              )})}  
             </div>
           </Item>
         </Stack>

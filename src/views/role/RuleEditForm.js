@@ -4,7 +4,7 @@ import RuleEdit from "../rule/FormSelectGroup"
 import {is_empty_rule, create_rule} from './roleUtils'
 import RuleUpdateCreateContainer  from "../../containers/rule/RuleUpdateCreate";
 
-export default function RuleEditForm(prop) {
+export default function RuleEditForm(prop, role) {
     const [filterVisible, setFilterVisible] = React.useState(true);
     const [newRule, setNewRule] = React.useState(is_empty_rule(prop));
     const [update, setUpdate] = React.useState(false);
@@ -12,15 +12,15 @@ export default function RuleEditForm(prop) {
         setUpdate(true);
     }
 
-    function createRule(e, ruleData)
+    function createRule(e, ruleData, role)
     {
-        create_rule(ruleData);
-        console.log(ruleData);
+        create_rule(ruleData, role);
         setUpdate(true);
+        setNewRule(false);
     }
     
     if(prop  ){
-	let {props} =prop,
+	let {props, role} =prop,
             {ruleData} =  props,
 	    {resources} = ruleData,
 	    {parameters} = ruleData,
@@ -32,8 +32,6 @@ export default function RuleEditForm(prop) {
             {value} = ruleData.rule;
         //ruleData.filters = createFiltersIfVisibleAndEmpty(ruleData.filters, filterByOptions);
         ruleData.filters = [];
-        //setNewRule();
-        
 
         return (
             <div>
@@ -58,7 +56,7 @@ export default function RuleEditForm(prop) {
           filterButtonDisabled = { filterByOptions.length === 0}
 	  resourceEntities = {resources} />
           {newRule &&
-           <Button onClick={(e)=>createRule(e, ruleData)} variant="contained">Create</Button>}
+           <Button onClick={(e)=>createRule(e, ruleData, role)} variant="contained">Create</Button>}
            {!newRule &&
             <Button onClick={updateRule}  variant="contained">Update</Button>}
         </div>)
