@@ -20,30 +20,26 @@ const guessUrl = (ruleData) => {
 };
 
 const RuleUpdateCreate = (props) => {
-    const [message, setMessage] = React.useState({
-        errorMessage: false,
-        successMessage: false,
-        infoMessage: false,
-        warningMessage: false
-    });
+    const [message, setMessage] = React.useState({});
 
     const [messageBody, setMessageBody] = React.useState("");
 
-    let ruleData = props.ruleData;
+    let {ruleData, updateFlagFun} = props;
     useEffect(() => {
         axios[guessMethod(ruleData)](guessUrl(ruleData), ruleData)
             .then(() => {
                 setMessage({ successMessage: true });
-                setMessageBody(`Rule [${ruleData.name}] Successfully Saved`);
+                setMessageBody(`Rule [${ruleData.name}] Successfully Saved, Close to Proceed Further`);
             })
             .catch(error => {
                 console.error("Error:", error);
                 setMessage({ errorMessage: true });
-                setMessageBody(`Rule [${ruleData.name}] Failed To Update, error [${error.message}]`);
+                setMessageBody(`Rule [${ruleData.name}] Failed To Update, error [${error.message}], Close to Tryp Again`);
             });
     }, [ruleData]);
-
-    return <PimsMessage messageState={message} message={messageBody} />;
+    if(Object.keys(message).length == 1){
+        return <PimsMessage messageState={message} message={messageBody} updateFlagFun={updateFlagFun} />;
+    }
 };
 
 export default RuleUpdateCreate;
