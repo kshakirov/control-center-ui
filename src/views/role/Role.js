@@ -46,8 +46,8 @@ export default function Group(props){
               <TabContext value={value}>
                 <Box sx={{ p: 2, m: 2,borderBottom: 1, borderColor: 'divider' }}>
                 <TabList onChange={handleTab} aria-label="lab API tabs example">
-                  <Tab label="Item One" value="1"></Tab>
-                  <Tab label="Item 2" value="2"></Tab>
+                  <Tab label="Role" value="1"></Tab>
+                  <Tab label="Associated Rules" value="2"></Tab>
             </TabList>
             </Box>
                 <TabPanel value="1">
