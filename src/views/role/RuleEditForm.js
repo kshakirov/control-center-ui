@@ -11,8 +11,6 @@ export default function RuleEditForm(prop, role) {
     const [newRule, setNewRule] = React.useState(is_empty_rule(prop));
     const [update, setUpdate] = React.useState(false);
     function updateRule(){
-        console.log("its me");
-        console.log(update);
         setUpdate(true);
     }
 
@@ -26,14 +24,8 @@ export default function RuleEditForm(prop, role) {
     if(prop  ){
 	let {props, role} =prop,
             {ruleData} =  props,
-	    {resources} = ruleData,
-	    {parameters} = ruleData,
-            {attributesOptions} = ruleData,
-            {resource} = ruleData,
-            {operation} = ruleData,
-            {filterByOptions } = ruleData,
-            {parameterId} = ruleData.rule,
-            {value} = ruleData.rule;
+            {resources,parameters, attributesOptions, resource, operation, filterByOptions}  = ruleData,
+            {parameterId,value} = ruleData.rule;
         //ruleData.filters = createFiltersIfVisibleAndEmpty(ruleData.filters, filterByOptions);
         ruleData.filters = [];
 
@@ -45,7 +37,6 @@ export default function RuleEditForm(prop, role) {
                   setPermission = {(v) => ruleData.rule.allowed = v}
 	          setAuthorizedByParameter = {(v)=> {
                       ruleData.rule.parameterId= v;
-                      
                   }}
                   setParameterValue={(v)=> {
                       ruleData.rule.value = v;
@@ -62,12 +53,11 @@ export default function RuleEditForm(prop, role) {
 	          resourceEntities = {resources} />
               </Item>
               <Item>
-              {newRule &&
-               <Button onClick={(e)=>createRule(e, ruleData, role)} variant="contained" disabled={update}>Create</Button>}
-              {!newRule &&
-               <Button onClick={updateRule}  variant="contained" disabled={update}>Update</Button>}
-            </Item>
+                {newRule &&
+                 <Button onClick={(e)=>createRule(e, ruleData, role)} variant="contained" disabled={update}>Create</Button>}
+                {!newRule &&
+                 <Button onClick={updateRule}  variant="contained" disabled={update}>Update</Button>}
+              </Item>
             </Stack>)
     }
-    
 }
