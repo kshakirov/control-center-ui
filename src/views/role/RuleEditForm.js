@@ -43,11 +43,11 @@ export default function RuleEditForm(prop, role) {
                       setFilterVisible(false);
                   }}
 	          setType = {(v)=> ruleData.rule.type = v}
-                  defaultValueAuthorizedBy = {parameterId}
+                  defaultValueAuthorizedBy = {parameterId? parameterId : ''}
                   optionsAuthorizeBy= {parameters}
 	          defaultValueAllowed={ruleData.rule.allowed}
                   defaultValueType={ruleData.rule.type}
-	          defaultValueParameterValue={value}
+	          defaultValueParameterValue={value? value : ''}
 	          filterVisibleFunction = {()=> setFilterVisible(!filterVisible) }
                   filterButtonDisabled = { filterByOptions.length === 0}
 	          resourceEntities = {resources} />
