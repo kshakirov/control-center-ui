@@ -9,6 +9,8 @@ export default function RuleEditForm(prop, role) {
     const [newRule, setNewRule] = React.useState(is_empty_rule(prop));
     const [update, setUpdate] = React.useState(false);
     function updateRule(){
+        console.log("its me");
+        console.log(update);
         setUpdate(true);
     }
 
@@ -35,7 +37,7 @@ export default function RuleEditForm(prop, role) {
 
         return (
             <div>
-          {update && <RuleUpdateCreateContainer ruleData={ruleData.rule}/>}
+              {update && <RuleUpdateCreateContainer ruleData={ruleData.rule} updateFlagFun={()=>{setUpdate(false)}}/>}
         <RuleEdit
           setPermission = {(v) => ruleData.rule.allowed = v}
 	  setAuthorizedByParameter = {(v)=> {
@@ -56,9 +58,9 @@ export default function RuleEditForm(prop, role) {
           filterButtonDisabled = { filterByOptions.length === 0}
 	  resourceEntities = {resources} />
           {newRule &&
-           <Button onClick={(e)=>createRule(e, ruleData, role)} variant="contained">Create</Button>}
+           <Button onClick={(e)=>createRule(e, ruleData, role)} variant="contained" disabled={!update}>Create</Button>}
            {!newRule &&
-            <Button onClick={updateRule}  variant="contained">Update</Button>}
+            <Button onClick={updateRule}  variant="contained" disabled={update}>Update</Button>}
         </div>)
     }
     

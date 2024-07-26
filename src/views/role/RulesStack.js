@@ -89,7 +89,6 @@ export default function RulesStack(props){
                     >   <Typography>{op.name}</Typography>
                     </AccordionSummary>
                     <AccordionDetails>
-                      test me
                       <RuleEditForm props = {op} role = {role}/>
                     </AccordionDetails>
                   </Accordion>
