@@ -12,11 +12,11 @@ const TYPES = {
         name: 'Version'
     },
     CREATED_DATE: {
-        id: 'created-date',
+        id: 'createdDate',
         name: 'Created date'
     },
     LAST_MODIFIED_DATE: {
-        id: 'last-modified-date',
+        id: 'lastModified',
         name: 'Last modified date'
     },
     NAME: {

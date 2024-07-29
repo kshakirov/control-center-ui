@@ -22,6 +22,10 @@ export default function FormControInput({
 	loading = false,
 	disabled = false,
 	error = false,
+	adornment = {
+		start: undefined,
+		end: undefined
+	},
 	value,
 	defaultValue,
 	onChange = () => {}
@@ -38,7 +42,9 @@ export default function FormControInput({
 				multiline={multiline}
 				minRows="3"
 				label={label}
-				variant="filled" />
+				variant="filled"
+				startAdornment={adornment?.start}
+				endAdornment={adornment?.end} />
 		</Skeleton>
 	</> : <>
 		<InputLabel htmlFor={realId}>{label}</InputLabel>
@@ -54,7 +60,9 @@ export default function FormControInput({
 			onChange={e => handleTextInput(e, onChange)}
 			disabled={disabled}
 			error={error}
-			variant="filled" />
+			variant="filled"
+			startAdornment={adornment?.start}
+			endAdornment={adornment?.end} />
 	</>;
 
 	return <FormControl fullWidth>

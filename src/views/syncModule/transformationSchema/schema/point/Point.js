@@ -9,6 +9,7 @@ import FormControlInput from '../../../../common/FormControlInput';
 import TypeValue from '../../../../common/type/TypeValue';
 
 import Attribute from './Attribute';
+import Reference from './reference/Reference';
 
 import pointUtils from '../../utils/point';
 import entityPropertyUtils from '../../utils/entityProperty';
@@ -58,7 +59,18 @@ const TYPES = [
             onChange={onChange} />
     }, pointUtils.TYPES.ENTITY_PROPERTY),
     Object.assign({
-        render: () => <span>TODO</span>
+        render: ({
+            loading = false,
+            disabled = false,
+            value = {},
+            onChange = () => {},
+            attributesResolver = () => Promise.resolve([])
+        }) => <Reference
+            loading={loading}
+            disabled={disabled}
+            value={value}
+            onChange={onChange}
+            attributesResolver={attributesResolver} />
     }, pointUtils.TYPES.REFERENCE)
 ];
 
