@@ -4,6 +4,7 @@ import directionUtils from './direction';
 import pointUtils from './point';
 import defaultUtils from './default';
 import inputUtils from './input';
+import outputUtils from './output';
 import ruleUtils from './rule';
 
 const createUnsaved = (
@@ -70,10 +71,8 @@ const normalizeProperties = (
     
     !element.schema?.length && (element.schema = []);
 
-    const isEntityTypesAvailableForInput = 
-        element.direction === directionUtils.TYPES.EXPORT.id || element.direction === directionUtils.TYPES.INTERNAL.id;
-    const isEntityTypesAvailableForOutput = 
-        element.direction === directionUtils.TYPES.IMPORT.id || element.direction === directionUtils.TYPES.INTERNAL.id;
+    const inputPointTypePredicator = inputUtils.createPointTypePredicator(element.direction);
+    const outputPointTypePredicator = outputUtils.createPointTypePredicator(element.direction);
 
     element.schema.forEach(rule => {
         // Inputs
@@ -81,7 +80,7 @@ const normalizeProperties = (
 
         rule.inputs.forEach(input => {
             // Value
-            input.value = input.value ? pointUtils.normalize(input.value, isEntityTypesAvailableForInput) : pointUtils.create();
+            input.value = input.value ? pointUtils.normalize(input.value, inputPointTypePredicator) : pointUtils.create();
 
             // Default
             !input.default && (input.default = defaultUtils.create());
@@ -107,7 +106,7 @@ const normalizeProperties = (
         }
 
         // Output
-        rule.output = rule.output ? pointUtils.normalize(rule.output, isEntityTypesAvailableForOutput) : pointUtils.create();
+        rule.output = rule.output ? pointUtils.normalize(rule.output, outputPointTypePredicator) : pointUtils.create();
     });
 
     return element;

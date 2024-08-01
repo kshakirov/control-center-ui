@@ -1,4 +1,5 @@
 import {
+    useMemo,
     useCallback
 } from 'react';
 
@@ -18,6 +19,7 @@ import Point from '../point/Point';
 import Default from '../default/Default';
 
 import directionUtils from '../../utils/direction';
+import inputUtils from '../../utils/input';
 
 export default function Input({
     loading = false,
@@ -30,6 +32,8 @@ export default function Input({
     onRemove = () => {},
     attributesResolver = () => Promise.resolve([])
 }) {
+    const pointTypePredicator = useMemo(() => inputUtils.createPointTypePredicator(direction), [direction]);
+    
     const changeValue = useCallback(changedValue => onUpdate && onUpdate({
         ...input,
         value: changedValue
@@ -57,13 +61,13 @@ export default function Input({
                     <Point
                         loading={loading}
                         disabled={disabled}
-                        entityTypesAvailable={direction === directionUtils.TYPES.EXPORT.id || direction === directionUtils.TYPES.INTERNAL.id}
                         label="Input"
                         value={input.value}
                         entityTypes={entityTypes}
                         availableAttributes={availableAttributes}
                         onChange={changeValue}
-                        attributesResolver={attributesResolver} />
+                        attributesResolver={attributesResolver}
+                        typePredicator={pointTypePredicator} />
                 </Grid>
                 <Grid item xs={6}>
                     <Default

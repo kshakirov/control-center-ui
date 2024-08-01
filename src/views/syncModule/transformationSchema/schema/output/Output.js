@@ -1,6 +1,11 @@
+import {
+    useMemo
+} from 'react';
+
 import Point from '../point/Point';
 
 import directionUtils from '../../utils/direction';
+import outputUtils from '../../utils/output';
 
 export default function Output({
     loading = false,
@@ -12,15 +17,17 @@ export default function Output({
     onChange = () => {},
     attributesResolver = () => Promise.resolve([])
 }) {
+    const pointTypePredicator = useMemo(() => outputUtils.createPointTypePredicator(direction), [direction]);
+
     return <Point
         loading={loading}
         disabled={disabled}
-        entityTypesAvailable={direction === directionUtils.TYPES.IMPORT.id || direction === directionUtils.TYPES.INTERNAL.id}
         label="Output"
         direction={direction}
         value={output}
         entityTypes={entityTypes}
         availableAttributes={availableAttributes}
         onChange={onChange}
-        attributesResolver={attributesResolver} />;
+        attributesResolver={attributesResolver}
+        typePredicator={pointTypePredicator} />;
 };

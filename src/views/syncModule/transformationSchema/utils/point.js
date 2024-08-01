@@ -47,10 +47,10 @@ const create = () => ({
 
 const normalize = (
     value = {},
-    entityTypesAvailable = false
+    typePredicator = () => true
 ) => {
     const type = findById(value.typeId);
-    if (!type || (!entityTypesAvailable && type.availableForEntityOnly)) {
+    if (!type || !typePredicator(type)) {
         return create();
     }
 

@@ -78,24 +78,20 @@ const TYPES = [
     }, pointUtils.TYPES.REFERENCE)
 ];
 
-const createTypes = (
-    entityTypesAvailable = false
-) => !entityTypesAvailable ? TYPES.filter(type => !type.availableForEntityOnly) : TYPES;
-
 export default function Point({
     loading = false,
     disabled = false,
-    entityTypesAvailable = false,
     label,
     value = {},
     entityTypes = [],
     availableAttributes = [],
     onChange = () => {},
+    typePredicator = () => true,
     attributesResolver = () => Promise.resolve([])
 }) {
     const [processing, setProcessing] = useState(false);
 
-    const types = useMemo(() => createTypes(entityTypesAvailable), [entityTypesAvailable]);
+    const types = useMemo(() => TYPES.filter(typePredicator), [typePredicator]);
 
     const additionalTypeRenderParameters = useMemo(() => ({
         entityTypes,
