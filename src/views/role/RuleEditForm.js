@@ -24,7 +24,7 @@ export default function RuleEditForm(prop, role) {
     if(prop  ){
 	let {props, role} =prop,
             {ruleData} =  props,
-            {resources,parameters, attributesOptions, resource, operation, filterByOptions}  = ruleData,
+            {resources,parameters, filterByOptions}  = ruleData,
             {parameterId,value} = ruleData.rule;
         //ruleData.filters = createFiltersIfVisibleAndEmpty(ruleData.filters, filterByOptions);
         ruleData.filters = [];

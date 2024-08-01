@@ -37,7 +37,7 @@ const RuleUpdateCreate = (props) => {
                 setMessageBody(`Rule [${ruleData.name}] Failed To Update, error [${error.message}], Close to Tryp Again`);
             });
     }, [ruleData]);
-    if(Object.keys(message).length == 1){
+    if(Object.keys(message).length === 1){
         return <PimsMessage messageState={message} message={messageBody} updateFlagFun={updateFlagFun} />;
     }
 };

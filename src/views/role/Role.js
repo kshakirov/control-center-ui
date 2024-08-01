@@ -11,7 +11,6 @@ import PimsBreadcrumbs from "../common/Breadcrumbs.js";
 import GridMarginItem from "../common/GridMarginItem";
 import GridItem from "../common/GridItem";
 import RoleUpdateCreateContainer from "../../containers/role/RoleUpdateCreate";
-import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';

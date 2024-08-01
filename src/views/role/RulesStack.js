@@ -1,7 +1,5 @@
 import * as React from 'react';
-import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
-import { styled } from '@mui/material/styles';
 import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
@@ -12,14 +10,10 @@ import AccordionSummary from '@mui/material/AccordionSummary';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import Typography from '@mui/material/Typography';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
-import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import RuleEditForm from "./RuleEditForm"
 import Item from "./StackItem"
 import { useEffect } from "react";
 import axios from 'axios';
-
-
-
 
 export default function RulesStack(props){
     let {resources, role} = props,
@@ -28,13 +22,12 @@ export default function RulesStack(props){
         defaultOperations = resources[0].operations;
     const [resourceValue, setResourceValue] = React.useState(defaultResourceValue);
     const [resourceId, setResourceId] = React.useState(defaultResourceId);
-    const[operations, setOperations] = React.useState(defaultOperations);
-    const[resourceEntities, setResourceEntities] = React.useState(defaultOperations);
+    const [operations, setOperations] = React.useState(defaultOperations);
+    
     const selectResource  = (event) => {
         let r_name = event.target.value;
-	setResourceValue(r_name);
-        let r = resources.find(rs => rs.name == r_name);
-        let ops = r.operations;
+	      setResourceValue(r_name);
+        let r = resources.find(rs => rs.name === r_name);
         setOperations(r.operations.map(op => op));
         setResourceId(r.id);
     };
@@ -43,7 +36,7 @@ export default function RulesStack(props){
         axios.get("/user-management/resources/" + resourceId + "/items")
             .then(res => {
                 let entities = res.data;
-                setOperations(operations.map(
+                setOperations(operations => operations.map(
                     op => {
                         op.ruleData.resources = entities;
                         return op;
