@@ -16,16 +16,28 @@ import FormControlInput from '../../../../../common/FormControlInput';
 
 import ReferenceDialog from './ReferenceDialog';
 
+import attributeUtils from '../../../utils/attribute';
+
 export default function Reference({
     loading = false,
     disabled = false,
     value = {},
+    entityTypes = [],
+    criteriaInputAttributes = [],
     onChange = () => {},
     attributesResolver = () => Promise.resolve([])
 }) {
     const [showDialog, setShowDialog] = useState(false);
 
-    const displayValue = useMemo(() => `Reference - ${JSON.stringify(value)}`, [value]);
+    const displayValue = useMemo(() => {
+        if (!value) {
+            return '';
+        }
+
+        const entityType = value.entityTypeId ? entityTypes.find(entityType => entityType.id === value.entityTypeId) : value.entityTypeId;
+
+        return entityType && value.return ? `${entityType.name || entityType} => ${attributeUtils.formatChain(value.return)}` : '';
+    }, [value, entityTypes]);
 
     const change = useCallback(newValue => {
         onChange && onChange(newValue);
@@ -47,6 +59,8 @@ export default function Reference({
             value={displayValue} />
         {showDialog && <ReferenceDialog
             value={value}
+            entityTypes={entityTypes}
+            criteriaInputAttributes={criteriaInputAttributes}
             onChange={change}
             onClose={() => setShowDialog(false)}
             attributesResolver={attributesResolver} />}

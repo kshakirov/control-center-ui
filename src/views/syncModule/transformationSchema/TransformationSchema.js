@@ -155,6 +155,7 @@ export default function TransformationSchema({
                             loading={localLoading}
                             disabled={processing}
                             transformationSchema={unsavedTransformationSchema}
+                            entityTypes={entityTypes}
                             inputAvailableAttributes={inputAvailableAttributes}
                             outputAvailableAttributes={outputAvailableAttributes}
                             converters={converters}

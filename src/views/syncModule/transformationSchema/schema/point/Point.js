@@ -63,12 +63,16 @@ const TYPES = [
             loading = false,
             disabled = false,
             value = {},
+            entityTypes = [],
+            availableAttributes = [],
             onChange = () => {},
             attributesResolver = () => Promise.resolve([])
         }) => <Reference
             loading={loading}
             disabled={disabled}
             value={value}
+            entityTypes={entityTypes}
+            criteriaInputAttributes={availableAttributes}
             onChange={onChange}
             attributesResolver={attributesResolver} />
     }, pointUtils.TYPES.REFERENCE)
@@ -84,6 +88,7 @@ export default function Point({
     entityTypesAvailable = false,
     label,
     value = {},
+    entityTypes = [],
     availableAttributes = [],
     onChange = () => {},
     attributesResolver = () => Promise.resolve([])
@@ -93,8 +98,10 @@ export default function Point({
     const types = useMemo(() => createTypes(entityTypesAvailable), [entityTypesAvailable]);
 
     const additionalTypeRenderParameters = useMemo(() => ({
+        entityTypes,
+        availableAttributes,
         attributesResolver
-    }), [attributesResolver]);
+    }), [entityTypes, availableAttributes, attributesResolver]);
 
     const change = useCallback(newValue => {
         if (newValue.typeId === pointUtils.TYPES.ATTRIBUTE.id) {

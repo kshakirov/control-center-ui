@@ -1,0 +1,93 @@
+import {
+    useState,
+    useMemo,
+    useCallback
+} from 'react';
+
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+
+import {
+    styled
+} from '@mui/material/styles';
+
+import SingleSelect from '../SingleSelect';
+
+const ChainsWrapper = styled('div')(({
+    inline = false,
+    theme
+}) => {
+    const result = {
+        flex: 1,
+        display: 'flex',
+        rowGap: theme.spacing(1)
+    };
+
+    if (inline) {
+        result.flexWrap = 'wrap';
+    } else {
+        result.flexDirection = 'column';
+    }
+
+    return result;
+});
+
+const ChainItemWrapper = styled('div')(() => ({
+    display: 'flex',
+    alignItems: 'center'
+}));
+
+export default function AttributeChain({
+    className = undefined,
+    loading = false,
+    disabled = false,
+    inline = false,
+    value = {},
+    onChange = () => {}
+}) {
+    const [processing, setProcessing] = useState(false);
+
+    const change = useCallback((index, newAttributeId) => {
+        setProcessing(true);
+
+        const changeResult = onChange({
+            chain: value,
+            index,
+            newAttributeId
+        });
+
+        if (changeResult instanceof Promise) {
+            changeResult.finally(() => setProcessing(false));
+        } else {
+            setProcessing(false);
+        }
+    }, [value, onChange]);
+
+    const renderedChains = useMemo(() => (value?.chain || []).reduce((accumulator, chainItem, chainItemIndex) => {
+        const id = `${accumulator.idPrefix}-${chainItem.id}`;
+
+        return {
+            idPrefix: id,
+            result: [
+                ...accumulator.result,
+                <ChainItemWrapper key={id}>
+                    <ChevronRightIcon />
+                    <SingleSelect
+                        id={id}
+                        loading={loading}
+                        disabled={disabled || processing}
+                        menuItems={chainItem.availableAttributes || []}
+                        value={chainItem.attributeId}
+                        onChange={newAttributeId => change(chainItemIndex, newAttributeId)} />
+                </ChainItemWrapper>
+            ]
+        };
+    }, {
+        idPrefix: 'attribute-chain-item',
+        result: []
+    }).result, [value?.chain, loading, disabled, processing, change]);
+
+    return <ChainsWrapper
+        className={className}
+        inline={inline}
+    >{loading ? <SingleSelect loading /> : renderedChains}</ChainsWrapper>;
+}

@@ -2,7 +2,7 @@ import {
     Stack
 } from '@mui/material';
 
-import FormControInput from '../../../../common/FormControlInput';
+import FormControlInput from '../../../../common/FormControlInput';
 import SingleSelect from '../../../../common/SingleSelect';
 
 import directionUtils from '../../utils/direction';
@@ -18,7 +18,7 @@ export default function Settings({
     onChange = () => {}
 }) {
     return <Stack spacing={2}>
-        <FormControInput
+        <FormControlInput
             id="transformation-schema-name"
             label="Name"
             loading={loading}

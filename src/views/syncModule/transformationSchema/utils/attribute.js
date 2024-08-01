@@ -96,13 +96,28 @@ const updateChain = (
     }, newAttribute);
 };
 
+const formatChain = chain => {
+    if (!chain) {
+        return '';
+    }
+
+    if (!chain.chain) {
+        return chain.id;
+    }
+
+    return chain.chain
+        .map(chainItem => chainItem.availableAttributes?.find(availableAttribute => availableAttribute.id === chainItem.attributeId)?.name || chainItem.attributeId)
+        .join(' > ');
+};
+
 const utils = {
     createIndex,
     createAvailableAttributes,
     createChainsForLoading,
     createChain,
     createChains,
-    updateChain
+    updateChain,
+    formatChain
 };
 
 export default utils;

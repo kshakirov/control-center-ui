@@ -26,6 +26,7 @@ export default function Schema({
     loading = false,
     disabled = false,
     transformationSchema = {},
+    entityTypes = [],
     inputAvailableAttributes = [],
     outputAvailableAttributes = [],
     converters = [],
@@ -80,6 +81,7 @@ export default function Schema({
                 disabled={disabled}
                 direction={transformationSchema.direction}
                 rule={rule}
+                entityTypes={entityTypes}
                 inputAvailableAttributes={inputAvailableAttributes}
                 outputAvailableAttributes={outputAvailableAttributes}
                 converters={converters}

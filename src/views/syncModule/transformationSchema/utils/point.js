@@ -55,7 +55,7 @@ const normalize = (
     }
 
     if (type === TYPES.ATTRIBUTE || type === TYPES.REFERENCE) {
-        // Skip here. We have separate methods for this types
+        // Skip here. We have separate logic for this types
         return value;
     }
 
@@ -82,7 +82,7 @@ const normalizeAttribute = async (
     if (oldValue.typeId !== value.typeId && value.typeId === TYPES.ATTRIBUTE.id) {
         return {
             ...value,
-            value: await attributeUtils.createChain(attributesResolver, availableAttributes,)
+            value: await attributeUtils.createChain(attributesResolver, availableAttributes)
         };
     }
 

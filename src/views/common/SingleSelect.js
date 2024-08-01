@@ -1,7 +1,8 @@
-import React from "react";
 import {
     useMemo,
-    useCallback
+    useCallback,
+    useEffect,
+    useRef
 } from "react";
 
 import {
@@ -12,7 +13,8 @@ import {
     InputLabel,
     FormControl,
     FormHelperText,
-    Skeleton
+    Skeleton,
+    inputBaseClasses
 } from '@mui/material';
 
 const loadingMenuItem = {
@@ -73,6 +75,16 @@ export default function SingleSelect({
     const handleSelectChange = useCallback(
         event => onChange && onChange(event.target.value), [onChange]);
 
+    const selectRef = useRef(null);
+
+    // Listen to the disabled property (wherever it may come from) and remove the Mui-focused class from the element
+    useEffect(() => {
+        selectRef.current?.classList?.remove(inputBaseClasses.focused);
+    }, [disabled]);
+
+    // In order to restore the original behaviour, as soon as the select is opened, we re-add the class
+    const handleOpen = () => selectRef.current?.classList?.add(inputBaseClasses.focused);
+
 	const innerComponents = loading ? <>
         <Skeleton variant="rounded" width="100%">
             <InputLabel id={labelId}>{label}</InputLabel>
@@ -81,6 +93,7 @@ export default function SingleSelect({
     </> : <>
         <InputLabel id={labelId}>{label}</InputLabel>
         <Select
+            ref={selectRef}
             id={id}
             labelId={labelId}
 			aria-describedby={helperTextId} 
@@ -91,7 +104,8 @@ export default function SingleSelect({
             renderValue={valueRenderer}
             value={value}
             defaultValue={defaultValue}
-            onChange={e => handleSelectChange(e)}>{renderedItems}</Select>
+            onChange={e => handleSelectChange(e)}
+            onOpen={handleOpen}>{renderedItems}</Select>
     </>;
 
     return <FormControl fullWidth>

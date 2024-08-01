@@ -25,6 +25,7 @@ export default function Rule({
     disabled = false,
     direction = directionUtils.TYPES.IMPORT.id,
     rule = {},
+    entityTypes = [],
     inputAvailableAttributes = [],
     outputAvailableAttributes = [],
     converters = [],
@@ -57,6 +58,7 @@ export default function Rule({
                         disabled={disabled}
                         direction={direction}
                         inputs={rule.inputs || []}
+                        entityTypes={entityTypes}
                         availableAttributes={inputAvailableAttributes}
                         onChange={changeInputs}
                         attributesResolver={attributesResolver} />
@@ -76,6 +78,7 @@ export default function Rule({
                         disabled={disabled}
                         direction={direction}
                         output={rule.output}
+                        entityTypes={entityTypes}
                         availableAttributes={outputAvailableAttributes}
                         onChange={changeOutput}
                         attributesResolver={attributesResolver} />
