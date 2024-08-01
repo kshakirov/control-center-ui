@@ -20,8 +20,17 @@ const createPointTypePredicator = (
     return type => type && availableTypeIds.includes(type.id);
 }
 
+const cleanup = output => {
+    if (!output) {
+        return;
+    }
+
+    pointUtils.cleanup(output);
+};
+
 const utils = {
-    createPointTypePredicator
+    createPointTypePredicator,
+    cleanup
 };
 
 export default utils;

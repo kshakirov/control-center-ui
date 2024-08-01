@@ -32,10 +32,33 @@ const createPointTypePredicator = (
     return type => type && availableTypeIds.includes(type.id);
 }
 
+const init = input => {
+    if (!input) {
+        return undefined;
+    }
+
+    return {
+        ...input,
+        id: createIndex()
+    };
+};
+
+const cleanup = input => {
+    if (!input) {
+        return;
+    }
+
+    delete input.id;
+
+    pointUtils.cleanup(input.value);
+};
+
 const utils = {
     createIndex,
     create,
-    createPointTypePredicator
+    createPointTypePredicator,
+    init,
+    cleanup
 };
 
 export default utils;

@@ -111,8 +111,6 @@ export default function TransformationSchema({
             return;
         }
 
-        console.log(transformationSchemaUtils.create(unsavedTransformationSchema));
-
         const validationResult = transformationSchemaUtils.validate(unsavedTransformationSchema);
         setValidationState(validationResult);
 
@@ -122,7 +120,7 @@ export default function TransformationSchema({
 
         setProcessing(true);
 
-        const saveResult = onSave(transformationSchemaUtils.create(unsavedTransformationSchema));
+        const saveResult = onSave(transformationSchemaUtils.create(unsavedTransformationSchema), unsavedTransformationSchema);
         if (saveResult instanceof Promise) {
             saveResult.finally(() => setProcessing(false));
         } else {

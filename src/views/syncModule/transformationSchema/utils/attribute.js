@@ -110,6 +110,17 @@ const formatChain = chain => {
         .join(' > ');
 };
 
+const cleanup = attribute => {
+    if (!attribute) {
+        return;
+    }
+
+    attribute.chain?.forEach(chainItem => {
+        delete chainItem.attribute;
+        delete chainItem.availableAttributes;
+    });
+};
+
 const utils = {
     createIndex,
     createAvailableAttributes,
@@ -117,7 +128,8 @@ const utils = {
     createChain,
     createChains,
     updateChain,
-    formatChain
+    formatChain,
+    cleanup
 };
 
 export default utils;

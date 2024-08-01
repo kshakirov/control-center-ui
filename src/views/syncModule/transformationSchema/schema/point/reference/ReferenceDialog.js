@@ -24,7 +24,7 @@ import referenceUtils from '../../../utils/reference';
 export default function ReferenceDialog({
     value = {},
     entityTypes = [],
-    criteriaInputAttributes = [],
+    inputAttributes = [],
     onChange = () => {},
     onClose = () => {},
     attributesResolver = () => Promise.resolve([])
@@ -39,7 +39,7 @@ export default function ReferenceDialog({
         attributesResolver(newEntityTypeId)
             .then(async (attributes) => {
                 const referenceReturn = await attributeUtils.createChain(attributesResolver, attributes);
-                const referenceCriteria = await referenceUtils.createCriteria(attributesResolver, criteriaInputAttributes);
+                const referenceCriteria = await referenceUtils.createCriteria(attributesResolver, attributes);
 
                 setReference({
                     entityTypeId: newEntityTypeId,
@@ -52,7 +52,7 @@ export default function ReferenceDialog({
             })
             .catch(error => console.error(error))
             .finally(() => setEntityTypeIdChanging(false));
-    }, [criteriaInputAttributes, attributesResolver]);
+    }, [attributesResolver]);
 
     const changeCriterias = useCallback(newCriterias => setReference(reference => ({
         ...reference,
@@ -100,8 +100,8 @@ export default function ReferenceDialog({
                     <ReferenceCriterias
                         disabled={entityTypeIdChanging}
                         criterias={reference.criterias}
-                        inputAttributes={criteriaInputAttributes}
-                        outputAttributes={reference.entityTypeAttributes}
+                        inputAttributes={reference.entityTypeAttributes}
+                        outputAttributes={inputAttributes}
                         validationState={validationState.criterias || {}}
                         onChange={changeCriterias}
                         attributesResolver={attributesResolver} />

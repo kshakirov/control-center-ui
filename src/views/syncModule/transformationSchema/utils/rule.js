@@ -1,5 +1,6 @@
-import inputUtils from './input';
 import pointUtils from './point';
+import inputUtils from './input';
+import outputUtils from './output';
 
 let counter = 0;
 
@@ -13,9 +14,35 @@ const create = () => ({
     output: pointUtils.create()
 });
 
+const init = rule => {
+    if (!rule) {
+        return undefined;
+    }
+
+    return ({
+        ...rule,
+        inputs: (rule.inputs || []).map(input => inputUtils.init(input)),
+        id: createIndex()
+    })
+};
+
+const cleanup = rule => {
+    if (!rule) {
+        return;
+    }
+
+    delete rule.id;
+
+    rule.inputs?.forEach(input => inputUtils.cleanup(input));
+
+    outputUtils.cleanup(rule.output);
+};
+
 const utils = {
     createIndex,
-    create
+    create,
+    init,
+    cleanup
 };
 
 export default utils;

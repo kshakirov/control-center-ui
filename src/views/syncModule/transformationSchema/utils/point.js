@@ -2,6 +2,7 @@ import dataUtils from '../../../common/utils/data';
 
 import entityPropertyUtils from './entityProperty';
 import attributeUtils from './attribute';
+import referenceUtils from './reference';
 
 const TYPES = {
     NONE: {
@@ -89,12 +90,27 @@ const normalizeAttribute = async (
     return value;
 };
 
+const cleanup = point => {
+    if (!point) {
+        return;
+    }
+
+    if (point.typeId === TYPES.ATTRIBUTE.id) {
+        attributeUtils.cleanup(point.value);
+    }
+
+    if (point.typeId === TYPES.REFERENCE.id) {
+        referenceUtils.cleanup(point.value);
+    }
+};
+
 const utils = {
     TYPES,
     findById,
     create,
     normalize,
-    normalizeAttribute
+    normalizeAttribute,
+    cleanup
 };
 
 export default utils;

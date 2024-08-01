@@ -70,19 +70,14 @@ export default function TransformationSchema() {
     }, [transformationSchema]);
 
     const save = useCallback((data, rawData) => {
-        return 'OK';
-
-        /*return axios.post('/sync-module/transformation-schemas', data)
+        return axios.post('/sync-module/transformation-schemas', data)
             .then(({
                 data: responseData
             }) => responseData?.transformationSchema && setTransformationSchema({
                 ...(rawData || {}),
                 ...responseData.transformationSchema
             }))
-            .catch(error => {
-                setError(error.response?.data?.error || error.message);
-                throw error;
-            });*/
+            .catch(error => setError(error.response?.data?.error || error.message));
     }, []);
 
     const copy = useCallback(() => {

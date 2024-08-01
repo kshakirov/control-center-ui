@@ -5,6 +5,7 @@ import React, {
 
 import {
     Autocomplete,
+    Chip,
     FormControl,
     FormHelperText,
     Skeleton,
@@ -19,6 +20,19 @@ const renderInput = (
 
 const defaultOptionFormatter = item => item.name || item.id?.toString() || 'Unknown';
 
+const defaultTagRenderer = (
+    tagProps = {},
+    _option = undefined,
+    optionLabel = ''
+) => {
+    const {
+        key,
+        ...otherTagProps
+    } = tagProps;
+
+    return <Chip key={key} {...otherTagProps} label={optionLabel} />;
+};
+
 export default function CustomAutocomplete({
     id = 'custom-autocomplete',
     label,
@@ -31,11 +45,16 @@ export default function CustomAutocomplete({
     value,
     defaultValue,
     onChange,
-    optionFormatter = defaultOptionFormatter
+    optionFormatter = defaultOptionFormatter,
+    tagRenderer = defaultTagRenderer
 }) {
     const helperTextId = useMemo(() => `${id}-helper-text`, [id]);
 
     const renderedOptions = useMemo(() => ({
+        options: (options || []).reduce((result, option) => {
+            result.set(option.id, option);
+            return result;
+        }, new Map()),
         ids: (options || []).map(option => option.id),
         labels: (options || []).reduce((result, option) => {
             result.set(option.id, optionFormatter(option));
@@ -46,6 +65,10 @@ export default function CustomAutocomplete({
     const renderInputLocal = useCallback(
         parameters => renderInput(parameters, label, error), [label, error]);
     
+    const renderTags = useCallback((values, getTagProps) => values.map((optionId, index) => tagRenderer(getTagProps({
+        index
+    }), renderedOptions.options.get(optionId), renderedOptions.labels.get(optionId))), [tagRenderer, renderedOptions]);
+
     const handleChange = useCallback(
         value => onChange && onChange(value), [onChange]);
 
@@ -62,7 +85,8 @@ export default function CustomAutocomplete({
         value={value}
         defaultValue={defaultValue}
         onChange={(_event, value) => handleChange(value)}
-        renderInput={renderInputLocal} />;
+        renderInput={renderInputLocal}
+        renderTags={renderTags} />;
 
     return <FormControl fullWidth>
         {innerComponents}

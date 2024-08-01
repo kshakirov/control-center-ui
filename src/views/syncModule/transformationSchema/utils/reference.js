@@ -88,13 +88,34 @@ const validate = (
     return result;
 };
 
+const cleanup = reference => {
+    if (!reference) {
+        return;
+    }
+
+    delete reference.entityTypeAttributes;
+
+    attributeUtils.cleanup(reference.return);
+
+    reference.criterias?.forEach(criteria => {
+        delete criteria.id;
+
+        attributeUtils.cleanup(criteria.key);
+
+        if (criteria.operator === CRITERIA_OPERATORS.ATTRIBUTE.id) {
+            attributeUtils.cleanup(criteria.value);
+        }
+    });
+};
+
 const utils = {
     CRITERIA_OPERATORS,
     findCriteriaOperatorById,
     createCriteriaIndex,
     createCriteria,
     normalizeCriteria,
-    validate
+    validate,
+    cleanup
 };
 
 export default utils;

@@ -12,14 +12,7 @@ const createUnsaved = (
 ) => {
     const unsaved = JSON.parse(JSON.stringify(original));
 
-    unsaved.schema && (unsaved.schema = unsaved.schema.map(rule => ({
-        ...rule,
-        inputs: (rule.inputs || []).map(input => ({
-            ...input,
-            id: inputUtils.createIndex()
-        })),
-        id: ruleUtils.createIndex()
-    })))
+    unsaved.schema && (unsaved.schema = unsaved.schema.map(rule => ruleUtils.init(rule)))
 
     return unsaved;
 };
@@ -29,16 +22,7 @@ const create = (
 ) => {
     const forCreate = JSON.parse(JSON.stringify(unsaved));
 
-    forCreate.schema && (forCreate.schema = forCreate.schema.map(rule => {
-        delete rule.id;
-
-        rule.inputs = (rule.inputs || []).map(input => {
-            delete input.id;
-            return input;
-        });
-
-        return rule;
-    }));
+    forCreate.schema?.forEach(rule => ruleUtils.cleanup(rule));
 
     return forCreate;
 };

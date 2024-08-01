@@ -72,7 +72,7 @@ const TYPES = [
             disabled={disabled}
             value={value}
             entityTypes={entityTypes}
-            criteriaInputAttributes={availableAttributes}
+            inputAttributes={availableAttributes}
             onChange={onChange}
             attributesResolver={attributesResolver} />
     }, pointUtils.TYPES.REFERENCE)
