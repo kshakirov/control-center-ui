@@ -1,4 +1,5 @@
 import {
+    useMemo,
     useCallback
 } from 'react';
 
@@ -14,6 +15,7 @@ import {
 
 import DragDropList from '../../../../../common/dragDropList/DragDropList';
 
+import ReferenceCriteriaHeader from './ReferenceCriteriaHeader';
 import ReferenceCriteria from './ReferenceCriteria';
 
 import referenceUtils from '../../../utils/reference';
@@ -21,12 +23,22 @@ import referenceUtils from '../../../utils/reference';
 export default function ReferenceCriterias({
     disabled = false,
     criterias = [],
+    inputEntityTypeName = undefined,
+    outputEntityTypeName = undefined,
     inputAttributes = [],
     outputAttributes = [],
     validationState = {},
     onChange = () => {},
     attributesResolver = () => Promise.resolve([])
 }) {
+    const showCriteriasOutputHeader = useMemo(
+        () => outputEntityTypeName && criterias?.some(criteria => criteria.operator === referenceUtils.CRITERIA_OPERATORS.ATTRIBUTE.id),
+        [outputEntityTypeName, criterias]);
+
+    const showCriteriasHeader = useMemo(
+        () => criterias?.length > 0 && (inputEntityTypeName || showCriteriasOutputHeader),
+        [criterias, showCriteriasOutputHeader, inputEntityTypeName]);
+    
     const changeCriterias = useCallback(
         changeCriteriasFunction => onChange && onChange(changeCriteriasFunction(criterias || [])), [criterias, onChange]);
 
@@ -65,6 +77,9 @@ export default function ReferenceCriterias({
                 <AddIcon />
             </IconButton>
         </Stack>
+        {showCriteriasHeader && <ReferenceCriteriaHeader
+            inputName={inputEntityTypeName}
+            outputName={showCriteriasOutputHeader ? outputEntityTypeName : undefined} />}
         <DragDropList
             droppableId='reference-criterias'
             emptyMessage="The list of criterias is empty. Use the button above to add new"

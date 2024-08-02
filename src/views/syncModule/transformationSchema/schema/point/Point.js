@@ -64,6 +64,7 @@ const TYPES = [
             disabled = false,
             value = {},
             entityTypes = [],
+            entityTypeId =-1,
             availableAttributes = [],
             onChange = () => {},
             attributesResolver = () => Promise.resolve([])
@@ -72,6 +73,7 @@ const TYPES = [
             disabled={disabled}
             value={value}
             entityTypes={entityTypes}
+            inputEntityTypeId={entityTypeId}
             inputAttributes={availableAttributes}
             onChange={onChange}
             attributesResolver={attributesResolver} />
@@ -84,6 +86,7 @@ export default function Point({
     label,
     value = {},
     entityTypes = [],
+    entityTypeId = -1,
     availableAttributes = [],
     onChange = () => {},
     typePredicator = () => true,
@@ -95,9 +98,10 @@ export default function Point({
 
     const additionalTypeRenderParameters = useMemo(() => ({
         entityTypes,
+        entityTypeId,
         availableAttributes,
         attributesResolver
-    }), [entityTypes, availableAttributes, attributesResolver]);
+    }), [entityTypes, entityTypeId, availableAttributes, attributesResolver]);
 
     const change = useCallback(newValue => {
         if (newValue.typeId === pointUtils.TYPES.ATTRIBUTE.id) {

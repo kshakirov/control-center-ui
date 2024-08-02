@@ -22,6 +22,7 @@ import referenceUtils from '../../../utils/reference';
 
 const CRITERIA_OPERATORS_AS_MENU_ITEMS = Object.values(referenceUtils.CRITERIA_OPERATORS);
 
+// Keep updated with ReferenceCriteriaHeader component
 export default function ReferenceCriteria({
     disabled = false,
     criteria = {},
@@ -65,20 +66,20 @@ export default function ReferenceCriteria({
         <DragIndicatorIcon />
         <Box flex={1}>
             <Grid container spacing={1}>
-                <Grid item sm={4} xs={12}>
+                <Grid item xs={4}>
                     <AttributeChain
                         disabled={disabled}
                         value={criteria.key}
                         onChange={changeKey} />
                 </Grid>
-                <Grid item sm={4} xs={12}>
+                <Grid item xs={4}>
                     <SingleSelect
                         disabled={disabled}
                         menuItems={CRITERIA_OPERATORS_AS_MENU_ITEMS}
                         value={criteria.operator}
                         onChange={changeOperator} />
                 </Grid>
-                <Grid item sm={4} xs={12}>
+                <Grid item xs={4}>
                     <ReferenceCriteriaValue
                         disabled={disabled}
                         operator={criteria.operator}

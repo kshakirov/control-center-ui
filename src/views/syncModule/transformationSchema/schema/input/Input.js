@@ -27,6 +27,7 @@ export default function Input({
     direction = directionUtils.TYPES.IMPORT.id,
     input = {},
     entityTypes = [],
+    entityTypeId = -1,
     availableAttributes = [],
     onUpdate = () => {},
     onRemove = () => {},
@@ -64,6 +65,7 @@ export default function Input({
                         label="Input"
                         value={input.value}
                         entityTypes={entityTypes}
+                        entityTypeId={entityTypeId}
                         availableAttributes={availableAttributes}
                         onChange={changeValue}
                         attributesResolver={attributesResolver}

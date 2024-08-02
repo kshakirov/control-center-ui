@@ -39,6 +39,8 @@ export default function Rule({
     direction = directionUtils.TYPES.IMPORT.id,
     rule = {},
     entityTypes = [],
+    entityTypeId = -1,
+    targetEntityTypeId = -1,
     inputAvailableAttributes = [],
     outputAvailableAttributes = [],
     converters = [],
@@ -74,6 +76,7 @@ export default function Rule({
                                 direction={direction}
                                 inputs={rule.inputs || []}
                                 entityTypes={entityTypes}
+                                entityTypeId={entityTypeId}
                                 availableAttributes={inputAvailableAttributes}
                                 onChange={changeInputs}
                                 attributesResolver={attributesResolver} />
@@ -94,6 +97,7 @@ export default function Rule({
                                 direction={direction}
                                 output={rule.output}
                                 entityTypes={entityTypes}
+                                entityTypeId={targetEntityTypeId}
                                 availableAttributes={outputAvailableAttributes}
                                 onChange={changeOutput}
                                 attributesResolver={attributesResolver} />

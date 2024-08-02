@@ -13,6 +13,7 @@ export default function Output({
     direction = directionUtils.TYPES.IMPORT.id,
     output = {},
     entityTypes = [],
+    entityTypeId = -1,
     availableAttributes = [],
     onChange = () => {},
     attributesResolver = () => Promise.resolve([])
@@ -26,6 +27,7 @@ export default function Output({
         direction={direction}
         value={output}
         entityTypes={entityTypes}
+        entityTypeId={entityTypeId}
         availableAttributes={availableAttributes}
         onChange={onChange}
         attributesResolver={attributesResolver}

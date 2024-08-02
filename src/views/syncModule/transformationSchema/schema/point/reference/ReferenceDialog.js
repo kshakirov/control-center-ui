@@ -1,5 +1,6 @@
 import {
     useState,
+    useMemo,
     useCallback
 } from 'react';
 
@@ -24,6 +25,7 @@ import referenceUtils from '../../../utils/reference';
 export default function ReferenceDialog({
     value = {},
     entityTypes = [],
+    inputEntityTypeId = -1,
     inputAttributes = [],
     onChange = () => {},
     onClose = () => {},
@@ -32,6 +34,11 @@ export default function ReferenceDialog({
     const [reference, setReference] = useState(() => value || {});
     const [validationState, setValidationState] = useState({});
     const [entityTypeIdChanging, setEntityTypeIdChanging] = useState(false);
+
+    const inputEntityTypeName = useMemo(
+        () => entityTypes.find(entityType => entityType.id === inputEntityTypeId)?.name, [entityTypes, inputEntityTypeId]);
+    const referenceEntityTypeName = useMemo(
+        () => entityTypes.find(entityType => entityType.id === reference.entityTypeId)?.name, [entityTypes, reference.entityTypeId]);
 
     const changeEntityTypeId = useCallback(newEntityTypeId => {
         setEntityTypeIdChanging(true);
@@ -87,7 +94,7 @@ export default function ReferenceDialog({
         <DialogTitle>Reference</DialogTitle>
         <DialogContent dividers>
             <Stack spacing={1}>
-            <Typography textAlign="left" variant="subtitle2">Entity type to search</Typography>
+                <Typography textAlign="left" variant="subtitle2">Entity type to search</Typography>
                 <SingleSelect
                     id="reference-entity-type-id"
                     disabled={entityTypeIdChanging}
@@ -100,6 +107,8 @@ export default function ReferenceDialog({
                     <ReferenceCriterias
                         disabled={entityTypeIdChanging}
                         criterias={reference.criterias}
+                        inputEntityTypeName={referenceEntityTypeName}
+                        outputEntityTypeName={inputEntityTypeName}
                         inputAttributes={reference.entityTypeAttributes}
                         outputAttributes={inputAttributes}
                         validationState={validationState.criterias || {}}

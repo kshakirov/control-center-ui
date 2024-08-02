@@ -74,6 +74,8 @@ export default function Schema({
                 direction={transformationSchema.direction}
                 rule={rule}
                 entityTypes={entityTypes}
+                entityTypeId={transformationSchema.entityTypeId}
+                targetEntityTypeId={transformationSchema.targetEntityTypeId}
                 inputAvailableAttributes={inputAvailableAttributes}
                 outputAvailableAttributes={outputAvailableAttributes}
                 converters={converters}

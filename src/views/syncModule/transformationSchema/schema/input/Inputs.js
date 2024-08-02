@@ -30,6 +30,7 @@ export default function Inputs({
     direction = directionUtils.TYPES.IMPORT.id,
     inputs = [],
     entityTypes = [],
+    entityTypeId = -1,
     availableAttributes = [],
     onChange = () => {},
     attributesResolver = () => Promise.resolve([])
@@ -74,6 +75,7 @@ export default function Inputs({
                 direction={direction}
                 input={input}
                 entityTypes={entityTypes}
+                entityTypeId={entityTypeId}
                 availableAttributes={availableAttributes}
                 onUpdate={update}
                 onRemove={remove}

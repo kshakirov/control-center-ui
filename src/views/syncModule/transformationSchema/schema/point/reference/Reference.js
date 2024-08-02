@@ -23,6 +23,7 @@ export default function Reference({
     disabled = false,
     value = {},
     entityTypes = [],
+    inputEntityTypeId = -1,
     inputAttributes = [],
     onChange = () => {},
     attributesResolver = () => Promise.resolve([])
@@ -60,6 +61,7 @@ export default function Reference({
         {showDialog && <ReferenceDialog
             value={value}
             entityTypes={entityTypes}
+            inputEntityTypeId={inputEntityTypeId}
             inputAttributes={inputAttributes}
             onChange={change}
             onClose={() => setShowDialog(false)}
