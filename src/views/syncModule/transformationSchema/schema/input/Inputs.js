@@ -59,10 +59,10 @@ export default function Inputs({
         return newInputs;
     }), [changeInputs]);
 
-    return <Stack spacing={1}>
+    return <Stack spacing={inputs?.length ? 0 : 1}>
         <DragDropList
             droppableId={`inputs-${id}`}
-            emptyMessage="The list of inputs is empty. Use the button below to add new rule"
+            emptyMessage="The list of inputs is empty. Use the button below to add new input"
             separator
             loading={loading}
             disabled={disabled}

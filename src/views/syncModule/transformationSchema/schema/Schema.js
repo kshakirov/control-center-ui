@@ -61,17 +61,9 @@ export default function Schema({
     }), [changeSchema]);
 
     return <Stack spacing={1}>
-        <Box alignSelf="flex-start">
-            <Button
-                startIcon={<AddIcon />}
-                disabled={loading || disabled}
-                onClick={create}>Rule</Button>
-        </Box>
-
         <DragDropList
             droppableId="rules"
-            emptyMessage="The list of rules is empty. Use the button above to add new rule"
-            separator="primary"
+            emptyMessage="The list of rules is empty. Use the button below to add new rule"
             loading={loading}
             disabled={disabled}
             items={transformationSchema.schema || []}
@@ -89,5 +81,12 @@ export default function Schema({
                 onRemove={remove}
                 attributesResolver={attributesResolver} />}
             onChange={reorder} />
+        <Box alignSelf="flex-end">
+            <Button
+                variant="outlined"
+                startIcon={<AddIcon />}
+                disabled={loading || disabled}
+                onClick={create}>Rule</Button>
+        </Box>
     </Stack>;
 };
