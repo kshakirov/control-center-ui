@@ -90,6 +90,24 @@ const normalizeAttribute = async (
     return value;
 };
 
+
+const init = point => {
+    if (!point) {
+        return undefined;
+    }
+
+    let value = point.value;
+
+    if (point.typeId === TYPES.REFERENCE.id) {
+        value = referenceUtils.init(point.value);
+    }
+
+    return {
+        ...point,
+        value
+    };
+};
+
 const cleanup = point => {
     if (!point) {
         return;
@@ -110,6 +128,7 @@ const utils = {
     create,
     normalize,
     normalizeAttribute,
+    init,
     cleanup
 };
 

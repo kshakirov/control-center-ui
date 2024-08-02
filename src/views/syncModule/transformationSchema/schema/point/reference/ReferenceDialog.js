@@ -103,7 +103,7 @@ export default function ReferenceDialog({
                     menuItems={entityTypes || []}
                     value={reference.entityTypeId || ''}
                     onChange={changeEntityTypeId} />
-                {reference.entityTypeAttributes?.length && <>
+                {reference.entityTypeId && <>
                     <ReferenceCriterias
                         disabled={entityTypeIdChanging}
                         criterias={reference.criterias}

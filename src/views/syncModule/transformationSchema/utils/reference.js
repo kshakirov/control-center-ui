@@ -88,6 +88,20 @@ const validate = (
     return result;
 };
 
+const init = reference => {
+    if (!reference) {
+        return undefined;
+    }
+
+    return {
+        ...reference,
+        criterias: (reference.criterias || []).map(criteria => ({
+            ...criteria,
+            id: createCriteriaIndex()
+        })),
+    };
+};
+
 const cleanup = reference => {
     if (!reference) {
         return;
@@ -115,6 +129,7 @@ const utils = {
     createCriteria,
     normalizeCriteria,
     validate,
+    init,
     cleanup
 };
 

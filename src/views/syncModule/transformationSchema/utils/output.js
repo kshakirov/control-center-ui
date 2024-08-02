@@ -20,6 +20,14 @@ const createPointTypePredicator = (
     return type => type && availableTypeIds.includes(type.id);
 }
 
+const init = output => {
+    if (!output) {
+        return undefined;
+    }
+
+    return pointUtils.init(output);
+};
+
 const cleanup = output => {
     if (!output) {
         return;
@@ -30,6 +38,7 @@ const cleanup = output => {
 
 const utils = {
     createPointTypePredicator,
+    init,
     cleanup
 };
 

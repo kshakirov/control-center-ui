@@ -21,8 +21,9 @@ const init = rule => {
 
     return ({
         ...rule,
+        id: createIndex(),
         inputs: (rule.inputs || []).map(input => inputUtils.init(input)),
-        id: createIndex()
+        output: outputUtils.init(rule.output)
     })
 };
 

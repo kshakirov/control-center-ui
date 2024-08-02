@@ -20,12 +20,15 @@ const createPointTypePredicator = (
         pointUtils.TYPES.JSON_PATH.id
     ];
 
+    if (direction === directionUtils.TYPES.IMPORT.id || direction === directionUtils.TYPES.INTERNAL.id) {
+        availableTypeIds.push(pointUtils.TYPES.REFERENCE.id);
+    }
+
     if (direction === directionUtils.TYPES.EXPORT.id || direction === directionUtils.TYPES.INTERNAL.id) {
         availableTypeIds.push(
             pointUtils.TYPES.UUID.id,
             pointUtils.TYPES.ATTRIBUTE.id,
-            pointUtils.TYPES.ENTITY_PROPERTY.id,
-            pointUtils.TYPES.REFERENCE.id
+            pointUtils.TYPES.ENTITY_PROPERTY.id
         );
     }
 
@@ -39,6 +42,7 @@ const init = input => {
 
     return {
         ...input,
+        value: pointUtils.init(input.value),
         id: createIndex()
     };
 };
