@@ -82,7 +82,7 @@ export default function OperationStatusValue({
                         <CheckCircleIcon color="success" />
                     </IconButton>
                 </Tooltip>
-                {(operationId && syncOperationId) && <Tooltip title="Replay">
+                {(!!operationId && !!syncOperationId) && <Tooltip title="Replay">
                     <IconButton
                         disabled={processing}
                         onClick={reRun}

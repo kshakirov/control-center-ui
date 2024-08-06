@@ -1,3 +1,6 @@
+import dataUtils from '../../../common/utils/data';
+import attributeValueTypeUtils from '../../../entity/attribute/utils/valueType';
+
 import attributeUtils from './attribute';
 
 const CRITERIA_OPERATORS = {
@@ -102,6 +105,32 @@ const init = reference => {
     };
 };
 
+const cleanupCriteriaValue = (
+    keyAttribute,
+    operator = CRITERIA_OPERATORS.JSON_PATH.id,
+    value
+) => {
+    if (operator === CRITERIA_OPERATORS.VALUE.id) {
+        if (!keyAttribute) {
+            return value;
+        }
+
+        if (keyAttribute.type === attributeValueTypeUtils.TYPES.INTEGER.id || keyAttribute.type === attributeValueTypeUtils.TYPES.REFERENCE.id) {
+            return dataUtils.convert(dataUtils.CONVERT_TYPES.NUMBER, value);
+        } else if (keyAttribute.type === attributeValueTypeUtils.TYPES.DECIMAL.id) {
+            return dataUtils.convert(dataUtils.CONVERT_TYPES.DECIMAL, value);
+        } else if (keyAttribute.type === attributeValueTypeUtils.TYPES.BOOLEAN.id) {
+            return dataUtils.convert(dataUtils.CONVERT_TYPES.BOOLEAN, value);
+        }
+
+        return value;
+    } else if (operator === CRITERIA_OPERATORS.ATTRIBUTE.id) {
+        attributeUtils.cleanup(value);
+    }
+
+    return value;
+};
+
 const cleanup = reference => {
     if (!reference) {
         return;
@@ -112,13 +141,14 @@ const cleanup = reference => {
     attributeUtils.cleanup(reference.return);
 
     reference.criterias?.forEach(criteria => {
+        const criteriaKeyAttributeId = criteria.key?.chain[0]?.attributeId;
+        const criteriaKeyAttribute = criteria.key?.chain[0]?.availableAttributes?.find(attributeId => attributeId.id === criteriaKeyAttributeId);
+
         delete criteria.id;
 
         attributeUtils.cleanup(criteria.key);
 
-        if (criteria.operator === CRITERIA_OPERATORS.ATTRIBUTE.id) {
-            attributeUtils.cleanup(criteria.value);
-        }
+        criteria.value = cleanupCriteriaValue(criteriaKeyAttribute, criteria.operator, criteria.value);
     });
 };
 

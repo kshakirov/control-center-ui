@@ -1,5 +1,7 @@
 import axios from 'axios';
 
+import attributeValueTypeUtils from '../../attribute/utils/valueType';
+
 let attributeCounter = 0;
 
 const createIndex = () => `attribute-${attributeCounter++}`;
@@ -9,7 +11,8 @@ const createAvailableAttributes = (
 ) => [
     {
         id: 'id',
-        name: 'PIMS ID'
+        name: 'PIMS ID',
+        type: attributeValueTypeUtils.TYPES.INTEGER.id
     },
     ...availableAttributes
 ];

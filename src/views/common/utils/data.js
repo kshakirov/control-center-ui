@@ -2,6 +2,7 @@ const CONVERT_TYPES = {
     NONE: 'none',
     STRING: 'string',
     NUMBER: 'number',
+    DECIMAL: 'decimal',
     BOOLEAN: 'boolean',
     JSON: 'json',
     EMPTY_STRING: 'emptyString',
@@ -36,6 +37,9 @@ const convert = (
     } else if (type === CONVERT_TYPES.NUMBER) {
         const newValue = convertValue(() => parseInt(value), 0);
         return isNaN(newValue) ? 0 : newValue;
+    } else if (type === CONVERT_TYPES.DECIMAL) {
+        const newValue = convertValue(() => parseFloat(value), 0.0);
+        return isNaN(newValue) ? 0.0 : newValue;
     } else if (type === CONVERT_TYPES.BOOLEAN) {
         return convertValue(() => value.toString().toLowerCase() === 'true', false);
     }
