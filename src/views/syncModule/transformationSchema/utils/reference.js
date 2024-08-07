@@ -98,7 +98,10 @@ const init = reference => {
 
     return {
         ...reference,
-        criterias: (reference.criterias || []).map(criteria => ({
+        criterias: (reference.criterias || []).map(({
+            valueType, // Ignore
+            ...criteria
+        }) => ({
             ...criteria,
             id: createCriteriaIndex()
         })),
@@ -106,20 +109,16 @@ const init = reference => {
 };
 
 const cleanupCriteriaValue = (
-    keyAttribute,
+    attributeType = attributeValueTypeUtils.TYPES.STRING.id,
     operator = CRITERIA_OPERATORS.JSON_PATH.id,
     value
 ) => {
     if (operator === CRITERIA_OPERATORS.VALUE.id) {
-        if (!keyAttribute) {
-            return value;
-        }
-
-        if (keyAttribute.type === attributeValueTypeUtils.TYPES.INTEGER.id || keyAttribute.type === attributeValueTypeUtils.TYPES.REFERENCE.id) {
+        if (attributeType === attributeValueTypeUtils.TYPES.INTEGER.id || attributeType === attributeValueTypeUtils.TYPES.REFERENCE.id) {
             return dataUtils.convert(dataUtils.CONVERT_TYPES.NUMBER, value);
-        } else if (keyAttribute.type === attributeValueTypeUtils.TYPES.DECIMAL.id) {
+        } else if (attributeType === attributeValueTypeUtils.TYPES.DECIMAL.id) {
             return dataUtils.convert(dataUtils.CONVERT_TYPES.DECIMAL, value);
-        } else if (keyAttribute.type === attributeValueTypeUtils.TYPES.BOOLEAN.id) {
+        } else if (attributeType === attributeValueTypeUtils.TYPES.BOOLEAN.id) {
             return dataUtils.convert(dataUtils.CONVERT_TYPES.BOOLEAN, value);
         }
 
@@ -143,12 +142,17 @@ const cleanup = reference => {
     reference.criterias?.forEach(criteria => {
         const criteriaKeyAttributeId = criteria.key?.chain[0]?.attributeId;
         const criteriaKeyAttribute = criteria.key?.chain[0]?.availableAttributes?.find(attributeId => attributeId.id === criteriaKeyAttributeId);
+        const criteriaKeyAttributeType = criteriaKeyAttribute?.type || attributeValueTypeUtils.TYPES.STRING.id;
 
         delete criteria.id;
 
         attributeUtils.cleanup(criteria.key);
 
-        criteria.value = cleanupCriteriaValue(criteriaKeyAttribute, criteria.operator, criteria.value);
+        criteria.value = cleanupCriteriaValue(criteriaKeyAttributeType, criteria.operator, criteria.value);
+
+        if (criteria.operator === CRITERIA_OPERATORS.JSON_PATH.id || criteria.operator === CRITERIA_OPERATORS.ATTRIBUTE.id) {
+            criteria.valueType = criteriaKeyAttributeType;
+        }
     });
 };
 
