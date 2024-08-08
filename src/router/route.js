@@ -39,6 +39,8 @@ import NewAttributeSetContainer from '../containers/entity/attributeSets/NewAttr
 import AttributeSetContainer from '../containers/entity/attributeSet/AttributeSet';
 
 import PipesContainer from '../containers/syncModule/pipes/Pipes';
+import NewPipeContainer from '../containers/syncModule/pipes/NewPipe';
+import PipeContainer from '../containers/syncModule/pipe/Pipe';
 
 import ConvertersContainer from '../containers/syncModule/converters/Converters';
 import NewConverterContainer from '../containers/syncModule/converters/NewConverter';
@@ -216,6 +218,16 @@ const ROUTES = [
         id: 'pipes',
         path: '/pipes',
         component: <PipesContainer />
+    },
+    {
+        id: 'pipe-new',
+        path: '/pipes/new',
+        component: <NewPipeContainer />
+    },
+    {
+        id: 'pipe',
+        path: '/pipes/:id',
+        component: <PipeContainer />
     },
     {
         id: 'converters',
