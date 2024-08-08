@@ -1,34 +1,34 @@
-import HomeContainer from '../containers/Home.js';
+import HomeContainer from '../containers/Home';
 
 import Login from '../Login';
 import Unauthorized from '../Unauthorized';
 
-import UsersContainer from '../containers/users/Users.js';
-import NewUserContainer from '../containers/user/NewUser.js';
-import UserContainer from '../containers/user/User.js';
+import UsersContainer from '../containers/users/Users';
+import NewUserContainer from '../containers/user/NewUser';
+import UserContainer from '../containers/user/User';
 
-import GroupsContainer from '../containers/userManagement/groups/Groups.js';
-import NewGroupContainer from '../containers/userManagement/group/NewGroup.js';
-import GroupContainer from '../containers/userManagement/group/Group.js';
+import GroupsContainer from '../containers/userManagement/groups/Groups';
+import NewGroupContainer from '../containers/userManagement/group/NewGroup';
+import GroupContainer from '../containers/userManagement/group/Group';
 
-import RolesContainer from '../containers/roles/Roles.js';
-import NewRoleContainer from '../containers/role/NewRole.js';
-import RoleContainer from '../containers/role/Role.js';
+import RolesContainer from '../containers/roles/Roles';
+import NewRoleContainer from '../containers/role/NewRole';
+import RoleContainer from '../containers/role/Role';
 
-import ResourcesContainer from '../containers/resources/Resources.js';
-import NewResourceContainer from '../containers/userManagement/resource/NewResource.js';
-import ResourceContainer from '../containers/userManagement/resource/Resource.js';
+import ResourcesContainer from '../containers/resources/Resources';
+import NewResourceContainer from '../containers/userManagement/resource/NewResource';
+import ResourceContainer from '../containers/userManagement/resource/Resource';
 
-import OperationsContainer from '../containers/operations/Operations.js';
+import OperationsContainer from '../containers/operations/Operations';
 import NewOperationContainer from '../containers/operations/NewOperation';
-import OperationContainer from '../containers/operation/Operation.js';
+import OperationContainer from '../containers/operation/Operation';
 
-import RulesContainer from '../containers/rules/Rules.js';
-import NewRuleContainer from '../containers/rule/NewRule.js';
-import RuleContainer from '../containers/rule/Rule.js';
+import RulesContainer from '../containers/rules/Rules';
+import NewRuleContainer from '../containers/rule/NewRule';
+import RuleContainer from '../containers/rule/Rule';
 
-import ProductsContainer from '../containers/entity/product/catalog/Product.js';
-import ProductContainer from '../containers/entity/product/single/Product.js';
+import ProductsContainer from '../containers/entity/product/catalog/Product';
+import ProductContainer from '../containers/entity/product/single/Product';
 
 import AttributesContainer from '../containers/entity/attributes/Attributes';
 import NewAttributeContainer from '../containers/entity/attributes/NewAttribute';
@@ -38,13 +38,15 @@ import AttributeSetsContainer from '../containers/entity/attributeSets/Attribute
 import NewAttributeSetContainer from '../containers/entity/attributeSets/NewAttributeSet';
 import AttributeSetContainer from '../containers/entity/attributeSet/AttributeSet';
 
-import ConvertersContainer from '../containers/syncModule/converters/Converters.js';
-import NewConverterContainer from '../containers/syncModule/converters/NewConverter.js';
-import ConverterContainer from '../containers/syncModule/converter/Converter.js';
+import PipesContainer from '../containers/syncModule/pipes/Pipes';
 
-import FiltersContainer from '../containers/syncModule/filters/Filters.js';
-import NewFilterContainer from '../containers/syncModule/filters/NewFilter.js';
-import FilterContainer from '../containers/syncModule/filter/Filter.js';
+import ConvertersContainer from '../containers/syncModule/converters/Converters';
+import NewConverterContainer from '../containers/syncModule/converters/NewConverter';
+import ConverterContainer from '../containers/syncModule/converter/Converter';
+
+import FiltersContainer from '../containers/syncModule/filters/Filters';
+import NewFilterContainer from '../containers/syncModule/filters/NewFilter';
+import FilterContainer from '../containers/syncModule/filter/Filter';
 
 import TransformationSchemasContainer from '../containers/syncModule/transformationSchemas/TransformationSchemas';
 import NewTransformationSchemaContainer from '../containers/syncModule/transformationSchemas/NewTransformationSchema';
@@ -61,8 +63,8 @@ import OnlineLogsContainer from '../containers/syncModule/onlineLogs/OnlineLogs'
 
 import UnapprovedUpdatesContainer from '../containers/syncModule/unapprovedUpdates/UnapprovedUpdates';
 
-import TopologiesContainer from '../containers/system/topologies/Topologies.js';
-import AboutContainer from '../containers/system/topologies/About.js';
+import TopologiesContainer from '../containers/system/topologies/Topologies';
+import AboutContainer from '../containers/system/topologies/About';
 
 const ROUTES = [
     {
@@ -209,6 +211,11 @@ const ROUTES = [
         id: 'attribute-set',
         path: '/attribute-sets/:id',
         component: <AttributeSetContainer />
+    },
+    {
+        id: 'pipes',
+        path: '/pipes',
+        component: <PipesContainer />
     },
     {
         id: 'converters',

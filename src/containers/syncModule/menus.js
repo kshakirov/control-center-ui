@@ -1,4 +1,7 @@
 const MENUS = [{
+    name: 'Pipes',
+    url: 'pipes'
+}, {
     name: 'Converters',
     url: 'converters'
 }, {

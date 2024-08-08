@@ -4,7 +4,7 @@ import Dashboard from '../views/home/Dashboard';
 
 const PimsHome = () => {
 	return <div>
-		<PimsAppBar menus={['Products', 'Users', 'Systems', { name: 'Sync Module', url: "converters" }]} />
+		<PimsAppBar menus={['Products', 'Users', 'Systems', { name: 'Sync Module', url: "pipes" }]} />
 		<Dashboard />
 	</div>;
 };
