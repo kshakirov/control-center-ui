@@ -54,9 +54,9 @@ export default function Pipe({
                 ...(changedProperties instanceof Function ? changedProperties(unsavedPipe) : changedProperties)
             };
             
-            return pipeUtils.normalizeProperties(newPipe);
+            return pipeUtils.normalizeProperties(newPipe, systems, directions, topologies);
         });
-    }, [setUnsavedPipe]);
+    }, [setUnsavedPipe, systems, directions, topologies]);
 
     const save = useCallback(() => {
         if (!onSave) {
