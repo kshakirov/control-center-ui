@@ -2,6 +2,9 @@ const MENUS = [{
     name: 'Pipes',
     url: 'pipes'
 }, {
+    name: 'External systems',
+    url: 'external-systems'
+}, {
     name: 'Converters',
     url: 'converters'
 }, {
