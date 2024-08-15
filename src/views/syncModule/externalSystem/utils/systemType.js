@@ -36,9 +36,12 @@ const TYPES_AS_MAP = Object.values(TYPES).reduce((result, type) => {
 
 const findById = id => TYPES_AS_MAP.get(id);
 
+const hasRestTemplates = id => id === TYPES.GOLDEN_SOURCE.id || id === TYPES.REST.id || id === TYPES.FILE.id || id === TYPES.VIEW.id || id === TYPES.MQ.id;
+
 const utils = {
     TYPES,
-    findById
+    findById,
+    hasRestTemplates
 };
 
 export default utils;
