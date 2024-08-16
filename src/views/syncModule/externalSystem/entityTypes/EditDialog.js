@@ -161,7 +161,7 @@ export default function AddDialog({
                         })} />
                     <FormControInput
                         id="edit-enity-type-rest-filter-method"
-                        label="Read HTTP method"
+                        label="Filter HTTP method"
                         value={localEntityType.filter?.method || ''}
                         onChange={method => changeLocalEntityTypeFilter({
                             method: method
