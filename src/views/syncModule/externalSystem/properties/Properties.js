@@ -66,7 +66,7 @@ export default function Properties({
         changeProperties(newProperties);
     }, [properties, changeProperties]);
 
-    return <Stack spacing={2}>
+    return <Stack spacing={1}>
         <Box alignSelf="flex-start">
             <Button
                 startIcon={<AddIcon />}

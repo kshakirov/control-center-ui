@@ -8,7 +8,7 @@ const createUnsaved = (
 ) => {
     const unsaved = JSON.parse(JSON.stringify(original));
 
-    unsaved.properties && (unsaved.properties = Object.entries(unsaved.properties).map(property => ({
+    unsaved.properties && (unsaved.properties = unsaved.properties.map(property => ({
         ...property,
         id: propertyUtils.createIndex()
     })));

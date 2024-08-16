@@ -114,6 +114,7 @@ export default function ExternalSystem({
                         loading={localLoading}
                         disabled={saving}
                         externalSystem={unsavedExternalSystem}
+                        entityTypes={entityTypes}
                         validationState={validationState}
                         onChange={changeUnsavedExternalSystem} />}
                     {(hasRestTemplates && tabIndex === 3) && <UrlTemplates />}
