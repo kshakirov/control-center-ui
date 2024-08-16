@@ -1,9 +1,17 @@
+import dataUtils from '../../../common/utils/data';
+
 import systemTypeUtils from './systemType';
+import propertyUtils from './property';
 
 const createUnsaved = (
     original
 ) => {
     const unsaved = JSON.parse(JSON.stringify(original));
+
+    unsaved.properties && (unsaved.properties = Object.entries(unsaved.properties).map(property => ({
+        ...property,
+        id: propertyUtils.createIndex()
+    })));
 
     return unsaved;
 };
@@ -12,6 +20,8 @@ const create = (
     unsaved
 ) => {
     const forCreate = JSON.parse(JSON.stringify(unsaved));
+
+    forCreate.properties?.forEach(property => delete property.id);
 
     return forCreate;
 };
@@ -65,6 +75,18 @@ const normalizeProperties = (
     } else {
         delete element.mq;
     }
+
+    element.properties && element.properties.forEach(property => {
+        if (property.typeId === propertyUtils.TYPES.AUTO.id) {
+            // Nothing to do
+        } else if (property.typeId === propertyUtils.TYPES.STRING.id) {
+            property.value = dataUtils.convert(dataUtils.CONVERT_TYPES.STRING, property.value);
+        } else if (property.typeId === propertyUtils.TYPES.NUMBER.id) {
+            property.value = dataUtils.convert(dataUtils.CONVERT_TYPES.NUMBER, property.value);
+        } else if (property.typeId === propertyUtils.TYPES.BOOLEAN.id) {
+            property.value = dataUtils.convert(dataUtils.CONVERT_TYPES.BOOLEAN, property.value);
+        }
+    });
 
     return element;
 };

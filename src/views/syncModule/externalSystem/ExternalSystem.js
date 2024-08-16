@@ -13,10 +13,11 @@ import {
     Tab
 } from '@mui/material';
 
-import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
-import GridItem from '../../common/GridItem.js';
+import PimsBreadcrumbs from "../../common/Breadcrumbs";
+import GridItem from '../../common/GridItem';
 
 import Main from "./main/Main";
+import Properties from "./properties/Properties";
 import EntityTypes from "./entityTypes/EntityTypes";
 import UrlTemplates from "./urlTemplates/UrlTemplates";
 import RequestTemplates from "./requestTemplates/RequestTemplates";
@@ -92,6 +93,7 @@ export default function ExternalSystem({
                 <Stack spacing={2}>
                     <Tabs value={tabIndex} onChange={(_event, newTabIndex) => setTabIndex(newTabIndex)}>
                         <Tab label="Main" />
+                        <Tab label="Properties" />
                         <Tab label="Entity types" />
                         {hasRestTemplates && <Tab label="URL templates" />}
                         {hasRestTemplates && <Tab label="Request templates" />}
@@ -102,14 +104,20 @@ export default function ExternalSystem({
                         externalSystem={unsavedExternalSystem}
                         validationState={validationState}
                         onChange={changeUnsavedExternalSystem} />}
-                    {tabIndex === 1 && <EntityTypes
+                    {tabIndex === 1 && <Properties
                         loading={localLoading}
                         disabled={saving}
                         externalSystem={unsavedExternalSystem}
                         validationState={validationState}
                         onChange={changeUnsavedExternalSystem} />}
-                    {(hasRestTemplates && tabIndex === 2) && <UrlTemplates />}
-                    {(hasRestTemplates && tabIndex === 3) && <RequestTemplates />}
+                    {tabIndex === 2 && <EntityTypes
+                        loading={localLoading}
+                        disabled={saving}
+                        externalSystem={unsavedExternalSystem}
+                        validationState={validationState}
+                        onChange={changeUnsavedExternalSystem} />}
+                    {(hasRestTemplates && tabIndex === 3) && <UrlTemplates />}
+                    {(hasRestTemplates && tabIndex === 4) && <RequestTemplates />}
                     <Stack spacing={2}>
                         {onSave || onClose ? <Stack direction="row" spacing={2}>
                             {onSave && <Button variant="contained" disabled={localLoading || saving} onClick={save}>Save</Button>}
