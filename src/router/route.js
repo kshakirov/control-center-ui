@@ -39,6 +39,7 @@ import NewAttributeSetContainer from '../containers/entity/attributeSets/NewAttr
 import AttributeSetContainer from '../containers/entity/attributeSet/AttributeSet';
 
 import ExternalSystemsContainer from '../containers/syncModule/externalSystems/ExternalSystems';
+import NewExternalSystemContainer from '../containers/syncModule/externalSystems/NewExternalSystem';
 import ExternalSystemContainer from '../containers/syncModule/externalSystem/ExternalSystem';
 
 import PipesContainer from '../containers/syncModule/pipes/Pipes';
@@ -237,11 +238,11 @@ const ROUTES = [
         path: '/external-systems',
         component: <ExternalSystemsContainer />
     },
-    /*{
+    {
         id: 'external-system-new',
         path: '/external-systems/new',
-        component: <NewPipeContainer />
-    },*/
+        component: <NewExternalSystemContainer />
+    },
     {
         id: 'external-system',
         path: '/external-systems/:id',

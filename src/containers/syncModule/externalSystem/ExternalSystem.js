@@ -63,14 +63,11 @@ export default function ExternalSystem() {
     }, [externalSystem]);
 
     const save = useCallback(data => {
-        console.log(data, 'SAVE');
-        
-        return 'OK';
-        /* return axios.post('/sync-module/external-systems', data)
+        return axios.post('/sync-module/external-systems', data)
             .then(({
                 data
             }) => data?.pipe && setExternalSystem(data.externalSystem))
-            .catch(e => setError(e.response?.data?.error || e.message)); */
+            .catch(e => setError(e.response?.data?.error || e.message));
     }, []);
 
     const close = useCallback(() => navigate({
