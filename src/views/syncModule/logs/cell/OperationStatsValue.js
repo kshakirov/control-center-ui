@@ -19,6 +19,10 @@ const Row = styled('div')(() => ({
     textWrap: 'nowrap'
 }));
 
+const RowHilight = styled('span')(() => ({
+    fontWeight: 500
+}));
+
 const ButtonText = styled(Button)(() => ({
     minWidth: 'unset',
     padding: 'unset',
@@ -29,15 +33,18 @@ const linkComponentRenderer = to => forwardRef((props, ref) => <Link ref={ref} t
 
 export default function OperationStatsValue({
     children = {
+        operationId: undefined,
+        total: 0,
         processed: 0,
         failed: 0
     }
 }) {
-    const hasFailed = (children?.failed || 0) > 0;
     const operationId = children?.operationId;
+    const hasTotal = (children?.total || 0) > 0;
+    const hasFailed = (children?.failed || 0) > 0;
 
     return <>
-        <Row>Processed: {children.processed || 0}</Row>
+        <Row>Processed: <RowHilight>{children.processed || 0}</RowHilight></Row>
         {hasFailed && <Row>
             <span>Failed: </span>
             <Tooltip title="See errors">
@@ -47,5 +54,6 @@ export default function OperationStatsValue({
                 >{children.failed}</ButtonText>
             </Tooltip>
         </Row>}
+        {hasTotal && <Row>Total: <RowHilight>{children.total}</RowHilight></Row>}
     </>;
 }
