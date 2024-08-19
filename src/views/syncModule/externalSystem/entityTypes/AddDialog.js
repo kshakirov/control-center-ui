@@ -29,6 +29,7 @@ export default function AddDialog({
             <Autocomplete
                 id="add-enity-type-autocomplete"
                 label="Entity type"
+                clearable
                 options={entityTypes}
                 value={selectedId}
                 onChange={setSelectedId} />

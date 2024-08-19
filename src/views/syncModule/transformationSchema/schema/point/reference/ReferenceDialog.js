@@ -14,7 +14,7 @@ import {
     Typography
 } from '@mui/material';
 
-import SingleSelect from '../../../../../common/SingleSelect';
+import Autocomplete from '../../../../../common/Autocomplete';
 import AttributeChain from '../../../../../common/attributeChain/AttributeChain';
 
 import ReferenceCriterias from './ReferenceCriterias';
@@ -95,13 +95,13 @@ export default function ReferenceDialog({
         <DialogContent dividers>
             <Stack spacing={1}>
                 <Typography textAlign="left" variant="subtitle2">Entity type to search</Typography>
-                <SingleSelect
+                <Autocomplete
                     id="reference-entity-type-id"
                     disabled={entityTypeIdChanging}
                     error={!!validationState.entityTypeId}
                     helper={validationState.entityTypeId}
-                    menuItems={entityTypes || []}
-                    value={reference.entityTypeId || ''}
+                    options={entityTypes || []}
+                    value={reference.entityTypeId || null}
                     onChange={changeEntityTypeId} />
                 {reference.entityTypeId && <>
                     <ReferenceCriterias

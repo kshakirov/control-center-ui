@@ -14,7 +14,7 @@ import {
 
 import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
 import GridItem from '../../common/GridItem.js';
-import SingleSelect from '../../common/SingleSelect';
+import Autocomplete from '../../common/Autocomplete';
 
 import Stats from './stats/Stats';
 import Audit from './audit/Audit';
@@ -107,12 +107,12 @@ export default function UnapprovedUpdates({
         </GridItem>
         {(unapprovedUpdates.stats?.requiresApproval || loading) && <GridItem>
             <Stack spacing={2}>
-                <SingleSelect
+                <Autocomplete
                     id="entity-type"
                     label="Entity type"
                     loading={loading}
                     disabled={auditLoading || processing}
-                    menuItems={entityTypes}
+                    options={entityTypes}
                     value={selectedEntityTypeId}
                     onChange={changeEntityType} />
                 <Audit

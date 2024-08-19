@@ -4,6 +4,10 @@ import React, {
 } from "react";
 
 import {
+    styled
+} from '@mui/material/styles';
+
+import {
     Autocomplete,
     Chip,
     FormControl,
@@ -12,32 +16,36 @@ import {
     TextField
 } from '@mui/material';
 
+const Item = styled('div')(() => ({
+    textAlign: 'left'
+}));
+
 const renderInput = (
     parameters = {},
     label,
     error = false
 ) => <TextField {...parameters} label={label} error={error} />
 
-const defaultOptionFormatter = item => item.name || item.id?.toString() || 'Unknown';
+const defaultOptionFormatter = option => option.name || option.id?.toString() || 'Unknown';
+
+const defaultOptionRenderer = (
+    state = {},
+    props = {},
+    optionId = undefined
+) => <Item {...props}>{state.labels.get(optionId)}</Item>;
 
 const defaultTagRenderer = (
-    tagProps = {},
-    _option = undefined,
-    optionLabel = ''
-) => {
-    const {
-        key,
-        ...otherTagProps
-    } = tagProps;
-
-    return <Chip key={key} {...otherTagProps} label={optionLabel} />;
-};
+    state = {},
+    props = {},
+    optionId = undefined
+) => <Chip {...props} label={state.labels.get(optionId)} />;
 
 export default function CustomAutocomplete({
     id = 'custom-autocomplete',
     label,
 	helper,
     multiple = false,
+    clearable = false,
 	loading = false,
 	disabled = false,
 	error = false,
@@ -46,11 +54,12 @@ export default function CustomAutocomplete({
     defaultValue,
     onChange,
     optionFormatter = defaultOptionFormatter,
+    optionRenderer = defaultOptionRenderer,
     tagRenderer = defaultTagRenderer
 }) {
     const helperTextId = useMemo(() => `${id}-helper-text`, [id]);
 
-    const renderedOptions = useMemo(() => ({
+    const state = useMemo(() => ({
         options: (options || []).reduce((result, option) => {
             result.set(option.id, option);
             return result;
@@ -65,27 +74,32 @@ export default function CustomAutocomplete({
     const renderInputLocal = useCallback(
         parameters => renderInput(parameters, label, error), [label, error]);
     
-    const renderTags = useCallback((values, getTagProps) => values.map((optionId, index) => tagRenderer(getTagProps({
+    const renderOption = useCallback((props, option) => optionRenderer(state, props, option), [optionRenderer, state]);
+
+    const renderTags = useCallback((values, getTagProps) => values.map((optionId, index) => tagRenderer(state, getTagProps({
         index
-    }), renderedOptions.options.get(optionId), renderedOptions.labels.get(optionId))), [tagRenderer, renderedOptions]);
+    }), optionId)), [tagRenderer, state]);
 
     const handleChange = useCallback(
         value => onChange && onChange(value), [onChange]);
 
 	const innerComponents = loading ? <Skeleton variant="rounded" width="100%">
-        <Autocomplete options={renderedOptions.ids} renderInput={renderInputLocal} />
+        <Autocomplete options={state.ids} renderInput={renderInputLocal} />
     </Skeleton> : <Autocomplete
         disableListWrap
         filterSelectedOptions
         id={id}
         multiple={multiple}
+        disableClearable={!clearable}
         disabled={disabled}
-        options={renderedOptions.ids}
-        getOptionLabel={optionId => renderedOptions.labels.get(optionId)}
+        options={state.ids}
+        getOptionLabel={optionId => state.labels.get(optionId)}
+        getOptionKey={optionId => optionId}
         value={value}
         defaultValue={defaultValue}
         onChange={(_event, value) => handleChange(value)}
         renderInput={renderInputLocal}
+        renderOption={renderOption}
         renderTags={renderTags} />;
 
     return <FormControl fullWidth>

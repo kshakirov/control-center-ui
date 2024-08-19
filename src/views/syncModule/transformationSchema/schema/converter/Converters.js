@@ -9,28 +9,26 @@ import {
 import Autocomplete from '../../../../common/Autocomplete';
 
 const tagRenderer = (
-    tagProps = {},
-    option = undefined,
-    optionLabel = ''
+    state = {},
+    props = {},
+    optionId = undefined
 ) => {
     const {
-        key,
         onDelete,
-        ...otherTagProps
-    } = tagProps;
+        ...otherProps
+    } = props;
 
     return <Chip
         color="primary"
-        key={key}
         onDelete={event => {
             event.stopPropagation();
             event.preventDefault();
             onDelete && onDelete(event);
         }}
-        {...otherTagProps}
-        label={optionLabel}
+        {...otherProps}
+        label={state.labels.get(optionId)}
         component={Link}
-        to={`/converters/${option.id}`}
+        to={`/converters/${state.options.get(optionId)?.id || 'unknown'}`}
         clickable />;
 };
 

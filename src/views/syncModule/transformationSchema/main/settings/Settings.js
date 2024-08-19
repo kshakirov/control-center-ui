@@ -4,6 +4,7 @@ import {
 
 import FormControlInput from '../../../../common/FormControlInput';
 import SingleSelect from '../../../../common/SingleSelect';
+import Autocomplete from '../../../../common/Autocomplete';
 
 import directionUtils from '../../utils/direction';
 
@@ -41,26 +42,26 @@ export default function Settings({
             onChange={direction => onChange({
                 direction: direction
             })} />
-        <SingleSelect
+        <Autocomplete
             id="transformation-schema-entity-type"
             label={transformationSchema.direction === directionUtils.TYPES.INTERNAL.id ? "Source entity type" : "Entity type"}
             loading={loading}
             disabled={disabled}
             error={!!validationState.entityTypeId}
             helper={validationState.entityTypeId}
-            menuItems={entityTypes}
+            options={entityTypes}
             value={transformationSchema.entityTypeId}
             onChange={entityTypeId => onChange({
                 entityTypeId: entityTypeId
             })} />
-        {transformationSchema.direction === directionUtils.TYPES.INTERNAL.id && <SingleSelect
+        {transformationSchema.direction === directionUtils.TYPES.INTERNAL.id && <Autocomplete
             id="transformation-schema-target-entity-type"
             label="Target entity type"
             loading={loading}
             disabled={disabled}
             error={!!validationState.targetEntityTypeId}
             helper={validationState.targetEntityTypeId}
-            menuItems={entityTypes}
+            options={entityTypes}
             value={transformationSchema.targetEntityTypeId}
             onChange={targetEntityTypeId => onChange({
                 targetEntityTypeId: targetEntityTypeId

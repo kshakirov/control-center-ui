@@ -6,7 +6,7 @@ import {
     Stack
 } from '@mui/material';
 
-import SingleSelect from '../../../../../common/SingleSelect';
+import Autocomplete from '../../../../../common/Autocomplete';
 import FormControlInput from '../../../../../common/FormControlInput';
 
 import schemaUtils from '../../../utils/schema';
@@ -27,39 +27,40 @@ export default function Operation({
         [schemas, syncOperation.entityTypeId]);
 
     return <Stack spacing={2}>
-        <SingleSelect
+        <Autocomplete
             id="sync-operation-pipe"
             label="Pipe"
             loading={loading}
             disabled={disabled}
             error={!!validationState.pipeId}
             helper={validationState.pipeId}
-            menuItems={pipes}
+            options={pipes}
             value={syncOperation.pipeId}
             onChange={pipeId => onChange({
                 pipeId: pipeId
             })} />
-        <SingleSelect
+        <Autocomplete
             id="sync-operation-entity-type"
             label="Entity type"
             loading={loading}
             disabled={disabled}
             error={!!validationState.entityTypeId}
             helper={validationState.entityTypeId}
-            menuItems={entityTypes}
+            options={entityTypes}
             value={syncOperation.entityTypeId}
             onChange={entityTypeId => onChange({
                 entityTypeId: entityTypeId
             })} />
-        <SingleSelect
+        <Autocomplete
             id="sync-operation-entity-schema"
             label="Transformation schema"
             multiple
+            clearable
             loading={loading}
             disabled={disabled}
             error={!!validationState.schemaIds}
             helper={validationState.schemaIds}
-            menuItems={availableSchemas}
+            options={availableSchemas}
             value={syncOperation.schemaIds}
             onChange={schemaIds => onChange({
                 schemaIds: schemaIds
@@ -76,13 +77,14 @@ export default function Operation({
             onChange={batchSize => onChange({
                 batchSize: batchSize
             })} />
-        <SingleSelect
+        <Autocomplete
             id="sync-operation-entity-filters"
             label="Filters"
             multiple
+            clearable
             loading={loading}
             disabled={disabled}
-            menuItems={filters}
+            options={filters}
             value={syncOperation.filterIds}
             onChange={filterIds => onChange({
                 filterIds: filterIds

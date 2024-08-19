@@ -10,7 +10,7 @@ import {
     styled
 } from '@mui/material/styles';
 
-import SingleSelect from '../SingleSelect';
+import Autocomplete from '../Autocomplete';
 
 const ChainsWrapper = styled('div')(({
     inline = false,
@@ -71,11 +71,11 @@ export default function AttributeChain({
                 ...accumulator.result,
                 <ChainItemWrapper key={id}>
                     <ChevronRightIcon />
-                    <SingleSelect
+                    <Autocomplete
                         id={id}
                         loading={loading}
                         disabled={disabled || processing}
-                        menuItems={chainItem.availableAttributes || []}
+                        options={chainItem.availableAttributes || []}
                         value={chainItem.attributeId}
                         onChange={newAttributeId => change(chainItemIndex, newAttributeId)} />
                 </ChainItemWrapper>
@@ -89,5 +89,5 @@ export default function AttributeChain({
     return <ChainsWrapper
         className={className}
         inline={inline}
-    >{loading ? <SingleSelect loading /> : renderedChains}</ChainsWrapper>;
+    >{loading ? <Autocomplete loading /> : renderedChains}</ChainsWrapper>;
 }

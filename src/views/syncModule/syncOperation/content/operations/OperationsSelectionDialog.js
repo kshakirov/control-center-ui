@@ -33,6 +33,7 @@ export default function OperationsSelectionDialog({
                 id="operations-selection-dialog-field"
                 label="Operations"
                 multiple
+                clearable
                 options={operations}
                 value={selectedIds}
                 onChange={setSelectedIds} />
