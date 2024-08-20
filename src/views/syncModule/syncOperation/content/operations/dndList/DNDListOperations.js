@@ -26,6 +26,7 @@ export default function DNDListOperations({
     return <DragDropList
         droppableId="operations"
         emptyMessage="The list of operations is empty. Use the button above to add operation"
+        virtualize
         loading={loading}
         disabled={disabled}
         items={operations}
