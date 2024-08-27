@@ -23,7 +23,8 @@ const TABS = {
             schemas = [],
             filters = [],
             validationState = {},
-            onChange = () => {}
+            onChange = () => {},
+            onRefreshLastRun
         }) => <Main
             loading={loading}
             disabled={processing}
@@ -33,7 +34,8 @@ const TABS = {
             schemas={schemas}
             filters={filters}
             validationState={validationState}
-            onChange={onChange} />
+            onChange={onChange}
+            onRefreshLastRun={onRefreshLastRun} />
     },
     OPERATIONS: {
         id: 'operations',

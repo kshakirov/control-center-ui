@@ -28,6 +28,7 @@ export default function SyncOperation({
     operations = [],
     onSave,
     onRun,
+    onRefreshLastRun,
     onClose,
     onRefreshFiles,
     onUploadFile,
@@ -81,6 +82,7 @@ export default function SyncOperation({
                         selectedTabIdentifier={selectedTabIdentifier}
                         onSelectedTabIdentifier={setSelectedTabIdentifier}
                         onChange={changeUnsavedSyncOperation}
+                        onRefreshLastRun={onRefreshLastRun}
                         onRefreshFiles={onRefreshFiles}
                         onUploadFile={onUploadFile}
                         onDownloadFile={onDownloadFile}

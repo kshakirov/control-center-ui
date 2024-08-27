@@ -101,6 +101,17 @@ export default function SyncOperation() {
             });
     }, []);
 
+    const refreshLastRun = useCallback(() => {
+        return axios.get(`/operations/${syncOperation.id}/last-run`)
+            .then(({
+                data
+            }) => data || 0)
+            .catch(error => {
+                setError(error.response?.data?.error || error.message);
+                throw error;
+            });
+    }, [syncOperation.id]);
+
     const close = useCallback(() => navigate({
         pathname: '/sync-operations'
     }), [navigate]);
@@ -188,6 +199,7 @@ export default function SyncOperation() {
             operations={operations}
             onSave={save}
             onRun={run}
+            onRefreshLastRun={refreshLastRun}
             onClose={close}
             onRefreshFiles={refreshFiles}
             onUploadFile={uploadFile}

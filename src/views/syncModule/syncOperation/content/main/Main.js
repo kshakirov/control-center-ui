@@ -18,7 +18,8 @@ export default function Main({
     schemas = [],
     filters = [],
     validationState = {},
-    onChange = () => {}
+    onChange = () => {},
+    onRefreshLastRun
 }) {
     return <Box>
         <Grid container spacing={2}>
@@ -52,7 +53,8 @@ export default function Main({
                         loading={loading}
                         disabled={disabled}
                         syncOperation={syncOperation}
-                        onChange={onChange} />
+                        onChange={onChange}
+                        onRefreshLastRun={onRefreshLastRun} />
                 </GridItem>
             </Grid>
         </Grid>
