@@ -6,10 +6,14 @@ import {
     Stack
 } from '@mui/material';
 
-import Autocomplete from '../../../../../common/Autocomplete';
+import Autocomplete, {
+    createClickableTagRenderer
+} from '../../../../../common/Autocomplete';
 import FormControlInput from '../../../../../common/FormControlInput';
 
 import schemaUtils from '../../../utils/schema';
+
+const transformationSchemaTagRenderer = createClickableTagRenderer(option => `/transformation-schemas/${option?.id || 'unknown'}`);
 
 export default function Operation({
     loading = false,
@@ -64,7 +68,8 @@ export default function Operation({
             value={syncOperation.schemaIds}
             onChange={schemaIds => onChange({
                 schemaIds: schemaIds
-            })} />
+            })}
+            tagRenderer={transformationSchemaTagRenderer} />
         <FormControlInput
             id="sync-operation-batch-size"
             label="Batch size"

@@ -8,6 +8,10 @@ import {
 } from '@mui/material/styles';
 
 import {
+    Link
+} from 'react-router-dom';
+
+import {
     Autocomplete,
     Chip,
     FormControl,
@@ -39,6 +43,48 @@ const defaultTagRenderer = (
     props = {},
     optionId = undefined
 ) => <Chip {...props} label={state.labels.get(optionId)} />;
+
+const CLICKABLE_TAG_RENDERER_OPTIONS = {
+    color: 'primary'
+};
+
+const createClickableTagRenderer = (
+    linkGenerator = option => `/${option?.id || 'unknown'}`,
+    options = CLICKABLE_TAG_RENDERER_OPTIONS
+) => {
+    const mergedOptions = {
+        ...CLICKABLE_TAG_RENDERER_OPTIONS,
+        ...options
+    };
+
+    return (
+        state = {},
+        props = {},
+        optionId = undefined
+    ) => {
+        const {
+            onDelete,
+            ...otherProps
+        } = props;
+    
+        return <Chip
+            color={mergedOptions.color}
+            onDelete={event => {
+                event.stopPropagation();
+                event.preventDefault();
+                onDelete && onDelete(event);
+            }}
+            {...otherProps}
+            label={state.labels.get(optionId)}
+            component={Link}
+            to={linkGenerator(state.options.get(optionId))}
+            clickable />;
+    };
+};
+
+export {
+    createClickableTagRenderer
+};
 
 export default function CustomAutocomplete({
     id = 'custom-autocomplete',

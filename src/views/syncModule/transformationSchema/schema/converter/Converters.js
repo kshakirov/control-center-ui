@@ -1,36 +1,8 @@
-import {
-    Link
-} from 'react-router-dom';
+import Autocomplete, {
+    createClickableTagRenderer
+} from '../../../../common/Autocomplete';
 
-import {
-    Chip
-} from '@mui/material';
-
-import Autocomplete from '../../../../common/Autocomplete';
-
-const tagRenderer = (
-    state = {},
-    props = {},
-    optionId = undefined
-) => {
-    const {
-        onDelete,
-        ...otherProps
-    } = props;
-
-    return <Chip
-        color="primary"
-        onDelete={event => {
-            event.stopPropagation();
-            event.preventDefault();
-            onDelete && onDelete(event);
-        }}
-        {...otherProps}
-        label={state.labels.get(optionId)}
-        component={Link}
-        to={`/converters/${state.options.get(optionId)?.id || 'unknown'}`}
-        clickable />;
-};
+const tagRenderer = createClickableTagRenderer(option => `/converters/${option?.id || 'unknown'}`);
 
 export default function Converters({
     id = 'unknown',
