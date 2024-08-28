@@ -20,7 +20,7 @@ export default function Stats({
         <Grid container columnSpacing={1}>
             <Grid xs={12} md={4}>
                 <Grid container columnSpacing={1}>
-                    <StatsValue loading={loading} label="Operation" value={stats.operationName} url={`/custom-sync-operations/${stats.operationId}`} />
+                    <StatsValue loading={loading} label="Operation" value={stats.operationName} url={`/sync-operations/${stats.operationId}`} />
                     <StatsValue loading={loading} label="User" value={stats.user} />
                     <StatsValue loading={loading} label="Last update" value={<DateTime>{stats.lastUpdatedAt}</DateTime>} />
                 </Grid>
