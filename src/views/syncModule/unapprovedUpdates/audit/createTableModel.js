@@ -27,27 +27,40 @@ import {
 const CellValue = styled('span')(({
     color
 }) => ({
+    cursor: 'pointer',
     color: color
 }));
 
-const createFieldId = (attribute, columnId) => `attribute-${attribute.id}-${columnId}`;
+const createFieldId = (rootField, subFieldId) => `field-${rootField.id}-${subFieldId}`;
 
-const createColumn = (attribute, columnId, columnName, cellColor) => ({
-    field: createFieldId(attribute, columnId),
-    headerName: `${attribute.name}: ${columnName}`,
+const createColumn = (
+    rootField,
+    subFieldId,
+    subFieldName,
+    cellColor,
+    onClick = () => {}
+) => ({
+    field: createFieldId(rootField, subFieldId),
+    headerName: `${rootField.name}: ${subFieldName}`,
     minWidth: 100,
     flex: 1,
     renderHeader: ({ colDef }) => <GridColumnHeaderTitle
-        label={columnName}
+        label={subFieldName}
         description={colDef.description}
         columnWidth={colDef.computedWidth} />,
     valueFormatter: ({ value }) => value && typeof value !== 'string' ? JSON.stringify(value) : value,
-    renderCell: ({ formattedValue }) => <Tooltip arrow title={formattedValue}>
-        <CellValue color={cellColor}>{formattedValue}</CellValue>
+    renderCell: ({ id, formattedValue }) => <Tooltip arrow title={formattedValue}>
+        <CellValue
+            color={cellColor}
+            onClick={() => onClick && onClick(rootField, id)}
+        >{formattedValue}</CellValue>
     </Tooltip>
 });
 
-const createTableModel = audit => {
+const createTableModel = (
+    audit,
+    onOpen = () => {}
+) => {
     if (!audit) {
         return {
             columns: [],
@@ -57,6 +70,42 @@ const createTableModel = audit => {
             pagination: DEFAULT_PAGINATION
         };
     }
+
+    const rows = audit.data?.content?.reduce((result, entity) => {
+        const row = {
+            id: entity.id,
+            entityId: entity.entityId,
+            pendingEntityId: entity.pendingEntityId
+        };
+
+        audit.fields?.forEach(rootField => {
+            const changesItem = entity.changes?.find(changesItem => changesItem.fieldId === rootField.id);
+
+            rootField.settings?.showCurrent && (row[createFieldId(rootField, 'current')] = changesItem?.current);
+            rootField.settings?.showFrom && (row[createFieldId(rootField, 'from')] = changesItem?.from);
+            rootField.settings?.showTo && (row[createFieldId(rootField, 'to')] = changesItem?.to);
+        });
+        
+        result[row.id] = row;
+
+        return result;
+    }, {}) || {};
+
+    const onGroupClick = (rootField, rowId) => {
+        if (!onOpen || !rows[rowId]) {
+            return;
+        }
+
+        const row = rows[rowId];
+
+        const cell = {};
+
+        rootField.settings?.showCurrent && (cell.current = row[createFieldId(rootField, 'current')]);
+        rootField.settings?.showFrom && (cell.from = row[createFieldId(rootField, 'from')]);
+        rootField.settings?.showTo && (cell.to = row[createFieldId(rootField, 'to')]);
+
+        onOpen(rootField, cell);
+    };
 
     const columns = [
         {
@@ -79,50 +128,47 @@ const createTableModel = audit => {
 
     const groups = [];
 
-    audit.attributes?.forEach(attribute => {
-        groups.push({
-            groupId: `attribute-${attribute.id}`,
-            headerName: attribute.name,
-            children: [{
-                field: createFieldId(attribute, 'current')
-            }, {
-                field: createFieldId(attribute, 'from')
-            }, {
-                field: createFieldId(attribute, 'to')
-            }],
-        });
+    audit.fields?.forEach(rootField => {
+        const groupChildren = [];
 
-        columns.push(
-            createColumn(attribute, 'current', 'Current', blue[600]),
-            createColumn(attribute, 'from', 'From', red[600]),
-            createColumn(attribute, 'to', 'To', green[600])
-        );
+        if (rootField.settings?.showCurrent) {
+            columns.push(createColumn(rootField, 'current', 'Current', blue[600], onGroupClick));
+            groupChildren.push({
+                field: createFieldId(rootField, 'current')
+            });
+        }
+
+        if (rootField.settings?.showFrom) {
+            columns.push(createColumn(rootField, 'from', 'From', red[600], onGroupClick));
+            groupChildren.push({
+                field: createFieldId(rootField, 'from')
+            });
+        }
+
+        if (rootField.settings?.showTo) {
+            columns.push(createColumn(rootField, 'to', 'To', green[600], onGroupClick));
+            groupChildren.push({
+                field: createFieldId(rootField, 'to')
+            });
+        }
+
+        if (groupChildren.length) {
+            groups.push({
+                groupId: `field-group-${rootField.id}`,
+                headerName: rootField.name,
+                children: groupChildren
+            });
+        }
     });
 
     return {
         columns: columns,
         groups: groups,
-        rows: audit.entries?.content?.map(entity => {
-            const row = {
-                id: entity.id,
-                entityId: entity.entityId,
-                pendingEntityId: entity.pendingEntityId
-            };
-
-            audit.attributes?.forEach(attribute => {
-                const changesItem = entity.changes?.find(changesItem => parseInt(changesItem.attributeId) === attribute.id);
-
-                row[createFieldId(attribute, 'current')] = changesItem?.current;
-                row[createFieldId(attribute, 'from')] = changesItem?.from;
-                row[createFieldId(attribute, 'to')] = changesItem?.to;
-            });
-
-            return row;
-        }) || [],
-        rowCount: audit.entries?.pagination?.total || -1,
+        rows: Object.values(rows),
+        rowCount: audit.data?.pagination?.total || -1,
         pagination: {
-            page: audit.entries?.pagination?.page || DEFAULT_PAGINATION.page,
-            pageSize: audit.entries?.pagination?.rowsPerPage || DEFAULT_PAGINATION.pageSize
+            page: audit.data?.pagination?.page || DEFAULT_PAGINATION.page,
+            pageSize: audit.data?.pagination?.rowsPerPage || DEFAULT_PAGINATION.pageSize
         }
     };
 };
