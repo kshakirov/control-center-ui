@@ -14,6 +14,7 @@ import FormControlInput from '../../../../../common/FormControlInput';
 import schemaUtils from '../../../utils/schema';
 
 const transformationSchemaTagRenderer = createClickableTagRenderer(option => `/transformation-schemas/${option?.id || 'unknown'}`);
+const filterTagRenderer = createClickableTagRenderer(option => `/filters/${option?.id || 'unknown'}`);
 
 export default function Operation({
     loading = false,
@@ -93,6 +94,7 @@ export default function Operation({
             value={syncOperation.filterIds}
             onChange={filterIds => onChange({
                 filterIds: filterIds
-            })} />
+            })}
+            tagRenderer={filterTagRenderer} />
     </Stack>;
 }
