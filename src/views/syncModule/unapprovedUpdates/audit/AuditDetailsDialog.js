@@ -36,21 +36,21 @@ export default function AuditDetailsDialog({
         <DialogTitle>'{field.name}' details</DialogTitle>
         <DialogContent dividers>
             <Stack spacing={1} direction="row">
-                {field.settings?.showCurrent && <Stack flex={1}>
+                {field.settings?.showCurrent && <Stack spacing={1} flex={1}>
                     <Typography>Current</Typography>
                     <CodeEditor
                         readOnly
                         mode='json'
                         value={formattedCell.current} />
                 </Stack>}
-                {field.settings?.showFrom && <Stack flex={1}>
+                {field.settings?.showFrom && <Stack spacing={1} flex={1}>
                     <Typography>From</Typography>
                     <CodeEditor
                         readOnly
                         mode='json'
                         value={formattedCell.from} />
                 </Stack>}
-                {field.settings?.showTo && <Stack flex={1}>
+                {field.settings?.showTo && <Stack spacing={1} flex={1}>
                     <Typography>To</Typography>
                     <CodeEditor
                         readOnly
