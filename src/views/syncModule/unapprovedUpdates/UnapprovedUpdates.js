@@ -95,8 +95,8 @@ export default function UnapprovedUpdates({
                 <Stack spacing={2} direction="row">
                     <Typography alignContent="center" textAlign="left">{unapprovedUpdates.id}</Typography>
                     {(unapprovedUpdates.stats?.requiresApproval || loading) && (onApprove || onDecline) ? <ButtonGroup variant="contained">
-                        {onApprove && <Button color="success" disabled={loading || processing} onClick={approve}>Approve</Button>}
-                        {onDecline && <Button color="error" disabled={loading || processing} onClick={decline}>Decline</Button>}
+                        {onApprove && <Button color="success" disabled={loading || processing} onClick={approve}>Accept</Button>}
+                        {onDecline && <Button color="error" disabled={loading || processing} onClick={decline}>Reject</Button>}
                     </ButtonGroup> : <></>}
                 </Stack>
                 <Divider flexItem />
