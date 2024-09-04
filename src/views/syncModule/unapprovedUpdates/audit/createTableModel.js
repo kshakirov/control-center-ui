@@ -64,7 +64,7 @@ const createColumn = (
                 <AnalyticsIcon />
             </IconButton>
         </Tooltip>}
-        <Tooltip arrow title={formattedValue}>
+        <Tooltip arrow followCursor title={formattedValue}>
             <CellValue color={cellColor}>{formattedValue}</CellValue>
         </Tooltip>
     </Stack>
