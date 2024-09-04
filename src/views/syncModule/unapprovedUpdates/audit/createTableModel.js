@@ -1,6 +1,10 @@
 import {
+    Stack,
+    IconButton,
     Tooltip
 } from '@mui/material';
+
+import AnalyticsIcon from '@mui/icons-material/Analytics';
 
 import {
     styled
@@ -27,7 +31,6 @@ import {
 const CellValue = styled('span')(({
     color
 }) => ({
-    cursor: 'pointer',
     color: color
 }));
 
@@ -38,7 +41,7 @@ const createColumn = (
     subFieldId,
     subFieldName,
     cellColor,
-    onClick = () => {}
+    onClick
 ) => ({
     field: createFieldId(rootField, subFieldId),
     headerName: `${rootField.name}: ${subFieldName}`,
@@ -49,12 +52,22 @@ const createColumn = (
         description={colDef.description}
         columnWidth={colDef.computedWidth} />,
     valueFormatter: ({ value }) => value && typeof value !== 'string' ? JSON.stringify(value) : value,
-    renderCell: ({ id, formattedValue }) => <Tooltip arrow title={formattedValue}>
-        <CellValue
-            color={cellColor}
-            onClick={() => onClick && onClick(rootField, id)}
-        >{formattedValue}</CellValue>
-    </Tooltip>
+    renderCell: ({ id, formattedValue }) => <Stack
+        direction="row"
+        alignItems="center"
+    >
+        {onClick && <Tooltip arrow title="Open for more details">
+            <IconButton
+                size="small"
+                onClick={() => onClick && onClick(rootField, id)}
+            >
+                <AnalyticsIcon />
+            </IconButton>
+        </Tooltip>}
+        <Tooltip arrow title={formattedValue}>
+            <CellValue color={cellColor}>{formattedValue}</CellValue>
+        </Tooltip>
+    </Stack>
 });
 
 const createTableModel = (
@@ -131,22 +144,30 @@ const createTableModel = (
     audit.fields?.forEach(rootField => {
         const groupChildren = [];
 
+        let fieldOnGroupClick = onGroupClick;
+
         if (rootField.settings?.showCurrent) {
-            columns.push(createColumn(rootField, 'current', 'Current', blue[600], onGroupClick));
+            columns.push(createColumn(rootField, 'current', 'Current', blue[600], fieldOnGroupClick));
+            fieldOnGroupClick = undefined;
+
             groupChildren.push({
                 field: createFieldId(rootField, 'current')
             });
         }
 
         if (rootField.settings?.showFrom) {
-            columns.push(createColumn(rootField, 'from', 'From', red[600], onGroupClick));
+            columns.push(createColumn(rootField, 'from', 'From', red[600], fieldOnGroupClick));
+            fieldOnGroupClick = undefined;
+
             groupChildren.push({
                 field: createFieldId(rootField, 'from')
             });
         }
 
         if (rootField.settings?.showTo) {
-            columns.push(createColumn(rootField, 'to', 'To', green[600], onGroupClick));
+            columns.push(createColumn(rootField, 'to', 'To', green[600], fieldOnGroupClick));
+            fieldOnGroupClick = undefined;
+
             groupChildren.push({
                 field: createFieldId(rootField, 'to')
             });
