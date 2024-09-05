@@ -71,18 +71,40 @@ export default function UnapprovedUpdates() {
             .finally(() => setAuditLoading(false));
     }, [unapprovedUpdates.id]);
 
-    const process = useCallback(action => {
+    const process = useCallback((action, id) => {
         return axios.post(`/operations/pending_updates/${action}`, {
-            operationId: unapprovedUpdates.id
+            operationId: unapprovedUpdates.id,
+            id: id
         })
             .then(({
                 data
-            }) => setMessage(data?.message || 'Success'))
+            }) => {
+                if (id) {
+                    setUnapprovedUpdates(unapprovedUpdates => ({
+                        ...unapprovedUpdates,
+                        audit: {
+                            ...unapprovedUpdates.audit || {},
+                            data: {
+                                ...unapprovedUpdates.audit?.data || {},
+                                content: unapprovedUpdates.audit?.data?.content?.map(item => {
+                                    if (item.id === id) {
+                                        item.processed = true;
+                                    }
+
+                                    return item;
+                                }) || []
+                            }
+                        }
+                    }));
+                }
+
+                setMessage(data?.message || 'Success');
+            })
             .catch(e => setError(e.response?.data?.error || e.message));
     }, [unapprovedUpdates.id]);
 
-    const approve = useCallback(() => process('approve'), [process]);
-    const decline = useCallback(() => process('reject'), [process]);
+    const approve = useCallback(id => process('approve', id), [process]);
+    const decline = useCallback(id => process('reject', id), [process]);
 
     const closeMessage = useCallback(() => setMessage(undefined), []);
     const closeError = useCallback(() => setError(undefined), []);

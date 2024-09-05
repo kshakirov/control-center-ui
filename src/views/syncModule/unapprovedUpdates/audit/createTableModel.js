@@ -5,6 +5,8 @@ import {
 } from '@mui/material';
 
 import AnalyticsIcon from '@mui/icons-material/Analytics';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import CancelIcon from '@mui/icons-material/Cancel';
 
 import {
     styled
@@ -34,6 +36,54 @@ const CellValue = styled('span')(({
     color: color
 }));
 
+const renderIdColumnId = row => {
+    if (row.pendingEntityId >= 0) {
+        return <span>Not assigned (reserved {row.pendingEntityId})</span>;
+    }
+
+    if (row.entityId) {
+        return <Link to={`/products/${row.entityId}`}>{row.entityId}</Link>;
+    }
+
+    return <span>Unknown</span>;
+}
+
+const createIdColumn = (
+    onAccept = () => Promise.resolve(),
+    onReject = () => Promise.resolve()
+) => ({
+    field: 'id',
+    headerName: 'ID',
+    minWidth: 350,
+    renderCell: ({ row }) => <Stack
+        spacing={0.5}
+        direction="row"
+        alignItems="center"
+    >
+        {renderIdColumnId(row)}
+        {!row.processed && <>
+            <Tooltip arrow title="Accept">
+                <IconButton
+                    size="small"
+                    color="success"
+                    onClick={() => onAccept && onAccept(row.id)}
+                >
+                    <CheckCircleIcon />
+                </IconButton>
+            </Tooltip>
+            <Tooltip arrow title="Reject">
+                <IconButton
+                    size="small"
+                    color="error"
+                    onClick={() => onReject && onReject(row.id)}
+                >
+                    <CancelIcon />
+                </IconButton>
+            </Tooltip>
+        </>}
+    </Stack>
+});
+
 const createFieldId = (rootField, subFieldId) => `field-${rootField.id}-${subFieldId}`;
 
 const createColumn = (
@@ -41,7 +91,8 @@ const createColumn = (
     subFieldId,
     subFieldName,
     cellColor,
-    onClick
+    onOpen = () => {},
+    canOpen = false
 ) => ({
     field: createFieldId(rootField, subFieldId),
     headerName: `${rootField.name}: ${subFieldName}`,
@@ -53,13 +104,14 @@ const createColumn = (
         columnWidth={colDef.computedWidth} />,
     valueFormatter: ({ value }) => value && typeof value !== 'string' ? JSON.stringify(value) : value,
     renderCell: ({ id, formattedValue }) => <Stack
+        spacing={0.5}
         direction="row"
         alignItems="center"
     >
-        {onClick && <Tooltip arrow title="Open for more details">
+        {canOpen && <Tooltip arrow title="Open for more details">
             <IconButton
                 size="small"
-                onClick={() => onClick && onClick(rootField, id)}
+                onClick={() => onOpen && onOpen(rootField, id)}
             >
                 <AnalyticsIcon />
             </IconButton>
@@ -72,7 +124,9 @@ const createColumn = (
 
 const createTableModel = (
     audit,
-    onOpen = () => {}
+    onOpen = () => {},
+    onAccept = () => Promise.resolve(),
+    onReject = () => Promise.resolve()
 ) => {
     if (!audit) {
         return {
@@ -88,7 +142,8 @@ const createTableModel = (
         const row = {
             id: entity.id,
             entityId: entity.entityId,
-            pendingEntityId: entity.pendingEntityId
+            pendingEntityId: entity.pendingEntityId,
+            processed: entity.processed
         };
 
         audit.fields?.forEach(rootField => {
@@ -104,7 +159,7 @@ const createTableModel = (
         return result;
     }, {}) || {};
 
-    const onGroupClick = (rootField, rowId) => {
+    const onOpenImpl = (rootField, rowId) => {
         if (!onOpen || !rows[rowId]) {
             return;
         }
@@ -121,22 +176,7 @@ const createTableModel = (
     };
 
     const columns = [
-        {
-            field: 'id',
-            headerName: 'ID',
-            minWidth: 300,
-            renderCell: ({ row }) => {
-                if (row.pendingEntityId >= 0) {
-                    return <span>Not assigned (reserved {row.pendingEntityId})</span>;
-                }
-
-                if (row.entityId) {
-                    return <Link to={`/products/${row.entityId}`}>{row.entityId}</Link>;
-                }
-
-                return <span>Unknown</span>;
-            }
-        }
+        createIdColumn(onAccept, onReject)
     ];
 
     const groups = [];
@@ -144,11 +184,11 @@ const createTableModel = (
     audit.fields?.forEach(rootField => {
         const groupChildren = [];
 
-        let fieldOnGroupClick = onGroupClick;
+        let canOpen = true;
 
         if (rootField.settings?.showCurrent) {
-            columns.push(createColumn(rootField, 'current', 'Current', blue[600], fieldOnGroupClick));
-            fieldOnGroupClick = undefined;
+            columns.push(createColumn(rootField, 'current', 'Current', blue[600], onOpenImpl, canOpen));
+            canOpen = false;
 
             groupChildren.push({
                 field: createFieldId(rootField, 'current')
@@ -156,8 +196,8 @@ const createTableModel = (
         }
 
         if (rootField.settings?.showFrom) {
-            columns.push(createColumn(rootField, 'from', 'From', red[600], fieldOnGroupClick));
-            fieldOnGroupClick = undefined;
+            columns.push(createColumn(rootField, 'from', 'From', red[600], onOpenImpl, canOpen));
+            canOpen = false;
 
             groupChildren.push({
                 field: createFieldId(rootField, 'from')
@@ -165,8 +205,8 @@ const createTableModel = (
         }
 
         if (rootField.settings?.showTo) {
-            columns.push(createColumn(rootField, 'to', 'To', green[600], fieldOnGroupClick));
-            fieldOnGroupClick = undefined;
+            columns.push(createColumn(rootField, 'to', 'To', green[600], onOpenImpl, canOpen));
+            canOpen = false;
 
             groupChildren.push({
                 field: createFieldId(rootField, 'to')

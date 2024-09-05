@@ -12,6 +12,9 @@ import {
     Divider
 } from '@mui/material';
 
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import CancelIcon from '@mui/icons-material/Cancel';
+
 import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
 import GridItem from '../../common/GridItem.js';
 import Autocomplete from '../../common/Autocomplete';
@@ -68,14 +71,14 @@ export default function UnapprovedUpdates({
         });
     }, [onQueryChange, selectedEntityTypeId]);
 
-    const process = useCallback(callback => {
+    const process = useCallback((callback, ...callbackArgs) => {
         if (!callback) {
             return;
         }
 
         setProcessing(true);
 
-        const result = callback();
+        const result = callback(...callbackArgs);
         if (result instanceof Promise) {
             result.finally(() => setProcessing(false));
         } else {
@@ -83,8 +86,11 @@ export default function UnapprovedUpdates({
         }
     }, []);
 
-    const approve = useCallback(() => process(onApprove), [process, onApprove]);
-    const decline = useCallback(() => process(onDecline), [process, onDecline]);
+    const approve = useCallback(id => process(onApprove, id), [process, onApprove]);
+    const decline = useCallback(id => process(onDecline, id), [process, onDecline]);
+
+    const approveAll = useCallback(() => approve(), [approve]);
+    const declineAll = useCallback(() => decline(), [decline]);
 
     return <Stack spacing={2}>
         <GridItem>
@@ -95,8 +101,18 @@ export default function UnapprovedUpdates({
                 <Stack spacing={2} direction="row">
                     <Typography alignContent="center" textAlign="left">{unapprovedUpdates.id}</Typography>
                     {(unapprovedUpdates.stats?.requiresApproval || loading) && (onApprove || onDecline) ? <ButtonGroup variant="contained">
-                        {onApprove && <Button color="success" disabled={loading || processing} onClick={approve}>Accept</Button>}
-                        {onDecline && <Button color="error" disabled={loading || processing} onClick={decline}>Reject</Button>}
+                        {onApprove && <Button
+                            color="success"
+                            startIcon={<CheckCircleIcon />}
+                            disabled={loading || processing}
+                            onClick={approveAll}
+                        >Accept</Button>}
+                        {onDecline && <Button
+                            color="error"
+                            startIcon={<CancelIcon />}
+                            disabled={loading || processing}
+                            onClick={declineAll}
+                        >Reject</Button>}
                     </ButtonGroup> : <></>}
                 </Stack>
                 <Divider flexItem />
@@ -116,9 +132,11 @@ export default function UnapprovedUpdates({
                     value={selectedEntityTypeId}
                     onChange={changeEntityType} />
                 <Audit
-                    loading={loading || auditLoading}
+                    loading={loading || auditLoading || processing}
                     audit={unapprovedUpdates.audit}
-                    onPaginationChange={changePagination} />
+                    onPaginationChange={changePagination}
+                    onAccept={approve}
+                    onReject={decline} />
             </Stack>
         </GridItem>}
     </Stack>;

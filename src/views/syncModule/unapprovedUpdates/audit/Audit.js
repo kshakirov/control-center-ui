@@ -13,7 +13,9 @@ import createTableModel from './createTableModel';
 export default function Audit({
     loading = false,
     audit = {},
-    onPaginationChange = () => {}
+    onPaginationChange = () => {},
+    onAccept = () => Promise.resolve(),
+    onReject = () => Promise.resolve()
 }) {
     const [auditDetailsForShow, setAuditDetailsForShow] = useState(undefined);
 
@@ -25,7 +27,7 @@ export default function Audit({
     const closeAuditDetails = useCallback(() => setAuditDetailsForShow(undefined), []);
 
     const tableModel = useMemo(
-        () => createTableModel(audit, openAuditDetails), [audit, openAuditDetails]);
+        () => createTableModel(audit, openAuditDetails, onAccept, onReject), [audit, openAuditDetails, onAccept, onReject]);
 
     return <>
         <DataGrid
