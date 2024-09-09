@@ -91,7 +91,7 @@ export default function TransformationSchema() {
     const entityTypeAttributesResolver = useCallback(
         entityTypeId => entityTypeId >= 0 ? axios.get(`/attributes/entity-type/${entityTypeId}`).then(({
             data
-        }) => data) : Promise.resolve([]),[]);
+        }) => data) : Promise.resolve([]), []);
 
     const closeMessage = useCallback(() => setMessage(undefined), []);
     const closeError = useCallback(() => setError(undefined), []);

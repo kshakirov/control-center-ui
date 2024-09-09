@@ -1,4 +1,8 @@
 import {
+    useMemo
+} from 'react';
+
+import {
     styled
 } from '@mui/material/styles';
 
@@ -18,7 +22,7 @@ export default function StandartBody({
     items = [],
     itemRenderer = (item, index) => <span>{index} - {item.id}</span>
 }) {
-    const renderedItems = items.map((item, index) => <Draggable
+    const renderedItems = useMemo(() => items.map((item, index) => <Draggable
         key={item.id}
         draggableId={item.id?.toString()}
         index={index}
@@ -31,7 +35,7 @@ export default function StandartBody({
         >
             {itemRenderer(item, index)}
         </Item>}
-    </Draggable>);
+    </Draggable>), [items, separator, dragDisabled, itemRenderer]);
 
     return <ItemsWrapper
         {...provided.droppableProps}

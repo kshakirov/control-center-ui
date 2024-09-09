@@ -57,12 +57,33 @@ const cleanup = input => {
     pointUtils.cleanup(input.value);
 };
 
+const search = (
+    input,
+    searchText = '',
+    entityTypes = new Map()
+) => {
+    if (!input) {
+        return {};
+    }
+
+    const result = {};
+
+    const valueResult = pointUtils.search(input.value, searchText, entityTypes);
+    Object.keys(valueResult).length > 0 && (result.value = valueResult);
+
+    const defaultResult = defaultUtils.search(input.default, searchText);
+    Object.keys(defaultResult).length > 0 && (result.default = defaultResult);
+
+    return result;
+};
+
 const utils = {
     createIndex,
     create,
     createPointTypePredicator,
     init,
-    cleanup
+    cleanup,
+    search
 };
 
 export default utils;

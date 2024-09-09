@@ -2,7 +2,6 @@ import {
     useCallback
 } from 'react';
 
-
 import {
     styled
 } from '@mui/material/styles';
@@ -44,24 +43,25 @@ export default function Rule({
     inputAvailableAttributes = [],
     outputAvailableAttributes = [],
     converters = [],
+    searchState = {},
     onUpdate = () => {},
     onRemove = () => {},
     attributesResolver = () => Promise.resolve([])
 }) {
     const changeInputs = useCallback(changedInputs => onUpdate && onUpdate({
-        ...rule,
+        id: rule.id,
         inputs: changedInputs
-    }), [rule, onUpdate]);
+    }), [rule.id, onUpdate]);
 
     const changeConverters = useCallback(changedConverterIds => onUpdate && onUpdate({
-        ...rule,
+        id: rule.id,
         converterIds: changedConverterIds
-    }), [rule, onUpdate]);
+    }), [rule.id, onUpdate]);
 
     const changeOutput = useCallback(changedOutput => onUpdate && onUpdate({
-        ...rule,
+        id: rule.id,
         output: changedOutput
-    }), [rule, onUpdate]);
+    }), [rule.id, onUpdate]);
 
     return <Card variant="outlined">
         <CardContent>
@@ -78,6 +78,7 @@ export default function Rule({
                                 entityTypes={entityTypes}
                                 entityTypeId={entityTypeId}
                                 availableAttributes={inputAvailableAttributes}
+                                searchState={searchState.inputs}
                                 onChange={changeInputs}
                                 attributesResolver={attributesResolver} />
                         </Grid>
@@ -88,6 +89,7 @@ export default function Rule({
                                 disabled={disabled}
                                 converterIds={rule.converterIds || []}
                                 converters={converters}
+                                searchState={searchState.converterIds}
                                 onChange={changeConverters} />
                         </Grid>
                         <Grid item xs={12} md={3}>
@@ -99,6 +101,7 @@ export default function Rule({
                                 entityTypes={entityTypes}
                                 entityTypeId={targetEntityTypeId}
                                 availableAttributes={outputAvailableAttributes}
+                                searchState={searchState.output}
                                 onChange={changeOutput}
                                 attributesResolver={attributesResolver} />
                         </Grid>

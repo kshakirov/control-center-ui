@@ -124,6 +124,31 @@ const cleanup = attribute => {
     });
 };
 
+const search = (
+    attribute,
+    searchText = ''
+) => {
+    if (!attribute) {
+        return {};
+    }
+
+    const result = {};
+    let found = false;
+
+    attribute.chain?.forEach((chainItem, index) => {
+        const chainItemFound = chainItem.availableAttributes
+            ?.find(availableAttribute => availableAttribute.id === chainItem.attributeId)
+            ?.name
+            ?.toLowerCase()
+            ?.includes(searchText);
+
+        result[index] = chainItemFound;
+        chainItemFound && (found = true);
+    });
+
+    return found ? result : {};
+};
+
 const utils = {
     createIndex,
     createAvailableAttributes,
@@ -132,7 +157,8 @@ const utils = {
     createChains,
     updateChain,
     formatChain,
-    cleanup
+    cleanup,
+    search
 };
 
 export default utils;

@@ -10,6 +10,7 @@ export default function Attribute({
     loading = false,
     disabled = false,
     value = {},
+    searchState = {},
     onChange = () => {},
     attributesResolver = () => Promise.resolve([])
 }) {
@@ -26,6 +27,7 @@ export default function Attribute({
     return <AttributeChain
         loading={loading}
         disabled={disabled}
+        highlight={searchState}
         value={value}
         onChange={change} />;
 }

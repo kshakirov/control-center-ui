@@ -40,10 +40,32 @@ const create = () => ({
     typeId: TYPES.NONE.id
 });
 
+const search = (
+    defaultValue,
+    searchText = ''
+) => {
+    if (!defaultValue) {
+        return {};
+    }
+
+    let found = false;
+
+    if (defaultValue.typeId === TYPES.STRING.id || defaultValue.typeId === TYPES.JSON.id) {
+        found = defaultValue.value?.toLowerCase()?.includes(searchText);
+    } else if (defaultValue.typeId === TYPES.NUMBER.id || defaultValue.typeId === TYPES.BOOLEAN.id) {
+        found = defaultValue.value?.toString()?.toLowerCase()?.includes(searchText);
+    }
+
+    return found ? {
+        value: true
+    } : {};
+};
+
 const utils = {
     TYPES,
     findById,
-    create
+    create,
+    search
 };
 
 export default utils;

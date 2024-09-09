@@ -32,9 +32,21 @@ const TYPES_AS_MAP = Object.values(TYPES).reduce((result, type) => {
 
 const findById = id => TYPES_AS_MAP.get(id);
 
+const search = (
+    typeId,
+    searchText = ''
+) => {
+    if (!typeId) {
+        return false;
+    }
+
+    return findById(typeId)?.name?.toLowerCase()?.includes(searchText);
+};
+
 const utils = {
     TYPES,
-    findById
+    findById,
+    search
 };
 
 export default utils;

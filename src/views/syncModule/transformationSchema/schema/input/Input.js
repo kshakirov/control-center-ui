@@ -29,6 +29,7 @@ export default function Input({
     entityTypes = [],
     entityTypeId = -1,
     availableAttributes = [],
+    searchState = {},
     onUpdate = () => {},
     onRemove = () => {},
     attributesResolver = () => Promise.resolve([])
@@ -36,14 +37,14 @@ export default function Input({
     const pointTypePredicator = useMemo(() => inputUtils.createPointTypePredicator(direction), [direction]);
     
     const changeValue = useCallback(changedValue => onUpdate && onUpdate({
-        ...input,
+        id: input.id,
         value: changedValue
-    }), [input, onUpdate]);
+    }), [input.id, onUpdate]);
 
     const changeDefault = useCallback(changedDefault => onUpdate && onUpdate({
-        ...input,
+        id: input.id,
         default: changedDefault
-    }), [input, onUpdate]);
+    }), [input.id, onUpdate]);
 
     return <Stack direction="row" spacing={1} flex={1}>
         <Stack spacing={1} alignItems="center">
@@ -67,6 +68,7 @@ export default function Input({
                         entityTypes={entityTypes}
                         entityTypeId={entityTypeId}
                         availableAttributes={availableAttributes}
+                        searchState={searchState.value}
                         onChange={changeValue}
                         attributesResolver={attributesResolver}
                         typePredicator={pointTypePredicator} />
@@ -76,6 +78,7 @@ export default function Input({
                         loading={loading}
                         disabled={disabled}
                         defaultValue={input.default}
+                        searchState={searchState.default}
                         onChange={changeDefault} />
                 </Grid>
             </Grid>

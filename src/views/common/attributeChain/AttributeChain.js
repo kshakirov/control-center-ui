@@ -40,6 +40,7 @@ export default function AttributeChain({
     className = undefined,
     loading = false,
     disabled = false,
+	highlight = {},
     inline = false,
     value = {},
     onChange = () => {}
@@ -63,7 +64,7 @@ export default function AttributeChain({
     }, [value, onChange]);
 
     const renderedChains = useMemo(() => (value?.chain || []).reduce((accumulator, chainItem, chainItemIndex) => {
-        const id = `${accumulator.idPrefix}-${chainItem.id}`;
+        const id = `${accumulator.idPrefix}-${chainItem.attributeId}`;
 
         return {
             idPrefix: id,
@@ -75,6 +76,7 @@ export default function AttributeChain({
                         id={id}
                         loading={loading}
                         disabled={disabled || processing}
+                        highlight={!!highlight[chainItemIndex]}
                         options={chainItem.availableAttributes || []}
                         value={chainItem.attributeId}
                         onChange={newAttributeId => change(chainItemIndex, newAttributeId)} />
@@ -84,10 +86,10 @@ export default function AttributeChain({
     }, {
         idPrefix: 'attribute-chain-item',
         result: []
-    }).result, [value?.chain, loading, disabled, processing, change]);
+    }).result, [value?.chain, loading, disabled, highlight, processing, change]);
 
     return <ChainsWrapper
         className={className}
         inline={inline}
-    >{loading ? <Autocomplete loading /> : renderedChains}</ChainsWrapper>;
+    >{loading ? <Autocomplete loading highlight={highlight} /> : renderedChains}</ChainsWrapper>;
 }

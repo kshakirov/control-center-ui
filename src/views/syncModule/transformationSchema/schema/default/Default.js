@@ -1,3 +1,7 @@
+import {
+    useMemo
+} from 'react';
+
 import FormControlInput from '../../../../common/FormControlInput';
 import CheckBox from '../../../../common/CheckBox';
 import TypeValue from '../../../../common/type/TypeValue';
@@ -11,10 +15,12 @@ const TYPES = [
             loading = false,
             disabled = false,
             value = '',
+            searchState = {},
             onChange = () => {}
         }) => <FormControlInput
             loading={loading}
             disabled={disabled}
+            highlight={!!searchState.value}
             value={value}
             onChange={onChange} />
     }, defautUtils.TYPES.STRING),
@@ -23,11 +29,13 @@ const TYPES = [
             loading = false,
             disabled = false,
             value = '',
+            searchState = {},
             onChange = () => {}
         }) => <FormControlInput
             type="number"
             loading={loading}
             disabled={disabled}
+            highlight={!!searchState.value}
             value={value}
             onChange={onChange} />
     }, defautUtils.TYPES.NUMBER),
@@ -36,10 +44,12 @@ const TYPES = [
             loading = false,
             disabled = false,
             value = '',
+            searchState = {},
             onChange = () => {}
         }) => <CheckBox
             loading={loading}
             disabled={disabled}
+            highlight={!!searchState.value}
             defaultValue={value || false}
             onChange={onChange} />
     }, defautUtils.TYPES.BOOLEAN),
@@ -48,11 +58,13 @@ const TYPES = [
             loading = false,
             disabled = false,
             value = '',
+            searchState = {},
             onChange = () => {}
         }) => <FormControlInput
             multiline
             loading={loading}
             disabled={disabled}
+            highlight={!!searchState.value}
             value={value}
             onChange={onChange} />
     }, defautUtils.TYPES.JSON),
@@ -64,8 +76,13 @@ export default function Default({
     loading = false,
     disabled = false,
     defaultValue = {},
+    searchState = {},
     onChange = () => {}
 }) {
+    const additionalTypeRenderParameters = useMemo(() => ({
+        searchState
+    }), [searchState]);
+
     return <TypeValue
         fullWidth
         loading={loading}
@@ -73,5 +90,6 @@ export default function Default({
         label="Default"
         types={TYPES}
         value={defaultValue}
+        additionalTypeRenderParameters={additionalTypeRenderParameters}
         onChange={onChange} />;
 };

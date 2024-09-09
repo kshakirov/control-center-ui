@@ -122,6 +122,40 @@ const cleanup = point => {
     }
 };
 
+const search = (
+    point,
+    searchText = '',
+    entityTypes = new Map()
+) => {
+    if (!point) {
+        return {};
+    }
+
+    if (point.typeId === TYPES.JSON_PATH.id && point.value?.toLowerCase()?.includes(searchText)) {
+        return {
+            value: true
+        };
+    } else if (point.typeId === TYPES.ATTRIBUTE.id) {
+        const attributeResult = attributeUtils.search(point.value, searchText);
+
+        if (Object.keys(attributeResult).length > 0) {
+            return {
+                value: attributeResult
+            };
+        }
+    } else if (point.typeId === TYPES.ENTITY_PROPERTY.id && entityPropertyUtils.search(point.value, searchText)) {
+        return {
+            value: true
+        };
+    } else if (point.typeId === TYPES.REFERENCE.id && referenceUtils.search(point.value, searchText, entityTypes)) {
+        return {
+            value: true
+        };
+    }
+
+    return {};
+};
+
 const utils = {
     TYPES,
     findById,
@@ -129,7 +163,8 @@ const utils = {
     normalize,
     normalizeAttribute,
     init,
-    cleanup
+    cleanup,
+    search
 };
 
 export default utils;

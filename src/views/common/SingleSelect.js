@@ -17,6 +17,10 @@ import {
     inputBaseClasses
 } from '@mui/material';
 
+import {
+    yellow
+} from '@mui/material/colors';
+
 const loadingMenuItem = {
     id: 'skeleton',
     name: 'Skeleton'
@@ -52,6 +56,7 @@ export default function SingleSelect({
     multiple = false,
 	loading = false,
 	disabled = false,
+	highlight = false,
 	error = false,
     menuItems,
     value,
@@ -85,16 +90,26 @@ export default function SingleSelect({
     // In order to restore the original behaviour, as soon as the select is opened, we re-add the class
     const handleOpen = () => selectRef.current?.classList?.add(inputBaseClasses.focused);
 
+	const selectSx = highlight ? {
+		backgroundColor: yellow[100]
+	} : {};
+
 	const innerComponents = loading ? <>
         <Skeleton variant="rounded" width="100%">
             <InputLabel id={labelId}>{label}</InputLabel>
-            <Select labelId={labelId} label={label} defaultValue={loadingMenuItem.id}>{renderedLoadingMenuItem}</Select>
+            <Select
+                sx={selectSx}
+                labelId={labelId}
+                label={label}
+                defaultValue={loadingMenuItem.id}
+            >{renderedLoadingMenuItem}</Select>
         </Skeleton>
     </> : <>
         <InputLabel id={labelId}>{label}</InputLabel>
         <Select
-            ref={selectRef}
             id={id}
+            ref={selectRef}
+            sx={selectSx}
             labelId={labelId}
 			aria-describedby={helperTextId} 
             label={label}

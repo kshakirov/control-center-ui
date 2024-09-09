@@ -69,10 +69,17 @@ const cleanup = output => {
     output.valueType = outputAttributeType;
 };
 
+const search = (
+    output,
+    searchText = '',
+    entityTypes = new Map()
+) => pointUtils.search(output, searchText, entityTypes);
+
 const utils = {
     createPointTypePredicator,
     init,
-    cleanup
+    cleanup,
+    search
 };
 
 export default utils;

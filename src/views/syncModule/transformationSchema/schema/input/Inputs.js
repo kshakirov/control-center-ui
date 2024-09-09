@@ -32,6 +32,7 @@ export default function Inputs({
     entityTypes = [],
     entityTypeId = -1,
     availableAttributes = [],
+    searchState = {},
     onChange = () => {},
     attributesResolver = () => Promise.resolve([])
 }) {
@@ -43,8 +44,13 @@ export default function Inputs({
         inputUtils.create()
     ]), [changeInputs]);
 
-    const update = useCallback(
-        changedInput => changeInputs(inputs => inputs.map(input => input.id === changedInput.id ? changedInput : input)), [changeInputs]);
+    const update = useCallback(({
+        id,
+        ...changedProperties
+    }) => changeInputs(inputs => inputs.map(input => input.id === id ? {
+        ...input,
+        ...changedProperties
+    } : input)), [changeInputs]);
 
     const remove = useCallback(
         id => changeInputs(inputs => inputs.filter(input => input.id !== id)), [changeInputs]);
@@ -60,6 +66,32 @@ export default function Inputs({
         return newInputs;
     }), [changeInputs]);
 
+    const itemRenderer = useCallback(
+        input => <Input
+            loading={loading}
+            disabled={disabled}
+            direction={direction}
+            input={input}
+            entityTypes={entityTypes}
+            entityTypeId={entityTypeId}
+            availableAttributes={availableAttributes}
+            searchState={searchState[input.id]}
+            onUpdate={update}
+            onRemove={remove}
+            attributesResolver={attributesResolver} />,
+        [
+            loading,
+            disabled,
+            direction,
+            entityTypes,
+            entityTypeId,
+            availableAttributes,
+            searchState,
+            update,
+            remove,
+            attributesResolver
+        ]);
+
     return <Stack spacing={inputs?.length ? 0 : 1}>
         <DragDropList
             droppableId={`inputs-${id}`}
@@ -69,17 +101,7 @@ export default function Inputs({
             disabled={disabled}
             items={inputs || []}
             itemsForLoading={inputsForLoading}
-            itemRenderer={input => <Input
-                loading={loading}
-                disabled={disabled}
-                direction={direction}
-                input={input}
-                entityTypes={entityTypes}
-                entityTypeId={entityTypeId}
-                availableAttributes={availableAttributes}
-                onUpdate={update}
-                onRemove={remove}
-                attributesResolver={attributesResolver} />}
+            itemRenderer={itemRenderer}
             onChange={reorder} />
         <Box key="add" alignSelf="flex-start">
             <Button

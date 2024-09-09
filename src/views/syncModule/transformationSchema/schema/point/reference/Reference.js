@@ -25,6 +25,7 @@ export default function Reference({
     entityTypes = [],
     inputEntityTypeId = -1,
     inputAttributes = [],
+    searchState = false,
     onChange = () => {},
     attributesResolver = () => Promise.resolve([])
 }) {
@@ -48,6 +49,7 @@ export default function Reference({
     return <>
         <FormControlInput
             disabled
+            highlight={searchState}
             adornment={({
                 end: <IconButton
                     color="warning"

@@ -37,14 +37,26 @@ export default function TransformationSchema({
     entityTypeAttributesResolver = () => Promise.resolve([])
 }) {
     const [tabIndex, setTabIndex] = useState(0);
-    const [localLoading, setLocalLoading] = useState(loading);
+
     const [unsavedTransformationSchema, setUnsavedTransformationSchema] = useState(
         () => transformationSchemaUtils.normalizeProperties(transformationSchemaUtils.createUnsaved(transformationSchema), entityTypes, converters));
-    const [localEntityTypeAttributes, setLocalEntityTypeAttributes] = useState(entityTypeAttributes);
-    const [localTargetEntityTypeAttributes, setLocalTargetEntityTypeAttributes] = useState(targetEntityTypeAttributes);
-    const [validationState, setValidationState] = useState({});
-    const [processing, setProcessing] = useState(false);
+
+    const [localLoading, setLocalLoading] = useState(loading);
+    const [saving, setSaving] = useState(false);
     const [reviseSchema, setReviseSchema] = useState(false);
+
+    const [dataForLoading, setDataForLoading] = useState({
+        entityTypeId: undefined,
+        targetEntityTypeId: undefined
+    });
+
+    const [localEntityTypeAttributesLoading, setLocalEntityTypeAttributesLoading] = useState(false);
+    const [localEntityTypeAttributes, setLocalEntityTypeAttributes] = useState(entityTypeAttributes);
+
+    const [localTargetEntityTypeAttributesLoading, setLocalTargetEntityTypeAttributesLoading] = useState(false);
+    const [localTargetEntityTypeAttributes, setLocalTargetEntityTypeAttributes] = useState(targetEntityTypeAttributes);
+
+    const [validationState, setValidationState] = useState({});
 
     useEffect(() => {
         setLocalLoading(loading);
@@ -55,20 +67,39 @@ export default function TransformationSchema({
             transformationSchemaUtils.normalizeProperties(transformationSchemaUtils.createUnsaved(transformationSchema), entityTypes, converters));
     }, [transformationSchema, entityTypes, converters]);
 
+    // Entity type attributes
     useEffect(() => {
         setLocalEntityTypeAttributes(entityTypeAttributes);
     }, [entityTypeAttributes]);
 
     useEffect(() => {
+        if (dataForLoading.entityTypeId) {
+            setLocalEntityTypeAttributesLoading(true);
+
+            entityTypeAttributesResolver(dataForLoading.entityTypeId)
+                .then(setLocalEntityTypeAttributes)
+                .catch(error => console.log(error))
+                .finally(() => setLocalEntityTypeAttributesLoading(false));
+        }
+    }, [dataForLoading.entityTypeId, entityTypeAttributesResolver]);
+
+    // Target entity type attributes
+    useEffect(() => {
         setLocalTargetEntityTypeAttributes(targetEntityTypeAttributes);
     }, [targetEntityTypeAttributes]);
 
-    const inputAvailableAttributes = localEntityTypeAttributes;
-    const outputAvailableAttributes = useMemo(
-        () => unsavedTransformationSchema.direction === directionUtils.TYPES.INTERNAL.id ? localTargetEntityTypeAttributes : localEntityTypeAttributes,
-        [unsavedTransformationSchema.direction, localTargetEntityTypeAttributes, localEntityTypeAttributes]);
+    useEffect(() => {
+        if (dataForLoading.targetEntityTypeId) {
+            setLocalTargetEntityTypeAttributesLoading(true);
 
-    const changeUnsavedTransformationSchema = useCallback(changedProperties => {
+            entityTypeAttributesResolver(dataForLoading.targetEntityTypeId)
+                .then(setLocalTargetEntityTypeAttributes)
+                .catch(error => console.log(error))
+                .finally(() => setLocalTargetEntityTypeAttributesLoading(false));
+        }
+    }, [dataForLoading.targetEntityTypeId, entityTypeAttributesResolver]);
+
+    const changeUnsavedTransformationSchema = useCallback(changedProperties => setUnsavedTransformationSchema(unsavedTransformationSchema => {
         const newTransformationSchema = transformationSchemaUtils.normalizeProperties({
             ...unsavedTransformationSchema,
             ...(changedProperties instanceof Function ? changedProperties(unsavedTransformationSchema) : changedProperties)
@@ -78,33 +109,17 @@ export default function TransformationSchema({
         const entityTypeIdChanged = newTransformationSchema.entityTypeId !== unsavedTransformationSchema.entityTypeId;
         const targetEntityTypeIdChanged = newTransformationSchema.targetEntityTypeId !== unsavedTransformationSchema.targetEntityTypeId;
 
-        const promises = [];
-
-        if (entityTypeIdChanged) {
-            promises.push(entityTypeAttributesResolver(newTransformationSchema.entityTypeId)
-                .then(setLocalEntityTypeAttributes)
-                .catch(error => console.log(error)));
+        if (entityTypeIdChanged || targetEntityTypeIdChanged) {
+            setDataForLoading({
+                entityTypeId: newTransformationSchema.entityTypeId,
+                targetEntityTypeId: newTransformationSchema.targetEntityTypeId
+            });
         }
 
-        if (targetEntityTypeIdChanged) {
-            promises.push(entityTypeAttributesResolver(newTransformationSchema.targetEntityTypeId)
-                .then(setLocalTargetEntityTypeAttributes)
-                .catch(error => console.log(error)));
-        }
+        setReviseSchema(directionChanged || entityTypeIdChanged || targetEntityTypeIdChanged);
 
-        if (promises.length > 0) {
-            setProcessing(true);
-
-            Promise.allSettled(promises)
-                .then(() => setUnsavedTransformationSchema(newTransformationSchema))
-                .finally(() => {
-                    setProcessing(false);
-                    setReviseSchema(directionChanged || entityTypeIdChanged || targetEntityTypeIdChanged);
-                });
-        } else {
-            setUnsavedTransformationSchema(newTransformationSchema);
-        }
-    }, [unsavedTransformationSchema, entityTypes, converters, entityTypeAttributesResolver]);
+        return newTransformationSchema;
+    }), [entityTypes, converters]);
 
     const save = useCallback(() => {
         if (!onSave) {
@@ -118,17 +133,28 @@ export default function TransformationSchema({
             return;
         }
 
-        setProcessing(true);
+        setSaving(true);
 
         const saveResult = onSave(transformationSchemaUtils.create(unsavedTransformationSchema), unsavedTransformationSchema);
         if (saveResult instanceof Promise) {
-            saveResult.finally(() => setProcessing(false));
+            saveResult.finally(() => setSaving(false));
         } else {
-            setProcessing(false);
+            setSaving(false);
         }
     }, [unsavedTransformationSchema, onSave]);
 
     const closeRevise = useCallback(() => setReviseSchema(false), []);
+
+    const processing = saving || localEntityTypeAttributesLoading || localTargetEntityTypeAttributesLoading;
+
+    const inputAvailableAttributes = localEntityTypeAttributes;
+    const outputAvailableAttributes = useMemo(
+        () => unsavedTransformationSchema.direction === directionUtils.TYPES.INTERNAL.id ? localTargetEntityTypeAttributes : localEntityTypeAttributes,
+        [unsavedTransformationSchema.direction, localTargetEntityTypeAttributes, localEntityTypeAttributes]);
+
+    useEffect(() => {
+        console.log('changeUnsavedTransformationSchema');
+    }, [changeUnsavedTransformationSchema]);
 
     return <>
         <Container>

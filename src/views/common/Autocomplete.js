@@ -20,6 +20,10 @@ import {
     TextField
 } from '@mui/material';
 
+import {
+    yellow
+} from '@mui/material/colors';
+
 const Item = styled('div')(() => ({
     textAlign: 'left'
 }));
@@ -27,8 +31,15 @@ const Item = styled('div')(() => ({
 const renderInput = (
     parameters = {},
     label,
-    error = false
-) => <TextField {...parameters} label={label} error={error} />
+    error = false,
+    highlight = false
+) => {
+    const inputSx = highlight ? {
+		backgroundColor: yellow[100]
+	} : {};
+
+    return <TextField {...parameters} sx={inputSx} label={label} error={error} />;
+};
 
 const defaultOptionFormatter = option => option.name || option.id?.toString() || 'Unknown';
 
@@ -95,6 +106,7 @@ export default function CustomAutocomplete({
 	loading = false,
 	disabled = false,
 	error = false,
+	highlight = false,
     options,
     value,
     defaultValue,
@@ -118,7 +130,7 @@ export default function CustomAutocomplete({
     }), [options, optionFormatter]);
 
     const renderInputLocal = useCallback(
-        parameters => renderInput(parameters, label, error), [label, error]);
+        parameters => renderInput(parameters, label, error, highlight), [label, error, highlight]);
     
     const renderOption = useCallback((props, option) => optionRenderer(state, props, option), [optionRenderer, state]);
 

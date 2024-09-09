@@ -156,6 +156,21 @@ const cleanup = reference => {
     });
 };
 
+const search = (
+    reference,
+    searchText = '',
+    entityTypes = new Map()
+) => {
+    if (!reference) {
+        return false;
+    }
+
+    return entityTypes.get(reference.entityTypeId)
+        ?.name
+        ?.toLowerCase()
+        ?.includes(searchText);
+};
+
 const utils = {
     CRITERIA_OPERATORS,
     findCriteriaOperatorById,
@@ -164,7 +179,8 @@ const utils = {
     normalizeCriteria,
     validate,
     init,
-    cleanup
+    cleanup,
+    search
 };
 
 export default utils;

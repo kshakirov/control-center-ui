@@ -10,9 +10,14 @@ import {
 	Skeleton
 } from '@mui/material';
 
+import {
+    yellow
+} from '@mui/material/colors';
+
 export default function CheckBox({
 	loading = false,
 	disabled = false,
+	highlight = false,
 	label,
 	title,
 	defaultValue,
@@ -29,14 +34,18 @@ export default function CheckBox({
 		setChecked(event.target.checked);
 	};
 
+	const labelSx = highlight ? {
+		backgroundColor: yellow[100]
+	} : {};
+
 	const innerComponent = loading ? <>
 		<Skeleton>
-			<FormControlLabel label={label} control={
+			<FormControlLabel sx={labelSx} label={label} control={
 				<Checkbox />
 			} />
 		</Skeleton>
 	</> : <>
-		<FormControlLabel label={label} title={title} control={
+		<FormControlLabel sx={labelSx} label={label} title={title} control={
 			<Checkbox disabled={disabled} checked={checked} onChange={handleChange} />
 		} />
 	</>;

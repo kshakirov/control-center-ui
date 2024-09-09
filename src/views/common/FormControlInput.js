@@ -1,5 +1,3 @@
-import * as React from 'react';
-
 import {
 	FormControl,
 	InputLabel,
@@ -7,6 +5,10 @@ import {
 	FormHelperText,
 	Skeleton
 } from '@mui/material';
+
+import {
+    yellow
+} from '@mui/material/colors';
 
 const handleTextInput = (evt, onChange) => {
 	const newValue = evt.target.value;
@@ -22,6 +24,7 @@ export default function FormControInput({
 	loading = false,
 	disabled = false,
 	error = false,
+	highlight = false,
 	adornment = {
 		start: undefined,
 		end: undefined
@@ -33,11 +36,16 @@ export default function FormControInput({
 	const realId = id || `input-${label}`;
 	const helperTextId = `${realId}-helper-text`;
 
+	const inputSx = highlight ? {
+		backgroundColor: yellow[100]
+	} : {};
+
 	const innerComponents = loading ? <>
 		<Skeleton variant="rounded" width="100%">
 			<InputLabel htmlFor={realId}>{label}</InputLabel>
 			<OutlinedInput
 				id={realId}
+				sx={inputSx}
 				type={type}
 				multiline={multiline}
 				minRows="3"
@@ -50,6 +58,7 @@ export default function FormControInput({
 		<InputLabel htmlFor={realId}>{label}</InputLabel>
 		<OutlinedInput
 			id={realId}
+			sx={inputSx}
 			aria-describedby={helperTextId} 
 			type={type}
 			multiline={multiline}

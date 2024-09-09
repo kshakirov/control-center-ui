@@ -10,6 +10,7 @@ export default function Converters({
     disabled = false,
     converterIds = [],
     converters = [],
+    searchState = false,
     onChange = () => {}
 }) {
     return <Autocomplete
@@ -17,6 +18,7 @@ export default function Converters({
         multiple
         loading={loading}
         disabled={disabled}
+        highlight={searchState}
         label="Converters"
         options={converters}
         value={converterIds}

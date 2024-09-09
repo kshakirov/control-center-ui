@@ -58,6 +58,8 @@ const normalizeProperties = (
     const inputPointTypePredicator = inputUtils.createPointTypePredicator(element.direction);
     const outputPointTypePredicator = outputUtils.createPointTypePredicator(element.direction);
 
+    const availableConverterIds = converters.map(converter => converter.id);
+
     element.schema.forEach(rule => {
         // Inputs
         !rule.inputs?.length && (rule.inputs = []);
@@ -85,7 +87,6 @@ const normalizeProperties = (
         if (!rule.converterIds) {
             rule.converterIds = [];
         } else {
-            const availableConverterIds = converters.map(converter => converter.id);
             rule.converterIds = rule.converterIds.filter(converterId => availableConverterIds.includes(converterId));
         }
 
@@ -113,11 +114,44 @@ const validate = (
     return result;
 };
 
+const search = (
+    element = {},
+    searchText = '',
+    entityTypes = [],
+    converters = []
+) => {
+    if (!searchText) {
+        return {};
+    }
+
+    const preparedSearchText = searchText.toLowerCase();
+
+    const entityTypesAsMapById = entityTypes.reduce((result, entityType) => {
+        result.set(entityType.id, entityType);
+        return result;
+    }, new Map());
+
+    const convertersAsMapById = converters.reduce((result, converter) => {
+        result.set(converter.id, converter);
+        return result;
+    }, new Map());
+
+    const result = {};
+
+    element.schema?.forEach(rule => {
+        const ruleResult = ruleUtils.search(rule, preparedSearchText, entityTypesAsMapById, convertersAsMapById);
+        Object.keys(ruleResult).length > 0 && (result[rule.id] = ruleResult);
+    });
+
+    return result;
+};
+
 const utils = {
     createUnsaved,
     create,
     normalizeProperties,
-    validate
+    validate,
+    search
 };
 
 export default utils;

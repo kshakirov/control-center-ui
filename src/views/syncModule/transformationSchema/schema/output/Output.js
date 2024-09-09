@@ -15,6 +15,7 @@ export default function Output({
     entityTypes = [],
     entityTypeId = -1,
     availableAttributes = [],
+    searchState = {},
     onChange = () => {},
     attributesResolver = () => Promise.resolve([])
 }) {
@@ -29,6 +30,7 @@ export default function Output({
         entityTypes={entityTypes}
         entityTypeId={entityTypeId}
         availableAttributes={availableAttributes}
+        searchState={searchState}
         onChange={onChange}
         attributesResolver={attributesResolver}
         typePredicator={pointTypePredicator} />;

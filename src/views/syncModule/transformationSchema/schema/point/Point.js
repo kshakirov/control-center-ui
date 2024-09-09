@@ -23,10 +23,12 @@ const TYPES = [
             loading = false,
             disabled = false,
             value = '',
+            searchState = {},
             onChange = () => {}
         }) => <FormControlInput
             loading={loading}
             disabled={disabled}
+            highlight={!!searchState.value}
             value={value}
             onChange={onChange} />
     }, pointUtils.TYPES.JSON_PATH),
@@ -36,11 +38,13 @@ const TYPES = [
             loading = false,
             disabled = false,
             value = {},
+            searchState = {},
             onChange = () => {},
             attributesResolver = () => Promise.resolve([])
         }) => <Attribute
             loading={loading}
             disabled={disabled}
+            searchState={searchState.value}
             value={value}
             onChange={onChange}
             attributesResolver={attributesResolver} />
@@ -50,10 +54,12 @@ const TYPES = [
             loading = false,
             disabled = false,
             value = '',
+            searchState = {},
             onChange = () => {}
         }) => <SingleSelect
             loading={loading}
             disabled={disabled}
+            highlight={!!searchState.value}
             menuItems={ENTITY_PROPERTY_TYPES_AS_MENU_ITEMS}
             value={value}
             onChange={onChange} />
@@ -66,6 +72,7 @@ const TYPES = [
             entityTypes = [],
             entityTypeId =-1,
             availableAttributes = [],
+            searchState = {},
             onChange = () => {},
             attributesResolver = () => Promise.resolve([])
         }) => <Reference
@@ -75,6 +82,7 @@ const TYPES = [
             entityTypes={entityTypes}
             inputEntityTypeId={entityTypeId}
             inputAttributes={availableAttributes}
+            searchState={!!searchState.value}
             onChange={onChange}
             attributesResolver={attributesResolver} />
     }, pointUtils.TYPES.REFERENCE)
@@ -88,6 +96,7 @@ export default function Point({
     entityTypes = [],
     entityTypeId = -1,
     availableAttributes = [],
+    searchState = {},
     onChange = () => {},
     typePredicator = () => true,
     attributesResolver = () => Promise.resolve([])
@@ -100,8 +109,9 @@ export default function Point({
         entityTypes,
         entityTypeId,
         availableAttributes,
+        searchState,
         attributesResolver
-    }), [entityTypes, entityTypeId, availableAttributes, attributesResolver]);
+    }), [entityTypes, entityTypeId, availableAttributes, searchState, attributesResolver]);
 
     const change = useCallback(newValue => {
         if (newValue.typeId === pointUtils.TYPES.ATTRIBUTE.id) {
