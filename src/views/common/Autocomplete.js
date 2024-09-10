@@ -99,6 +99,7 @@ export {
 
 export default function CustomAutocomplete({
     id = 'custom-autocomplete',
+    className = undefined,
     label,
 	helper,
     multiple = false,
@@ -160,7 +161,7 @@ export default function CustomAutocomplete({
         renderOption={renderOption}
         renderTags={renderTags} />;
 
-    return <FormControl fullWidth>
+    return <FormControl fullWidth className={className}>
         {innerComponents}
         {helper && <FormHelperText id={helperTextId} error={error}>{helper}</FormHelperText>}
     </FormControl>;

@@ -1,7 +1,5 @@
 import {
     useState,
-    useMemo,
-    useDeferredValue,
     useCallback
 } from 'react';
 
@@ -15,19 +13,18 @@ import {
     Add as AddIcon
 } from '@mui/icons-material';
 
-import FormControlInput from '../../../common/FormControlInput';
 import DragDropList from '../../../common/dragDropList/DragDropList';
 
+import Search, {
+    DEFAULT_SEARCH_STATE
+} from './search/Search';
 import Rule from './rule/Rule';
 
-import transformationSchemaUtils from '../utils/transformationSchema';
 import ruleUtils from '../utils/rule';
 
 const schemaForLoading = Array.from({
     length: 2
 }, () => ruleUtils.create());
-
-const DEFAULT_SEARCH_STATE = {}; // To prevent unnecessary renders
 
 export default function Schema({
     loading = false,
@@ -40,16 +37,7 @@ export default function Schema({
     onChange = () => {},
     attributesResolver = () => Promise.resolve([])
 }) {
-    const [searchText, setSearchText] = useState('');
-    const searchTextDeferred = useDeferredValue(searchText);
-
-    const searchState = useMemo(() => {
-        if (!searchTextDeferred) {
-            return DEFAULT_SEARCH_STATE;
-        }
-
-        return transformationSchemaUtils.search(transformationSchema, searchTextDeferred, entityTypes, converters);
-    }, [transformationSchema, searchTextDeferred, entityTypes, converters]);
+    const [searchState, setSearchState] = useState(DEFAULT_SEARCH_STATE);
 
     const changeSchema = useCallback(changeSchemaFunction => onChange && onChange(transformationSchema => ({
         ...transformationSchema,
@@ -94,7 +82,7 @@ export default function Schema({
             inputAvailableAttributes={inputAvailableAttributes}
             outputAvailableAttributes={outputAvailableAttributes}
             converters={converters}
-            searchState={searchState[rule.id]}
+            searchState={searchState.result ? searchState.result[rule.id] : undefined}
             onUpdate={update}
             onRemove={remove}
             attributesResolver={attributesResolver} />,
@@ -108,20 +96,20 @@ export default function Schema({
             inputAvailableAttributes,
             outputAvailableAttributes,
             converters,
-            searchState,
+            searchState.result,
             update,
             remove,
             attributesResolver
         ]);
 
     return <Stack spacing={1}>
-        <FormControlInput
-            id="transformation-schema-search"
-            label="Search"
+        <Search
             loading={loading}
             disabled={disabled}
-            value={searchText}
-            onChange={setSearchText} />
+            transformationSchema={transformationSchema}
+            entityTypes={entityTypes}
+            converters={converters}
+            onSearchStateChange={setSearchState} />
         <DragDropList
             droppableId="rules"
             emptyMessage="The list of rules is empty. Use the button below to add new rule"

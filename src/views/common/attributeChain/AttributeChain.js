@@ -36,6 +36,12 @@ const ChainItemWrapper = styled('div')(() => ({
     alignItems: 'center'
 }));
 
+const ChainItemAutocomplete = styled(Autocomplete)(({
+    inline = false
+}) => inline ? {
+    minWidth: '150px'
+} : {});
+
 export default function AttributeChain({
     className = undefined,
     loading = false,
@@ -72,11 +78,12 @@ export default function AttributeChain({
                 ...accumulator.result,
                 <ChainItemWrapper key={id}>
                     <ChevronRightIcon />
-                    <Autocomplete
+                    <ChainItemAutocomplete
                         id={id}
                         loading={loading}
                         disabled={disabled || processing}
                         highlight={!!highlight[chainItemIndex]}
+                        inline={inline}
                         options={chainItem.availableAttributes || []}
                         value={chainItem.attributeId}
                         onChange={newAttributeId => change(chainItemIndex, newAttributeId)} />
@@ -86,7 +93,7 @@ export default function AttributeChain({
     }, {
         idPrefix: 'attribute-chain-item',
         result: []
-    }).result, [value?.chain, loading, disabled, highlight, processing, change]);
+    }).result, [value?.chain, loading, disabled, highlight, inline, processing, change]);
 
     return <ChainsWrapper
         className={className}

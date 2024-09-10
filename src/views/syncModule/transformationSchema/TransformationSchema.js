@@ -152,10 +152,6 @@ export default function TransformationSchema({
         () => unsavedTransformationSchema.direction === directionUtils.TYPES.INTERNAL.id ? localTargetEntityTypeAttributes : localEntityTypeAttributes,
         [unsavedTransformationSchema.direction, localTargetEntityTypeAttributes, localEntityTypeAttributes]);
 
-    useEffect(() => {
-        console.log('changeUnsavedTransformationSchema');
-    }, [changeUnsavedTransformationSchema]);
-
     return <>
         <Container>
             <Stack spacing={2}>
