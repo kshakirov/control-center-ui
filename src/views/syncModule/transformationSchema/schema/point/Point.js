@@ -4,8 +4,9 @@ import {
     useCallback
 } from 'react';
 
-import SingleSelect from '../../../../common/SingleSelect';
+import DeferredControl from '../../../../common/deferredControl/DeferredControl';
 import FormControlInput from '../../../../common/FormControlInput';
+import SingleSelect from '../../../../common/SingleSelect';
 import TypeValue from '../../../../common/type/TypeValue';
 
 import Attribute from './Attribute';
@@ -25,12 +26,17 @@ const TYPES = [
             value = '',
             searchState = {},
             onChange = () => {}
-        }) => <FormControlInput
-            loading={loading}
-            disabled={disabled}
-            highlight={!!searchState.value}
+        }) => <DeferredControl
             value={value}
-            onChange={onChange} />
+            onChange={onChange}
+        >
+            {(deferredValue, onDeferredValueChange) => <FormControlInput
+                loading={loading}
+                disabled={disabled}
+                highlight={!!searchState.value}
+                value={deferredValue}
+                onChange={onDeferredValueChange} />}
+        </DeferredControl>
     }, pointUtils.TYPES.JSON_PATH),
     pointUtils.TYPES.UUID,
     Object.assign({

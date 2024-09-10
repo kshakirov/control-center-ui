@@ -2,6 +2,7 @@ import {
     useMemo
 } from 'react';
 
+import DeferredControl from '../../../../common/deferredControl/DeferredControl';
 import FormControlInput from '../../../../common/FormControlInput';
 import CheckBox from '../../../../common/CheckBox';
 import TypeValue from '../../../../common/type/TypeValue';
@@ -17,12 +18,17 @@ const TYPES = [
             value = '',
             searchState = {},
             onChange = () => {}
-        }) => <FormControlInput
-            loading={loading}
-            disabled={disabled}
-            highlight={!!searchState.value}
+        }) => <DeferredControl
             value={value}
-            onChange={onChange} />
+            onChange={onChange}
+        >
+            {(deferredValue, onDeferredValueChange) => <FormControlInput
+                loading={loading}
+                disabled={disabled}
+                highlight={!!searchState.value}
+                value={deferredValue}
+                onChange={onDeferredValueChange} />}
+        </DeferredControl>
     }, defautUtils.TYPES.STRING),
     Object.assign({
         render: ({
@@ -31,13 +37,18 @@ const TYPES = [
             value = '',
             searchState = {},
             onChange = () => {}
-        }) => <FormControlInput
-            type="number"
-            loading={loading}
-            disabled={disabled}
-            highlight={!!searchState.value}
+        }) => <DeferredControl
             value={value}
-            onChange={onChange} />
+            onChange={onChange}
+        >
+            {(deferredValue, onDeferredValueChange) => <FormControlInput
+                type="number"
+                loading={loading}
+                disabled={disabled}
+                highlight={!!searchState.value}
+                value={deferredValue}
+                onChange={onDeferredValueChange} />}
+        </DeferredControl>
     }, defautUtils.TYPES.NUMBER),
     Object.assign({
         render: ({
@@ -60,13 +71,18 @@ const TYPES = [
             value = '',
             searchState = {},
             onChange = () => {}
-        }) => <FormControlInput
-            multiline
-            loading={loading}
-            disabled={disabled}
-            highlight={!!searchState.value}
+        }) => <DeferredControl
             value={value}
-            onChange={onChange} />
+            onChange={onChange}
+        >
+            {(deferredValue, onDeferredValueChange) => <FormControlInput
+                multiline
+                loading={loading}
+                disabled={disabled}
+                highlight={!!searchState.value}
+                value={deferredValue}
+                onChange={onDeferredValueChange} />}
+        </DeferredControl>
     }, defautUtils.TYPES.JSON),
     defautUtils.TYPES.EMPTY_STRING,
     defautUtils.TYPES.NULL
