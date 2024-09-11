@@ -1,5 +1,7 @@
 import {
-    useCallback
+    useCallback,
+    useEffect,
+    useRef
 } from 'react';
 
 import {
@@ -15,6 +17,10 @@ import {
 } from '@mui/material';
 
 import {
+    yellow
+} from '@mui/material/colors';
+
+import {
     Delete as DeleteIcon,
     DragIndicator as DragIndicatorIcon
 } from '@mui/icons-material';
@@ -25,16 +31,23 @@ import Output from '../output/Output';
 
 import directionUtils from '../../utils/direction';
 
-const CardContent = styled('div')(({
-    theme
+const RuleCard = styled(Card, {
+    shouldForwardProp: prop => prop !== 'focus'
+})(({
+    theme,
+    focus = false
 }) => ({
-    margin: theme.spacing(1),
-    marginTop: theme.spacing(2)
+    padding: theme.spacing(1),
+    paddingTop: theme.spacing(2),
+    ...(focus ? {
+        borderColor: yellow[900]
+    } : {})
 }));
 
 export default function Rule({
     loading = false,
     disabled = false,
+    focus = false,
     direction = directionUtils.TYPES.IMPORT.id,
     rule = {},
     entityTypes = [],
@@ -48,6 +61,8 @@ export default function Rule({
     onRemove = () => {},
     attributesResolver = () => Promise.resolve([])
 }) {
+    const cardRef = useRef(null);
+
     const changeInputs = useCallback(changedInputs => onUpdate && onUpdate({
         id: rule.id,
         inputs: changedInputs
@@ -63,61 +78,72 @@ export default function Rule({
         output: changedOutput
     }), [rule.id, onUpdate]);
 
-    return <Card variant="outlined">
-        <CardContent>
-            <Stack direction="row" spacing={1}>
-                <Box flex={1}>
-                    <Grid container spacing={1}>
-                        <Grid item xs={12} md={6}>
-                            <Inputs
-                                id={rule.id}
-                                loading={loading}
-                                disabled={disabled}
-                                direction={direction}
-                                inputs={rule.inputs || []}
-                                entityTypes={entityTypes}
-                                entityTypeId={entityTypeId}
-                                availableAttributes={inputAvailableAttributes}
-                                searchState={searchState.inputs}
-                                onChange={changeInputs}
-                                attributesResolver={attributesResolver} />
-                        </Grid>
-                        <Grid item xs={12} md={3}>
-                            <Converters
-                                id={rule.id}
-                                loading={loading}
-                                disabled={disabled}
-                                converterIds={rule.converterIds || []}
-                                converters={converters}
-                                searchState={searchState.converterIds}
-                                onChange={changeConverters} />
-                        </Grid>
-                        <Grid item xs={12} md={3}>
-                            <Output
-                                loading={loading}
-                                disabled={disabled}
-                                direction={direction}
-                                output={rule.output}
-                                entityTypes={entityTypes}
-                                entityTypeId={targetEntityTypeId}
-                                availableAttributes={outputAvailableAttributes}
-                                searchState={searchState.output}
-                                onChange={changeOutput}
-                                attributesResolver={attributesResolver} />
-                        </Grid>
+    useEffect(() => {
+        if (focus && cardRef.current) {
+            cardRef.current.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+    }, [focus]);
+
+    return <RuleCard
+        variant="outlined"
+        ref={cardRef}
+        focus={focus}
+    >
+        <Stack direction="row" spacing={1}>
+            <Box flex={1}>
+                <Grid container spacing={1}>
+                    <Grid item xs={12} md={6}>
+                        <Inputs
+                            id={rule.id}
+                            loading={loading}
+                            disabled={disabled}
+                            direction={direction}
+                            inputs={rule.inputs || []}
+                            entityTypes={entityTypes}
+                            entityTypeId={entityTypeId}
+                            availableAttributes={inputAvailableAttributes}
+                            searchState={searchState.inputs}
+                            onChange={changeInputs}
+                            attributesResolver={attributesResolver} />
                     </Grid>
-                </Box>
-                <Stack spacing={1} alignItems="center">
-                    <DragIndicatorIcon />
-                    <IconButton
-                        color="error"
-                        disabled={loading || disabled}
-                        onClick={() => onRemove(rule.id)}
-                    >
-                        <DeleteIcon />
-                    </IconButton>
-                </Stack>
+                    <Grid item xs={12} md={3}>
+                        <Converters
+                            id={rule.id}
+                            loading={loading}
+                            disabled={disabled}
+                            converterIds={rule.converterIds || []}
+                            converters={converters}
+                            searchState={searchState.converterIds}
+                            onChange={changeConverters} />
+                    </Grid>
+                    <Grid item xs={12} md={3}>
+                        <Output
+                            loading={loading}
+                            disabled={disabled}
+                            direction={direction}
+                            output={rule.output}
+                            entityTypes={entityTypes}
+                            entityTypeId={targetEntityTypeId}
+                            availableAttributes={outputAvailableAttributes}
+                            searchState={searchState.output}
+                            onChange={changeOutput}
+                            attributesResolver={attributesResolver} />
+                    </Grid>
+                </Grid>
+            </Box>
+            <Stack spacing={1} alignItems="center">
+                <DragIndicatorIcon />
+                <IconButton
+                    color="error"
+                    disabled={loading || disabled}
+                    onClick={() => onRemove(rule.id)}
+                >
+                    <DeleteIcon />
+                </IconButton>
             </Stack>
-        </CardContent>
-    </Card>;
+        </Stack>
+    </RuleCard>;
 };

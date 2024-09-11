@@ -74,6 +74,7 @@ export default function Schema({
         rule => <Rule
             loading={loading}
             disabled={disabled}
+            focus={searchState.focus?.currentId === rule.id}
             direction={transformationSchema.direction}
             rule={rule}
             entityTypes={entityTypes}
@@ -97,6 +98,7 @@ export default function Schema({
             outputAvailableAttributes,
             converters,
             searchState.result,
+            searchState.focus?.currentId,
             update,
             remove,
             attributesResolver

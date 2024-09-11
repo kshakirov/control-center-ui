@@ -1,7 +1,8 @@
 import {
     useState,
     useMemo,
-    useEffect
+    useEffect,
+    useCallback
 } from 'react';
 
 import {
@@ -54,15 +55,25 @@ export default function Search({
     useEffect(() => {
         if (!searchText) {
             setSearchState(DEFAULT_SEARCH_STATE);
+            return;
         }
 
         const searchResult = transformationSchemaUtils.search(transformationSchema, searchText, entityTypes, converters);
         const searchResultKeys = Object.keys(searchResult);
 
-        setSearchState({
-            result: searchResult,
-            total: searchResultKeys.length,
-            focus: searchResultKeys.length > 0 ? searchResultKeys[0] : undefined
+        setSearchState(searchState => {
+            const prevCurrentIdIndex = searchState.focus?.currentId ? searchResultKeys.indexOf(searchState.focus.currentId) : -1;
+            const index = prevCurrentIdIndex >= 0 ? prevCurrentIdIndex : 0;
+
+            return {
+                result: searchResult,
+                total: searchResultKeys.length,
+                focus: {
+                    availableIds: searchResultKeys,
+                    currentId: index < searchResultKeys.length ? searchResultKeys[index] : undefined,
+                    currentIndex: index
+                }
+            };
         });
     }, [transformationSchema, searchText, entityTypes, converters]);
 
@@ -70,27 +81,53 @@ export default function Search({
         onSearchStateChange && onSearchStateChange(searchState);
     }, [onSearchStateChange, searchState]);
 
+    const focus = useCallback(indexDiff => setSearchState(searchState => {
+        const currentIndex = searchState.focus?.currentIndex || 0;
+        const newIndex = currentIndex + indexDiff;
+
+        if (currentIndex !== newIndex && newIndex >= 0 && newIndex < searchState.total) {
+            return {
+                ...searchState,
+                focus: {
+                    ...searchState.focus,
+                    currentId: searchState.focus.availableIds[newIndex],
+                    currentIndex: newIndex
+                }
+            };
+        }
+
+        return searchState;
+    }), []);
+
+    const focusNext = useCallback(() => focus(1), [focus]);
+    const focusPrev = useCallback(() => focus(-1), [focus]);
+
     const endAdornment = useMemo(() => {
-        if (!searchText) {
+        if (searchState.total === undefined) {
             return undefined;
         }
 
+        const currentIndex = searchState.focus?.currentIndex || 0;
+        const total = searchState.total;
+
         return <Stack direction="row" alignItems="center" spacing={0.5}>
-            <Counter>Found in {searchState.total} rule(s)</Counter>
+            <Counter>{total > 0 ? currentIndex + 1 : 0}/{total}</Counter>
             <IconButton
                 size="small"
-                disabled={!searchState.total}
+                disabled={currentIndex >= total - 1}
+                onClick={focusNext}
             >
                 <KeyboardArrowDown />
             </IconButton>
             <IconButton
                 size="small"
-                disabled={!searchState.total}
+                disabled={currentIndex <= 0}
+                onClick={focusPrev}
             >
                 <KeyboardArrowUpIcon />
             </IconButton>
         </Stack>;
-    }, [searchText, searchState.total]);
+    }, [searchState.total, searchState.focus?.currentIndex, focusNext, focusPrev]);
 
     return <Content direction="row" spacing={1}>
         <DeferredControl
