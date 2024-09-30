@@ -20,10 +20,15 @@ const convertValue = (
     }
 };
 
+const UNDEFINED_DEFAULT_VALUE = '___UNDEFINED_DEFAULT_VALUE___';
+
 const convert = (
     type = CONVERT_TYPES.NONE,
-    value
+    value,
+    defaultValue = UNDEFINED_DEFAULT_VALUE
 ) => {
+    const hasDefaultValue = defaultValue !== UNDEFINED_DEFAULT_VALUE;
+
     if (type === CONVERT_TYPES.JSON) {
         return convertValue(() => {
             if (!value) {
@@ -31,17 +36,19 @@ const convert = (
             }
 
             return typeof value === 'string' ? value : JSON.stringify(value);
-        }, '');
+        }, hasDefaultValue ? defaultValue : '');
     } else if (type === CONVERT_TYPES.STRING) {
-        return convertValue(() => value.toString(), '');
+        return convertValue(() => value.toString(), hasDefaultValue ? defaultValue : '');
     } else if (type === CONVERT_TYPES.NUMBER) {
-        const newValue = convertValue(() => parseInt(value), 0);
-        return isNaN(newValue) ? 0 : newValue;
+        const calcDefaultValue = hasDefaultValue ? defaultValue : 0;
+        const newValue = convertValue(() => parseInt(value), calcDefaultValue);
+        return isNaN(newValue) ? calcDefaultValue : newValue;
     } else if (type === CONVERT_TYPES.DECIMAL) {
-        const newValue = convertValue(() => parseFloat(value), 0.0);
-        return isNaN(newValue) ? 0.0 : newValue;
+        const calcDefaultValue = hasDefaultValue ? defaultValue : 0.0;
+        const newValue = convertValue(() => parseFloat(value), calcDefaultValue);
+        return isNaN(newValue) ? calcDefaultValue : newValue;
     } else if (type === CONVERT_TYPES.BOOLEAN) {
-        return convertValue(() => value.toString().toLowerCase() === 'true', false);
+        return convertValue(() => value.toString().toLowerCase() === 'true', hasDefaultValue ? defaultValue : false);
     }
 
     return value;

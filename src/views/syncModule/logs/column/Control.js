@@ -54,7 +54,7 @@ export default function ColumnControl({
                 onClick={() => setOpenDialog(true)}
             >
                 <Badge
-                    color="info"
+                    color="warning"
                     variant="dot"
                     invisible={!columnHeader.search}
                 >{columnHeader.name}</Badge>

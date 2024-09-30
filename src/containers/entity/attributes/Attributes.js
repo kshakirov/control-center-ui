@@ -5,18 +5,12 @@ import {
     Container
 } from '@mui/material';
 
+import MENUS from '../menus';
+
 import AppBar from '../../../PimsAppBar.js';
 import AttributesView, {
     ALL_ENTITY_TYPE
 }  from '../../../views/entity/attributes/Attributes';
-
-const MENUS = [{
-    name: 'Attributes',
-    url: 'attributes'
-}, {
-    name: 'Attribute Sets',
-    url: 'attribute-sets'
-}];
 
 const BREADCRUMBS = [{
     key: 'attributes',

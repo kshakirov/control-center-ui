@@ -1,0 +1,161 @@
+import {
+    useState,
+    useEffect,
+    useCallback
+} from 'react';
+
+import {
+    Container
+} from '@mui/material';
+
+import MENUS from '../menus';
+
+import AppBar from '../../../PimsAppBar.js';
+import EntitiesCatalogView, {
+    DATA_DEFAULT_PAGINATION
+} from '../../../views/entity/catalog/EntitiesCatalog';
+
+import catalogUtils from './utils/catalog';
+
+const BREADCRUMBS = [{
+    key: 'entities',
+    title: 'Entities'
+}];
+
+export default function EntitiesCatalog() {
+    const [entityTypesLoading, setEntityTypesLoading] = useState(true);
+    const [entityTypes, setEntityTypes] = useState([]);
+    const [entityTypeId, setEntityTypeId] = useState(catalogUtils.getInitialEntityTypeId);
+
+    const [attributeSetsLoading, setAttributeSetsLoading] = useState(true);
+    const [attributeSets, setAttributeSets] = useState([]);
+    const [attributeSetId, setAttributeSetId] = useState(catalogUtils.getInitialAttributeSetId);
+
+    const [dataLoading, setDataLoading] = useState(true);
+    const [data, setData] = useState(catalogUtils.getInitialData);
+
+    const changeDataParams = useCallback(newDataParams => setData(oldData => {
+        const newData = {
+            ...oldData,
+            ...(newDataParams instanceof Function ? newDataParams(oldData) : newDataParams)
+        };
+
+        if (oldData.entityTypeId !== newData.entityTypeId || oldData.attributeSetId !== newData.attributeSetId) {
+            newData.filters = {};
+        }
+
+        if (
+            oldData.entityTypeId !== newData.entityTypeId ||
+            oldData.attributeSetId !== newData.attributeSetId ||
+            oldData.pagination?.rowsPerPage !== newData.pagination?.rowsPerPage ||
+            JSON.stringify(oldData.filters) !== JSON.stringify(newData.filters)
+        ) {
+            newData.pagination = {
+                ...(newData.pagination || DATA_DEFAULT_PAGINATION),
+                page: 0
+            };
+        }
+
+        const searchParamPage = newData.pagination?.page || DATA_DEFAULT_PAGINATION.page;
+        const searchParamRowsPerPage = newData.pagination?.rowsPerPage || DATA_DEFAULT_PAGINATION.rowsPerPage;
+
+        catalogUtils.changeSearchParams({
+            page: searchParamPage !== DATA_DEFAULT_PAGINATION.page ? searchParamPage : undefined,
+            rowsPerPage: searchParamRowsPerPage !== DATA_DEFAULT_PAGINATION.rowsPerPage ? searchParamRowsPerPage : undefined,
+            filters: Object.keys(newData.filters).length > 0 ? JSON.stringify(newData.filters) : undefined
+        });
+
+        setDataLoading(true);
+        catalogUtils.loadData(newData.entityTypeId, newData.attributeSetId, newData.filters, newData.pagination)
+            .then(setData)
+            .catch(e => console.log(e))
+            .finally(() => setDataLoading(false));
+
+        return newData;
+    }), []);
+
+    const changeAttributeSetIdImpl = useCallback((entityTypeId, attributeSetIdToChange) => setAttributeSetId(attributeSetId => {
+        const newAttributeSetId = (attributeSetIdToChange instanceof Function ? attributeSetIdToChange(attributeSetId) : attributeSetIdToChange);
+        
+        catalogUtils.changeSearchParams({
+            attributeSetId: newAttributeSetId
+        });
+        
+        changeDataParams({
+            entityTypeId,
+            attributeSetId: newAttributeSetId
+        });
+        
+        return newAttributeSetId;
+    }), [changeDataParams]);
+
+    const changeAttributeSetId = useCallback(
+        attributeSetIdToChange => changeAttributeSetIdImpl(entityTypeId, attributeSetIdToChange), [changeAttributeSetIdImpl, entityTypeId]);
+
+    const changeEntityTypeId = useCallback(entityTypeIdToChange => setEntityTypeId(entityTypeId => {
+        const newEntityTypeId = (entityTypeIdToChange instanceof Function ? entityTypeIdToChange(entityTypeId) : entityTypeIdToChange);
+    
+        catalogUtils.changeSearchParams({
+            entityTypeId: newEntityTypeId
+        });
+
+        setAttributeSetsLoading(true);
+        catalogUtils.loadAttributeSets(newEntityTypeId)
+            .then(attributeSets => {
+                setAttributeSets(attributeSets);
+                changeAttributeSetIdImpl(newEntityTypeId, oldAttributeSetId => {
+                    if (oldAttributeSetId >= 0) {
+                        const oldAttributeSet = attributeSets.find(attributeSet => attributeSet.id === oldAttributeSetId);
+                        if (oldAttributeSet) {
+                            return oldAttributeSet.id;
+                        }
+                    }
+
+                    return attributeSets.length > 0 ? attributeSets[0].id : -1;
+                });
+            })
+            .catch(e => console.log(e))
+            .finally(() => setAttributeSetsLoading(false));
+        
+        return newEntityTypeId;
+    }), [changeAttributeSetIdImpl]);
+
+    useEffect(() => {
+        setEntityTypesLoading(true);
+        catalogUtils.loadEntityTypes()
+            .then(entityTypes => {
+                setEntityTypes(entityTypes);
+                changeEntityTypeId(oldEntityTypeId => {
+                    if (oldEntityTypeId >= 0) {
+                        const oldEntityType = entityTypes.find(entityType => entityType.id === oldEntityTypeId);
+                        if (oldEntityType) {
+                            return oldEntityType.id;
+                        }
+                    }
+
+                    return entityTypes.length > 0 ? entityTypes[0].id : -1;
+                });
+            })
+            .catch(e => console.log(e))
+            .finally(() => setEntityTypesLoading(false));
+    }, [changeEntityTypeId]);
+
+    return <>
+        <AppBar menus={MENUS} />
+        <Container maxWidth={false}>
+            <EntitiesCatalogView
+                breadcrumbs={BREADCRUMBS}
+                entityTypesLoading={entityTypesLoading}
+                entityTypes={entityTypes}
+                entityTypeId={entityTypeId}
+                onEntityTypeIdChange={changeEntityTypeId}
+                attributeSetsLoading={attributeSetsLoading}
+                attributeSets={attributeSets}
+                attributeSetId={attributeSetId}
+                onAttributeSetIdChange={changeAttributeSetId}
+                dataLoading={dataLoading}
+                data={data}
+                onDataParamsChange={changeDataParams} />
+        </Container>
+    </>;
+}

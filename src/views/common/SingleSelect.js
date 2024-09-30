@@ -51,6 +51,7 @@ const renderValue = (
 
 export default function SingleSelect({
     id = 'demo-simple-select',
+	size = 'medium',
     label,
 	helper,
     multiple = false,
@@ -96,20 +97,22 @@ export default function SingleSelect({
 
 	const innerComponents = loading ? <>
         <Skeleton variant="rounded" width="100%">
-            <InputLabel id={labelId}>{label}</InputLabel>
+            <InputLabel id={labelId} size={size}>{label}</InputLabel>
             <Select
                 sx={selectSx}
+                size={size}
                 labelId={labelId}
                 label={label}
                 defaultValue={loadingMenuItem.id}
             >{renderedLoadingMenuItem}</Select>
         </Skeleton>
     </> : <>
-        <InputLabel id={labelId}>{label}</InputLabel>
+        <InputLabel id={labelId} size={size}>{label}</InputLabel>
         <Select
             id={id}
             ref={selectRef}
             sx={selectSx}
+            size={size}
             labelId={labelId}
 			aria-describedby={helperTextId} 
             label={label}

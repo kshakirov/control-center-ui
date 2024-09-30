@@ -16,16 +16,10 @@ import {
 
 import axios from 'axios';
 
+import MENUS from '../menus';
+
 import AppBar from '../../../PimsAppBar.js';
 import AttributeView from '../../../views/entity/attribute/Attribute';
-
-const MENUS = [{
-    name: 'Attributes',
-    url: 'attributes'
-}, {
-    name: 'Attribute Sets',
-    url: 'attribute-sets'
-}];
 
 const BREADCRUMBS = [{
     key: 'attributes',

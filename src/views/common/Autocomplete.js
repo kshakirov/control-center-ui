@@ -99,6 +99,7 @@ export {
 
 export default function CustomAutocomplete({
     id = 'custom-autocomplete',
+    size = 'medium',
     className = undefined,
     label,
 	helper,
@@ -143,11 +144,12 @@ export default function CustomAutocomplete({
         value => onChange && onChange(value), [onChange]);
 
 	const innerComponents = loading ? <Skeleton variant="rounded" width="100%">
-        <Autocomplete options={state.ids} renderInput={renderInputLocal} />
+        <Autocomplete size={size} options={state.ids} renderInput={renderInputLocal} />
     </Skeleton> : <Autocomplete
         disableListWrap
         filterSelectedOptions
         id={id}
+        size={size}
         multiple={multiple}
         disableClearable={!clearable}
         disabled={disabled}
