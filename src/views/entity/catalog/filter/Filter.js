@@ -94,7 +94,7 @@ export default function Filter({
             onChange={setLocalFilterValue}
             onKeyUp={applyFilterOnKeyUp}
             adornment={adornment} />}
-        {column.type === filterUtils.TYPES.NUMBER.id && <FormControlInput
+        {(column.type === filterUtils.TYPES.INTEGER.id || column.type === filterUtils.TYPES.DECIMAL.id) && <FormControlInput
             id={`filter-${column.path}`}
             size="small"
             type="number"

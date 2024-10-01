@@ -62,13 +62,13 @@ export default function FilterConfigDialog({
                     menuItems={operators}
                     value={localFilter.operator}
                     onChange={changeOperator} />
-                <FormControlInput
+                {(localFilter.operator !== filterUtils.OPERATORS.HAS_VALUE.id && localFilter.operator !== filterUtils.OPERATORS.NO_VALUE.id) && <FormControlInput
                     id={`filter-${column.path}-value`}
                     size="small"
                     label="Value"
                     multiline={localFilter.operator === filterUtils.OPERATORS.IN.id}
                     value={localFilter.value}
-                    onChange={changeValue} />
+                    onChange={changeValue} />}
             </Stack>
         </DialogContent>
         <DialogActions>

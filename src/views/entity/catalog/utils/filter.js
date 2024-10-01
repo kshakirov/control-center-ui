@@ -5,9 +5,13 @@ const TYPES = {
         id: 'string',
         name: 'String'
     },
-    NUMBER: {
-        id: 'number',
-        name: 'Number'
+    INTEGER: {
+        id: 'integer',
+        name: 'Integer'
+    },
+    DECIMAL: {
+        id: 'decimal',
+        name: 'Decimal'
     },
     BOOLEAN: {
         id: 'boolean',
@@ -115,16 +119,40 @@ const prepareEnumOptions = options => {
     return result;
 };
 
-const prepareValue = (
-    typeId = TYPES.STRING.id,
-    value
+const prepareInValues = (
+    operator,
+    value,
+    transformer = value => value
 ) => {
-    if (typeId === TYPES.STRING.id || typeId === TYPES.ARRAY.id) {
-        return dataUtils.convert(dataUtils.CONVERT_TYPES.STRING, value);
+    if (operator === OPERATORS.IN.id && Array.isArray(value)) {
+        return value
+            .map(transformer)
+            .filter(inValue => !!inValue)
+            .join('\n');
     }
 
-    if (typeId === TYPES.NUMBER.id) {
-        return dataUtils.convert(dataUtils.CONVERT_TYPES.NUMBER, value, '');
+    return transformer(value);
+};
+
+const prepareValue = (
+    typeId = TYPES.STRING.id,
+    operator,
+    value
+) => {
+    if (operator === OPERATORS.HAS_VALUE.id || operator === OPERATORS.NO_VALUE.id) {
+        return undefined;
+    }
+
+    if (typeId === TYPES.STRING.id || typeId === TYPES.ARRAY.id) {
+        return prepareInValues(operator, value, inValue => dataUtils.convert(dataUtils.CONVERT_TYPES.STRING, inValue));
+    }
+
+    if (typeId === TYPES.INTEGER.id) {
+        return prepareInValues(operator, value, inValue => dataUtils.convert(dataUtils.CONVERT_TYPES.NUMBER, inValue, ''));
+    }
+
+    if (typeId === TYPES.DECIMAL.id) {
+        return prepareInValues(operator, value, inValue => dataUtils.convert(dataUtils.CONVERT_TYPES.DECIMAL, inValue, ''));
     }
 
     if (typeId === TYPES.BOOLEAN.id) {
@@ -155,19 +183,43 @@ const prepare = (
     filter = {}
 ) => ({
     ...filter,
-    value: prepareValue(typeId, filter?.value)
+    type: typeId,
+    value: prepareValue(typeId, filter?.operator, filter?.value)
 });
+
+const extractInValues = (
+    operator,
+    value,
+    transformer = value => value
+) => {
+    if (operator === OPERATORS.IN.id && typeof value === 'string') {
+        return value.split('\n')
+            .map(transformer)
+            .filter(inValue => !!inValue);
+    }
+
+    return transformer(value);
+};
 
 const extractValue = (
     typeId = TYPES.STRING.id,
+    operator,
     value
 ) => {
-    if (typeId === TYPES.STRING.id || typeId === TYPES.ARRAY.id) {
-        return value;
+    if (operator === OPERATORS.HAS_VALUE.id || operator === OPERATORS.NO_VALUE.id) {
+        return undefined;
     }
 
-    if (typeId === TYPES.NUMBER.id) {
-        return dataUtils.convert(dataUtils.CONVERT_TYPES.NUMBER, value, undefined);
+    if (typeId === TYPES.STRING.id || typeId === TYPES.ARRAY.id) {
+        return extractInValues(operator, value);
+    }
+
+    if (typeId === TYPES.INTEGER.id) {
+        return extractInValues(operator, value, inValue => dataUtils.convert(dataUtils.CONVERT_TYPES.NUMBER, inValue, null));
+    }
+
+    if (typeId === TYPES.DECIMAL.id) {
+        return extractInValues(operator, value, inValue => dataUtils.convert(dataUtils.CONVERT_TYPES.DECIMAL, inValue, null));
     }
 
     if (typeId === TYPES.BOOLEAN.id) {
@@ -208,7 +260,7 @@ const extract = (
     typeId = TYPES.STRING.id,
     filter = {}
 ) => {
-    const extractedValue = extractValue(typeId, filter?.value);
+    const extractedValue = extractValue(typeId, filter?.operator, filter?.value);
     if (isEmptyValue(typeId, extractedValue) && !filter?.operator) {
         return undefined;
     }

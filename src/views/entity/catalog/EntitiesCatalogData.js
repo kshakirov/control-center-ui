@@ -44,7 +44,7 @@ const DEFAULT_PAGINATION = {
 const ID_COLUMN = {
     path: 'id',
     name: 'Id',
-    type: filterUtils.TYPES.NUMBER.id
+    type: filterUtils.TYPES.INTEGER.id
 };
 
 export {
