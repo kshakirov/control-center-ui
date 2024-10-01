@@ -111,7 +111,7 @@ export default function Filter({
             menuItems={BOOLEAN_VARIANTS_AS_MENU_ITEMS}
             value={localFilter.value}
             onChange={applyFilterValueDirectly} />}
-        {column.type === filterUtils.TYPES.DATE.id && <span>TODO</span>}
+        {column.type === filterUtils.TYPES.DATE.id && <></>}
         {column.type === filterUtils.TYPES.ENUM.id && <Autocomplete
             id={`filter-${column.path}`}
             size="small"

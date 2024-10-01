@@ -25,6 +25,7 @@ import {
 } from 'react-router-dom';
 
 import Filter from './filter/Filter';
+import DataValue from './data/DataValue';
 
 import filterUtils from './utils/filter';
 
@@ -115,7 +116,7 @@ export default function EntitiesCatalogData({
             const value = entity[column.path];
 
             return <TableCell key={column.path}>
-                {typeof value !== 'string' ? JSON.stringify(value) : value}
+                <DataValue column={column} value={value} />
             </TableCell>;
         })}
     </TableRow>), [columns, entities]);
