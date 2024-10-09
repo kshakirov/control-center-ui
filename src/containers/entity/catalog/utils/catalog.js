@@ -1,8 +1,8 @@
 import axios from 'axios';
 
 import {
-    DATA_DEFAULT_PAGINATION
-} from '../../../../views/entity/catalog/EntitiesCatalog';
+    DEFAULT_PAGINATION
+} from '../../../../views/common/entity/catalog/EntitiesCatalog';
 
 const getSearchParams = (
     keys = []
@@ -72,9 +72,9 @@ const getInitialData = () => {
         filters: parse(filters, JSON.parse, {}),
         entities: [],
         pagination: {
-            ...DATA_DEFAULT_PAGINATION,
-            page: parse(page, parseInt, DATA_DEFAULT_PAGINATION.page),
-            rowsPerPage: parse(rowsPerPage, parseInt, DATA_DEFAULT_PAGINATION.rowsPerPage)
+            ...DEFAULT_PAGINATION,
+            page: parse(page, parseInt, DEFAULT_PAGINATION.page),
+            rowsPerPage: parse(rowsPerPage, parseInt, DEFAULT_PAGINATION.rowsPerPage)
         }
     };
 };
@@ -84,7 +84,7 @@ const loadEntityTypes = () => axios.get('/entity-types')
         data
     }) => data || []);
 
-const loadAttributeSets = entityTypeId => axios.get(`/entity/entity-type/${entityTypeId}/attribute-sets`)
+const loadAttributeSets = entityTypeId => axios.get(`/entity/entity-type/${entityTypeId}/attribute-sets/entities`)
     .then(({
         data
     }) => data || []);
@@ -92,11 +92,13 @@ const loadAttributeSets = entityTypeId => axios.get(`/entity/entity-type/${entit
 const loadData = async (
     entityTypeId = undefined,
     attributeSetId = undefined,
+    masks = [],
     filters = {},
-    pagination = DATA_DEFAULT_PAGINATION
+    pagination = DEFAULT_PAGINATION
 ) => axios.post('/entity/entities', {
     entityTypeId,
     attributeSetId,
+    masks,
     filters,
     pagination
 })

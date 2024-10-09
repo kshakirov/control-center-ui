@@ -1,0 +1,29 @@
+import FormControlInput from '../../../../common/FormControlInput';
+
+import AuditButton from './AuditButton';
+
+import useValue from './hooks/useValue';
+
+export default function LongTextField({
+    loading = false,
+    disabled = false,
+    item = {},
+    onChange
+}) {
+    const [value, changeValue] = useValue(item, onChange);
+
+    return <FormControlInput
+        id={item.path}
+        size="small"
+        multiline
+        label={item.name}
+        loading={loading}
+        disabled={disabled}
+        adornment={{
+            end: <AuditButton
+                top
+                disabled={loading || disabled} />
+        }}
+        value={value || ''}
+        onChange={changeValue} />
+}

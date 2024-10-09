@@ -28,17 +28,42 @@ const Item = styled('div')(() => ({
     textAlign: 'left'
 }));
 
+const DEFAULT_ADORNMENT = {
+    start: undefined,
+    end: undefined
+};
+
 const renderInput = (
     parameters = {},
     label,
     error = false,
-    highlight = false
+    highlight = false,
+    adornment = DEFAULT_ADORNMENT
 ) => {
     const inputSx = highlight ? {
 		backgroundColor: yellow[100]
 	} : {};
 
-    return <TextField {...parameters} sx={inputSx} label={label} error={error} />;
+    /* const parametersInputProps = parameters.InputProps || {};
+
+    const inputProps = {
+        ...parametersInputProps,
+        startAdornment: parametersInputProps.startAdornment ? <Stack>
+            {parametersInputProps.startAdornment}
+            {adornment?.start}
+        </Stack> : adornment?.start,
+        endAdornment: parametersInputProps.endAdornment ? <Stack>
+            {parametersInputProps.endAdornment}
+            {adornment?.end}
+        </Stack> : adornment?.end
+    }; */
+
+    return <TextField
+        {...parameters}
+        sx={inputSx}
+        label={label}
+        error={error}
+        /* InputProps={inputProps} */ />;
 };
 
 const defaultOptionFormatter = option => option.name || option.id?.toString() || 'Unknown';
@@ -110,6 +135,7 @@ export default function CustomAutocomplete({
 	error = false,
 	highlight = false,
     options,
+	adornment = DEFAULT_ADORNMENT,
     value,
     defaultValue,
     onChange,
@@ -132,7 +158,7 @@ export default function CustomAutocomplete({
     }), [options, optionFormatter]);
 
     const renderInputLocal = useCallback(
-        parameters => renderInput(parameters, label, error, highlight), [label, error, highlight]);
+        parameters => renderInput(parameters, label, error, highlight, adornment), [label, error, highlight, adornment]);
     
     const renderOption = useCallback((props, option) => optionRenderer(state, props, option), [optionRenderer, state]);
 

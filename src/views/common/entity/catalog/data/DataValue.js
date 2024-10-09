@@ -2,7 +2,7 @@ import {
     styled
 } from '@mui/material/styles';
 
-import DateTime from '../../../common/DateTime';
+import DateTime from '../../../DateTime';
 
 import filterUtils from '../utils/filter';
 

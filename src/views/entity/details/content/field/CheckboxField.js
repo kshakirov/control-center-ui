@@ -1,0 +1,30 @@
+import {
+    Stack
+} from '@mui/material';
+
+import CheckBox from '../../../../common/CheckBox';
+
+import AuditButton from './AuditButton';
+
+import useValue from './hooks/useValue';
+
+export default function CheckboxField({
+    loading = false,
+    disabled = false,
+    item = {},
+    onChange
+}) {
+    const [value, changeValue] = useValue(item, onChange);
+
+    return <Stack direction="row" alignItems="center" spacing={1}>
+        <CheckBox
+            size="small"
+            label={item.name}
+            loading={loading}
+            disabled={disabled}
+            defaultValue={value || false}
+            onChange={changeValue} />
+        <AuditButton
+            disabled={loading || disabled} />
+    </Stack>
+}

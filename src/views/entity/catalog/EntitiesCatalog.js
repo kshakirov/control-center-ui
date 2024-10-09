@@ -21,7 +21,7 @@ import Autocomplete  from '../../common/Autocomplete';
 
 import EntitiesCatalogData, {
     DEFAULT_PAGINATION as DATA_DEFAULT_PAGINATION
-} from './EntitiesCatalogData';
+} from '../../common/entity/catalog/EntitiesCatalog';
 
 export {
     DATA_DEFAULT_PAGINATION
@@ -108,6 +108,7 @@ export default function EntitiesCatalog({
         
         <EntitiesCatalogData
             loading={dataLoading}
+            entityTypeId={entityTypeId}
             columns={data.columns}
             filters={data.filters}
             entities={data.entities}

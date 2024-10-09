@@ -13,8 +13,8 @@ import {
     Stack
 } from '@mui/material';
 
-import FormControlInput from '../../../common/FormControlInput';
-import SingleSelect from '../../../common/SingleSelect';
+import FormControlInput from '../../../FormControlInput';
+import SingleSelect from '../../../SingleSelect';
 
 import filterUtils from '../utils/filter';
 

@@ -10,6 +10,7 @@ import {
 import {
     Paper,
     LinearProgress,
+    Checkbox,
     TableContainer,
     Table,
     TablePagination,
@@ -41,22 +42,33 @@ const DEFAULT_PAGINATION = {
     total: 0
 };
 
-const ID_COLUMN = {
-    path: 'id',
+const SELECT_COLUMN = {
+    path: '___select___',
     name: 'Id',
+    type: filterUtils.TYPES.NONE.id
+};
+
+const ID_COLUMN = {
+    path: '___id___',
+    name: '',
     type: filterUtils.TYPES.INTEGER.id
 };
+
+const DEFAULT_SELECTED_IDS = new Set();
 
 export {
     DEFAULT_PAGINATION
 };
 
-export default function EntitiesCatalogData({
+export default function EntitiesCatalog({
     loading = false,
+    entityTypeId = -1,
+    selectedIds = DEFAULT_SELECTED_IDS,
     columns = [],
     filters = {},
     entities = [],
     pagination = DEFAULT_PAGINATION,
+    onSelect,
     onFiltersChange = () => {},
     onPaginationChange = () => {}
 }) {
@@ -85,8 +97,12 @@ export default function EntitiesCatalogData({
             <HeaderTitle>{ID_COLUMN.name}</HeaderTitle>
         </TableCell>);
 
+        if (onSelect) {
+            titles.unshift(<TableCell key={SELECT_COLUMN.path} />);
+        }
+
         return titles;
-    }, [columns]);
+    }, [columns, onSelect]);
 
     const headFilters = useMemo(() => {
         const filterCells = columns.map(column => <TableCell key={column.path}>
@@ -105,12 +121,22 @@ export default function EntitiesCatalogData({
                 onFilterChange={changeFilter} />
         </TableCell>);
 
+        if (onSelect) {
+            filterCells.unshift(<TableCell key={SELECT_COLUMN.path} />);
+        }
+
         return filterCells;
-    }, [loading, columns, filters, changeFilter]);
+    }, [loading, columns, filters, onSelect, changeFilter]);
 
     const body = useMemo(() => entities.map(entity => <TableRow key={entity.id}>
+        {onSelect && <TableCell padding="checkbox" key={SELECT_COLUMN.path}>
+            <Checkbox
+                size="small"
+                checked={selectedIds.has(entity.id)}
+                onChange={event => onSelect(entity, event.target.checked)} />
+        </TableCell>}
         <TableCell key={ID_COLUMN.path}>
-            <Link to={`/entities/${entity.id}`}>{entity.id}</Link>
+            <Link to={`/entities/${entityTypeId}/${entity.id}`}>{entity.id}</Link>
         </TableCell>
         {columns.map(column => {
             const value = entity[column.path];
@@ -119,7 +145,7 @@ export default function EntitiesCatalogData({
                 <DataValue column={column} value={value} />
             </TableCell>;
         })}
-    </TableRow>), [columns, entities]);
+    </TableRow>), [entityTypeId, selectedIds, columns, entities, onSelect]);
 
     const changePagination = useCallback(newPaginationProperties => onPaginationChange && onPaginationChange(oldPaginationProperties => ({
         ...oldPaginationProperties,

@@ -15,6 +15,7 @@ import {
 } from '@mui/material/colors';
 
 export default function CheckBox({
+	size = 'medium',
 	loading = false,
 	disabled = false,
 	highlight = false,
@@ -38,17 +39,13 @@ export default function CheckBox({
 		backgroundColor: yellow[100]
 	} : {};
 
-	const innerComponent = loading ? <>
-		<Skeleton>
-			<FormControlLabel sx={labelSx} label={label} control={
-				<Checkbox />
-			} />
-		</Skeleton>
-	</> : <>
-		<FormControlLabel sx={labelSx} label={label} title={title} control={
-			<Checkbox disabled={disabled} checked={checked} onChange={handleChange} />
+	const innerComponent = loading ? <Skeleton>
+		<FormControlLabel sx={labelSx} label={label} control={
+			<Checkbox size={size} />
 		} />
-	</>;
+	</Skeleton> : <FormControlLabel sx={labelSx} label={label} title={title} control={
+		<Checkbox size={size} disabled={disabled} checked={checked} onChange={handleChange} />
+	} />;
 
 	return <FormControl fullWidth>{innerComponent}</FormControl>;
 }

@@ -1,6 +1,10 @@
-import dataUtils from '../../../common/utils/data';
+import dataUtils from '../../../utils/data';
 
 const TYPES = {
+    NONE: {
+        id: 'none',
+        name: 'None'
+    },
     STRING: {
         id: 'string',
         name: 'String'

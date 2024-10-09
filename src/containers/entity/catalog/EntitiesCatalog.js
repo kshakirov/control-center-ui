@@ -66,7 +66,7 @@ export default function EntitiesCatalog() {
         });
 
         setDataLoading(true);
-        catalogUtils.loadData(newData.entityTypeId, newData.attributeSetId, newData.filters, newData.pagination)
+        catalogUtils.loadData(newData.entityTypeId, newData.attributeSetId, [], newData.filters, newData.pagination)
             .then(setData)
             .catch(e => console.log(e))
             .finally(() => setDataLoading(false));

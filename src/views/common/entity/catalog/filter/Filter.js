@@ -16,9 +16,9 @@ import {
 
 import SearchIcon from '@mui/icons-material/Search';
 
-import FormControlInput from '../../../common/FormControlInput';
-import SingleSelect from '../../../common/SingleSelect';
-import Autocomplete from '../../../common/Autocomplete';
+import FormControlInput from '../../../FormControlInput';
+import SingleSelect from '../../../SingleSelect';
+import Autocomplete from '../../../Autocomplete';
 
 import FilterConfigDialog from './FilterConfigDialog';
 

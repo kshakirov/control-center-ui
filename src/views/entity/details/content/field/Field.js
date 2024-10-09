@@ -1,0 +1,65 @@
+import IdField from './IdField';
+import TextField from './TextField';
+import NumberField from './NumberField';
+import SelectField from './SelectField';
+import MultiselectField from './MultiselectField';
+import CheckboxField from './CheckboxField';
+import LongTextField from './LongTextField';
+
+import attributeFrontendTypeUtils from '../../../attribute/utils/frontendType';
+
+const ID_TYPE = 'id';
+
+export default function Field({
+    loading = false,
+    disabled = false,
+    item = {},
+    onLoadEntities,
+    onChange
+}) {
+    switch (item.type) {
+        case ID_TYPE:
+            return <IdField
+                loading={loading}
+                item={item} />;
+        case attributeFrontendTypeUtils.TYPES.TEXT.id:
+            return <TextField
+                loading={loading}
+                disabled={disabled}
+                item={item}
+                onChange={onChange} />
+        case attributeFrontendTypeUtils.TYPES.NUMBER.id:
+            return <NumberField
+                loading={loading}
+                disabled={disabled}
+                item={item}
+                onChange={onChange} />
+        case attributeFrontendTypeUtils.TYPES.SELECT.id:
+            return <SelectField
+                loading={loading}
+                disabled={disabled}
+                item={item}
+                onChange={onChange} />
+        case attributeFrontendTypeUtils.TYPES.MULTISELECT.id:
+            return <MultiselectField
+                loading={loading}
+                disabled={disabled}
+                item={item}
+                onLoadEntities={onLoadEntities}
+                onChange={onChange} />
+        case attributeFrontendTypeUtils.TYPES.CHECKBOX.id:
+            return <CheckboxField
+                loading={loading}
+                disabled={disabled}
+                item={item}
+                onChange={onChange} />
+        case attributeFrontendTypeUtils.TYPES.LONG_TEXT.id:
+            return <LongTextField
+                loading={loading}
+                disabled={disabled}
+                item={item}
+                onChange={onChange} />
+        default:
+            return <div>Unsupported: {item.type} - {item.name}</div>;
+    }
+}

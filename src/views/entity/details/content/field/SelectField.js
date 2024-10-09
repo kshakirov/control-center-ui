@@ -1,0 +1,29 @@
+import Autocomplete from '../../../../common/Autocomplete';
+
+import AuditButton from './AuditButton';
+
+import useValue from './hooks/useValue';
+
+export default function SelectField({
+    loading = false,
+    disabled = false,
+    item = {},
+    onChange
+}) {
+    const [value, changeValue] = useValue(item, onChange);
+
+    return <Autocomplete
+        id={item.path}
+        size="small"
+        label={item.name}
+        clearable
+        loading={loading}
+        disabled={disabled}
+        adornment={{
+            end: <AuditButton
+                disabled={loading || disabled} />
+        }}
+        options={item.options || []}
+        value={value || null}
+        onChange={changeValue} />
+}

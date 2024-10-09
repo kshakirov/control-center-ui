@@ -1,0 +1,27 @@
+import FormControlInput from '../../../../common/FormControlInput';
+
+import AuditButton from './AuditButton';
+
+import useValue from './hooks/useValue';
+
+export default function TextField({
+    loading = false,
+    disabled = false,
+    item = {},
+    onChange
+}) {
+    const [value, changeValue] = useValue(item, onChange);
+
+    return <FormControlInput
+        id={item.path}
+        size="small"
+        label={item.name}
+        loading={loading}
+        disabled={disabled}
+        adornment={{
+            end: <AuditButton
+                disabled={loading || disabled} />
+        }}
+        value={value || ''}
+        onChange={changeValue} />
+}
