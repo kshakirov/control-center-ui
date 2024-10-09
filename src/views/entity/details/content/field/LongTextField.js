@@ -18,7 +18,7 @@ export default function LongTextField({
         multiline
         label={item.name}
         loading={loading}
-        disabled={disabled}
+        disabled={item.readOnly || disabled}
         adornment={{
             end: <AuditButton
                 top

@@ -27,7 +27,7 @@ export default function NumberField({
         size="small"
         label={item.name}
         loading={loading}
-        disabled={disabled}
+        disabled={item.readOnly || disabled}
         adornment={{
             end: <AuditButton
                 disabled={loading || disabled} />

@@ -18,7 +18,7 @@ export default function SelectField({
         label={item.name}
         clearable
         loading={loading}
-        disabled={disabled}
+        disabled={item.readOnly || disabled}
         adornment={{
             end: <AuditButton
                 disabled={loading || disabled} />

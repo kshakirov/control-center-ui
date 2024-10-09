@@ -21,7 +21,7 @@ export default function CheckboxField({
             size="small"
             label={item.name}
             loading={loading}
-            disabled={disabled}
+            disabled={item.readOnly || disabled}
             defaultValue={value || false}
             onChange={changeValue} />
         <AuditButton
