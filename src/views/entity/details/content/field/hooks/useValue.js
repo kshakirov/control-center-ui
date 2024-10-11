@@ -17,12 +17,13 @@ const useValue = (
         setValue(item.value);
     }, [item.value]);
 
-    const changeValue = useCallback(newValue => {
-        const transformedValue = valueTransformer(newValue);
-        
-        setValue(transformedValue);
+    const changeValue = useCallback(newValue => setValue(value => {
+        const transformedValue = valueTransformer(newValue instanceof Function ? newValue(value) : newValue);
+    
         onChange && onChange(item.path, transformedValue);
-    }, [item.path, onChange, valueTransformer]);
+
+        return transformedValue;
+    }), [item.path, onChange, valueTransformer]);
 
     return [value, changeValue];
 };

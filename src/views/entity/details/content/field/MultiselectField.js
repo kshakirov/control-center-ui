@@ -26,14 +26,14 @@ export default function MultiselectField({
     onLoadEntities,
     onChange
 }) {
-    const canChooseReference = item.entityTypeId > 0 && !!onLoadEntities;
+    const canChooseReference = item.entityTypeId >= 0 && !!onLoadEntities;
 
     const [value, changeValue] = useValue(item, onChange);
     const [chooseReference, setChooseReference] = useState(false);
 
     const selectValue = useCallback(entity => {
         changeValue(entity ? {
-            value: entity.id,
+            id: entity.id,
             preview: entity[item.previewMask] || entity.id
         } : null);
         setChooseReference(false);

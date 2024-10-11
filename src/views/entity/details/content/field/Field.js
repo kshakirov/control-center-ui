@@ -3,6 +3,7 @@ import TextField from './TextField';
 import NumberField from './NumberField';
 import SelectField from './SelectField';
 import MultiselectField from './MultiselectField';
+import TableField from './table/TableField';
 import CheckboxField from './CheckboxField';
 import LongTextField from './LongTextField';
 
@@ -42,6 +43,13 @@ export default function Field({
                 onChange={onChange} />
         case attributeFrontendTypeUtils.TYPES.MULTISELECT.id:
             return <MultiselectField
+                loading={loading}
+                disabled={disabled}
+                item={item}
+                onLoadEntities={onLoadEntities}
+                onChange={onChange} />
+        case attributeFrontendTypeUtils.TYPES.TABLE.id:
+            return <TableField
                 loading={loading}
                 disabled={disabled}
                 item={item}

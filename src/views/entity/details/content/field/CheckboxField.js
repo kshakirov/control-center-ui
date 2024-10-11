@@ -16,9 +16,10 @@ export default function CheckboxField({
 }) {
     const [value, changeValue] = useValue(item, onChange);
 
-    return <Stack direction="row" alignItems="center" spacing={1}>
+    return <Stack direction="row" alignItems="center" spacing={0}>
         <CheckBox
             size="small"
+            fullWidth={false}
             label={item.name}
             loading={loading}
             disabled={item.readOnly || disabled}

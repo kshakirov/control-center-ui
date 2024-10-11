@@ -63,12 +63,13 @@ export default function EntityDetails() {
     const breadcrumbs = useMemo(() => {
         return [{
             key: 'entities',
-            title: 'Entities'
+            title: 'Entities',
+            url: entityTypeId >= 0 ? `entities?entityTypeId=${entityTypeId}` : 'entities'
         }, {
             key: 'entity',
-            title: entity.name || entity.id
+            title: entity.id
         }];
-    }, [entity]);
+    }, [entityTypeId, entity]);
 
     const changeCurrentAttributeSetId = useCallback(
         attributeSetId => loadData(entityTypeId, id, attributeSetId), [loadData, entityTypeId, id]);

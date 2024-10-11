@@ -16,6 +16,7 @@ import {
 
 export default function CheckBox({
 	size = 'medium',
+	fullWidth = true,
 	loading = false,
 	disabled = false,
 	highlight = false,
@@ -47,5 +48,5 @@ export default function CheckBox({
 		<Checkbox size={size} disabled={disabled} checked={checked} onChange={handleChange} />
 	} />;
 
-	return <FormControl fullWidth>{innerComponent}</FormControl>;
+	return <FormControl fullWidth={fullWidth}>{innerComponent}</FormControl>;
 }
