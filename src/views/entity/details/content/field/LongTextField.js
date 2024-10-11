@@ -19,6 +19,8 @@ export default function LongTextField({
         label={item.name}
         loading={loading}
         disabled={item.readOnly || disabled}
+        helper={item.error}
+        error={!!item.error}
         adornment={{
             end: <AuditButton
                 top

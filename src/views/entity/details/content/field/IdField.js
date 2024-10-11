@@ -11,5 +11,7 @@ export default function IdField({
         label="Id"
         loading={loading}
         disabled
+        helper={item.error}
+        error={!!item.error}
         value={item.value} />
 }

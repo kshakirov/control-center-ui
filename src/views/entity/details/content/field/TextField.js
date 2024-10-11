@@ -18,6 +18,8 @@ export default function TextField({
         label={item.name}
         loading={loading}
         disabled={item.readOnly || disabled}
+        helper={item.error}
+        error={!!item.error}
         adornment={{
             end: <AuditButton
                 disabled={loading || disabled} />

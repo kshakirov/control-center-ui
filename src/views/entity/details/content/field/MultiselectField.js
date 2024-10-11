@@ -46,6 +46,8 @@ export default function MultiselectField({
             label={item.name}
             loading={loading}
             disabled
+            helper={item.error}
+            error={!!item.error}
             adornment={{
                 end: <Stack direction="row">
                     {value && <Tooltip title="Clear">

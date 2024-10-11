@@ -13,6 +13,7 @@ import {
     Tooltip,
     Typography,
     Paper,
+    FormHelperText,
     TableContainer,
     Table,
     TableHead,
@@ -84,6 +85,9 @@ export default function TableField({
                 <AuditButton
                     disabled={loading || disabled} />
             </Stack>
+            {item.errors && <Stack>
+                {item.errors.map(error => <FormHelperText key={error} error>{error}</FormHelperText>)}
+            </Stack>}
             <TableContainer component={Paper}>
                 <Table size="small">
                     <TableHead>

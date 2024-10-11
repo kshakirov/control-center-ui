@@ -1,5 +1,6 @@
 import {
-    Stack
+    Stack,
+    FormHelperText
 } from '@mui/material';
 
 import CheckBox from '../../../../common/CheckBox';
@@ -27,5 +28,6 @@ export default function CheckboxField({
             onChange={changeValue} />
         <AuditButton
             disabled={loading || disabled} />
+        {item.error && <FormHelperText error>{item.error}</FormHelperText>}
     </Stack>
 }
