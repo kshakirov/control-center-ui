@@ -23,6 +23,10 @@ const TYPES = {
     RULE_TRANSFORMER: {
         id: 'RULE_TRANSFORMER',
         name: 'Rule Transformer'
+    },
+    TYPE_CAST_CONVERTER: {
+        id: 'TYPE_CAST_CONVERTER',
+        name: 'Type Cast Converter'
     }
 };
 
