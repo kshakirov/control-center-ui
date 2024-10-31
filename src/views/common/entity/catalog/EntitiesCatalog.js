@@ -44,13 +44,13 @@ const DEFAULT_PAGINATION = {
 
 const SELECT_COLUMN = {
     path: '___select___',
-    name: 'Id',
+    name: '',
     type: filterUtils.TYPES.NONE.id
 };
 
 const ID_COLUMN = {
-    path: '___id___',
-    name: '',
+    path: 'id',
+    name: 'Id',
     type: filterUtils.TYPES.INTEGER.id
 };
 

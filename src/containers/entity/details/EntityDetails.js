@@ -6,7 +6,8 @@ import {
 } from 'react';
 
 import {
-    useParams
+    useParams,
+    useNavigate
 } from 'react-router-dom';
 
 import axios from 'axios';
@@ -22,6 +23,7 @@ import AppBar from '../../.././PimsAppBar';
 import EntityDetailsView from '../../../views/entity/details/EntityDetails';
 
 import catalogUtils from '../catalog/utils/catalog';
+import detailsUtils from './utils/details';
 
 export default function EntityDetails() {
     const {
@@ -29,7 +31,10 @@ export default function EntityDetails() {
         id
     } = useParams();
 
+    const navigate = useNavigate();
+
     const [loading, setLoading] = useState(true);
+    const [success, setSuccess] = useState(false);
     const [error, setError] = useState(undefined);
     const [entity, setEntity] = useState(() => ({
         id: id
@@ -40,10 +45,10 @@ export default function EntityDetails() {
         () => attributeSets.find(attributeSet => attributeSet.selected)?.id, [attributeSets]);
 
     const loadData = useCallback((entityTypeId, id, attributeSetId) => {
+        const baseUrl = `/entity/entity-type/${entityTypeId}/entities/${id}`;
+
         setLoading(true);
-        axios.post(`/entity/entity-type/${entityTypeId}/entities/${id}`, {
-            attributeSetId
-        })
+        axios.get(attributeSetId ? `${baseUrl}?attributeSetId=${attributeSetId}` : baseUrl)
             .then(({
                 data
             }) => {
@@ -74,6 +79,32 @@ export default function EntityDetails() {
     const changeCurrentAttributeSetId = useCallback(
         attributeSetId => loadData(entityTypeId, id, attributeSetId), [loadData, entityTypeId, id]);
 
+    const save = useCallback(changedAttributes => {
+        const reloadParameters = {
+            attributeSetId: currentAttributeSetId,
+            attributesToReload: Object.keys(changedAttributes)
+        }
+
+        return axios.post(`/entity/entity-type/${entityTypeId}/entities`, {
+            id: parseInt(id),
+            attributes: changedAttributes,
+            reloadParameters
+        })
+            .then(({
+                data: responseData
+            }) => {
+                setEntity(entity => detailsUtils.prepareEntityAfterSave(entity, changedAttributes, responseData.dataToReload || {}));
+                setSuccess(true);
+            })
+            .catch(e => setError(e.response?.data?.error || e.message));
+    }, [entityTypeId, id, currentAttributeSetId]);
+
+    const close = useCallback(() => navigate({
+        pathname: '/entities',
+        search: entityTypeId >= 0 ? `entityTypeId=${entityTypeId}` : ''
+    }), [entityTypeId, navigate]);
+
+    const closeSuccess = useCallback(() => setSuccess(false), []);
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
@@ -85,7 +116,12 @@ export default function EntityDetails() {
             attributeSets={attributeSets}
             currentAttributeSetId={currentAttributeSetId}
             onCurrentAttributeSetIdChange={changeCurrentAttributeSetId}
-            onLoadEntities={catalogUtils.loadData} />
+            onLoadEntities={catalogUtils.loadData}
+            onSave={save}
+            onClose={close} />
+        <Snackbar open={success} autoHideDuration={6000} onClose={closeSuccess}>
+            <Alert severity="success" variant="filled" onClose={closeSuccess}>Entity updated</Alert>
+        </Snackbar>
         <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
             <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
         </Snackbar>

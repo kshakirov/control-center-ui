@@ -59,11 +59,10 @@ export default function Content({
     const changeCurrentTabId = useCallback((_event, newTabId) => setCurrentTab({
         id: newTabId,
         content: ((tabsById.get(newTabId) || {}).content || []).map(contentItem => {
-            const changedValue = changedProperties[contentItem.path];
-            if (changedValue !== undefined) {
+            if (changedProperties.hasOwnProperty(contentItem.path)) {
                 return {
                     ...contentItem,
-                    value: changedValue
+                    value: changedProperties[contentItem.path].value
                 };
             }
 
@@ -73,9 +72,6 @@ export default function Content({
 
     return <Stack spacing={2}>
         <Tabs
-            variant="scrollable"
-            scrollButtons
-            allowScrollButtonsMobile
             value={currentTab?.id}
             onChange={changeCurrentTabId}>{renderedTabs}</Tabs>
         <ContentTabData

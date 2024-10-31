@@ -20,10 +20,15 @@ const useValue = (
     const changeValue = useCallback(newValue => setValue(value => {
         const transformedValue = valueTransformer(newValue instanceof Function ? newValue(value) : newValue);
     
-        onChange && onChange(item.path, transformedValue);
+        if (onChange && value !== transformedValue) {
+            onChange({
+                path: item.path,
+                type: item.type
+            }, transformedValue);
+        }
 
         return transformedValue;
-    }), [item.path, onChange, valueTransformer]);
+    }), [item.path, item.type, onChange, valueTransformer]);
 
     return [value, changeValue];
 };

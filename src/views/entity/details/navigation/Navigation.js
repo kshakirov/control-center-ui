@@ -3,16 +3,21 @@ import {
     Stack
 } from '@mui/material';
 
-import SingleSelect from '../../../common/SingleSelect';
+import Autocomplete from '../../../common/Autocomplete';
 
 import attributeSetRoleUtils from '../../attributeSet/utils/role';
 
-const attributeSetItemFormatter = item => {
-    const attributeSetRole = attributeSetRoleUtils.findById(item.role);
+const attributeSetItemFormatter = (
+    state = {},
+    props = {},
+    optionId = undefined
+) => {
+    const item = state.options.get(optionId);
+    const attributeSetRole = attributeSetRoleUtils.findById(item?.role);
 
-    return <Stack direction="row" alignItems="center" spacing={1}>
-        <span>{item.name}</span>
-        <Chip label={attributeSetRole?.name || item.role || 'Unknown'} />
+    return <Stack direction="row" alignItems="center" spacing={1} {...props}>
+        <span>{state.labels.get(optionId)}</span>
+        <Chip size="small" label={attributeSetRole?.name || item?.role || 'Unknown'} />
     </Stack>;
 };
 
@@ -23,15 +28,15 @@ export default function Navigation({
     currentAttributeSetId,
     onCurrentAttributeSetIdChange
 }) {
-    return <Stack direction="column" spacing={1}>
-        <SingleSelect
+    return <Stack direction="row" spacing={1}>
+        <Autocomplete
             size="small"
             label="Attribute set"
             loading={loading}
             disabled={disabled}
-            menuItems={attributeSets}
+            options={attributeSets}
             value={currentAttributeSetId}
             onChange={onCurrentAttributeSetIdChange}
-            itemFormatter={attributeSetItemFormatter} />
+            optionRenderer={attributeSetItemFormatter} />
     </Stack>;
 }

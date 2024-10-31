@@ -50,7 +50,7 @@ export default function MultiselectField({
             error={!!item.error}
             adornment={{
                 end: <Stack direction="row">
-                    {value && <Tooltip title="Clear">
+                    {value?.id && <Tooltip title="Clear">
                         <IconButton
                             size="small"
                             disabled={disabled}

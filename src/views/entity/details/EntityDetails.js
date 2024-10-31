@@ -1,5 +1,6 @@
 import {
     useState,
+    useMemo,
     useEffect,
     useCallback
 } from 'react';
@@ -13,6 +14,7 @@ import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
 import GridItem from '../../common/GridItem.js';
 
 import Navigation from './navigation/Navigation';
+import Actions from './navigation/Actions';
 import Content from './content/Content';
 
 export default function EntityDetails({
@@ -22,26 +24,47 @@ export default function EntityDetails({
     attributeSets = [],
     currentAttributeSetId,
     onCurrentAttributeSetIdChange,
-    onLoadEntities
+    onLoadEntities,
+    onSave,
+    onClose
 }) {
     const [changedProperties, setChangedProperties] = useState({});
-    const [disabled/*, setDisabled*/] = useState(false); // TODO
+    const [processing, setProcessing] = useState(false);
 
-    // TODO Remove or replace for similar (same root) attributes
-    const changeItemValue = useCallback((path, value) => setChangedProperties(changedProperties => ({
-        ...changedProperties,
-        [path]: value
-    })), []);
+    const canSave = useMemo(() => Object.keys(changedProperties).length > 0, [changedProperties]);
 
-    // TODO show dialog
     useEffect(() => {
         setChangedProperties({});
-    }, [currentAttributeSetId]);
+    }, [entity]);
 
     // TODO Remove
     useEffect(() => {
         console.log(changedProperties, 'changedProperties');
     }, [changedProperties]);
+
+    // TODO Remove or replace for similar (same root) attributes
+    const changeItemValue = useCallback((item, value) => setChangedProperties(changedProperties => ({
+        ...changedProperties,
+        [item.path]: {
+            type: item.type,
+            value
+        }
+    })), []);
+
+    const save = useCallback(() => {
+        if (!onSave) {
+            return;
+        }
+
+        setProcessing(true);
+
+        const saveResult = onSave(changedProperties);
+        if (saveResult instanceof Promise) {
+            saveResult.finally(() => setProcessing(false));
+        } else {
+            setProcessing(false);
+        }
+    }, [onSave, changedProperties]);
 
     return <Container>
         <Stack spacing={1}>
@@ -52,18 +75,24 @@ export default function EntityDetails({
                 <Stack spacing={1}>
                     <Navigation
                         loading={loading}
-                        disabled={disabled}
+                        disabled={processing}
                         currentAttributeSetId={currentAttributeSetId}
                         attributeSets={attributeSets}
                         onCurrentAttributeSetIdChange={onCurrentAttributeSetIdChange} />
                     <Content
                         loading={loading}
-                        disabled={disabled}
+                        disabled={processing}
                         entity={entity}
                         changedProperties={changedProperties}
                         onLoadEntities={onLoadEntities}
                         onChange={changeItemValue} />
                 </Stack>
+                <Actions
+                    loading={loading}
+                    disabled={processing}
+                    canSave={canSave}
+                    onSave={save}
+                    onClose={onClose} />
             </GridItem>
         </Stack>
     </Container>;
