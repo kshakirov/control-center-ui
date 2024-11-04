@@ -19,6 +19,7 @@ import dataUtils from '../../../common/utils/data';
 
 import systemTypeUtils from '../utils/systemType';
 import entityTypeUtils from '../utils/entityType';
+import CustomAttributes from "../customAttributes/CustomAttributes";
 
 const TRIGGER_TYPES_AS_MENU_ITEMS = Object.values(entityTypeUtils.TRIGGER_TYPES);
 
@@ -182,6 +183,12 @@ export default function AddDialog({
                     onChange={externalId => changeLocalEntityType({
                         externalId: externalId
                     })} />
+                <CustomAttributes
+                    customAttributes={localEntityType.customAttributes}
+                    onChange={customAttributes =>
+                        changeLocalEntityType({
+                            customAttributes: customAttributes
+                        })} />
             </Stack>
         </DialogContent>
         <DialogActions>

@@ -88,6 +88,20 @@ const normalizeProperties = (
         }
     });
 
+    element.entityTypes && element.entityTypes.forEach(entityType => {
+        entityType.customAttributes && entityType.customAttributes.forEach(customAttribute => {
+            if (customAttribute.typeId === propertyUtils.TYPES.AUTO.id) {
+                // Nothing to do
+            } else if (customAttribute.typeId === propertyUtils.TYPES.STRING.id) {
+                customAttribute.value = dataUtils.convert(dataUtils.CONVERT_TYPES.STRING, customAttribute.value);
+            } else if (customAttribute.typeId === propertyUtils.TYPES.NUMBER.id) {
+                customAttribute.value = dataUtils.convert(dataUtils.CONVERT_TYPES.NUMBER, customAttribute.value);
+            } else if (customAttribute.typeId === propertyUtils.TYPES.BOOLEAN.id) {
+                customAttribute.value = dataUtils.convert(dataUtils.CONVERT_TYPES.BOOLEAN, customAttribute.value);
+            }
+        });
+    })
+
     return element;
 };
 
