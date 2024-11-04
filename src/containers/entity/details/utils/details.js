@@ -3,11 +3,18 @@ import attributeFrontendTypeUtils from '../../../../views/entity/attribute/utils
 const prepareEntityTabContentItemValueAfterSave = (
     changedAttribute = {}
 ) => {
-    if (changedAttribute.type === attributeFrontendTypeUtils.TYPES.TABLE.id) {
-        return changedAttribute.value ? {
-            ...changedAttribute.value,
-            vbrActions: {}
-        } : changedAttribute.value;
+    if (changedAttribute.type === attributeFrontendTypeUtils.TYPES.TABLE.id && changedAttribute.value) {
+        const newValue = JSON.parse(JSON.stringify(changedAttribute.value));
+        delete newValue.vbrActions;
+
+        return newValue;
+    }
+
+    if (changedAttribute.type === attributeFrontendTypeUtils.TYPES.FILE.id && changedAttribute.value) {
+        const newValue = JSON.parse(JSON.stringify(changedAttribute.value));
+        delete newValue.base64;
+
+        return newValue;
     }
 
     return changedAttribute.value;

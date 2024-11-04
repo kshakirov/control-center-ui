@@ -2,30 +2,20 @@ import axios from 'axios';
 
 import config from './config';
 
-const backendPath = config.backendPath;
+axios.interceptors.request.use(value => {
+  const token = localStorage.getItem('token');
 
-axios.interceptors.request.use(function (config) {
-    // Do something before request is sent
-    let token = localStorage.getItem("token");
-    config.headers["Authorization"] = `Bearer ${token}`
-    let newUrl = backendPath + config.url;
-    config.url = newUrl;
-    return config;
-  }, function (error) {
-    // Do something with request error
-    return Promise.reject(error);
-  });
+  value.headers['Authorization'] = `Bearer ${token}`
+  value.url = config.resolveBackendPath(value.url);
 
-axios.interceptors.response.use(function (response) {
-    // Any status code that lie within the range of 2xx cause this function to trigger
-    // Do something with response data
-    return response;
-  }, function (error) {
-    // Any status codes that falls outside the range of 2xx cause this function to trigger
-      // Do something with response error
-      if (error.hasOwnProperty("response") &&
-	  error.response.hasOwnProperty("status") && error.response.status === 401) {
-	  window.location = "/login"
-      }
-    return Promise.reject(error);
-  });
+  return value;
+}, error => Promise.reject(error));
+
+axios.interceptors.response.use(response => response, error => {
+  if (error.hasOwnProperty('response') &&
+    error.response.hasOwnProperty('status') && error.response.status === 401) {
+    window.location = '/login';
+  }
+
+  return Promise.reject(error);
+});

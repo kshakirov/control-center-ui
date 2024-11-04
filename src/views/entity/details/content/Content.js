@@ -26,6 +26,7 @@ export default function Content({
     entity = {},
     changedProperties = {},
     onLoadEntities,
+    onDownloadFile,
     onChange
 }) {
     const [localLoading, setLocalLoading] = useState(loading);
@@ -79,6 +80,7 @@ export default function Content({
             disabled={disabled}
             content={currentTab?.content}
             onLoadEntities={onLoadEntities}
+            onDownloadFile={onDownloadFile}
             onChange={onChange} />
     </Stack>;
 }

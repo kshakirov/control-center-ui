@@ -79,6 +79,36 @@ export default function EntityDetails() {
     const changeCurrentAttributeSetId = useCallback(
         attributeSetId => loadData(entityTypeId, id, attributeSetId), [loadData, entityTypeId, id]);
 
+    const downloadFile = useCallback((
+        url = ''
+    ) => {
+        return axios.get(url, {
+            responseType: 'blob'
+        })
+            .then(response => {
+                let fileName = 'download';
+
+                const contentDisposition = response.headers.get('content-disposition');
+                if (contentDisposition && contentDisposition.indexOf('attachment') !== -1) {
+                    const matches = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/.exec(contentDisposition);
+                    if (matches != null && matches[1]) {
+                        fileName = matches[1].replace(/['"]/g, '');
+                    }
+                }
+
+                return {
+                    data: response.data,
+                    fileName: fileName
+                };
+            })
+            .catch(error => {
+                console.log(error);
+                
+                setError(error.response?.data?.error || error.message);
+                throw error;
+            });
+    }, []);
+
     const save = useCallback(changedAttributes => {
         const reloadParameters = {
             attributeSetId: currentAttributeSetId,
@@ -117,6 +147,7 @@ export default function EntityDetails() {
             currentAttributeSetId={currentAttributeSetId}
             onCurrentAttributeSetIdChange={changeCurrentAttributeSetId}
             onLoadEntities={catalogUtils.loadData}
+            onDownloadFile={downloadFile}
             onSave={save}
             onClose={close} />
         <Snackbar open={success} autoHideDuration={6000} onClose={closeSuccess}>

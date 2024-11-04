@@ -4,6 +4,7 @@ import NumberField from './NumberField';
 import SelectField from './SelectField';
 import MultiselectField from './MultiselectField';
 import TableField from './table/TableField';
+import FileField from './file/FileField';
 import CheckboxField from './CheckboxField';
 import LongTextField from './LongTextField';
 
@@ -16,6 +17,7 @@ export default function Field({
     disabled = false,
     item = {},
     onLoadEntities,
+    onDownloadFile,
     onChange
 }) {
     switch (item.type) {
@@ -54,6 +56,13 @@ export default function Field({
                 disabled={disabled}
                 item={item}
                 onLoadEntities={onLoadEntities}
+                onChange={onChange} />
+        case attributeFrontendTypeUtils.TYPES.FILE.id:
+            return <FileField
+                loading={loading}
+                disabled={disabled}
+                item={item}
+                onDownloadFile={onDownloadFile}
                 onChange={onChange} />
         case attributeFrontendTypeUtils.TYPES.CHECKBOX.id:
             return <CheckboxField

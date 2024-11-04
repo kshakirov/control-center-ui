@@ -25,6 +25,7 @@ export default function EntityDetails({
     currentAttributeSetId,
     onCurrentAttributeSetIdChange,
     onLoadEntities,
+    onDownloadFile,
     onSave,
     onClose
 }) {
@@ -85,6 +86,7 @@ export default function EntityDetails({
                         entity={entity}
                         changedProperties={changedProperties}
                         onLoadEntities={onLoadEntities}
+                        onDownloadFile={onDownloadFile}
                         onChange={changeItemValue} />
                 </Stack>
                 <Actions

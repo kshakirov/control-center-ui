@@ -24,6 +24,7 @@ export default function ContentTabData({
     disabled = false,
     content = [],
     onLoadEntities,
+    onDownloadFile,
     onChange
 }) {
     const renderedContent = useMemo(() => (loading ? contentForLoading : content).map(contentItem => <Field
@@ -32,7 +33,8 @@ export default function ContentTabData({
         disabled={disabled}
         item={contentItem}
         onLoadEntities={onLoadEntities}
-        onChange={onChange} />), [loading, disabled, content, onLoadEntities, onChange]);
+        onDownloadFile={onDownloadFile}
+        onChange={onChange} />), [loading, disabled, content, onLoadEntities, onDownloadFile, onChange]);
 
     return <Stack spacing={2}>{renderedContent}</Stack>;
 }

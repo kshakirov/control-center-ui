@@ -29,6 +29,7 @@ export default function FileUploadButton({
     label = 'Upload file',
     icon = <CloudUploadIcon />,
     variant = 'text',
+    size = 'medium',
     accept = '',
     onSelect = () => {}
 }) {
@@ -46,6 +47,7 @@ export default function FileUploadButton({
             tabIndex={-1}
             disabled={disabled}
             variant={variant}
+            size={size}
             startIcon={icon}
         >
             {label}

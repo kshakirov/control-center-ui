@@ -1,52 +1,51 @@
-import React from "react";
-import { DialogAuth } from "react-mui-auth-page";
+import {
+    DialogAuth
+} from "react-mui-auth-page";
+
+import {
+    useNavigate
+} from 'react-router-dom';
+
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom'; // version 5.2.0
 
 const MyDialogAuthComponent = () => {
-    let history = useNavigate();
-    const handleSignIn = ({ email, password }) => {
-	axios.post("/auth/authenticate", {login: email, password: password})
-	    .then(res => {
-                localStorage.setItem("token", res.data.token );
-                history("/");
-	    }).catch(e => {
-                console.log(e);
-                history("/unauthorized");
-                          });
-    ; 
- 
-    };
-    const handleSignUp = async ({ email, name, password }) => {
-        //    await doSomethingAsyn();
-        console.log("handle");
-    };
-    const handleForget = ({ email }) => {
-        console.log({ email });
-    };
-    const handleClose = ({ email }) => {
-        console.log({ email });
-    };
-
+    const history = useNavigate();
     
-    const handleSocial = {
-        Google: () => {},
-        Github: () => {},
+    const handleSignIn = async ({ email, password }) => {
+        try {
+            const response = await axios.post("/auth/authenticate", {
+                login: email,
+                password: password
+            });
+
+            localStorage.setItem("token", response.data.token);
+            history("/");
+        } catch (error) {
+            console.log(error, 'Sign in error');
+            history("/unauthorized");
+        }
     };
 
-    return (
-	<div>
-          <DialogAuth
-            open={true}
-            textFieldVariant="outlined"
-            onClose={handleClose}
-            handleSignUp={handleSignUp}
-            handleForget={handleForget}
-            handleSignIn={handleSignIn}
-            handleSocial={handleSocial}
-	  />
-	</div>
-    );
+    const handleSignUp = async ({ email, name, password }) => console.log(email, name, password);
+
+    const handleForget = ({ email }) => console.log(email);
+
+    const handleClose = ({ email }) => console.log(email);
+
+    const handleSocial = {
+        Google: () => { },
+        Github: () => { },
+    };
+
+    return <DialogAuth
+        open
+        textFieldVariant="outlined"
+        onClose={handleClose}
+        handleSignUp={handleSignUp}
+        handleForget={handleForget}
+        handleSignIn={handleSignIn}
+        handleSocial={handleSocial}
+    />;
 };
 
 export default MyDialogAuthComponent;

@@ -57,7 +57,7 @@ export default function OnlineLogs() {
     const {
         lastMessage,
         readyState
-    } = useWebSocket(config.backendWSPath);
+    } = useWebSocket(config.resolveBackendWSPath());
     
     useEffect(() => {
         if (lastMessage !== null) {
