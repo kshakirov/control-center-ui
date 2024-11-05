@@ -1,12 +1,7 @@
 import {
     useState,
-    useMemo,
     useCallback
 } from 'react';
-
-import {
-    styled
-} from '@mui/material/styles';
 
 import JsFileDownloader from 'js-file-downloader';
 
@@ -20,22 +15,14 @@ import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 import SettingsIcon from '@mui/icons-material/Settings';
 
 import FileUploadButton from '../../../../../common/FileUploadButton';
+import WebcamCaptureButton from '../../../../../common/webcamCapture/WebcamCaptureButton';
 
-import AuditButton from '../AuditButton';
+import AuditButton from '../common/audit/AuditButton';
+import FilePreview from '../common/file/FilePreview';
 
-import ImageViewerDialog from './ImageViewerDialog';
 import AdvancedDownloadDialog from './AdvancedDownloadDialog';
 
-import config from '../../../../../../config/config';
-
 import useValue from '../hooks/useValue';
-
-const Image = styled('img')(({
-    previewSize = 100
-}) => ({
-    cursor: 'pointer',
-    width: `${previewSize}px`
-}));
 
 export default function FileField({
     loading = false,
@@ -46,12 +33,9 @@ export default function FileField({
 }) {
     const [value, changeValue] = useValue(item, onChange);
     const [downloading, setDownloading] = useState(false);
-    const [showImageViewerDialog, setShowImageViewerDialog] = useState(false);
     const [showAdvancedDownloadDialog, setShowAdvancedDownloadDialog] = useState(false);
 
-    const previewUrl = useMemo(() => value.base64 || config.resolveBackendPath(value.previewUrl), [value.base64, value.previewUrl]);
-
-    const upload = useCallback(file => {
+    const uploadFile = useCallback(file => {
         const reader = Object.assign(new FileReader(), {
             onload: () => changeValue(oldValue => ({
                 ...oldValue,
@@ -62,6 +46,11 @@ export default function FileField({
 
         reader.readAsDataURL(file);
     }, [changeValue]);
+
+    const uploadCapture = useCallback(base64 => changeValue(oldValue => ({
+        ...oldValue,
+        base64
+    })), [changeValue]);
 
     const download = useCallback((
         params = {}
@@ -96,16 +85,20 @@ export default function FileField({
 
     return <>
         <Stack spacing={1}>
-            {previewUrl && <Image
-                src={previewUrl}
-                alt={value.fileName || item.name}
-                previewSize={item.previewSize}
-                onClick={() => setShowImageViewerDialog(true)} />}
-            <Stack direction="row" spacing={1}>
+            <FilePreview
+                fileInfo={value}
+                size={item.previewSize} />
+            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                 <FileUploadButton
+                    color="success"
                     size="small"
                     disabled={loading || disabled || downloading}
-                    onSelect={upload} />
+                    onSelect={uploadFile} />
+                <WebcamCaptureButton
+                    color="warning"
+                    size="small"
+                    disabled={loading || disabled || downloading}
+                    onCapture={uploadCapture} />
                 {(onDownloadFile && value.downloadUrl && !value.base64) && <ButtonGroup
                     variant="outlined"
                     size="small"
@@ -123,10 +116,6 @@ export default function FileField({
                     disabled={loading || disabled} />
             </Stack>
         </Stack>
-        {showImageViewerDialog && <ImageViewerDialog
-            alt={value.fileName || item.name}
-            value={value}
-            onClose={() => setShowImageViewerDialog(false)} />}
         {showAdvancedDownloadDialog && <AdvancedDownloadDialog
             fileName={value.fileName}
             defaultCustomSize={item.previewSize}

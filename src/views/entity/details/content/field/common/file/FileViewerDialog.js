@@ -14,23 +14,22 @@ import {
     Button,
 } from '@mui/material';
 
-import config from '../../../../../../config/config';
+import config from '../../../../../../../config/config';
 
 const Image = styled('img')(() => ({
     width: '100%'
 }));
 
-export default function ImageViewerDialog({
-    alt = '',
-    value = {},
+export default function FileViewerDialog({
+    fileInfo = {},
     onClose = () => {}
 }) {
-    const originalUrl = useMemo(() => value.base64 || config.resolveBackendPath(value.originalUrl), [value.base64, value.originalUrl]);
+    const originalUrl = useMemo(() => fileInfo.base64 || config.resolveBackendPath(fileInfo.originalUrl), [fileInfo.base64, fileInfo.originalUrl]);
 
     return <Dialog open maxWidth="xl" fullWidth onClose={onClose}>
         <DialogTitle>Full size</DialogTitle>
         <DialogContent dividers>
-            <Image src={originalUrl} alt={alt} />
+            <Image src={originalUrl} alt={fileInfo.fileName} />
         </DialogContent>
         <DialogActions>
             <Button onClick={onClose}>Cancel</Button>

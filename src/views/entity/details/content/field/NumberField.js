@@ -6,7 +6,7 @@ import dataUtils from '../../../../common/utils/data';
 
 import FormControlInput from '../../../../common/FormControlInput';
 
-import AuditButton from './AuditButton';
+import AuditButton from './common/audit/AuditButton';
 
 import useValue from './hooks/useValue';
 

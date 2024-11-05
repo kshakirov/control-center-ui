@@ -15,7 +15,7 @@ import SettingsIcon from '@mui/icons-material/Settings';
 import FormControlInput from '../../../../common/FormControlInput';
 import EntitiesReferenceDialog from '../../../../common/entity/reference/EntitiesReferenceDialog';
 
-import AuditButton from './AuditButton';
+import AuditButton from './common/audit/AuditButton';
 
 import useValue from './hooks/useValue';
 

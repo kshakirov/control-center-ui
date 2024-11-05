@@ -27,12 +27,15 @@ import ClearIcon from '@mui/icons-material/Clear';
 import LinkIcon from '@mui/icons-material/Link';
 import LinkOffIcon from '@mui/icons-material/LinkOff';
 
+import FileUploadButton from '../../../../../common/FileUploadButton';
+import WebcamCaptureButton from '../../../../../common/webcamCapture/WebcamCaptureButton';
 import EntitiesReferenceDialog from '../../../../../common/entity/reference/EntitiesReferenceDialog';
 
-import AuditButton from '../AuditButton';
+import AuditButton from '../common/audit/AuditButton';
 import DataValue from './DataValue';
 
 import useValue from '../hooks/useValue';
+import useIdGenerator from '../hooks/useIdGenerator';
 
 const HeaderTitle = styled('div')(() => ({
     textWrap: 'nowrap'
@@ -85,6 +88,8 @@ const calculateVbrActions = (
     return result;
 };
 
+const UPLOAD_ID_KEY = 'upload';
+
 export default function TableField({
     loading = false,
     disabled = false,
@@ -97,6 +102,8 @@ export default function TableField({
     const [value, changeValue] = useValue(item, onChange);
     const [chooseReferences, setChooseReferences] = useState(false);
 
+    const uploadIdGenerator = useIdGenerator(UPLOAD_ID_KEY);
+
     const remove = useCallback(id => changeValue(oldValue => {
         const newValue = {
             ...(oldValue || {})
@@ -107,20 +114,72 @@ export default function TableField({
         if (item.unlink) {
             const oldVbrActions = (oldValue?.vbrActions || {});
 
-            const {
-                exclude: newLink,
-                include: newUnlink
-            } = calculateVbrActions([id], oldVbrActions.link, oldVbrActions.unlink);
-
-            newValue.vbrActions = {
-                ...oldVbrActions,
-                link: newLink,
-                unlink: newUnlink
-            };
+            if (id.startsWith && id.startsWith(UPLOAD_ID_KEY)) {
+                newValue.vbrActions = {
+                    ...oldVbrActions,
+                    create: (oldVbrActions.create || []).filter(createEntity => createEntity.id !== id)
+                };
+            } else {
+                const {
+                    exclude: newLink,
+                    include: newUnlink
+                } = calculateVbrActions([id], oldVbrActions.link, oldVbrActions.unlink);
+    
+                newValue.vbrActions = {
+                    ...oldVbrActions,
+                    link: newLink,
+                    unlink: newUnlink
+                };
+            }
         }
 
         return newValue;
     }), [item.unlink, changeValue]);
+
+    const upload = useCallback(base64 => changeValue(oldValue => {
+        const newValue = {
+            ...(oldValue || {})
+        };
+
+        const createEntity = item.uploadFileAttributeIds.reduce((createEntity, uploadFileAttributeId) => {
+            createEntity.data[uploadFileAttributeId] = {
+                base64
+            };
+
+            return createEntity;
+        }, {
+            id: uploadIdGenerator.next(),
+            data: {}
+        });
+
+        newValue.rows = (oldValue?.rows || []).concat(Object.assign(item.previewMasks.reduce((newItem, previewMask) => {
+            newItem[previewMask] = createEntity.data[previewMask];
+            return newItem;
+        }, {}), {
+            id: createEntity.id,
+            newEntity: true
+        }));
+
+        const oldVbrActions = (oldValue?.vbrActions || {});
+
+        newValue.vbrActions = {
+            ...oldVbrActions,
+            create: (oldVbrActions.create || []).concat(createEntity)
+        };
+
+        return newValue;
+    }), [changeValue, uploadIdGenerator, item.previewMasks, item.uploadFileAttributeIds]);
+
+    const uploadFile = useCallback(file => {
+        const reader = Object.assign(new FileReader(), {
+            onload: () => upload(reader.result),
+            onerror: () => console.log(reader.error),
+        });
+
+        reader.readAsDataURL(file);
+    }, [upload]);
+
+    const uploadCapture = useCallback(base64 => upload(base64), [upload]);
 
     const add = useCallback(entities => {
         changeValue(oldValue => {
@@ -169,9 +228,25 @@ export default function TableField({
 
     return <>
         <Stack spacing={1}>
-            <Stack direction="row" alignItems="center" spacing={0}>
+            <Stack direction="row" alignItems="center" spacing={0.5} flexWrap="wrap" useFlexGap>
                 <Typography variant="subtitle1">{item.name}</Typography>
                 {canChooseReferences && <>
+                    {item.upload && <Tooltip title="Upload">
+                        <FileUploadButton
+                            mode="icon"
+                            color="success"
+                            size="small"
+                            disabled={loading || disabled}
+                            onSelect={uploadFile} />
+                    </Tooltip>}
+                    {item.upload && <Tooltip title="Capture">
+                        <WebcamCaptureButton
+                            mode="icon"
+                            color="warning"
+                            size="small"
+                            disabled={loading || disabled}
+                            onCapture={uploadCapture} />
+                    </Tooltip>}
                     {item.add && <Tooltip title="Add">
                         <IconButton
                             size="small"
@@ -223,9 +298,9 @@ export default function TableField({
                         {rows.map(row => <TableRow key={row.id}>
                             {item.columns.map(column => <TableCell key={column.path}>
                                 <DataValue
-                                    type={column.type}
+                                    column={column}
                                     entityTypeId={item.entityTypeId}
-                                    path={column.path}
+                                    newEntity={row.newEntity}
                                 >{row[column.path]}</DataValue>
                             </TableCell>)}
                             {item.remove && <TableCell key="remove" align="center">

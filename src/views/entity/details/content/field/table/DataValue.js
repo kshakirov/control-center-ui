@@ -8,6 +8,8 @@ import {
 
 import DateTime from '../../../../../common/DateTime';
 
+import FilePreview from '../common/file/FilePreview';
+
 import attributeFrontendTypeUtils from '../../../../attribute/utils/frontendType';
 
 const Wrapper = styled('div')(() => ({
@@ -16,16 +18,29 @@ const Wrapper = styled('div')(() => ({
 const PATH_ID = 'id';
 
 export default function DataValue({
-    type = undefined,
+    column = {
+        path: '',
+        type: undefined
+    },
     entityTypeId = -1,
-    path = '',
+    newEntity = false,
     children
 }) {
-    if (type === attributeFrontendTypeUtils.TYPES.DATE.id) {
+    if (column.type === attributeFrontendTypeUtils.TYPES.DATE.id) {
         return <DateTime>{children > 0 ? children * 1000 : undefined}</DateTime>;
     }
 
-    if (path === PATH_ID && entityTypeId >= 0) {
+    if (column.type === attributeFrontendTypeUtils.TYPES.FILE.id) {
+        return <FilePreview
+            fileInfo={children}
+            size={column.previewSize} />;
+    }
+
+    if (column.path === PATH_ID && entityTypeId >= 0) {
+        if (newEntity) {
+            return <></>;
+        }
+
         return <Wrapper>
             <Link to={`/entities/${entityTypeId}/${children}`}>{children}</Link>
         </Wrapper>;

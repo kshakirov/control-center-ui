@@ -1,4 +1,7 @@
 import {
+    forwardRef,
+    useRef,
+    useMemo,
     useCallback
 } from 'react';
 
@@ -7,7 +10,9 @@ import {
 } from '@mui/material/styles';
 
 import {
-    Button
+    Button,
+    IconButton,
+    SvgIcon
 } from '@mui/material';
 
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
@@ -24,15 +29,26 @@ const VisuallyHiddenInput = styled('input')({
     width: 1,
 });
 
-export default function FileUploadButton({
+const FileUploadButton = forwardRef(({
     disabled = false,
     label = 'Upload file',
-    icon = <CloudUploadIcon />,
+    iconComponent = CloudUploadIcon,
+    mode = 'full',
     variant = 'text',
+    color = 'primary',
     size = 'medium',
     accept = '',
-    onSelect = () => {}
-}) {
+    onSelect = () => {},
+    ...otherProps // Tooltip or other wrappers
+}, ref) => {
+    const fileInputRef = useRef(null);
+
+    const icon = useMemo(() => <SvgIcon
+        component={iconComponent}
+        fontSize={size} />, [iconComponent, size]);
+
+    const handleButtonClick = useCallback(() => fileInputRef.current.click(), []);
+
     const handleChange = useCallback(event => {
         if (event.target.files.length > 0) {
             onSelect && onSelect(event.target.files[0]);
@@ -40,21 +56,35 @@ export default function FileUploadButton({
         }
     }, [onSelect]);
 
-    return (
-        <Button
-            component="label"
-            role={undefined}
-            tabIndex={-1}
+    return <>
+        {mode === 'full' && <Button
+            ref={ref}
             disabled={disabled}
             variant={variant}
+            color={color}
             size={size}
             startIcon={icon}
-        >
-            {label}
-            <VisuallyHiddenInput
-                type="file"
-                accept={accept}
-                onChange={handleChange} />
-        </Button>
-      );
-};
+            onClick={handleButtonClick}
+            {...otherProps}
+        >{label}</Button>}
+        {mode === 'icon' && <IconButton
+            ref={ref}
+            disabled={disabled}
+            color={color}
+            size={size}
+            onClick={handleButtonClick}
+            {...otherProps}
+        >{icon}</IconButton>}
+        {(mode !== 'full' && mode !== 'icon') && <div
+            ref={ref}
+            {...otherProps}
+        >Unsupported mode: {mode}</div>}
+        <VisuallyHiddenInput
+            type="file"
+            ref={fileInputRef}
+            accept={accept}
+            onChange={handleChange} />
+    </>;
+});
+
+export default FileUploadButton;

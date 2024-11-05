@@ -1,6 +1,6 @@
 import Autocomplete from '../../../../common/Autocomplete';
 
-import AuditButton from './AuditButton';
+import AuditButton from './common/audit/AuditButton';
 
 import useValue from './hooks/useValue';
 
