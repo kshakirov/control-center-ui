@@ -16,9 +16,9 @@ import SettingsIcon from '@mui/icons-material/Settings';
 
 import FileUploadButton from '../../../../../common/FileUploadButton';
 import WebcamCaptureButton from '../../../../../common/webcamCapture/WebcamCaptureButton';
+import FilePreview from '../../../../../common/filePreview/FilePreview';
 
 import AuditButton from '../common/audit/AuditButton';
-import FilePreview from '../common/file/FilePreview';
 
 import AdvancedDownloadDialog from './AdvancedDownloadDialog';
 

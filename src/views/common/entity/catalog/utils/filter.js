@@ -32,6 +32,10 @@ const TYPES = {
     ARRAY: {
         id: 'array',
         name: 'Array'
+    },
+    FILE: {
+        id: 'file',
+        name: 'File'
     }
 };
 

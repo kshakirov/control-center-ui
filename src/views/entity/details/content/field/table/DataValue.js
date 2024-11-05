@@ -7,8 +7,7 @@ import {
 } from 'react-router-dom';
 
 import DateTime from '../../../../../common/DateTime';
-
-import FilePreview from '../common/file/FilePreview';
+import FilePreview from '../../../../../common/filePreview/FilePreview';
 
 import attributeFrontendTypeUtils from '../../../../attribute/utils/frontendType';
 

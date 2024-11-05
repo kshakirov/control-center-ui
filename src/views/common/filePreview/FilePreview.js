@@ -9,7 +9,7 @@ import {
 
 import FileViewerDialog from './FileViewerDialog';
 
-import config from '../../../../../../../config/config';
+import config from '../../../config/config';
 
 const Image = styled('img')(({
     size = 100

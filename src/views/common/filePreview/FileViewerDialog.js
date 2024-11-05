@@ -14,7 +14,7 @@ import {
     Button,
 } from '@mui/material';
 
-import config from '../../../../../../../config/config';
+import config from '../../../config/config';
 
 const Image = styled('img')(() => ({
     width: '100%'
