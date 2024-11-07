@@ -16,7 +16,7 @@ import {
 
 import axios from 'axios';
 
-import SingleSelect  from '../../common/SingleSelect';
+import Autocomplete from '../../common/Autocomplete';
 import DataGridWrapper from '../../common/simpleList/DataGridWrapper';
 
 import roleUtils from '../attributeSet/utils/role';
@@ -137,12 +137,12 @@ export default function AttributeSets({
         slots={({
             topComponents: {
                 left: entityTypesLoading ? [] : [
-                    <SingleSelect
+                    <Autocomplete
                         key="entity-type"
                         id="entity-type"
                         label="Entity type"
                         defaultValue={initialEntityTypeId}
-                        menuItems={entityTypeItems}
+                        options={entityTypeItems}
                         onChange={entityTypeId => updateEntityTypeId(entityTypeId)} />
                 ]
             }

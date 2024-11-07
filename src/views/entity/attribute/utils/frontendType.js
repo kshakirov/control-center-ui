@@ -58,6 +58,10 @@ const TYPES = {
     LONG_TEXT: {
         id: 'long_text',
         name: 'long_text'
+    },
+    TEXT_HTML: {
+        id: 'text_html',
+        name: 'text_html'
     }
 };
 

@@ -20,7 +20,7 @@ import StarRateIcon from '@mui/icons-material/StarRate';
 import PriorityHighIcon from '@mui/icons-material/PriorityHigh';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 
-import SingleSelect  from '../../common/SingleSelect';
+import Autocomplete  from '../../common/Autocomplete';
 import DataGridWrapper from '../../common/simpleList/DataGridWrapper';
 
 const ALL_ENTITY_TYPE = {
@@ -141,12 +141,12 @@ export default function Attributes({
         slots={({
             topComponents: {
                 left: entityTypesLoading ? [] : [
-                    <SingleSelect
+                    <Autocomplete
                         key="entity-type"
                         id="entity-type"
                         label="Entity type"
                         defaultValue={initialEntityTypeId}
-                        menuItems={entityTypeItems}
+                        options={entityTypeItems}
                         onChange={entityTypeId => updateEntityTypeId(entityTypeId)} />
                 ]
             }

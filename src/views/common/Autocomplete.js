@@ -136,6 +136,7 @@ export default function CustomAutocomplete({
 	highlight = false,
     options,
 	adornment = DEFAULT_ADORNMENT,
+    slotProps,
     value,
     defaultValue,
     onChange,
@@ -187,7 +188,8 @@ export default function CustomAutocomplete({
         onChange={(_event, value) => handleChange(value)}
         renderInput={renderInputLocal}
         renderOption={renderOption}
-        renderTags={renderTags} />;
+        renderTags={renderTags}
+        slotProps={slotProps} />;
 
     return <FormControl fullWidth className={className}>
         {innerComponents}

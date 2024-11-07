@@ -43,7 +43,6 @@ export default function EntityDetails({
         console.log(changedProperties, 'changedProperties');
     }, [changedProperties]);
 
-    // TODO Remove or replace for similar (same root) attributes
     const changeItemValue = useCallback((item, value) => setChangedProperties(changedProperties => ({
         ...changedProperties,
         [item.path]: {

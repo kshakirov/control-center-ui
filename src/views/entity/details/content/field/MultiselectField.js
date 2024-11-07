@@ -9,6 +9,11 @@ import {
     Tooltip
 } from '@mui/material';
 
+import {
+    Link
+} from 'react-router-dom';
+
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import ClearIcon from '@mui/icons-material/Clear';
 import SettingsIcon from '@mui/icons-material/Settings';
 
@@ -50,17 +55,32 @@ export default function MultiselectField({
             error={!!item.error}
             adornment={{
                 end: <Stack direction="row">
-                    {value?.id && <Tooltip title="Clear">
-                        <IconButton
-                            size="small"
-                            disabled={disabled}
-                            onClick={() => changeValue(null)}
-                        >
-                            <ClearIcon fontSize="small" />
-                        </IconButton>
-                    </Tooltip>}
+                    {value?.id && <>
+                        <Tooltip title="Open">
+                            <Link to={`/entities/${item.entityTypeId}/${value.id}`}>
+                                <IconButton
+                                    color="primary"
+                                    size="small"
+                                    disabled={disabled}
+                                >
+                                    <OpenInNewIcon fontSize="small" />
+                                </IconButton>
+                            </Link>
+                        </Tooltip>
+                        <Tooltip title="Clear">
+                            <IconButton
+                                color="error"
+                                size="small"
+                                disabled={disabled}
+                                onClick={() => changeValue(null)}
+                            >
+                                <ClearIcon fontSize="small" />
+                            </IconButton>
+                        </Tooltip>
+                    </>}
                     {canChooseReference && <Tooltip title="Select">
                         <IconButton
+                            color="success"
                             size="small"
                             disabled={disabled}
                             onClick={() => setChooseReference(true)}

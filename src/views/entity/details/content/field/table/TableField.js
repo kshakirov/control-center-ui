@@ -227,7 +227,7 @@ export default function TableField({
     const rows = value?.rows || [];
 
     return <>
-        <Stack spacing={1}>
+        <Stack spacing={0.5}>
             <Stack direction="row" alignItems="center" spacing={0.5} flexWrap="wrap" useFlexGap>
                 <Typography variant="subtitle1">{item.name}</Typography>
                 {canChooseReferences && <>

@@ -7,6 +7,7 @@ import TableField from './table/TableField';
 import FileField from './file/FileField';
 import CheckboxField from './CheckboxField';
 import LongTextField from './LongTextField';
+import TextHtmlField from './TextHtmlField';
 
 import attributeFrontendTypeUtils from '../../../attribute/utils/frontendType';
 
@@ -72,6 +73,12 @@ export default function Field({
                 onChange={onChange} />
         case attributeFrontendTypeUtils.TYPES.LONG_TEXT.id:
             return <LongTextField
+                loading={loading}
+                disabled={disabled}
+                item={item}
+                onChange={onChange} />
+        case attributeFrontendTypeUtils.TYPES.TEXT_HTML.id:
+            return <TextHtmlField
                 loading={loading}
                 disabled={disabled}
                 item={item}

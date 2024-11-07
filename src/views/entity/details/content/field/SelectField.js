@@ -4,6 +4,12 @@ import AuditButton from './common/audit/AuditButton';
 
 import useValue from './hooks/useValue';
 
+const slotProps = {
+    clearIndicator: {
+        color: 'error'
+    }
+};
+
 export default function SelectField({
     loading = false,
     disabled = false,
@@ -25,6 +31,7 @@ export default function SelectField({
             end: <AuditButton
                 disabled={loading || disabled} />
         }}
+        slotProps={slotProps}
         options={item.options || []}
         value={value || null}
         onChange={changeValue} />
