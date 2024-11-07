@@ -89,7 +89,7 @@ export default function Filter({
             id={`filter-${column.path}`}
             size="small"
             disabled={disabled}
-            value={localFilter.value}
+            value={localFilter.value || ''}
             onBlur={reset}
             onChange={setLocalFilterValue}
             onKeyUp={applyFilterOnKeyUp}
@@ -99,7 +99,7 @@ export default function Filter({
             size="small"
             type="number"
             disabled={disabled}
-            value={localFilter.value}
+            value={localFilter.value || ''}
             onBlur={reset}
             onChange={setLocalFilterValue}
             onKeyUp={applyFilterOnKeyUp}

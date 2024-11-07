@@ -31,6 +31,7 @@ import ProductsContainer from '../containers/entity/product/catalog/Product';
 import ProductContainer from '../containers/entity/product/single/Product';
 
 import EntitiesCatalogContainer from '../containers/entity/catalog/EntitiesCatalog';
+import NewEntityDetailsContainer from '../containers/entity/details/NewEntityDetails';
 import EntityDetailsContainer from '../containers/entity/details/EntityDetails';
 
 import AttributesContainer from '../containers/entity/attributes/Attributes';
@@ -195,6 +196,11 @@ const ROUTES = [
         id: 'entities',
         path: '/entities',
         component: <EntitiesCatalogContainer />
+    },
+    {
+        id: 'entity-details-new',
+        path: '/entities/:entityTypeId/new',
+        component: <NewEntityDetailsContainer />
     },
     {
         id: 'entity-details',

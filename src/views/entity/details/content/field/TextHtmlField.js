@@ -46,7 +46,7 @@ export default function TextHtmlField({
         </Stack>}
         <JoditEditor
             config={config}
-            value={value}
+            value={value || ''}
             onChange={changeValue}
         />
     </Wrapper>;
