@@ -15,7 +15,7 @@ import {
     FormControlLabel
 } from '@mui/material';
 
-import FormControlInput from '../../../../../common/FormControlInput';
+import FormControlInput from '../../../../../../common/FormControlInput';
 
 export default function AdvancedDownloadDialog({
     fileName = '',

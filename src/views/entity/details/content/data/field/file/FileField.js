@@ -14,9 +14,9 @@ import {
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 import SettingsIcon from '@mui/icons-material/Settings';
 
-import FileUploadButton from '../../../../../common/FileUploadButton';
-import WebcamCaptureButton from '../../../../../common/webcamCapture/WebcamCaptureButton';
-import FilePreview from '../../../../../common/filePreview/FilePreview';
+import FileUploadButton from '../../../../../../common/FileUploadButton';
+import WebcamCaptureButton from '../../../../../../common/webcamCapture/WebcamCaptureButton';
+import FilePreview from '../../../../../../common/filePreview/FilePreview';
 
 import AuditButton from '../common/audit/AuditButton';
 
@@ -28,6 +28,7 @@ export default function FileField({
     loading = false,
     disabled = false,
     item = {},
+    onLoadAudits,
     onDownloadFile,
     onChange
 }) {
@@ -113,7 +114,9 @@ export default function FileField({
                     </Button>
                 </ButtonGroup>}
                 <AuditButton
-                    disabled={loading || disabled} />
+                    disabled={loading || disabled}
+                    item={item}
+                    onLoadAudits={onLoadAudits} />
             </Stack>
         </Stack>
         {showAdvancedDownloadDialog && <AdvancedDownloadDialog

@@ -16,6 +16,7 @@ export {
 };
 
 export default function PimsDataGrid({
+    density = 'standard',
     server = false,
     loading = false,
     initialState = {},
@@ -31,6 +32,7 @@ export default function PimsDataGrid({
 
     return <div style={{ width: '100%' }}>
         <DataGrid
+            density={density}
             experimentalFeatures={{
                 columnGrouping: !!columnGrouping
             }}

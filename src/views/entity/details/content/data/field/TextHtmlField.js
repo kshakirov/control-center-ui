@@ -26,6 +26,7 @@ export default function TextHtmlField({
     loading = false,
     disabled = false,
     item = {},
+    onLoadAudits,
     onChange
 }) {
     const [value, changeValue] = useValue(item, onChange);
@@ -39,7 +40,9 @@ export default function TextHtmlField({
         <Stack direction="row" alignItems="center" spacing={0.5} flexWrap="wrap" useFlexGap>
             <Typography variant="subtitle1">{item.name}</Typography>
             <AuditButton
-                disabled={loading || disabled} />
+                disabled={loading || disabled}
+                item={item}
+                onLoadAudits={onLoadAudits} />
         </Stack>
         {item.errors && <Stack>
             {item.errors.map(error => <FormHelperText key={error} error>{error}</FormHelperText>)}

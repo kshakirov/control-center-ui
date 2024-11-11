@@ -2,9 +2,9 @@ import {
     useCallback
 } from 'react';
 
-import dataUtils from '../../../../common/utils/data';
+import dataUtils from '../../../../../common/utils/data';
 
-import FormControlInput from '../../../../common/FormControlInput';
+import FormControlInput from '../../../../../common/FormControlInput';
 
 import AuditButton from './common/audit/AuditButton';
 
@@ -14,6 +14,7 @@ export default function NumberField({
     loading = false,
     disabled = false,
     item = {},
+    onLoadAudits,
     onChange
 }) {
     const valueTransformer = useCallback(value => dataUtils.convert(
@@ -32,7 +33,9 @@ export default function NumberField({
         error={!!item.error}
         adornment={{
             end: <AuditButton
-                disabled={loading || disabled} />
+                disabled={loading || disabled}
+                item={item}
+                onLoadAudits={onLoadAudits} />
         }}
         value={value != null ? value : ''}
         onChange={changeValue} />

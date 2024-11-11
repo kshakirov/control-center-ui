@@ -9,7 +9,7 @@ import CheckboxField from './CheckboxField';
 import LongTextField from './LongTextField';
 import TextHtmlField from './TextHtmlField';
 
-import attributeFrontendTypeUtils from '../../../attribute/utils/frontendType';
+import attributeFrontendTypeUtils from '../../../../attribute/utils/frontendType';
 
 const ID_TYPE = 'id';
 
@@ -18,6 +18,7 @@ export default function Field({
     disabled = false,
     item = {},
     onLoadEntities,
+    onLoadAudits,
     onDownloadFile,
     onChange
 }) {
@@ -31,18 +32,21 @@ export default function Field({
                 loading={loading}
                 disabled={disabled}
                 item={item}
+                onLoadAudits={onLoadAudits}
                 onChange={onChange} />
         case attributeFrontendTypeUtils.TYPES.NUMBER.id:
             return <NumberField
                 loading={loading}
                 disabled={disabled}
                 item={item}
+                onLoadAudits={onLoadAudits}
                 onChange={onChange} />
         case attributeFrontendTypeUtils.TYPES.SELECT.id:
             return <SelectField
                 loading={loading}
                 disabled={disabled}
                 item={item}
+                onLoadAudits={onLoadAudits}
                 onChange={onChange} />
         case attributeFrontendTypeUtils.TYPES.MULTISELECT.id:
             return <MultiselectField
@@ -50,6 +54,7 @@ export default function Field({
                 disabled={disabled}
                 item={item}
                 onLoadEntities={onLoadEntities}
+                onLoadAudits={onLoadAudits}
                 onChange={onChange} />
         case attributeFrontendTypeUtils.TYPES.TABLE.id:
             return <TableField
@@ -57,12 +62,14 @@ export default function Field({
                 disabled={disabled}
                 item={item}
                 onLoadEntities={onLoadEntities}
+                onLoadAudits={onLoadAudits}
                 onChange={onChange} />
         case attributeFrontendTypeUtils.TYPES.FILE.id:
             return <FileField
                 loading={loading}
                 disabled={disabled}
                 item={item}
+                onLoadAudits={onLoadAudits}
                 onDownloadFile={onDownloadFile}
                 onChange={onChange} />
         case attributeFrontendTypeUtils.TYPES.CHECKBOX.id:
@@ -70,18 +77,21 @@ export default function Field({
                 loading={loading}
                 disabled={disabled}
                 item={item}
+                onLoadAudits={onLoadAudits}
                 onChange={onChange} />
         case attributeFrontendTypeUtils.TYPES.LONG_TEXT.id:
             return <LongTextField
                 loading={loading}
                 disabled={disabled}
                 item={item}
+                onLoadAudits={onLoadAudits}
                 onChange={onChange} />
         case attributeFrontendTypeUtils.TYPES.TEXT_HTML.id:
             return <TextHtmlField
                 loading={loading}
                 disabled={disabled}
                 item={item}
+                onLoadAudits={onLoadAudits}
                 onChange={onChange} />
         default:
             return <div>Unsupported: {item.type} - {item.name}</div>;

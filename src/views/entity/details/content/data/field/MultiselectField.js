@@ -17,8 +17,8 @@ import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import ClearIcon from '@mui/icons-material/Clear';
 import SettingsIcon from '@mui/icons-material/Settings';
 
-import FormControlInput from '../../../../common/FormControlInput';
-import EntitiesReferenceDialog from '../../../../common/entity/reference/EntitiesReferenceDialog';
+import FormControlInput from '../../../../../common/FormControlInput';
+import EntitiesReferenceDialog from '../../../../../common/entity/reference/EntitiesReferenceDialog';
 
 import AuditButton from './common/audit/AuditButton';
 
@@ -29,6 +29,7 @@ export default function MultiselectField({
     disabled = false,
     item = {},
     onLoadEntities,
+    onLoadAudits,
     onChange
 }) {
     const canChooseReference = item.entityTypeId >= 0 && !!onLoadEntities;
@@ -89,7 +90,9 @@ export default function MultiselectField({
                         </IconButton>
                     </Tooltip>}
                     <AuditButton
-                        disabled={loading || disabled} />
+                        disabled={loading || disabled}
+                        item={item}
+                        onLoadAudits={onLoadAudits} />
                 </Stack>
             }}
             value={value?.preview || ''} />

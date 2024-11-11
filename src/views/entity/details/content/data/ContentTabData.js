@@ -8,7 +8,7 @@ import {
 
 import Field from './field/Field';
 
-import attributeFrontendTypeUtils from '../../attribute/utils/frontendType';
+import attributeFrontendTypeUtils from '../../../attribute/utils/frontendType';
 
 const contentForLoading = Array.from({
     length: 3
@@ -24,6 +24,7 @@ export default function ContentTabData({
     disabled = false,
     content = [],
     onLoadEntities,
+    onLoadAudits,
     onDownloadFile,
     onChange
 }) {
@@ -33,8 +34,9 @@ export default function ContentTabData({
         disabled={disabled}
         item={contentItem}
         onLoadEntities={onLoadEntities}
+        onLoadAudits={onLoadAudits}
         onDownloadFile={onDownloadFile}
-        onChange={onChange} />), [loading, disabled, content, onLoadEntities, onDownloadFile, onChange]);
+        onChange={onChange} />), [loading, disabled, content, onLoadEntities, onLoadAudits, onDownloadFile, onChange]);
 
     return <Stack spacing={2}>{renderedContent}</Stack>;
 }

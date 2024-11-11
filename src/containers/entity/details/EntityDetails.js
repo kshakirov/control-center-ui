@@ -79,6 +79,17 @@ export default function EntityDetails() {
     const changeCurrentAttributeSetId = useCallback(
         attributeSetId => loadData(entityTypeId, id, attributeSetId), [loadData, entityTypeId, id]);
 
+    const loadAudits = useCallback(request => {
+        return axios.post(`/entity/entities/${id}/audits`, request)
+            .then(({
+                data
+            }) => data)
+            .catch(error => {
+                setError(error.response?.data?.error || error.message);
+                throw error;
+            });
+    }, [id]);
+
     const downloadFile = useCallback((
         url = ''
     ) => {
@@ -102,8 +113,6 @@ export default function EntityDetails() {
                 };
             })
             .catch(error => {
-                console.log(error);
-                
                 setError(error.response?.data?.error || error.message);
                 throw error;
             });
@@ -147,6 +156,7 @@ export default function EntityDetails() {
             currentAttributeSetId={currentAttributeSetId}
             onCurrentAttributeSetIdChange={changeCurrentAttributeSetId}
             onLoadEntities={catalogUtils.loadData}
+            onLoadAudits={loadAudits}
             onDownloadFile={downloadFile}
             onSave={save}
             onClose={close} />

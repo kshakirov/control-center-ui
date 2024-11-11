@@ -6,10 +6,10 @@ import {
     Link
 } from 'react-router-dom';
 
-import DateTime from '../../../../../common/DateTime';
-import FilePreview from '../../../../../common/filePreview/FilePreview';
+import DateTime from '../../../../../../common/DateTime';
+import FilePreview from '../../../../../../common/filePreview/FilePreview';
 
-import attributeFrontendTypeUtils from '../../../../attribute/utils/frontendType';
+import attributeFrontendTypeUtils from '../../../../../attribute/utils/frontendType';
 
 const Wrapper = styled('div')(() => ({
 }));

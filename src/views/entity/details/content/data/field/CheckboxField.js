@@ -3,7 +3,7 @@ import {
     FormHelperText
 } from '@mui/material';
 
-import CheckBox from '../../../../common/CheckBox';
+import CheckBox from '../../../../../common/CheckBox';
 
 import AuditButton from './common/audit/AuditButton';
 
@@ -13,6 +13,7 @@ export default function CheckboxField({
     loading = false,
     disabled = false,
     item = {},
+    onLoadAudits,
     onChange
 }) {
     const [value, changeValue] = useValue(item, onChange);
@@ -27,7 +28,9 @@ export default function CheckboxField({
             defaultValue={value || false}
             onChange={changeValue} />
         <AuditButton
-            disabled={loading || disabled} />
+            disabled={loading || disabled}
+            item={item}
+            onLoadAudits={onLoadAudits} />
         {item.error && <FormHelperText error>{item.error}</FormHelperText>}
     </Stack>
 }

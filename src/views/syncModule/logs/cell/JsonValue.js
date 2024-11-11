@@ -6,7 +6,7 @@ import {
     Button
 } from '@mui/material';
 
-import JsonViewer from './JsonViewer';
+import JsonViewer from '../../../common/JsonViewer';
 
 export default function JsonValue({
     children = ''
@@ -15,6 +15,9 @@ export default function JsonValue({
 
     return <>
         <Button onClick={() => setOpenJsonViewer(true)}>Open</Button>
-        {openJsonViewer && <JsonViewer json={children} onClose={() => setOpenJsonViewer(false)} />}
+        {openJsonViewer && <JsonViewer
+            maxWidth="xl"
+            json={children}
+            onClose={() => setOpenJsonViewer(false)} />}
     </>;
 }

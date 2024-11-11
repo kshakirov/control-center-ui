@@ -27,9 +27,9 @@ import ClearIcon from '@mui/icons-material/Clear';
 import LinkIcon from '@mui/icons-material/Link';
 import LinkOffIcon from '@mui/icons-material/LinkOff';
 
-import FileUploadButton from '../../../../../common/FileUploadButton';
-import WebcamCaptureButton from '../../../../../common/webcamCapture/WebcamCaptureButton';
-import EntitiesReferenceDialog from '../../../../../common/entity/reference/EntitiesReferenceDialog';
+import FileUploadButton from '../../../../../../common/FileUploadButton';
+import WebcamCaptureButton from '../../../../../../common/webcamCapture/WebcamCaptureButton';
+import EntitiesReferenceDialog from '../../../../../../common/entity/reference/EntitiesReferenceDialog';
 
 import AuditButton from '../common/audit/AuditButton';
 import DataValue from './DataValue';
@@ -95,6 +95,7 @@ export default function TableField({
     disabled = false,
     item = {},
     onLoadEntities,
+    onLoadAudits,
     onChange
 }) {
     const canChooseReferences = item.entityTypeId >= 0 && !!onLoadEntities && (item.add || item.link);
@@ -269,7 +270,9 @@ export default function TableField({
                     </Tooltip>}
                 </>}
                 <AuditButton
-                    disabled={loading || disabled} />
+                    disabled={loading || disabled}
+                    item={item}
+                    onLoadAudits={onLoadAudits} />
             </Stack>
             {item.errors && <Stack>
                 {item.errors.map(error => <FormHelperText key={error} error>{error}</FormHelperText>)}

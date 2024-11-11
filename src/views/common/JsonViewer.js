@@ -10,15 +10,21 @@ import {
     DialogContent
 } from '@mui/material';
 
-import CodeEditor from '../../../common/CodeEditor';
+import CodeEditor from './CodeEditor';
 
 export default function JsonViewer({
+    maxWidth = 'sm',
     json,
     onClose = () => {}
 }) {
     const formattedJson = useMemo(() => JSON.stringify(json, null, '\t'), [json]);
 
-    return <Dialog open onClose={onClose} fullWidth>
+    return <Dialog
+        open
+        fullWidth
+        maxWidth={maxWidth}
+        onClose={onClose}
+    >
         <DialogTitle>JSON Viewer</DialogTitle>
         <DialogContent dividers>
             <CodeEditor

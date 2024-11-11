@@ -1,4 +1,4 @@
-import React, {
+import {
     useCallback,
     useMemo
 } from "react";
@@ -28,42 +28,20 @@ const Item = styled('div')(() => ({
     textAlign: 'left'
 }));
 
-const DEFAULT_ADORNMENT = {
-    start: undefined,
-    end: undefined
-};
-
 const renderInput = (
     parameters = {},
     label,
     error = false,
-    highlight = false,
-    adornment = DEFAULT_ADORNMENT
+    highlight = false
 ) => {
     const inputSx = highlight ? {
 		backgroundColor: yellow[100]
 	} : {};
-
-    /* const parametersInputProps = parameters.InputProps || {};
-
-    const inputProps = {
-        ...parametersInputProps,
-        startAdornment: parametersInputProps.startAdornment ? <Stack>
-            {parametersInputProps.startAdornment}
-            {adornment?.start}
-        </Stack> : adornment?.start,
-        endAdornment: parametersInputProps.endAdornment ? <Stack>
-            {parametersInputProps.endAdornment}
-            {adornment?.end}
-        </Stack> : adornment?.end
-    }; */
-
     return <TextField
         {...parameters}
         sx={inputSx}
         label={label}
-        error={error}
-        /* InputProps={inputProps} */ />;
+        error={error} />;
 };
 
 const defaultOptionFormatter = option => option.name || option.id?.toString() || 'Unknown';
@@ -122,7 +100,7 @@ export {
     createClickableTagRenderer
 };
 
-export default function CustomAutocomplete({
+const CustomAutocomplete = ({
     id = 'custom-autocomplete',
     size = 'medium',
     className = undefined,
@@ -135,7 +113,6 @@ export default function CustomAutocomplete({
 	error = false,
 	highlight = false,
     options,
-	adornment = DEFAULT_ADORNMENT,
     slotProps,
     value,
     defaultValue,
@@ -143,7 +120,7 @@ export default function CustomAutocomplete({
     optionFormatter = defaultOptionFormatter,
     optionRenderer = defaultOptionRenderer,
     tagRenderer = defaultTagRenderer
-}) {
+}) => {
     const helperTextId = useMemo(() => `${id}-helper-text`, [id]);
 
     const state = useMemo(() => ({
@@ -159,7 +136,7 @@ export default function CustomAutocomplete({
     }), [options, optionFormatter]);
 
     const renderInputLocal = useCallback(
-        parameters => renderInput(parameters, label, error, highlight, adornment), [label, error, highlight, adornment]);
+        parameters => renderInput(parameters, label, error, highlight), [label, error, highlight]);
     
     const renderOption = useCallback((props, option) => optionRenderer(state, props, option), [optionRenderer, state]);
 
@@ -195,4 +172,6 @@ export default function CustomAutocomplete({
         {innerComponents}
         {helper && <FormHelperText id={helperTextId} error={error}>{helper}</FormHelperText>}
     </FormControl>;
-}
+};
+
+export default CustomAutocomplete;

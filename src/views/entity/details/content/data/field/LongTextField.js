@@ -1,13 +1,14 @@
-import FormControlInput from '../../../../common/FormControlInput';
+import FormControlInput from '../../../../../common/FormControlInput';
 
 import AuditButton from './common/audit/AuditButton';
 
 import useValue from './hooks/useValue';
 
-export default function TextField({
+export default function LongTextField({
     loading = false,
     disabled = false,
     item = {},
+    onLoadAudits,
     onChange
 }) {
     const [value, changeValue] = useValue(item, onChange);
@@ -15,6 +16,7 @@ export default function TextField({
     return <FormControlInput
         id={item.path}
         size="small"
+        multiline
         label={item.name}
         loading={loading}
         disabled={item.readOnly || disabled}
@@ -22,7 +24,10 @@ export default function TextField({
         error={!!item.error}
         adornment={{
             end: <AuditButton
-                disabled={loading || disabled} />
+                top
+                disabled={loading || disabled}
+                item={item}
+                onLoadAudits={onLoadAudits} />
         }}
         value={value || ''}
         onChange={changeValue} />

@@ -11,14 +11,20 @@ import {
 } from '@mui/material';
 
 import Tabs from '../../../common/Tabs';
-import ContentTabData from './ContentTabData';
+import ContentTabData from './data/ContentTabData';
+import Audits from './audit/Audits';
 
-const tabsForLoading = Array.from({
+const TABS_FOR_LOADING = Array.from({
     length: 1
 }, (_value, index) => ({
     id: `content-for-loading-${index}`,
     name: 'Loading'
 }));
+
+const AUDITS_TAB = {
+    id: 'audits',
+    name: 'Audits'
+};
 
 export default function Content({
     loading = false,
@@ -26,6 +32,7 @@ export default function Content({
     entity = {},
     changedProperties = {},
     onLoadEntities,
+    onLoadAudits,
     onDownloadFile,
     onChange
 }) {
@@ -35,7 +42,7 @@ export default function Content({
     const [currentTab, setCurrentTab] = useState(undefined);
 
     useEffect(() => {
-        const tabs = loading ? tabsForLoading : (entity.tabs || []);
+        const tabs = loading ? TABS_FOR_LOADING : (entity.tabs || []).concat(AUDITS_TAB);
         const tabsById = tabs.reduce((result, tab) => {
             result.set(tab.id, tab);
             return result;
@@ -75,12 +82,15 @@ export default function Content({
         <Tabs
             value={currentTab?.id}
             onChange={changeCurrentTabId}>{renderedTabs}</Tabs>
-        <ContentTabData
+        {currentTab?.id !== AUDITS_TAB.id && <ContentTabData
             loading={localLoading}
             disabled={disabled}
             content={currentTab?.content}
             onLoadEntities={onLoadEntities}
+            onLoadAudits={onLoadAudits}
             onDownloadFile={onDownloadFile}
-            onChange={onChange} />
+            onChange={onChange} />}
+        {currentTab?.id === AUDITS_TAB.id && <Audits
+            onLoadAudits={onLoadAudits} />}
     </Stack>;
 }
