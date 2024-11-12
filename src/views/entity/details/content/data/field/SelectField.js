@@ -1,6 +1,10 @@
+import {
+    Stack
+} from '@mui/material';
+
 import Autocomplete from '../../../../../common/Autocomplete';
 
-// import AuditTooltip from './common/audit/AuditTooltip';
+import AuditButton from './common/audit/AuditButton';
 
 import useValue from './hooks/useValue';
 
@@ -14,30 +18,12 @@ export default function SelectField({
     loading = false,
     disabled = false,
     item = {},
-    // onLoadAudits,
+    onLoadAudits,
     onChange
 }) {
     const [value, changeValue] = useValue(item, onChange);
 
-    return <Autocomplete
-        id={item.path}
-        size="small"
-        label={item.name}
-        clearable
-        loading={loading}
-        disabled={item.readOnly || disabled}
-        helper={item.error}
-        error={!!item.error}
-        slotProps={slotProps}
-        options={item.options || []}
-        value={value || null}
-        onChange={changeValue} />
-
-    /* return <AuditTooltip
-        disabled={loading || disabled}
-        item={item}
-        onLoadAudits={onLoadAudits}
-    >
+    return <Stack alignItems="center" direction="row" spacing={0.5}>
         <Autocomplete
             id={item.path}
             size="small"
@@ -51,5 +37,9 @@ export default function SelectField({
             options={item.options || []}
             value={value || null}
             onChange={changeValue} />
-    </AuditTooltip> */
+        <AuditButton
+            disabled={loading || disabled}
+            item={item}
+            onLoadAudits={onLoadAudits} />
+    </Stack>
 }
