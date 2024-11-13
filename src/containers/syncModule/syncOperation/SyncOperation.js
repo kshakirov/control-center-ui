@@ -36,6 +36,7 @@ export default function SyncOperation() {
     }));
     const [pipes, setPipes] = useState([]);
     const [entityTypes, setEntityTypes] = useState([]);
+    const [attributes, setAttributes] = useState([]);
     const [schemas, setSchemas] = useState([]);
     const [filters, setFilters] = useState([]);
     const [operations, setOperations] = useState([]);
@@ -57,6 +58,7 @@ export default function SyncOperation() {
                 });
                 setPipes(data?.pipes || []);
                 setEntityTypes(data?.entityTypes || []);
+                setAttributes(data?.attributes || []);
                 setSchemas(data?.schemas || []);
                 setFilters(data?.filters || []);
                 setOperations(data?.operations || []);
@@ -194,6 +196,7 @@ export default function SyncOperation() {
             syncOperation={syncOperation}
             pipes={pipes}
             entityTypes={entityTypes}
+            attributes={attributes}
             schemas={schemas}
             filters={filters}
             operations={operations}

@@ -15,6 +15,7 @@ export default function Main({
     syncOperation = {},
     pipes = [],
     entityTypes = [],
+    attributes = [],
     schemas = [],
     filters = [],
     validationState = {},
@@ -53,6 +54,8 @@ export default function Main({
                         loading={loading}
                         disabled={disabled}
                         syncOperation={syncOperation}
+                        attributes={attributes}
+                        entityTypes={entityTypes}
                         onChange={onChange}
                         onRefreshLastRun={onRefreshLastRun} />
                 </GridItem>

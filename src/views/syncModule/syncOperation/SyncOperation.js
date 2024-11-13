@@ -23,6 +23,7 @@ export default function SyncOperation({
     syncOperation = {},
     pipes = [],
     entityTypes = [],
+    attributes = [],
     schemas = [],
     filters = [],
     operations = [],
@@ -75,6 +76,7 @@ export default function SyncOperation({
                         syncOperation={unsavedSyncOperation}
                         pipes={pipes}
                         entityTypes={entityTypes}
+                        attributes={attributes}
                         schemas={schemas}
                         filters={filters}
                         operations={operations}
