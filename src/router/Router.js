@@ -1,16 +1,9 @@
-import {
-    useMemo
-} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 
-import {
-    BrowserRouter,
-    Routes,
-    Route
-} from "react-router-dom";
+import {Route, Routes, useLocation} from "react-router-dom";
 
-import {
-    ROUTES
-} from "./route";
+import {ROUTES} from "./route";
+import axios from "axios";
 
 export default function Router() {
     const renderedRoutes = useMemo(
@@ -18,10 +11,35 @@ export default function Router() {
             key={route.id}
             id={route.id}
             path={route.path}
-            element={route.component} />),
+            element={route.component}/>),
         []);
 
-    return <BrowserRouter>
-        <Routes>{renderedRoutes}</Routes>
-    </BrowserRouter>;
+    const {pathname} = useLocation();
+    const isLoginPage = pathname === '/login';
+
+    const [authCheckInProgress, setAuthCheckInProgress] = useState(!isLoginPage);
+    const [authenticated, setAuthenticated] = useState(isLoginPage || false);
+
+    useEffect(() => {
+        if (isLoginPage) {
+            return;
+        }
+        axios.get('/auth/check')
+            .then(() => setAuthenticated(true))
+            .catch(() => {
+                console.log('Not authenticated')
+                setAuthenticated(false);
+            }) //the redirect to login page is handled by the axios config
+            .finally(() => setAuthCheckInProgress(false));
+    }, [isLoginPage]);
+
+    if (authCheckInProgress) {
+        return <div>Checking if authorized...</div>;
+    }
+
+    if (!authenticated && !isLoginPage) {
+        return <div>Redirecting to login page...</div>;
+    }
+
+    return <Routes>{renderedRoutes}</Routes>
 };
