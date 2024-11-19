@@ -34,6 +34,10 @@ import EntitiesCatalogContainer from '../containers/entity/catalog/EntitiesCatal
 import NewEntityDetailsContainer from '../containers/entity/details/NewEntityDetails';
 import EntityDetailsContainer from '../containers/entity/details/EntityDetails';
 
+import EntityTypesContainer from '../containers/entity/types/EntityTypes';
+import NewEntityTypeContainer from '../containers/entity/types/NewEntityType';
+import EntityTypeContainer from '../containers/entity/type/EntityType';
+
 import AttributesContainer from '../containers/entity/attributes/Attributes';
 import NewAttributeContainer from '../containers/entity/attributes/NewAttribute';
 import AttributeContainer from '../containers/entity/attribute/Attribute';
@@ -206,6 +210,21 @@ const ROUTES = [
         id: 'entity-details',
         path: '/entities/:entityTypeId/:id',
         component: <EntityDetailsContainer />
+    },
+    {
+        id: 'entity-types',
+        path: '/entity-types',
+        component: <EntityTypesContainer />
+    },
+    {
+        id: 'entity-type-new',
+        path: '/entity-types/new',
+        component: <NewEntityTypeContainer />
+    },
+    {
+        id: 'entity-type',
+        path: '/entity-types/:id',
+        component: <EntityTypeContainer />
     },
     {
         id: 'attributes',

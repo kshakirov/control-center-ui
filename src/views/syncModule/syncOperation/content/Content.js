@@ -68,6 +68,7 @@ export default function Content({
         syncOperation,
         pipes,
         entityTypes,
+        attributes,
         schemas,
         filters,
         operations,

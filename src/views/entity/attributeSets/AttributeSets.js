@@ -113,7 +113,7 @@ export default function AttributeSets({
 
     useEffect(() => {
         setEntityTypesLoading(true);
-        axios.get('/entity-types')
+        axios.get('/entity-types/shorten')
             .then(res => setEntityTypes(res.data))
             .catch(e => console.log(e))
             .finally(() => setEntityTypesLoading(false));

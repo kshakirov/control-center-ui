@@ -28,7 +28,6 @@ import dateUtils from '../../../../../common/utils/date';
 
 import typeUtils from '../../../utils/type';
 import sinceUtils from '../../../utils/since';
-import {TYPES} from "../../../../logs/column/OperatorSelect";
 
 const RefreshButtonWrapper = styled('div')(() => ({
     alignContent: 'center'
@@ -87,6 +86,7 @@ export default function RunSince({
 
     useEffect(() => {
         console.log(`Selected custom last run field: ${customLastRunAttributeId}`);
+
         if (!customLastRunAttributeId || !useCustomLastRunField) {
             onChange({
                 lastModifiedByRefEntityTypeId: null,
@@ -101,7 +101,7 @@ export default function RunSince({
                 });
             }
         }
-    }, [customLastRunAttributeId, useCustomLastRunField, attributes]);
+    }, [onChange, customLastRunAttributeId, useCustomLastRunField, attributes]);
 
     const updateOperationLastRun = useCallback(lastRun => {
         const checkedLastRun = lastRun <= 0 ? dateUtils.UNIX_START_DATE : lastRun;

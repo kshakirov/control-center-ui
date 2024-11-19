@@ -79,7 +79,7 @@ const getInitialData = () => {
     };
 };
 
-const loadEntityTypes = () => axios.get('/entity-types')
+const loadEntityTypes = () => axios.get('/entity-types/shorten')
     .then(({
         data
     }) => data || []);
