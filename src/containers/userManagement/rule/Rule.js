@@ -45,7 +45,7 @@ const Rule = () => {
 
 	return (
 		<div >
-			<PimsAppBar menus={MENUS.USER.children} />
+			<PimsAppBar menu={MENUS.USER} />
 			<RuleView ruleData={state} breadcrumbs={["Rules", id]} />
 		</div>
 	);

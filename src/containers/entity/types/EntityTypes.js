@@ -32,7 +32,7 @@ export default function EntityTypes() {
     }, []);
 
     return <>
-        <AppBar menus={MENUS.ENTITY.children} />
+        <AppBar menu={MENUS.ENTITY} />
         <Container>
             <EntityTypesView
                 breadcrumbs={BREADCRUMBS}

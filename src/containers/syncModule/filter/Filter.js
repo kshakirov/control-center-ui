@@ -75,7 +75,7 @@ export default function Filter() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS.SYNC.children} />
+        <AppBar menu={MENUS.SYNC} />
         <FilterView
             breadcrumbs={breadcrumbs}
             loading={loading}

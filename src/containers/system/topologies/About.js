@@ -22,7 +22,7 @@ const AboutContainer = () => {
 
     return (
         <div>
-            <PimsAppBar menus={MENUS.SYSTEM.children} />
+            <PimsAppBar menu={MENUS.SYSTEM} />
             <AboutView aboutData={state.releases} />
         </div>
     );

@@ -38,7 +38,7 @@ export default function TransformationSchemas() {
     }, []);
 
     return <>
-        <AppBar menus={MENUS.SYNC.children} />
+        <AppBar menu={MENUS.SYNC} />
         <Container>
             <TransformationSchemasView
                 breadcrumbs={BREADCRUMBS}

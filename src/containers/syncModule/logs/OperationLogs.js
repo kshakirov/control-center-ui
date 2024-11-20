@@ -28,7 +28,7 @@ export default function OperationLogs() {
     })));
 
     return <>
-        <AppBar menus={MENUS.SYNC.children} />
+        <AppBar menu={MENUS.SYNC} />
         <Container maxWidth={false}>
             <LogsView
                 url="/sync-module/operation-logs"

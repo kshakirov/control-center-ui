@@ -27,7 +27,7 @@ export default function PimsRoles({
     }, []);
 
     return <>
-        <PimsAppBar menus={MENUS.USER.children} />
+        <PimsAppBar menu={MENUS.USER} />
         <Container>
             <DataGridWrapper
                 loading={rolesLoading}

@@ -78,7 +78,7 @@ export default function NewTransformationSchema() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS.SYNC.children} />
+        <AppBar menu={MENUS.SYNC} />
         <TransformationSchemaView
             breadcrumbs={BREADCRUMBS}
             loading={loading}

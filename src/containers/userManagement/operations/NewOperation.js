@@ -19,7 +19,7 @@ const NewOperation = () => {
     }, []);
     return (
         <div >
-            <PimsAppBar menus={MENUS.USER.children} />
+            <PimsAppBar menu={MENUS.USER} />
             <OperationView operationData={state} breadcrumbs={["Operations", "New"]} />
         </div>
     );

@@ -74,7 +74,7 @@ export default function Product() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS.PRODUCT.children} />
+        <AppBar menu={MENUS.PRODUCT} />
         <ProductView
             breadcrumbs={breadcrumbs}
             loading={loading}

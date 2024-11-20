@@ -141,7 +141,7 @@ export default function EntitiesCatalog() {
     }, [changeEntityTypeId]);
 
     return <>
-        <AppBar menus={MENUS.ENTITY.children} />
+        <AppBar menu={MENUS.ENTITY} />
         <Container maxWidth={false}>
             <EntitiesCatalogView
                 breadcrumbs={BREADCRUMBS}

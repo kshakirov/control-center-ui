@@ -73,7 +73,7 @@ export default function EntityType() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS.ENTITY.children} />
+        <AppBar menu={MENUS.ENTITY} />
         <EntityTypeView
             breadcrumbs={breadcrumbs}
             loading={loading}

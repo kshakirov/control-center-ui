@@ -32,7 +32,7 @@ export default function ExternalSystems() {
     }, []);
 
     return <>
-        <AppBar menus={MENUS.SYNC.children} />
+        <AppBar menu={MENUS.SYNC} />
         <Container>
             <ExternalSystemsView
                 breadcrumbs={BREADCRUMBS}

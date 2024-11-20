@@ -40,7 +40,7 @@ export default function Pipes() {
     }, []);
 
     return <>
-        <AppBar menus={MENUS.SYNC.children} />
+        <AppBar menu={MENUS.SYNC} />
         <Container>
             <PipesView
                 breadcrumbs={BREADCRUMBS}

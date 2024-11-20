@@ -1,4 +1,30 @@
 const MENUS = {
+    HOME: {
+        name: 'Home',
+        url: '',
+        children: [
+            {
+                name: 'Entities',
+                url: 'entities'
+            },
+            {
+                name: 'Sync module',
+                url: 'pipes'
+            },
+            {
+                name: 'Products',
+                url: 'products'
+            },
+            {
+                name: 'Users',
+                url: 'users'
+            },
+            {
+                name: 'Systems',
+                url: 'systems'
+            }
+        ]
+    },
     ENTITY: {
         name: 'Entities',
         url: 'entities',

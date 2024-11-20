@@ -38,7 +38,7 @@ export default function Attributes() {
     }, [setSearchParams]);
 
     return <>
-        <AppBar menus={MENUS.ENTITY.children} />
+        <AppBar menu={MENUS.ENTITY} />
         <Container>
             <AttributesView
                 breadcrumbs={BREADCRUMBS}

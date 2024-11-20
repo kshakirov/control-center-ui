@@ -78,7 +78,7 @@ export default function NewAttributeSet() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS.ENTITY.children} />
+        <AppBar menu={MENUS.ENTITY} />
         <AttributeSetView
             breadcrumbs={BREADCRUMBS}
             loading={loading}

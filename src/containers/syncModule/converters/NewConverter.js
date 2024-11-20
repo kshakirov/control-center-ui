@@ -51,7 +51,7 @@ export default function NewConverter() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS.SYNC.children} />
+        <AppBar menu={MENUS.SYNC} />
         <ConverterView
             breadcrumbs={BREADCRUMBS}
             converter={initialConverter}

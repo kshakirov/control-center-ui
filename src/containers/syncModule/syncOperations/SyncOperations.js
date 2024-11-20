@@ -14,7 +14,7 @@ const BREADCRUMBS = [{
 
 export default function SyncOperations() {
     return <>
-        <AppBar menus={MENUS.SYNC.children} />
+        <AppBar menu={MENUS.SYNC} />
         <Container>
             <SyncOperationsView breadcrumbs={BREADCRUMBS} />
         </Container>

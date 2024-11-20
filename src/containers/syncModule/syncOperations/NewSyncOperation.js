@@ -77,7 +77,7 @@ export default function NewSyncOperation() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS.SYNC.children} />
+        <AppBar menu={MENUS.SYNC} />
         <SyncOperationView
             breadcrumbs={BREADCRUMBS}
             loading={loading}

@@ -83,7 +83,7 @@ export default function Attribute() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS.ENTITY.children} />
+        <AppBar menu={MENUS.ENTITY} />
         <AttributeView
             breadcrumbs={breadcrumbs}
             loading={loading}

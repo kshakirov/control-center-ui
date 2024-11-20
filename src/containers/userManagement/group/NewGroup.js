@@ -18,7 +18,7 @@ const NewGroup = () => {
     }, []);
     
     return <div>
-        <PimsAppBar menus = {MENUS.USER.children} />
+        <PimsAppBar menu = {MENUS.USER} />
         <GroupView groupData ={state} breadcrumbs={["Groups", "New"]} />
     </div>;
 };

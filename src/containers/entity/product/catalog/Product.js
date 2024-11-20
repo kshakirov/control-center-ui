@@ -26,14 +26,14 @@ export default function PimsGroups(props) {
     if (state.hasOwnProperty("rows")) {
         return (
             <div >
-                <PimsAppBar menus={MENUS.PRODUCT.children} />
+                <PimsAppBar menu={MENUS.PRODUCT} />
                 <ProductsView table={state} breadcrumbs={[]} />
             </div>
         );
     } else {
         return (
             <div >
-                <PimsAppBar menus={MENUS.PRODUCT.children} />
+                <PimsAppBar menu={MENUS.PRODUCT} />
                 <Box sx={{ width: '100%' }}>
                     <LinearProgress />
                 </Box>

@@ -71,7 +71,7 @@ export default function NewPipe() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS.SYNC.children} />
+        <AppBar menu={MENUS.SYNC} />
         <PipeView
             breadcrumbs={BREADCRUMBS}
             loading={loading}

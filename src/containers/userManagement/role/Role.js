@@ -19,7 +19,7 @@ const Role = () => {
     }, [id]);
 
     return <div >
-        <PimsAppBar menus={MENUS.USER.children} />
+        <PimsAppBar menu={MENUS.USER} />
         <RoleView roleData={state} breadcrumbs={["Roles", id]} />
     </div>;
 };

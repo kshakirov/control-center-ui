@@ -30,7 +30,7 @@ const NewResource = () => {
     }, []);
     return (
         <div >
-            <PimsAppBar menus={MENUS.USER.children} />
+            <PimsAppBar menu={MENUS.USER} />
             <ResourceView resourceData={state} breadcrumbs={["Resources", "New"]} />
         </div>
     );

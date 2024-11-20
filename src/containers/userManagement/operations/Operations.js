@@ -28,7 +28,7 @@ export default function PimsOperations({
     }, []);
 
     return <>
-        <PimsAppBar menus={MENUS.USER.children} />
+        <PimsAppBar menu={MENUS.USER} />
         <Container>
             <DataGridWrapper
                 loading={operationsLoading}

@@ -22,7 +22,7 @@ const TopologiesContainer = () => {
 
     return (
         <div>
-            <PimsAppBar menus={MENUS.SYSTEM.children} />
+            <PimsAppBar menu={MENUS.SYSTEM} />
             <TopologiesView topologiesData={state} breadcrumbs={["Topologies"]} />
         </div>
     );

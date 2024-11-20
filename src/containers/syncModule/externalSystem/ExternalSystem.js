@@ -77,7 +77,7 @@ export default function ExternalSystem() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS.SYNC.children} />
+        <AppBar menu={MENUS.SYNC} />
         <ExternalSystemView
             breadcrumbs={breadcrumbs}
             loading={loading}

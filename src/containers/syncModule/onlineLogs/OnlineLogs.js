@@ -86,7 +86,7 @@ export default function OnlineLogs() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS.SYNC.children} />
+        <AppBar menu={MENUS.SYNC} />
         <Container maxWidth={false}>
             <OnlineLogsView
                 loading={readyState === ReadyState.CONNECTING}

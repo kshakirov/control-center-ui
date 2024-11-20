@@ -98,7 +98,7 @@ export default function NewEntityDetails() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS.ENTITY.children} />
+        <AppBar menu={MENUS.ENTITY} />
         <EntityDetailsView
             breadcrumbs={breadcrumbs}
             loading={loading}

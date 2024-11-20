@@ -189,7 +189,7 @@ export default function SyncOperation() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS.SYNC.children} />
+        <AppBar menu={MENUS.SYNC} />
         <SyncOperationView
             breadcrumbs={breadcrumbs}
             loading={loading}

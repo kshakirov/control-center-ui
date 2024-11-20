@@ -20,7 +20,7 @@ const NewUser = () => {
     }, []);
     return (
         <div >
-            <PimsAppBar menus={MENUS.USER.children} />
+            <PimsAppBar menu={MENUS.USER} />
             <UserView viewData={state} breadcrumbs={["Users", id]} />
         </div>
     );

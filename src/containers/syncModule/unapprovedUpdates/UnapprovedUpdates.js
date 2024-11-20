@@ -110,7 +110,7 @@ export default function UnapprovedUpdates() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS.SYNC.children} />
+        <AppBar menu={MENUS.SYNC} />
         <Container maxWidth={false}>
             <UnapprovedUpdatesView
                 breadcrumbs={BREADCRUMBS}
