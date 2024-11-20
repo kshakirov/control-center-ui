@@ -229,6 +229,8 @@ function PopoverNavigationMenu(props) {
                         //button with text menu name on click set selected menu
                         return <Button
                             variant={selectedMenu.name === menu.name ? "outlined" : "text"}
+                            component={Link}
+                            to={"/" + menu.url}
                             key={menu.name}
                             onMouseOver={() => setSelectedMenu(menu)}
                             onClick={() => navigate("/" + menu.url)}
@@ -241,8 +243,11 @@ function PopoverNavigationMenu(props) {
                     {selectedMenu.children.map(child => {
                         //button with text menu name on click navigate to url
                         return <Button
+                            component={Link}
                             key={child.name}
-                            onClick={() => navigate("/" + child.url)}>
+                            onClick={() => navigate("/" + child.url)}
+                            to={"/" + child.url}
+                            >
                             {child.name}
                         </Button>;
                     })}
