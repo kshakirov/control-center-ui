@@ -1,31 +1,31 @@
-import HomeContainer from '../containers/Home';
+import HomeContainer from '../containers/home/Home';
 
 import Login from '../Login';
 import Unauthorized from '../Unauthorized';
 
-import UsersContainer from '../containers/users/Users';
-import NewUserContainer from '../containers/user/NewUser';
-import UserContainer from '../containers/user/User';
+import UsersContainer from '../containers/userManagement/users/Users';
+import NewUserContainer from '../containers/userManagement/user/NewUser';
+import UserContainer from '../containers/userManagement/user/User';
 
 import GroupsContainer from '../containers/userManagement/groups/Groups';
 import NewGroupContainer from '../containers/userManagement/group/NewGroup';
 import GroupContainer from '../containers/userManagement/group/Group';
 
-import RolesContainer from '../containers/roles/Roles';
-import NewRoleContainer from '../containers/role/NewRole';
-import RoleContainer from '../containers/role/Role';
+import RolesContainer from '../containers/userManagement/roles/Roles';
+import NewRoleContainer from '../containers/userManagement/role/NewRole';
+import RoleContainer from '../containers/userManagement/role/Role';
 
-import ResourcesContainer from '../containers/resources/Resources';
+import ResourcesContainer from '../containers/userManagement/resources/Resources';
 import NewResourceContainer from '../containers/userManagement/resource/NewResource';
 import ResourceContainer from '../containers/userManagement/resource/Resource';
 
-import OperationsContainer from '../containers/operations/Operations';
-import NewOperationContainer from '../containers/operations/NewOperation';
-import OperationContainer from '../containers/operation/Operation';
+import OperationsContainer from '../containers/userManagement/operations/Operations';
+import NewOperationContainer from '../containers/userManagement/operations/NewOperation';
+import OperationContainer from '../containers/userManagement/operation/Operation';
 
-import RulesContainer from '../containers/rules/Rules';
-import NewRuleContainer from '../containers/rule/NewRule';
-import RuleContainer from '../containers/rule/Rule';
+import RulesContainer from '../containers/userManagement/rules/Rules';
+import NewRuleContainer from '../containers/userManagement/rule/NewRule';
+import RuleContainer from '../containers/userManagement/rule/Rule';
 
 import ProductsContainer from '../containers/entity/product/catalog/Product';
 import ProductContainer from '../containers/entity/product/single/Product';
