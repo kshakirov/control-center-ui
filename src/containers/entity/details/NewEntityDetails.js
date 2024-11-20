@@ -17,7 +17,7 @@ import {
     Snackbar
 } from '@mui/material';
 
-import MENUS from '../menus';
+import MENUS from '../../../navigation/menus';
 
 import AppBar from '../../.././PimsAppBar';
 import EntityDetailsView from '../../../views/entity/details/EntityDetails';
@@ -98,7 +98,7 @@ export default function NewEntityDetails() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS} />
+        <AppBar menus={MENUS.ENTITY.children} />
         <EntityDetailsView
             breadcrumbs={breadcrumbs}
             loading={loading}

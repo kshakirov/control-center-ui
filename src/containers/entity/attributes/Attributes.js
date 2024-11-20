@@ -5,7 +5,7 @@ import {
     Container
 } from '@mui/material';
 
-import MENUS from '../menus';
+import MENUS from '../../../navigation/menus';
 
 import AppBar from '../../../PimsAppBar.js';
 import AttributesView, {
@@ -38,7 +38,7 @@ export default function Attributes() {
     }, [setSearchParams]);
 
     return <>
-        <AppBar menus={MENUS} />
+        <AppBar menus={MENUS.ENTITY.children} />
         <Container>
             <AttributesView
                 breadcrumbs={BREADCRUMBS}

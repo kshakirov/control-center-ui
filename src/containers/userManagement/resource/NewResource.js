@@ -1,35 +1,37 @@
-import  { useEffect } from "react";
-import  {useState } from "react";
+import { useEffect } from "react";
+import { useState } from "react";
 import * as React from 'react';
 import axios from 'axios';
 import ResourceView from '../../../views/userManagement/resource/./Resource.js';
 import PimsAppBar from '../../.././PimsAppBar.js';
 
-const addParameters = () =>{
+import MENUS from '../../../navigation/menus';
+
+const addParameters = () => {
     return {
         parameters: {
         }
     };
 };
 
-const addOperations = () =>{return [];};
+const addOperations = () => { return []; };
 
 const NewResource = () => {
     const url = "/user-management/resources/new";
-    const [state, setState] = useState([[],[]]);
-    useEffect(()=>{
-	axios.get(url)
-	    .then(res => {
-		let  viewData = res.data;
+    const [state, setState] = useState([[], []]);
+    useEffect(() => {
+        axios.get(url)
+            .then(res => {
+                let viewData = res.data;
                 viewData.resource.template = addParameters();
                 viewData.operations = addOperations();
-		setState(viewData);
-	    }).catch(e => console.log(e));
-    },[]);
+                setState(viewData);
+            }).catch(e => console.log(e));
+    }, []);
     return (
         <div >
-          <PimsAppBar menus = {['Users', 'Groups', 'Roles', 'Resources', "Operations", "Rules"]}/> 
-	  <ResourceView resourceData ={state} breadcrumbs={["Resources", "New"]}/>
+            <PimsAppBar menus={MENUS.USER.children} />
+            <ResourceView resourceData={state} breadcrumbs={["Resources", "New"]} />
         </div>
     );
 

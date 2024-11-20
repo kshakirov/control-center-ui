@@ -5,6 +5,8 @@ import axios from 'axios';
 import UserView from '../../views/user/./User.js';
 import PimsAppBar from '../.././PimsAppBar.js';
 
+import MENUS from '../../navigation/menus';
+
 const createProperties = (properties) => {
 	if (properties) {
 		if (!properties.hasOwnProperty('generate_password')) {
@@ -42,7 +44,7 @@ const User = () => {
 	}, [id]);
 
 	return <div>
-		<PimsAppBar menus={['Users', 'Groups', 'Roles', 'Resources', "Operations", "Rules"]} />
+		<PimsAppBar menus={MENUS.USER.children} />
 		<UserView viewData={state} breadcrumbs={["Users", id]} />
 	</div>;
 };

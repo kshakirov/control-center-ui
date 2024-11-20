@@ -8,7 +8,7 @@ import {
     Container
 } from '@mui/material';
 
-import MENUS from '../menus';
+import MENUS from '../../../navigation/menus';
 
 import AppBar from '../../../PimsAppBar.js';
 import EntitiesCatalogView, {
@@ -141,7 +141,7 @@ export default function EntitiesCatalog() {
     }, [changeEntityTypeId]);
 
     return <>
-        <AppBar menus={MENUS} />
+        <AppBar menus={MENUS.ENTITY.children} />
         <Container maxWidth={false}>
             <EntitiesCatalogView
                 breadcrumbs={BREADCRUMBS}

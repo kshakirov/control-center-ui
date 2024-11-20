@@ -17,7 +17,7 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../menus';
+import MENUS from '../../../navigation/menus';
 
 import AppBar from '../../../PimsAppBar';
 import FilterView from '../../../views/syncModule/filter/Filter';
@@ -75,7 +75,7 @@ export default function Filter() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS} />
+        <AppBar menus={MENUS.SYNC.children} />
         <FilterView
             breadcrumbs={breadcrumbs}
             loading={loading}

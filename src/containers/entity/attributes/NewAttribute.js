@@ -16,7 +16,7 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../menus';
+import MENUS from '../../../navigation/menus';
 
 import AppBar from '../../../PimsAppBar.js';
 import AttributeView from '../../../views/entity/attribute/Attribute';
@@ -75,7 +75,7 @@ export default function NewAttribute() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS} />
+        <AppBar menus={MENUS.ENTITY.children} />
         <AttributeView
             breadcrumbs={BREADCRUMBS}
             loading={loading}

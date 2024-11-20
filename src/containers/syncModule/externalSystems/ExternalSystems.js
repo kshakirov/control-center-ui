@@ -9,7 +9,7 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../menus';
+import MENUS from '../../../navigation/menus';
 
 import AppBar from '../../../PimsAppBar.js';
 import ExternalSystemsView from '../../../views/syncModule/externalSystems/ExternalSystems';
@@ -32,7 +32,7 @@ export default function ExternalSystems() {
     }, []);
 
     return <>
-        <AppBar menus={MENUS} />
+        <AppBar menus={MENUS.SYNC.children} />
         <Container>
             <ExternalSystemsView
                 breadcrumbs={BREADCRUMBS}

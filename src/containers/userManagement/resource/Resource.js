@@ -5,6 +5,8 @@ import axios from 'axios';
 import ResourceView from '../../../views/userManagement/resource/./Resource.js';
 import PimsAppBar from '../../.././PimsAppBar.js';
 
+import MENUS from '../../../navigation/menus';
+
 const Resource = () => {
     const id = (window.location.pathname.split('/')[2]);
     
@@ -19,7 +21,7 @@ const Resource = () => {
     }, [id]);
 
     return <div>
-        <PimsAppBar menus={['Users', 'Groups', 'Roles', 'Resources', "Operations", "Rules"]} />
+        <PimsAppBar menus={MENUS.USER.children} />
         <ResourceView resourceData={state} breadcrumbs={["Resources", id]} />
     </div>;
 };

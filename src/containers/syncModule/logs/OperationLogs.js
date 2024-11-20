@@ -10,7 +10,7 @@ import {
     Container,
 } from '@mui/material';
 
-import MENUS from '../menus';
+import MENUS from '../../../navigation/menus';
 
 import AppBar from '../../.././PimsAppBar.js';
 import LogsView from '../../../views/syncModule/logs/Logs';
@@ -28,7 +28,7 @@ export default function OperationLogs() {
     })));
 
     return <>
-        <AppBar menus={MENUS} />
+        <AppBar menus={MENUS.SYNC.children} />
         <Container maxWidth={false}>
             <LogsView
                 url="/sync-module/operation-logs"

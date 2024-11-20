@@ -5,6 +5,8 @@ import axios from 'axios';
 import RuleView from '../../views/rule/./Rule.js';
 import PimsAppBar from '../.././PimsAppBar.js';
 
+import MENUS from '../../navigation/menus';
+
 export function getAttributesOptionsIfAvailable(ruleData) {
 	let rule = ruleData.rule,
 		filters = ruleData.filters;
@@ -43,7 +45,7 @@ const Rule = () => {
 
 	return (
 		<div >
-			<PimsAppBar menus={['Users', 'Groups', 'Roles', 'Resources', "Operations", "Rules"]} />
+			<PimsAppBar menus={MENUS.USER.children} />
 			<RuleView ruleData={state} breadcrumbs={["Rules", id]} />
 		</div>
 	);

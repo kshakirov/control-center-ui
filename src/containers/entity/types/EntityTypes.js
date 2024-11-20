@@ -9,7 +9,7 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../menus';
+import MENUS from '../../../navigation/menus';
 
 import AppBar from '../../../PimsAppBar.js';
 import EntityTypesView from '../../../views/entity/types/EntityTypes';
@@ -32,7 +32,7 @@ export default function EntityTypes() {
     }, []);
 
     return <>
-        <AppBar menus={MENUS} />
+        <AppBar menus={MENUS.ENTITY.children} />
         <Container>
             <EntityTypesView
                 breadcrumbs={BREADCRUMBS}

@@ -1,26 +1,15 @@
 import * as React from 'react';
+
 import PimsAppBar from '.././PimsAppBar.js';
 import Dashboard from '../views/home/Dashboard';
 
-const MENU = [
-	{
-		name: 'Entities',
-		url: "entities"
-	},
-	{
-		name: 'Sync Module',
-		url: "pipes"
-	},
-	'Products',
-	'Users',
-	'Systems'
-];
+import MENUS from '../navigation/menus';
 
-const PimsHome = () => {
-	return <div>
-		<PimsAppBar menus={MENU} />
-		<Dashboard />
-	</div>;
-};
+const MENU = Object.values(MENUS);
+
+const PimsHome = () => <div>
+	<PimsAppBar menus={MENU} />
+	<Dashboard />
+</div>;
 
 export default PimsHome;

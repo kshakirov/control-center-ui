@@ -15,7 +15,7 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../menus';
+import MENUS from '../../../navigation/menus';
 
 import AppBar from '../../../PimsAppBar';
 import PipeView from '../../../views/syncModule/pipe/Pipe';
@@ -71,7 +71,7 @@ export default function NewPipe() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS} />
+        <AppBar menus={MENUS.SYNC.children} />
         <PipeView
             breadcrumbs={BREADCRUMBS}
             loading={loading}

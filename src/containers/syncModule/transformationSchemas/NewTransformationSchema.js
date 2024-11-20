@@ -15,7 +15,7 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../menus';
+import MENUS from '../../../navigation/menus';
 
 import AppBar from '../../../PimsAppBar';
 import TransformationSchemaView from '../../../views/syncModule/transformationSchema/TransformationSchema';
@@ -78,7 +78,7 @@ export default function NewTransformationSchema() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS} />
+        <AppBar menus={MENUS.SYNC.children} />
         <TransformationSchemaView
             breadcrumbs={BREADCRUMBS}
             loading={loading}

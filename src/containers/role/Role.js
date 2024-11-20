@@ -5,11 +5,13 @@ import axios from 'axios';
 import RoleView from '../../views/role/./Role.js';
 import PimsAppBar from '../.././PimsAppBar.js';
 
+import MENUS from '../../navigation/menus';
+
 const Role = () => {
     const id = (window.location.pathname.split('/')[2]);
 
     const [state, setState] = useState([[], []]);
-    
+
     useEffect(() => {
         axios.get("/user-management/roles/" + id)
             .then(res => setState(res.data))
@@ -17,11 +19,9 @@ const Role = () => {
     }, [id]);
 
     return <div >
-                <PimsAppBar menus={['Users', 'Groups', 'Roles', 'Resources', "Operations", "Rules"]} />
-                <RoleView roleData={state} breadcrumbs={["Roles", id]} />
-              </div>;
+        <PimsAppBar menus={MENUS.USER.children} />
+        <RoleView roleData={state} breadcrumbs={["Roles", id]} />
+    </div>;
 };
 
 export default Role;
-
-

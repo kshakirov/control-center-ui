@@ -9,7 +9,7 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../menus';
+import MENUS from '../../../navigation/menus';
 
 import AppBar from '../../../PimsAppBar.js';
 import PipesView from '../../../views/syncModule/pipes/Pipes';
@@ -40,7 +40,7 @@ export default function Pipes() {
     }, []);
 
     return <>
-        <AppBar menus={MENUS} />
+        <AppBar menus={MENUS.SYNC.children} />
         <Container>
             <PipesView
                 breadcrumbs={BREADCRUMBS}

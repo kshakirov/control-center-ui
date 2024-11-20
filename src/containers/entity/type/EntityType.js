@@ -17,7 +17,7 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../menus';
+import MENUS from '../../../navigation/menus';
 
 import AppBar from '../../../PimsAppBar.js';
 import EntityTypeView from '../../../views/entity/type/EntityType';
@@ -73,7 +73,7 @@ export default function EntityType() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS} />
+        <AppBar menus={MENUS.ENTITY.children} />
         <EntityTypeView
             breadcrumbs={breadcrumbs}
             loading={loading}

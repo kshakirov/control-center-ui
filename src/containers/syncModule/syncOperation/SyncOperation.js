@@ -17,7 +17,7 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../menus';
+import MENUS from '../../../navigation/menus';
 
 import AppBar from '../../../PimsAppBar';
 import SyncOperationView from '../../../views/syncModule/syncOperation/SyncOperation';
@@ -189,7 +189,7 @@ export default function SyncOperation() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS} />
+        <AppBar menus={MENUS.SYNC.children} />
         <SyncOperationView
             breadcrumbs={breadcrumbs}
             loading={loading}

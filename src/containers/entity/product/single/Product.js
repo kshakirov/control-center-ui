@@ -19,10 +19,7 @@ import axios from 'axios';
 import AppBar from '../../../.././PimsAppBar';
 import ProductView from '../../../../views/entity/product/single/Product';
 
-const MENUS = [{
-    name: 'Products',
-    url: 'products'
-}];
+import MENUS from '../../../../navigation/menus';
 
 export default function Product() {
     const {
@@ -77,7 +74,7 @@ export default function Product() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS} />
+        <AppBar menus={MENUS.PRODUCT.children} />
         <ProductView
             breadcrumbs={breadcrumbs}
             loading={loading}

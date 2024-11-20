@@ -14,7 +14,7 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../menus';
+import MENUS from '../../../navigation/menus';
 
 import AppBar from '../../../PimsAppBar';
 import ConverterView from '../../../views/syncModule/converter/Converter';
@@ -51,7 +51,7 @@ export default function NewConverter() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS} />
+        <AppBar menus={MENUS.SYNC.children} />
         <ConverterView
             breadcrumbs={BREADCRUMBS}
             converter={initialConverter}

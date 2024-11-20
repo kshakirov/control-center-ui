@@ -4,21 +4,26 @@ import axios from 'axios';
 import AboutView from '../../../views/system/about/./About.js';
 import PimsAppBar from '../../.././PimsAppBar.js';
 
+import MENUS from '../../../navigation/menus';
+
 const AboutContainer = () => {
     const url = "/system/about";
-    const [state, setState] = useState([[],[]]);
-    useEffect(()=>{
-	axios.get(url)
-	    .then(res => {
-		let aboutData = res.data;
+
+    const [state, setState] = useState([[], []]);
+
+    useEffect(() => {
+        axios.get(url)
+            .then(res => {
+                let aboutData = res.data;
                 console.log(aboutData);
-		setState(aboutData);
-	    }).catch(e => console.log(e));
-    },[]);
+                setState(aboutData);
+            }).catch(e => console.log(e));
+    }, []);
+
     return (
-	<div >
-          <PimsAppBar menus = {['Topologies', 'About']}/>
-          <AboutView aboutData = {state.releases}/>
+        <div>
+            <PimsAppBar menus={MENUS.SYSTEM.children} />
+            <AboutView aboutData={state.releases} />
         </div>
     );
 }

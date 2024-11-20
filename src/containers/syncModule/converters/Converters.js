@@ -2,7 +2,7 @@ import {
     Container
 } from '@mui/material';
 
-import MENUS from '../menus';
+import MENUS from '../../../navigation/menus';
 
 import AppBar from '../../../PimsAppBar.js';
 import ConvertersView from '../../../views/syncModule/converters/Converters.js';
@@ -14,7 +14,7 @@ const BREADCRUMBS = [{
 
 export default function Converters() {
     return <>
-        <AppBar menus={MENUS} />
+        <AppBar menus={MENUS.SYNC.children} />
         <Container>
             <ConvertersView breadcrumbs={BREADCRUMBS} />
         </Container>

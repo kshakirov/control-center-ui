@@ -19,7 +19,7 @@ import axios from 'axios';
 
 import config from '../../../config/config';
 
-import MENUS from '../menus';
+import MENUS from '../../../navigation/menus';
 
 import AppBar from '../../../PimsAppBar';
 import OnlineLogsView from '../../../views/syncModule/onlineLogs/OnlineLogs';
@@ -86,7 +86,7 @@ export default function OnlineLogs() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menus={MENUS} />
+        <AppBar menus={MENUS.SYNC.children} />
         <Container maxWidth={false}>
             <OnlineLogsView
                 loading={readyState === ReadyState.CONNECTING}

@@ -8,6 +8,8 @@ import axios from 'axios';
 import DataGridWrapper from '../../views/common/simpleList/DataGridWrapper.js';
 import PimsAppBar from '../.././PimsAppBar.js';
 
+import MENUS from '../../navigation/menus';
+
 export default function PimsOperations({
     newUrl, newEntity
 }) {
@@ -26,7 +28,7 @@ export default function PimsOperations({
     }, []);
 
     return <>
-        <PimsAppBar menus={['Users', 'Groups', 'Roles', 'Resources', "Operations", "Rules"]} />
+        <PimsAppBar menus={MENUS.USER.children} />
         <Container>
             <DataGridWrapper
                 loading={operationsLoading}
