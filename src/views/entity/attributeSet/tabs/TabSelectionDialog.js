@@ -11,7 +11,7 @@ import {
     Button
 } from '@mui/material';
 
-import MultiSelect from '../../../common/MultiSelect';
+import Autocomplete from '../../../common/Autocomplete';
 
 export default function TabSelectionDialog({
     tabs = [],
@@ -29,11 +29,12 @@ export default function TabSelectionDialog({
     return <Dialog open fullWidth onClose={handleClose}>
         <DialogTitle>Select tabs</DialogTitle>
         <DialogContent dividers>
-            <MultiSelect
+            <Autocomplete
+                multiple
                 label="Tabs"
-                roles={tabs}
-                ids={selectedIds}
-                onSelectChange={setSelectedIds} />
+                options={tabs}
+                value={selectedIds}
+                onChange={setSelectedIds} />
         </DialogContent>
         <DialogActions>
             <Button variant="contained" onClick={handleSelect}>Select</Button>

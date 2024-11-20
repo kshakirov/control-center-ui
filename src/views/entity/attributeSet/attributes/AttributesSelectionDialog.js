@@ -11,7 +11,7 @@ import {
     Button
 } from '@mui/material';
 
-import MultiSelect from '../../../common/MultiSelect';
+import Autocomplete from '../../../common/Autocomplete';
 
 export default function AttribuesSelectionDialog({
     attributes = [],
@@ -29,11 +29,12 @@ export default function AttribuesSelectionDialog({
     return <Dialog open fullWidth onClose={handleClose}>
         <DialogTitle>Select attributes</DialogTitle>
         <DialogContent dividers>
-            <MultiSelect
+            <Autocomplete
+                multiple
                 label="Attributes"
-                roles={attributes}
-                ids={selectedIds}
-                onSelectChange={setSelectedIds} />
+                options={attributes}
+                value={selectedIds}
+                onChange={setSelectedIds} />
         </DialogContent>
         <DialogActions>
             <Button variant="contained" onClick={handleSelect}>Select</Button>
