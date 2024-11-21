@@ -1,8 +1,4 @@
 import {
-    useMemo
-} from 'react';
-
-import {
     Stack
 } from '@mui/material';
 
@@ -11,9 +7,6 @@ import Autocomplete, {
 } from '../../../../../common/Autocomplete';
 import FormControlInput from '../../../../../common/FormControlInput';
 
-import schemaUtils from '../../../utils/schema';
-
-const transformationSchemaTagRenderer = createClickableTagRenderer(option => `/transformation-schemas/${option?.id || 'unknown'}`);
 const filterTagRenderer = createClickableTagRenderer(option => `/filters/${option?.id || 'unknown'}`);
 
 export default function Operation({
@@ -22,15 +15,10 @@ export default function Operation({
     syncOperation = {},
     pipes = [],
     entityTypes = [],
-    schemas = [],
     filters = [],
     validationState = {},
     onChange = () => {}
 }) {
-    const availableSchemas = useMemo(
-        () => schemaUtils.getAllByEntityTypeId(schemas, syncOperation.entityTypeId),
-        [schemas, syncOperation.entityTypeId]);
-
     return <Stack spacing={2}>
         <Autocomplete
             id="sync-operation-pipe"
@@ -56,21 +44,6 @@ export default function Operation({
             onChange={entityTypeId => onChange({
                 entityTypeId: entityTypeId
             })} />
-        <Autocomplete
-            id="sync-operation-entity-schema"
-            label="Transformation schema"
-            multiple
-            clearable
-            loading={loading}
-            disabled={disabled}
-            error={!!validationState.schemaIds}
-            helper={validationState.schemaIds}
-            options={availableSchemas}
-            value={syncOperation.schemaIds}
-            onChange={schemaIds => onChange({
-                schemaIds: schemaIds
-            })}
-            tagRenderer={transformationSchemaTagRenderer} />
         <FormControlInput
             id="sync-operation-batch-size"
             label="Batch size"

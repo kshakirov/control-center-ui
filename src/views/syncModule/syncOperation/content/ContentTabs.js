@@ -1,4 +1,5 @@
 import Main from './main/Main';
+import TransformationSchemas from './transformationSchemas/TransformationSchemas';
 import Operations from './operations/Operations';
 import OperationsEdit from './operations/OperationsEdit';
 import OperationsView from './operations/OperationsView';
@@ -21,7 +22,6 @@ const TABS = {
             pipes = [],
             entityTypes = [],
             attributes = [],
-            schemas = [],
             filters = [],
             validationState = {},
             onChange = () => {},
@@ -33,11 +33,29 @@ const TABS = {
             attributes={attributes}
             pipes={pipes}
             entityTypes={entityTypes}
-            schemas={schemas}
             filters={filters}
             validationState={validationState}
             onChange={onChange}
             onRefreshLastRun={onRefreshLastRun} />
+    },
+    TRANSFORMATION_SCHEMAS: {
+        id: 'transformation-schemas',
+        title: 'Transformation schemas',
+        show: ({
+            syncOperation = {}
+        }) => syncOperation.type === typeUtils.TYPES.OPERATION.id,
+        render: ({
+            loading = false,
+            processing = false,
+            syncOperation = {},
+            schemas = [],
+            onChange = () => {}
+        }) => <TransformationSchemas
+            loading={loading}
+            disabled={processing}
+            syncOperation={syncOperation}
+            transformationSchemas={schemas}
+            onChange={onChange} />
     },
     OPERATIONS: {
         id: 'operations',

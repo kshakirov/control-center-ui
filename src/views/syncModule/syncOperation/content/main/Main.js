@@ -16,7 +16,6 @@ export default function Main({
     pipes = [],
     entityTypes = [],
     attributes = [],
-    schemas = [],
     filters = [],
     validationState = {},
     onChange = () => {},
@@ -32,7 +31,6 @@ export default function Main({
                         syncOperation={syncOperation}
                         pipes={pipes}
                         entityTypes={entityTypes}
-                        schemas={schemas}
                         filters={filters}
                         validationState={validationState}
                         onChange={onChange} />
