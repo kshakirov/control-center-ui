@@ -5,7 +5,6 @@ import Toolbar from '@mui/material/Toolbar';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import Menu from '@mui/material/Menu';
-import MenuIcon from '@mui/icons-material/Menu';
 import Container from '@mui/material/Container';
 import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
@@ -17,6 +16,9 @@ import {useNavigate} from 'react-router-dom';
 import {Divider, Popover, Stack} from "@mui/material";
 import MENUS from "./navigation/menus";
 import {useState} from "react"; // version 5.2.0
+import AppsIcon from '@mui/icons-material/Apps';
+import MenuIcon from '@mui/icons-material/Menu';
+import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 
 const settings = ['Profile', 'Account', 'Dashboard', 'Logout'];
 
@@ -60,7 +62,7 @@ export default function ResponsiveAppBar(props) {
                 <Toolbar disableGutters>
                     <Stack direction={"row"} alignItems={"center"} onClick={handleOpenFullMenu}
                            sx={{cursor: 'pointer'}}>
-                        <MenuIcon sx={{display: {xs: 'none', md: 'flex'}, mr: 1}}/>
+                        <AppsIcon sx={{display: {xs: 'none', md: 'flex'}, mr: 1}}/>
                         <Typography
                             variant="h6"
                             noWrap
@@ -223,32 +225,45 @@ function PopoverNavigationMenu(props) {
                 horizontal: 'left',
             }}
         >
-            <Stack direction="row" divider={<Divider orientation="vertical" flexItem/>}>
+            <Stack direction="row" divider={<Divider orientation="vertical" flexItem />}>
                 <Stack spacing={2} direction={"column"} width={200} p={1}>
                     {menus.map(menu => {
-                        //button with text menu name on click set selected menu
                         return <Button
-                            variant={selectedMenu.name === menu.name ? "outlined" : "text"}
+                            // variant={selectedMenu.name === menu.name ? "outlined" : "text"}
                             component={Link}
                             to={"/" + menu.url}
                             key={menu.name}
                             onMouseOver={() => setSelectedMenu(menu)}
                             onClick={() => navigate("/" + menu.url)}
+                            sx={{
+                                textAlign: 'left',
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                alignItems: 'center',
+                                width: '100%' // Ensure button takes full width
+                            }}
                         >
-                            {menu.name}
+                            <Typography variant={"body1"}>{menu.name}</Typography>
+                            {selectedMenu.name === menu.name && <ArrowForwardIosIcon fontSize="small" />}
                         </Button>;
                     })}
                 </Stack>
-                <Stack spacing={2} direction={"column"} width={200} p={1}>
+                <Stack spacing={2} direction={"column"} width={200} p={1} sx={{ bgcolor: '#f4f4f4'}}>
                     {selectedMenu.children.map(child => {
-                        //button with text menu name on click navigate to url
                         return <Button
                             component={Link}
                             key={child.name}
                             onClick={() => navigate("/" + child.url)}
                             to={"/" + child.url}
-                            >
-                            {child.name}
+                            sx={{
+                                textAlign: 'left',
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                alignItems: 'center',
+                                width: '100%' // Ensure button takes full width
+                            }}
+                        >
+                            <Typography variant={"body2"}>{child.name}</Typography>
                         </Button>;
                     })}
                 </Stack>
