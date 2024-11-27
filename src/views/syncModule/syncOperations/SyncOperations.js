@@ -10,7 +10,7 @@ import {
 
 import axios from 'axios';
 
-import DataGridWrapper from '../../common/simpleList/DataGridWrapper';
+import SimpleList from '../../common/simpleList/SimpleList';
 
 const createColumns = (
     pipes = [],
@@ -28,8 +28,6 @@ const createColumns = (
         {
             field: 'name',
             headerName: 'Name',
-            minWidth: 400,
-            flex: 1,
             renderCell: ({ id, formattedValue }) => <Link to={`/sync-operations/${id}`}>{formattedValue}</Link>
         },
         {
@@ -91,7 +89,7 @@ export default function SyncOperations({
             .finally(() => setSyncOperationsLoading(false));
     }, []);
 
-    return <DataGridWrapper
+    return <SimpleList
         loading={syncOperationsLoading}
         columns={columns}
         rows={syncOperations}

@@ -5,7 +5,7 @@ import {
 } from "@mui/material";
 import { Link } from "react-router-dom";
 import axios from 'axios';
-import DataGridWrapper from '../../../views/common/simpleList/DataGridWrapper.js';
+import SimpleList from '../../../views/common/simpleList/SimpleList.js';
 import PimsAppBar from '../../../PimsAppBar.js';
 
 import MENUS from '../../../navigation/menus';
@@ -29,7 +29,7 @@ export default function PimsRules({
     return <>
         <PimsAppBar menu={MENUS.USER} />
         <Container>
-            <DataGridWrapper
+            <SimpleList
                 loading={rulesLoading}
                 columns={columns}
                 rows={ruleRows}

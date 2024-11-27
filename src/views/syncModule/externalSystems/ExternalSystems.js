@@ -6,7 +6,7 @@ import {
     Link
 } from 'react-router-dom';
 
-import DataGridWrapper from '../../common/simpleList/DataGridWrapper';
+import SimpleList from '../../common/simpleList/SimpleList';
 
 import systemTypeUtils from '../externalSystem/utils/systemType';
 
@@ -23,8 +23,6 @@ const createColumns = () => [
     {
         field: 'name',
         headerName: 'Name',
-        minWidth: 400,
-        flex: 1,
         renderCell: ({ id, formattedValue }) => <Link to={`/external-systems/${id}`}>{formattedValue}</Link>
     },
     {
@@ -45,7 +43,7 @@ export default function ExternalSystems({
 }) {
     const columns = useMemo(() => createColumns(), []);
 
-    return <DataGridWrapper
+    return <SimpleList
         loading={loading}
         columns={columns}
         rows={externalSystems}

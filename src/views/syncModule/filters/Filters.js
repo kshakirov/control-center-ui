@@ -10,7 +10,7 @@ import {
 
 import axios from 'axios';
 
-import DataGridWrapper from '../../common/simpleList/DataGridWrapper';
+import SimpleList from '../../common/simpleList/SimpleList';
 
 import typeUtils from '../filter/utils/type';
 
@@ -25,8 +25,6 @@ const createColumns = () => {
         {
             field: 'name',
             headerName: 'Name',
-            minWidth: 250,
-            flex: 1,
             renderCell: ({ id, formattedValue }) => <Link to={`/filters/${id}`}>{formattedValue}</Link>
         },
         {
@@ -54,7 +52,7 @@ export default function Filters({
             .finally(() => setFiltersLoading(false));
     }, []);
 
-    return <DataGridWrapper
+    return <SimpleList
         loading={filtersLoading}
         columns={columns}
         rows={filters}

@@ -6,6 +6,10 @@ import {
 } from 'react';
 
 import {
+    styled
+} from '@mui/material/styles';
+
+import {
     Link
 } from 'react-router-dom';
 
@@ -21,7 +25,12 @@ import PriorityHighIcon from '@mui/icons-material/PriorityHigh';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 
 import Autocomplete  from '../../common/Autocomplete';
-import DataGridWrapper from '../../common/simpleList/DataGridWrapper';
+import SimpleList from '../../common/simpleList/SimpleList';
+
+const ConstraintsWrapper = styled('div')(() => ({
+    display: 'flex',
+    alignItems: 'center'
+}));
 
 const ALL_ENTITY_TYPE = {
     id: -1,
@@ -47,8 +56,6 @@ const createColumns = entityTypeId => {
         {
             field: 'name',
             headerName: 'Name',
-            minWidth: 150,
-            flex: 1,
             renderCell: ({ id, formattedValue }) => <Link to={createUrl(`/attributes/${id}`, entityTypeId)}>{formattedValue}</Link>
         },
         {
@@ -67,12 +74,12 @@ const createColumns = entityTypeId => {
             width: 120,
             filterable: false,
             sortable: false,
-            renderCell: ({ value }) => <>
-                {value.indexed && <Tooltip title="Indexed"><StorageIcon /></Tooltip>}
-                {value.unique && <Tooltip title="Unique"><StarRateIcon /></Tooltip>}
-                {value.required && <Tooltip title="Required"><PriorityHighIcon /></Tooltip>}
-                {value.readOnly && <Tooltip title="Read-Only"><VisibilityIcon /></Tooltip>}
-            </>
+            renderCell: ({ value }) => <ConstraintsWrapper>
+                {value.indexed && <Tooltip title="Indexed"><StorageIcon fontSize="small" /></Tooltip>}
+                {value.unique && <Tooltip title="Unique"><StarRateIcon fontSize="small" /></Tooltip>}
+                {value.required && <Tooltip title="Required"><PriorityHighIcon fontSize="small" /></Tooltip>}
+                {value.readOnly && <Tooltip title="Read-Only"><VisibilityIcon fontSize="small" /></Tooltip>}
+            </ConstraintsWrapper>
         },
         {
             field: 'entityTypes',
@@ -131,7 +138,7 @@ export default function Attributes({
             .finally(() => setAttributesLoading(false));
     }, [entityTypeId]);
 
-    return <DataGridWrapper
+    return <SimpleList
         loading={entityTypesLoading || attributesLoading}
         columns={columns}
         rows={attributes}
@@ -144,6 +151,7 @@ export default function Attributes({
                     <Autocomplete
                         key="entity-type"
                         id="entity-type"
+                        size="small"
                         label="Entity type"
                         defaultValue={initialEntityTypeId}
                         options={entityTypeItems}

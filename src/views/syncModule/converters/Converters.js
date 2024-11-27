@@ -10,7 +10,7 @@ import {
 
 import axios from 'axios';
 
-import DataGridWrapper from '../../common/simpleList/DataGridWrapper';
+import SimpleList from '../../common/simpleList/SimpleList';
 
 import languageUtils from '../converter/utils/language';
 import typeUtils from '../converter/utils/type';
@@ -26,8 +26,6 @@ const createColumns = () => {
         {
             field: 'name',
             headerName: 'Name',
-            minWidth: 250,
-            flex: 1,
             renderCell: ({ id, formattedValue }) => <Link to={`/converters/${id}`}>{formattedValue}</Link>
         },
         {
@@ -61,7 +59,7 @@ export default function Converters({
             .finally(() => setConvertersLoading(false));
     }, []);
 
-    return <DataGridWrapper
+    return <SimpleList
         loading={convertersLoading}
         columns={columns}
         rows={converters}

@@ -6,7 +6,7 @@ import {
     Link
 } from 'react-router-dom';
 
-import DataGridWrapper from '../../common/simpleList/DataGridWrapper';
+import SimpleList from '../../common/simpleList/SimpleList';
 
 const createColumns = () => [
     {
@@ -18,8 +18,6 @@ const createColumns = () => [
     {
         field: 'name',
         headerName: 'Name',
-        minWidth: 150,
-        flex: 1,
         renderCell: ({ id, formattedValue }) => <Link to={`/entity-types/${id}`}>{formattedValue}</Link>
     },
     {
@@ -37,7 +35,7 @@ export default function EntityTypes({
 }) {
     const columns = useMemo(() => createColumns(), []);
 
-    return <DataGridWrapper
+    return <SimpleList
         loading={loading}
         columns={columns}
         rows={entityTypes}

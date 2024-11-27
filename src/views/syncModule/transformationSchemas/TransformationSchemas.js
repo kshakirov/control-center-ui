@@ -6,7 +6,7 @@ import {
     Link
 } from 'react-router-dom';
 
-import DataGridWrapper from '../../common/simpleList/DataGridWrapper';
+import SimpleList from '../../common/simpleList/SimpleList';
 
 const createColumns = (
     entityTypes = [],
@@ -23,8 +23,6 @@ const createColumns = (
         {
             field: 'name',
             headerName: 'Name',
-            minWidth: 400,
-            flex: 1,
             renderCell: ({ id, formattedValue }) => <Link to={`/transformation-schemas/${id}`}>{formattedValue}</Link>
         },
         {
@@ -55,7 +53,7 @@ export default function TransformationSchemas({
 }) {
     const columns = useMemo(() => createColumns(entityTypes, directions), [entityTypes, directions]);
 
-    return <DataGridWrapper
+    return <SimpleList
         loading={loading}
         columns={columns}
         rows={transformationSchemas}

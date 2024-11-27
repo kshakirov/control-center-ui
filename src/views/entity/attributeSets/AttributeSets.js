@@ -17,7 +17,7 @@ import {
 import axios from 'axios';
 
 import Autocomplete from '../../common/Autocomplete';
-import DataGridWrapper from '../../common/simpleList/DataGridWrapper';
+import SimpleList from '../../common/simpleList/SimpleList';
 
 import roleUtils from '../attributeSet/utils/role';
 
@@ -45,8 +45,6 @@ const createColumns = entityTypeId => {
         {
             field: 'name',
             headerName: 'Name',
-            minWidth: 250,
-            flex: 1,
             renderCell: ({ id, formattedValue }) => <Link to={createUrl(`/attribute-sets/${id}`, entityTypeId, true)}>{formattedValue}</Link>
         },
         {
@@ -66,6 +64,7 @@ const createColumns = entityTypeId => {
             }
         },
         {
+            type: 'number',
             field: 'order',
             headerName: 'Order',
             width: 90
@@ -127,7 +126,7 @@ export default function AttributeSets({
             .finally(() => setAttributeSetsLoading(false));
     }, [entityTypeId]);
 
-    return <DataGridWrapper
+    return <SimpleList
         loading={entityTypesLoading || attributeSetsLoading}
         columns={columns}
         rows={attributeSets}
@@ -140,6 +139,7 @@ export default function AttributeSets({
                     <Autocomplete
                         key="entity-type"
                         id="entity-type"
+                        size="small"
                         label="Entity type"
                         defaultValue={initialEntityTypeId}
                         options={entityTypeItems}
