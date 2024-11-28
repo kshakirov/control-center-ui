@@ -6,25 +6,28 @@ import {
     Link
 } from 'react-router-dom';
 
-import SimpleList from '../../common/simpleList/SimpleList';
+import SimpleList, {
+    utils as simpleListUtils
+} from '../../common/simpleList/SimpleList';
 
 const createColumns = () => [
     {
         field: 'id',
         headerName: 'ID',
-        width: 90,
+        width: 130,
         renderCell: ({ id, formattedValue }) => <Link to={`/entity-types/${id}`}>{formattedValue}</Link>
     },
     {
         field: 'name',
         headerName: 'Name',
+        minWidth: 150,
         renderCell: ({ id, formattedValue }) => <Link to={`/entity-types/${id}`}>{formattedValue}</Link>
     },
     {
+        type: simpleListUtils.column.TYPES.BOOLEAN,
         field: 'defaultType',
-        type: 'boolean',
         headerName: 'Default',
-        width: 100
+        width: 130
     }
 ];
 

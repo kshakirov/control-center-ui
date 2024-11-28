@@ -39,7 +39,7 @@ export default function Attributes() {
 
     return <>
         <AppBar menu={MENUS.ENTITY} />
-        <Container>
+        <Container maxWidth={false}>
             <AttributesView
                 breadcrumbs={BREADCRUMBS}
                 defaultEntityTypeId={defaultEntityTypeId}

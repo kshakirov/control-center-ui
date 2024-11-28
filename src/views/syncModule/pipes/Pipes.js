@@ -6,7 +6,9 @@ import {
     Link
 } from 'react-router-dom';
 
-import SimpleList from '../../common/simpleList/SimpleList';
+import SimpleList, {
+    utils as simpleListUtils
+} from '../../common/simpleList/SimpleList';
 
 const createColumns = (
     sourceSystems = [],
@@ -15,19 +17,20 @@ const createColumns = (
 ) => {
     return [
         {
-            type: 'number',
+            type: simpleListUtils.column.TYPES.NUMBER,
             field: 'id',
             headerName: 'ID',
-            width: 90,
+            width: 130,
             renderCell: ({ id, formattedValue }) => <Link to={`/pipes/${id}`}>{formattedValue}</Link>
         },
         {
             field: 'name',
             headerName: 'Name',
+            minWidth: 400,
             renderCell: ({ id, formattedValue }) => <Link to={`/pipes/${id}`}>{formattedValue}</Link>
         },
         {
-            type: 'singleSelect',
+            type: simpleListUtils.column.TYPES.SINGLE_SELECT,
             field: 'sourceSystemId',
             headerName: 'Source',
             width: 150,
@@ -36,7 +39,7 @@ const createColumns = (
             getOptionLabel: system => system?.name,
         },
         {
-            type: 'singleSelect',
+            type: simpleListUtils.column.TYPES.SINGLE_SELECT,
             field: 'targetSystemId',
             headerName: 'Target',
             width: 150,
@@ -45,10 +48,10 @@ const createColumns = (
             getOptionLabel: system => system?.name,
         },
         {
-            type: 'singleSelect',
+            type: simpleListUtils.column.TYPES.SINGLE_SELECT,
             field: 'direction',
             headerName: 'Direction',
-            width: 100,
+            width: 130,
             valueOptions: directions
         }
     ];

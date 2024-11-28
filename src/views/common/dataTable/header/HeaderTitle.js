@@ -3,22 +3,16 @@ import {
 } from 'react';
 
 import {
-    styled
-} from '@mui/material/styles';
-
-import {
-    Stack,
-    TableCell
+    Stack
 } from '@mui/material';
+
+import Cell from '../common/Cell';
+import TextWrapper from '../common/TextWrapper';
 
 import HeaderSort from './HeaderSort';
 
 import columnUtils from '../utils/column';
 import sortUtils from '../utils/sort';
-
-const TextWrapper = styled('div')(() => ({
-    textWrap: 'nowrap'
-}));
 
 export default function HeaderTitle({
     size = 'small',
@@ -26,7 +20,7 @@ export default function HeaderTitle({
     sortDirection = sortUtils.DIRECTION.UNSET,
     onSortDirectionChange = sortUtils.DEFAULT_SINGLE_ON_DIRECTION_CHANGE
 }) {
-    const sortable = column.sortable !== undefined ? column.sortable : true;
+    const sortable = columnUtils.isSortable(column);
 
     const changeSortDirection = useCallback(direction => {
         if (!onSortDirectionChange) {
@@ -36,13 +30,13 @@ export default function HeaderTitle({
         onSortDirectionChange(column.field, oldDirection => direction instanceof Function ? direction(oldDirection) : direction)
     }, [column.field, onSortDirectionChange]);
 
-    return <TableCell width={column.width}>
+    return <Cell column={column}>
         <Stack direction="row" alignItems="center" spacing={0.5}>
-            <TextWrapper>{column.headerName}</TextWrapper>
+            <TextWrapper title={column.headerName}>{column.headerName}</TextWrapper>
             {sortable && <HeaderSort
                 size={size}
                 direction={sortDirection}
                 onDirectionChange={changeSortDirection} />}
         </Stack>
-    </TableCell>;
+    </Cell>;
 };

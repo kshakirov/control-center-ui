@@ -1,7 +1,8 @@
 import {
     useState,
     useMemo,
-    useCallback
+    useCallback,
+    useRef
 } from 'react';
 
 import JsFileDownloader from 'js-file-downloader';
@@ -19,25 +20,22 @@ import {
     Refresh as RefreshIcon
 } from '@mui/icons-material';
 
-import DataGrid, {
-    DEFAULT_PAGINATION
-} from '../../../../../common/simpleList/DataGrid';
+import DataTable, {
+    utils as dataTableUtils
+} from '../../../../../common/dataTable/DataTableClient';
 
 import DeleteFileDialog from './DeleteFileDialog';
 
 import dateUtils from '../../../../../common/utils/date';
 import fileUtils from '../../../../../common/utils/file';
 
-const GRID_INITIAL_STATE = {
-    sorting: {
-        sortModel: [
-            {
-                field: 'completedAt',
-                sort: 'desc'
-            }
-        ]
+
+const DEFAULT_SORTS = [
+    {
+        field: 'completedAt',
+        direction: dataTableUtils.sort.DIRECTION.DESC
     }
-};
+];
 
 const createColumns = (
     disabled = false,
@@ -47,8 +45,7 @@ const createColumns = (
     {
         field: 'operationId',
         headerName: 'Operation',
-        minWidth: 300,
-        flex: 1
+        minWidth: 300
     },
     {
         field: 'entityType',
@@ -58,7 +55,7 @@ const createColumns = (
     {
         field: 'userId',
         headerName: 'User',
-        width: 100
+        width: 130
     },
     {
         field: 'completedAt',
@@ -69,7 +66,7 @@ const createColumns = (
     {
         field: 'size',
         headerName: 'Size',
-        width: 100,
+        width: 130,
         valueFormatter: ({ value }) => fileUtils.formatSizeWithUnit(value)
     },
     {
@@ -79,20 +76,22 @@ const createColumns = (
         filterable: false,
         width: 100,
         valueFormatter: ({ value }) => fileUtils.formatSizeWithUnit(value),
-        renderCell: ({ row }) => <Stack direction="row" spacing={1}>
+        renderCell: ({ row }) => <Stack direction="row" spacing={0.5}>
             {downloadFile && <IconButton
                 color="info"
+                size="small"
                 disabled={disabled}
                 onClick={() => downloadFile(row.fileName)}
             >
-                <DownloadIcon />
+                <DownloadIcon fontSize="inherit" />
             </IconButton>}
             {deleteFile && <IconButton
                 color="error"
+                size="small"
                 disabled={disabled}
                 onClick={() => deleteFile(row.fileName)}
             >
-                <DeleteIcon />
+                <DeleteIcon fontSize="inherit" />
             </IconButton>}
         </Stack>
     }
@@ -107,9 +106,10 @@ export default function Export({
     onDownloadFile,
     onDeleteFile
 }) {
+    const dataTableRef = useRef();
+
     const [processing, setProcessing] = useState(false);
     const [fileNameToDelete, setFileNameToDelete] = useState(undefined);
-    const [pagination, setPagination] = useState(() => DEFAULT_PAGINATION);
 
     const process = useCallback((
         execute = () => {}
@@ -131,7 +131,10 @@ export default function Export({
             return;
         }
 
-        setPagination(DEFAULT_PAGINATION);
+        dataTableRef.current?.changePagination(pagination => ({
+            ...pagination,
+            page: 0
+        }));
 
         process(() => onRefreshFiles())
             .then(result => onChange({
@@ -190,14 +193,14 @@ export default function Export({
                     Refresh
                 </Button>
             </Box>}
-            <DataGrid
+            <DataTable
+                ref={dataTableRef}
                 loading={loading}
-                initialState={GRID_INITIAL_STATE}
+                disabled={localDisabled}
                 columns={columns}
                 getRowId={row => row.operationId}
                 rows={syncOperation.files || []}
-                pagination={pagination}
-                onPaginationChange={setPagination} />
+                defaultSorts={DEFAULT_SORTS} />
         </Stack>
         {fileNameToDelete && <DeleteFileDialog
             fileName={fileNameToDelete}

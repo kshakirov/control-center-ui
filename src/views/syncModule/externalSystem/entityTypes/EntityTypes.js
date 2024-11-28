@@ -14,50 +14,44 @@ import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 
-import {
-    GridActionsCellItem
-} from '@mui/x-data-grid';
-
-import DataGrid, {
-    DEFAULT_PAGINATION
-} from '../../../common/simpleList/DataGrid';
+import DataTable, {
+    utils as dataTableUtils
+} from '../../../common/dataTable/DataTableClient';
 
 import AddDialog from './AddDialog';
 import EditDialog from './EditDialog';
 import DeleteDialog from './DeleteDialog';
 
 const createColumns = (
-    disabled = false,
     onSelect  = () => {},
     onDelete = () => {}
 ) => [
     {
-        type: 'number',
+        type: dataTableUtils.column.TYPES.NUMBER,
         field: 'id',
         headerName: 'ID',
-        width: 90
+        width: 130
     },
     {
         field: 'name',
         headerName: 'Name',
-        flex: 1
     },
     {
+        type: dataTableUtils.column.TYPES.ACTIONS,
         field: 'actions',
-        type: 'actions',
+        width: 100,
         getActions: ({
             id
         }) => [
-            <GridActionsCellItem
-                disabled={disabled}
-                icon={<EditIcon color="info" />}
-                label="Edit"
-                onClick={() => onSelect(id)} />,
-            <GridActionsCellItem
-                disabled={disabled}
-                icon={<DeleteIcon color="error" />}
-                label="Delete"
-                onClick={() => onDelete(id)} />
+            {
+                icon: <EditIcon fontSize="inherit" color="info" />,
+                label: 'Edit',
+                onClick: () => onSelect(id)
+            }, {
+                icon: <DeleteIcon fontSize="inherit" color="error" />,
+                label: 'Delete',
+                onClick: () => onDelete(id)
+            }
         ]
     }
 ];
@@ -70,7 +64,6 @@ export default function EntityTypes({
     validationState = {},
     onChange = () => {}
 }) {
-    const [pagination, setPagination] = useState(() => DEFAULT_PAGINATION);
     const [adding, setAdding] = useState(false);
     const [editing, setEditing] = useState(undefined);
     const [deleting, setDeleting] = useState(undefined);
@@ -129,7 +122,7 @@ export default function EntityTypes({
     }, [onChange]);
 
     const columns = useMemo(
-        () => createColumns(disabled || loading, startEditing, startDeliting), [disabled, loading, startEditing, startDeliting]);
+        () => createColumns(startEditing, startDeliting), [startEditing, startDeliting]);
 
     return <>
         <Stack spacing={1}>
@@ -139,12 +132,11 @@ export default function EntityTypes({
                     disabled={loading || disabled}
                     onClick={() => setAdding(true)}>Entity type</Button>
             </Box>
-            <DataGrid
+            <DataTable
                 loading={loading}
+                disabled={disabled}
                 columns={columns}
-                rows={externalSystem.entityTypes || []}
-                pagination={pagination}
-                onPaginationChange={setPagination} />
+                rows={externalSystem.entityTypes || []} />
         </Stack>
         {adding && <AddDialog
             entityTypes={availableEntityTypes}

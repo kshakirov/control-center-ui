@@ -15,7 +15,7 @@ const BREADCRUMBS = [{
 export default function Filters() {
     return <>
         <AppBar menu={MENUS.SYNC} />
-        <Container>
+        <Container maxWidth={false}>
             <FiltersView breadcrumbs={BREADCRUMBS} />
         </Container>
     </>;

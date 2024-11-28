@@ -8,10 +8,15 @@ const DEFAULT = {
 
 const DEFAULT_ON_CHANGE = () => {};
 
+const calculateMaxPage = (
+    pagination = DEFAULT
+) => pagination.total > 0 ? Math.ceil(pagination.total / pagination.rowsPerPage) - 1 : 0;
+
 const utils = {
     ROWS_PER_PAGE_OPTIONS,
     DEFAULT,
-    DEFAULT_ON_CHANGE
+    DEFAULT_ON_CHANGE,
+    calculateMaxPage
 };
 
 export default utils;

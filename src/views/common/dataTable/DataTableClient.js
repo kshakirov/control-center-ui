@@ -1,8 +1,10 @@
 import {
+    forwardRef,
     useState,
     useMemo,
     useCallback,
-    useEffect
+    useEffect,
+    useImperativeHandle
 } from 'react';
 
 import DataTable from './DataTable';
@@ -13,18 +15,24 @@ import sortUtils from './utils/sort';
 import filterUtils from './utils/filter';
 import paginationUtils from './utils/pagination';
 
-const calculateMaxPage = (
-    pagination = paginationUtils.DEFAULT
-) => pagination.total > 0 ? Math.ceil(pagination.total / pagination.rowsPerPage) - 1 : 0;
+const utils = {
+    column: columnUtils,
+    row: rowUtils,
+    sort: sortUtils,
+    filter: filterUtils,
+    pagination: paginationUtils,
+};
 
-export default function DataTableClient({
+const DataTableClient = forwardRef(({
     size = 'small',
     getRowId = rowUtils.getId,
     loading = false,
+    disabled = false,
     columns = columnUtils.DEFAULT_ALL,
-    rows = rowUtils.DEFAULT_ALL
-}) {
-    const [sorts, setSorts] = useState(sortUtils.DEFAULT_ALL);
+    rows = rowUtils.DEFAULT_ALL,
+    defaultSorts = sortUtils.DEFAULT_ALL
+}, ref) => {
+    const [sorts, setSorts] = useState(defaultSorts);
     const [filters, setFilters] = useState(filterUtils.DEFAULT_ALL);
 
     const columnsAsMapByField = useMemo(() => columns.reduce((result, column) => {
@@ -51,7 +59,7 @@ export default function DataTableClient({
     const changePagination = useCallback(newPagination => setPagination(pagination => {
         const resultPagination = newPagination instanceof Function ? newPagination(pagination) : newPagination;
         
-        const maxPage = calculateMaxPage(resultPagination);
+        const maxPage = paginationUtils.calculateMaxPage(resultPagination);
         if (resultPagination.page > maxPage) {
             resultPagination.page = maxPage;
         }
@@ -66,10 +74,15 @@ export default function DataTableClient({
         }));
     }, [changePagination, filteredRows.length]);
 
+    useImperativeHandle(ref, () => ({
+        changePagination
+    }), [changePagination]);
+
     return <DataTable
         size={size}
         getRowId={getRowId}
         loading={loading}
+        disabled={disabled}
         columns={columns}
         rows={currentPageRows}
         sorts={sorts}
@@ -78,4 +91,10 @@ export default function DataTableClient({
         onFiltersChange={setFilters}
         pagination={pagination}
         onPaginationChange={changePagination} />
+});
+
+export {
+    utils
 };
+
+export default DataTableClient;

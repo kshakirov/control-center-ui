@@ -17,7 +17,9 @@ import {
 import axios from 'axios';
 
 import Autocomplete from '../../common/Autocomplete';
-import SimpleList from '../../common/simpleList/SimpleList';
+import SimpleList, {
+    utils as simpleListUtils
+} from '../../common/simpleList/SimpleList';
 
 import roleUtils from '../attributeSet/utils/role';
 
@@ -39,12 +41,13 @@ const createColumns = entityTypeId => {
         {
             field: 'id',
             headerName: 'ID',
-            width: 90,
+            width: 130,
             renderCell: ({ id, formattedValue }) => <Link to={createUrl(`/attribute-sets/${id}`, entityTypeId, true)}>{formattedValue}</Link>
         },
         {
             field: 'name',
             headerName: 'Name',
+            minWidth: 250,
             renderCell: ({ id, formattedValue }) => <Link to={createUrl(`/attribute-sets/${id}`, entityTypeId, true)}>{formattedValue}</Link>
         },
         {
@@ -64,10 +67,10 @@ const createColumns = entityTypeId => {
             }
         },
         {
-            type: 'number',
+            type: simpleListUtils.column.TYPES.NUMBER,
             field: 'order',
             headerName: 'Order',
-            width: 90
+            width: 130
         },
         {
             field: 'entityTypes',

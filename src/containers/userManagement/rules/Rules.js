@@ -28,7 +28,7 @@ export default function PimsRules({
 
     return <>
         <PimsAppBar menu={MENUS.USER} />
-        <Container>
+        <Container maxWidth={false}>
             <SimpleList
                 loading={rulesLoading}
                 columns={columns}
@@ -42,10 +42,10 @@ export default function PimsRules({
 
 const columns = [
     {
-        field: 'id', headerName: 'ID', width: 70,
+        field: 'id', headerName: 'ID', width: 130,
         renderCell: (id) => <Link to={"/rules/" + id.id}> {id.id}</Link>
     },
-    { field: 'name', headerName: 'Name', width: 500 },
+    { field: 'name', headerName: 'Name', minWidth: 500 },
     { field: 'role', headerName: 'Role', width: 200 },
     { field: 'resource', headerName: 'Resource', width: 500 },
     { field: 'operation', headerName: 'Operation', width: 500 }

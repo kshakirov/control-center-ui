@@ -19,12 +19,13 @@ const createColumns = () => {
         {
             field: 'id',
             headerName: 'ID',
-            width: 90,
+            width: 130,
             renderCell: ({ id, formattedValue }) => <Link to={`/filters/${id}`}>{formattedValue}</Link>
         },
         {
             field: 'name',
             headerName: 'Name',
+            minWidth: 250,
             renderCell: ({ id, formattedValue }) => <Link to={`/filters/${id}`}>{formattedValue}</Link>
         },
         {

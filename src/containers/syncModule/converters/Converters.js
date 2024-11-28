@@ -15,7 +15,7 @@ const BREADCRUMBS = [{
 export default function Converters() {
     return <>
         <AppBar menu={MENUS.SYNC} />
-        <Container>
+        <Container maxWidth={false}>
             <ConvertersView breadcrumbs={BREADCRUMBS} />
         </Container>
     </>;

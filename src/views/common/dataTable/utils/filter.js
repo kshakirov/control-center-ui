@@ -52,6 +52,16 @@ const DEFAULT_ALL = {};
 const DEFAULT_SINGLE_ON_CHANGE = () => {};
 const DEFAULT_ALL_ON_CHANGE = () => {};
 
+const isFilterable = (
+    column = columnUtils.DEFAULT_SINGLE
+) => {
+    if (column.type === columnUtils.TYPES.ACTIONS) {
+        return false;
+    }
+
+    return column.filterable !== undefined ? column.filterable : true;
+};
+
 const prepareOperators = (type = columnUtils.TYPES.STRING) => {
     if (type === columnUtils.TYPES.STRING) {
         return [
@@ -381,6 +391,7 @@ const utils = {
     DEFAULT_ALL,
     DEFAULT_SINGLE_ON_CHANGE,
     DEFAULT_ALL_ON_CHANGE,
+    isFilterable,
     prepareOperators,
     prepareSingleSelectOptions,
     prepare,

@@ -29,7 +29,7 @@ export default function PimsOperations({
 
     return <>
         <PimsAppBar menu={MENUS.USER} />
-        <Container>
+        <Container maxWidth={false}>
             <SimpleList
                 loading={operationsLoading}
                 columns={columns}
@@ -43,12 +43,12 @@ export default function PimsOperations({
 
 const columns = [
     {
-        field: 'id', headerName: 'ID', width: 70,
+        field: 'id', headerName: 'ID', width: 130,
         renderCell: (id) => <Link to={"/operations/" + id.id}> {id.id}</Link>
     },
     { field: 'name', headerName: 'Name', width: 400 },
     { field: 'resource', headerName: 'Resource', width: 300 },
-    { field: 'description', headerName: 'Description', width: 400 }
+    { field: 'description', headerName: 'Description', minWidth: 400 }
 ];
 
 function createTableRows(operations, resources) {

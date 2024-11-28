@@ -1,23 +1,37 @@
 import {
-    styled
-} from '@mui/material/styles';
+    Stack,
+    IconButton
+} from '@mui/material';
+
+import TextWrapper from '../common/TextWrapper';
 
 import columnUtils from '../utils/column';
 import rowUtils from '../utils/row';
 
-const Wrapper = styled('div')(() => ({
-    textWrap: 'nowrap'
-}));
-
 export default function BodyValue({
+    size = 'small',
+    disabled = false,
     column = columnUtils.DEFAULT_SINGLE,
     row = rowUtils.DEFAULT_SINGLE,
     id,
     value
 }) {
+    const type = column.type || columnUtils.DEFAULT_SINGLE.type;
+
+    if (type === columnUtils.TYPES.ACTIONS) {
+        const actions = columnUtils.getComputedActions(column, id);
+
+        return <Stack direction="row" spacing={0.5}>{actions.map(action => <IconButton
+            size={size}
+            title={action.label}
+            disabled={disabled}
+            onClick={action.onClick}
+        >{action.icon}</IconButton>)}</Stack>;
+    }
+
     const realValue = columnUtils.getRealValue(column, value);
     const formattedValue = columnUtils.getFormattedValue(column, realValue);
     const renderedCell = columnUtils.getRenderedCell(column, row, id, realValue, formattedValue);
 
-    return <Wrapper>{renderedCell}</Wrapper>;
+    return <TextWrapper title={formattedValue?.toString()}>{renderedCell}</TextWrapper>;
 };

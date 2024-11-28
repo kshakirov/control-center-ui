@@ -41,7 +41,7 @@ export default function Pipes() {
 
     return <>
         <AppBar menu={MENUS.SYNC} />
-        <Container>
+        <Container maxWidth={false}>
             <PipesView
                 breadcrumbs={BREADCRUMBS}
                 loading={pipesLoading}

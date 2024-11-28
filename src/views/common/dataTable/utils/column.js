@@ -7,7 +7,8 @@ const TYPES = {
     BOOLEAN: 'boolean',
     DATE: 'date',
     SINGLE_SELECT: 'singleSelect',
-    ARRAY: 'array'
+    ARRAY: 'array',
+    ACTIONS: 'actions'
 };
 
 const valueGetter = ({
@@ -25,6 +26,8 @@ const renderCell = ({
 const getOptionValue = option => option?.value;
 const getOptionLabel = option => option?.label;
 
+const getActions = () => [];
+
 const DEFAULT_SINGLE = {
     type: TYPES.STRING,
     field: 'default',
@@ -38,11 +41,22 @@ const DEFAULT_SINGLE = {
     valueOptions: [],
     getOptionValue: getOptionValue,
     getOptionLabel: getOptionLabel,
+    getActions: getActions
 };
 
 const DEFAULT_ALL = [
     DEFAULT_SINGLE
 ];
+
+const isSortable = (
+    column = DEFAULT_SINGLE
+) => {
+    if (column.type === TYPES.ACTIONS) {
+        return false;
+    }
+
+    return column.sortable !== undefined ? column.sortable : true;
+};
 
 const resolveGetOptionValue = (
     column = DEFAULT_SINGLE
@@ -90,15 +104,24 @@ const getRenderedCell = (
     formattedValue
 });
 
+const getComputedActions = (
+    column = DEFAULT_SINGLE,
+    id
+) => (column.getActions || getActions)({
+    id
+});
+
 const utils = {
     TYPES,
     DEFAULT_SINGLE,
     DEFAULT_ALL,
+    isSortable,
     resolveGetOptionValue,
     resolveGetOptionLabel,
     getRealValue,
     getFormattedValue,
-    getRenderedCell
+    getRenderedCell,
+    getComputedActions
 };
 
 export default utils;

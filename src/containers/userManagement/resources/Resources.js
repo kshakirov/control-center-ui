@@ -28,7 +28,7 @@ export default function PimsResource({
 
     return <>
         <PimsAppBar menu={MENUS.USER} />
-        <Container>
+        <Container maxWidth={false}>
             <SimpleList
                 loading={resourcesLoading}
                 columns={columns}
@@ -42,11 +42,11 @@ export default function PimsResource({
 
 const columns = [
     {
-        field: 'id', headerName: 'ID', width: 70,
+        field: 'id', headerName: 'ID', width: 130,
         renderCell: (id) => <Link to={"/resources/" + id.id}> {id.id}</Link>
     },
     { field: 'name', headerName: 'Name', width: 300 },
-    { field: 'description', headerName: 'Description', width: 500 }
+    { field: 'description', headerName: 'Description', minWidth: 500 }
 ];
 
 function createTableRows(resources) {

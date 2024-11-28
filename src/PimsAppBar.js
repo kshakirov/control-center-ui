@@ -58,7 +58,7 @@ export default function ResponsiveAppBar(props) {
 
     return (
         <AppBar position="static">
-            <Container maxWidth="xl">
+            <Container maxWidth={false}>
                 <Toolbar disableGutters>
                     <Stack direction={"row"} alignItems={"center"} onClick={handleOpenFullMenu}
                            sx={{cursor: 'pointer'}}>

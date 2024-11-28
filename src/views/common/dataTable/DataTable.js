@@ -4,20 +4,21 @@ import {
 } from 'react';
 
 import {
+    Stack,
+    Box,
     Paper,
     LinearProgress,
     TableContainer,
     Table,
-    TablePagination,
     TableHead,
     TableBody,
-    TableFooter,
     TableRow
 } from '@mui/material';
 
 import HeaderTitle from './header/HeaderTitle';
 import HeaderFilter from './header/HeaderFilter';
 import BodyRow from './body/BodyRow';
+import Pagination from './pagination/Pagination';
 
 import columnUtils from './utils/column';
 import rowUtils from './utils/row';
@@ -29,6 +30,7 @@ export default function DataTable({
     size = 'small',
     getRowId = rowUtils.getId,
     loading = false,
+    disabled = false,
     columns = columnUtils.DEFAULT_ALL,
     rows = rowUtils.DEFAULT_ALL,
     sorts = sortUtils.DEFAULT_ALL,
@@ -93,68 +95,54 @@ export default function DataTable({
     const headFilters = useMemo(() => columns.map(column => <HeaderFilter
         key={column.field}
         size={size}
-        disabled={loading}
+        disabled={loading || disabled}
         column={column}
         filter={filters[column.field] || filterUtils.DEFAULT_SINGLE}
-        onFilterChange={changeFilter} />), [size, loading, columns, filters, changeFilter]);
+        onFilterChange={changeFilter} />), [size, loading, disabled, columns, filters, changeFilter]);
 
     const body = useMemo(() => rows.map(row => {
         const rowId = getRowId(row);
 
         return <BodyRow
             key={rowId}
+            size={size}
+            disabled={disabled}
             columns={columns}
             id={rowId}
             row={row} />;
-    }), [getRowId, columns, rows]);
+    }), [size, getRowId, disabled, columns, rows]);
 
     const changePagination = useCallback(newPaginationProperties => onPaginationChange && onPaginationChange(oldPaginationProperties => ({
         ...oldPaginationProperties,
-        ...newPaginationProperties
+        ...(newPaginationProperties instanceof Function ? newPaginationProperties(oldPaginationProperties) : newPaginationProperties)
     })), [onPaginationChange]);
 
-    const changePage = useCallback((_event, page) => changePagination({
-        page
-    }), [changePagination]);
-
-    const changeRowsPerPage = useCallback(event => changePagination({
-        rowsPerPage: parseInt(event.target.value)
-    }), [changePagination]);
-
-    return <TableContainer component={Paper}>
-        {loading && <LinearProgress />}
-        <Table size={size}>
-            <TableHead>
-                <TableRow>
-                    <TablePagination
-                        showFirstButton
-                        showLastButton
-                        rowsPerPageOptions={paginationUtils.ROWS_PER_PAGE_OPTIONS}
-                        disabled={loading}
-                        page={pagination.page || 0}
-                        rowsPerPage={pagination.rowsPerPage || 0}
-                        count={pagination.total || 0}
-                        onPageChange={changePage}
-                        onRowsPerPageChange={changeRowsPerPage} />
-                </TableRow>
-                <TableRow>{headTitles}</TableRow>
-                <TableRow>{headFilters}</TableRow>
-            </TableHead>
-            <TableBody>{body}</TableBody>
-            <TableFooter>
-                <TableRow>
-                    <TablePagination
-                        showFirstButton
-                        showLastButton
-                        rowsPerPageOptions={paginationUtils.ROWS_PER_PAGE_OPTIONS}
-                        disabled={loading}
-                        page={pagination.page || 0}
-                        rowsPerPage={pagination.rowsPerPage || 0}
-                        count={pagination.total || 0}
-                        onPageChange={changePage}
-                        onRowsPerPageChange={changeRowsPerPage} />
-                </TableRow>
-            </TableFooter>
-        </Table>
-    </TableContainer>;
+    return <Paper>
+        <Stack spacing={1} paddingTop={1} paddingBottom={1}>
+            <Box alignSelf="center">
+                <Pagination
+                    size={size}
+                    disabled={loading || disabled}
+                    pagination={pagination}
+                    onChange={changePagination} />
+            </Box>
+            <TableContainer>
+                {loading && <LinearProgress />}
+                <Table size={size}>
+                    <TableHead>
+                        <TableRow>{headTitles}</TableRow>
+                        <TableRow>{headFilters}</TableRow>
+                    </TableHead>
+                    <TableBody>{body}</TableBody>
+                </Table>
+            </TableContainer>
+            <Box alignSelf="center">
+                <Pagination
+                    size={size}
+                    disabled={loading || disabled}
+                    pagination={pagination}
+                    onChange={changePagination} />
+            </Box>
+        </Stack>
+    </Paper>;
 };

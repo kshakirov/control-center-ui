@@ -9,16 +9,20 @@ import {
 
 import Breadcrumbs from "../Breadcrumbs.js";
 import GridItem from "../GridItem";
-import DataTable from '../dataTable/DataTableClient';
 
-import dataTableColumnUtils from '../dataTable/utils/column';
-import dataTableRowUtils from '../dataTable/utils/row';
+import DataTable, {
+    utils as dataTableUtils
+} from '../dataTable/DataTableClient';
+
+export {
+    dataTableUtils as utils
+};
 
 export default function SimpleList({
     size = 'small',
     loading = false,
-    columns = dataTableColumnUtils.DEFAULT_ALL,
-    rows = dataTableRowUtils.DEFAULT_ALL,
+    columns = dataTableUtils.column.DEFAULT_ALL,
+    rows = dataTableUtils.row.DEFAULT_ALL,
     breadcrumbs = [],
     newUrl,
     newEntity,

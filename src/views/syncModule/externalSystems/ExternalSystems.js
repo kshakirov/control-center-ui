@@ -6,7 +6,9 @@ import {
     Link
 } from 'react-router-dom';
 
-import SimpleList from '../../common/simpleList/SimpleList';
+import SimpleList, {
+    utils as simpleListUtils
+} from '../../common/simpleList/SimpleList';
 
 import systemTypeUtils from '../externalSystem/utils/systemType';
 
@@ -14,19 +16,20 @@ const SYSTEM_TYPES_AS_OPTIONS = Object.values(systemTypeUtils.TYPES);
 
 const createColumns = () => [
     {
-        type: 'number',
+        type: simpleListUtils.column.TYPES.NUMBER,
         field: 'id',
         headerName: 'ID',
-        width: 90,
+        width: 130,
         renderCell: ({ id, formattedValue }) => <Link to={`/external-systems/${id}`}>{formattedValue}</Link>
     },
     {
         field: 'name',
         headerName: 'Name',
+        minWidth: 400,
         renderCell: ({ id, formattedValue }) => <Link to={`/external-systems/${id}`}>{formattedValue}</Link>
     },
     {
-        type: 'singleSelect',
+        type: simpleListUtils.column.TYPES.SINGLE_SELECT,
         field: 'type',
         headerName: 'System type',
         width: 200,

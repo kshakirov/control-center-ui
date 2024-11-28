@@ -28,7 +28,7 @@ export default function PimsUsers({
 
     return <>
         <PimsAppBar menu={MENUS.USER} />
-        <Container>
+        <Container maxWidth={false}>
             <SimpleList
                 loading={usersLoading}
                 columns={columns}
@@ -42,10 +42,10 @@ export default function PimsUsers({
 
 const columns = [
     {
-        field: 'id', headerName: 'ID', width: 70,
+        field: 'id', headerName: 'ID', width: 130,
         renderCell: (id) => <Link to={"/users/" + id.id}> {id.id}</Link>
     },
-    { field: 'login', headerName: 'Login', width: 230 },
+    { field: 'login', headerName: 'Login', minWidth: 230 },
     { field: 'firstname', headerName: 'First name', width: 230 },
     { field: 'lastname', headerName: 'Last name', width: 230 },
     { field: 'email', headerName: 'Email', width: 330 },

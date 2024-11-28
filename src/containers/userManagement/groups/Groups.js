@@ -28,7 +28,7 @@ export default function PimsGroups({
 
     return <>
         <PimsAppBar menu={MENUS.USER} />
-        <Container>
+        <Container maxWidth={false}>
             <SimpleList
                 loading={groupsLoading}
                 columns={columns}
@@ -42,10 +42,10 @@ export default function PimsGroups({
 
 const columns = [
     {
-        field: 'id', headerName: 'ID', width: 70,
+        field: 'id', headerName: 'ID', width: 130,
         renderCell: (id) => <Link to={"/groups/" + id.id}> {id.id}</Link>
     },
-    { field: 'name', headerName: 'Name', width: 130 },
+    { field: 'name', headerName: 'Name', minWidth: 130 },
     { field: 'deleted', headerName: 'Deleted', width: 130 },
 ];
 

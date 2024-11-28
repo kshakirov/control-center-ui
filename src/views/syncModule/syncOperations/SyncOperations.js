@@ -10,7 +10,9 @@ import {
 
 import axios from 'axios';
 
-import SimpleList from '../../common/simpleList/SimpleList';
+import SimpleList, {
+    utils as simpleListUtils
+} from '../../common/simpleList/SimpleList';
 
 const createColumns = (
     pipes = [],
@@ -19,19 +21,21 @@ const createColumns = (
 ) => {
     return [
         {
-            type: 'number',
+            type: simpleListUtils.column.TYPES.NUMBER,
             field: 'id',
             headerName: 'ID',
-            width: 90,
+            width: 130,
             renderCell: ({ id, formattedValue }) => <Link to={`/sync-operations/${id}`}>{formattedValue}</Link>
         },
         {
             field: 'name',
             headerName: 'Name',
+            minWidth: 200,
+            maxWidth: 500,
             renderCell: ({ id, formattedValue }) => <Link to={`/sync-operations/${id}`}>{formattedValue}</Link>
         },
         {
-            type: 'singleSelect',
+            type: simpleListUtils.column.TYPES.SINGLE_SELECT,
             field: 'pipeId',
             headerName: 'Pipe',
             width: 200,
@@ -40,7 +44,7 @@ const createColumns = (
             getOptionLabel: pipe => pipe?.name,
         },
         {
-            type: 'singleSelect',
+            type: simpleListUtils.column.TYPES.SINGLE_SELECT,
             field: 'entityTypeId',
             headerName: 'Entity type',
             width: 200,
@@ -49,17 +53,17 @@ const createColumns = (
             getOptionLabel: entityType => entityType?.name,
         },
         {
-            type: 'singleSelect',
+            type: simpleListUtils.column.TYPES.SINGLE_SELECT,
             field: 'direction',
             headerName: 'Direction',
-            width: 100,
+            width: 130,
             valueOptions: directions
         },
         {
-            type: 'boolean',
+            type: simpleListUtils.column.TYPES.BOOLEAN,
             field: 'scheduled',
             headerName: 'Scheduled',
-            width: 100
+            width: 150
         }
     ];
 };

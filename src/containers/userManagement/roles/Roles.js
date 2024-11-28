@@ -28,7 +28,7 @@ export default function PimsRoles({
 
     return <>
         <PimsAppBar menu={MENUS.USER} />
-        <Container>
+        <Container maxWidth={false}>
             <SimpleList
                 loading={rolesLoading}
                 columns={columns}
@@ -42,11 +42,11 @@ export default function PimsRoles({
 
 const columns = [
     {
-        field: 'id', headerName: 'ID', width: 70,
+        field: 'id', headerName: 'ID', width: 130,
         renderCell: (id) => <Link to={"/roles/" + id.id}> {id.id}</Link>
     },
     { field: 'name', headerName: 'Name', width: 300 },
-    { field: 'description', headerName: 'Description', width: 400 }
+    { field: 'description', headerName: 'Description', minWidth: 400 }
 ];
 
 function createTableRows(roles) {

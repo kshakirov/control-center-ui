@@ -33,7 +33,7 @@ export default function EntityTypes() {
 
     return <>
         <AppBar menu={MENUS.ENTITY} />
-        <Container>
+        <Container maxWidth={false}>
             <EntityTypesView
                 breadcrumbs={BREADCRUMBS}
                 loading={entityTypesLoading}

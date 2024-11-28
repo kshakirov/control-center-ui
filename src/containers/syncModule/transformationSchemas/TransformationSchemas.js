@@ -4,7 +4,8 @@ import {
 } from 'react';
 
 import {
-    Container
+    Container,
+    Stack
 } from '@mui/material';
 
 import axios from 'axios';
@@ -37,9 +38,9 @@ export default function TransformationSchemas() {
             .finally(() => setTransformationSchemasLoading(false));
     }, []);
 
-    return <>
+    return <Stack spacing={1}>
         <AppBar menu={MENUS.SYNC} />
-        <Container>
+        <Container maxWidth={false}>
             <TransformationSchemasView
                 breadcrumbs={BREADCRUMBS}
                 loading={transformationSchemasLoading}
@@ -47,5 +48,5 @@ export default function TransformationSchemas() {
                 entityTypes={entityTypes}
                 directions={directions} />
         </Container>
-    </>;
+    </Stack>;
 }

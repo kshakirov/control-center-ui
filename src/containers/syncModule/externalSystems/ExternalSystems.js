@@ -33,7 +33,7 @@ export default function ExternalSystems() {
 
     return <>
         <AppBar menu={MENUS.SYNC} />
-        <Container>
+        <Container maxWidth={false}>
             <ExternalSystemsView
                 breadcrumbs={BREADCRUMBS}
                 loading={externalSystemsLoading}
