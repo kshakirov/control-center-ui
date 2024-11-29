@@ -18,7 +18,7 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../PimsAppBar';
+import AppBar from '../../../views/common/AppBar';
 import AttributeSetView from '../../../views/entity/attributeSet/AttributeSet';
 
 const BREADCRUMBS = [{

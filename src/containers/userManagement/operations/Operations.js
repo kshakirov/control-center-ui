@@ -1,17 +1,48 @@
-import { useState, useEffect, useMemo } from "react";
-import * as React from 'react';
 import {
-    Container
-} from "@mui/material";
-import { Link } from "react-router-dom";
+    useState,
+    useEffect,
+    useMemo
+} from "react";
+
+import {
+    Link
+} from "react-router-dom";
+
 import axios from 'axios';
-import SimpleList from '../../../views/common/simpleList/SimpleList.js';
-import PimsAppBar from '../../../PimsAppBar.js';
+
+import DataListView from '../../../views/container/DataList';
 
 import MENUS from '../../../navigation/menus';
 
-export default function PimsOperations({
-    newUrl, newEntity
+const columns = [
+    {
+        field: 'id',
+        headerName: 'ID',
+        width: 130,
+        renderCell: ({
+            id
+        }) => <Link to={"/operations/" + id}> {id}</Link>
+    },
+    {
+        field: 'name',
+        headerName: 'Name',
+        width: 400
+    },
+    {
+        field: 'resource',
+        headerName: 'Resource',
+        width: 300
+    },
+    {
+        field: 'description',
+        headerName: 'Description',
+        minWidth: 400
+    }
+];
+
+export default function Operations({
+    newUrl,
+    newEntity
 }) {
     const [operationsLoading, setOperationsLoading] = useState(true);
     const [operationsData, setOperationsData] = useState({});
@@ -27,29 +58,15 @@ export default function PimsOperations({
             .finally(() => setOperationsLoading(false));
     }, []);
 
-    return <>
-        <PimsAppBar menu={MENUS.USER} />
-        <Container maxWidth={false}>
-            <SimpleList
-                loading={operationsLoading}
-                columns={columns}
-                rows={operationRows}
-                breadcrumbs={["Operations"]}
-                newUrl={newUrl}
-                newEntity={newEntity} />
-        </Container>
-    </>;
+    return <DataListView
+        title="Operations"
+        menu={MENUS.USER}
+        loading={operationsLoading}
+        columns={columns}
+        rows={operationRows}
+        newUrl={newUrl}
+        newEntity={newEntity} />;
 }
-
-const columns = [
-    {
-        field: 'id', headerName: 'ID', width: 130,
-        renderCell: (id) => <Link to={"/operations/" + id.id}> {id.id}</Link>
-    },
-    { field: 'name', headerName: 'Name', width: 400 },
-    { field: 'resource', headerName: 'Resource', width: 300 },
-    { field: 'description', headerName: 'Description', minWidth: 400 }
-];
 
 function createTableRows(operations, resources) {
     return operations.map(op => {

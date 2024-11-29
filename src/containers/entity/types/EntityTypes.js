@@ -3,21 +3,11 @@ import {
     useEffect
 } from 'react';
 
-import {
-    Container
-} from '@mui/material';
-
 import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../PimsAppBar.js';
 import EntityTypesView from '../../../views/entity/types/EntityTypes';
-
-const BREADCRUMBS = [{
-    key: 'entityTypes',
-    title: 'Entity types'
-}];
 
 export default function EntityTypes() {
     const [entityTypesLoading, setEntityTypesLoading] = useState(true);
@@ -31,13 +21,8 @@ export default function EntityTypes() {
             .finally(() => setEntityTypesLoading(false));
     }, []);
 
-    return <>
-        <AppBar menu={MENUS.ENTITY} />
-        <Container maxWidth={false}>
-            <EntityTypesView
-                breadcrumbs={BREADCRUMBS}
-                loading={entityTypesLoading}
-                entityTypes={entityTypes} />
-        </Container>
-    </>;
+    return <EntityTypesView
+        menu={MENUS.ENTITY}
+        loading={entityTypesLoading}
+        entityTypes={entityTypes} />;
 }

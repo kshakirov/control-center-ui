@@ -6,12 +6,16 @@ import {
 } from "react";
 
 import {
+    styled
+} from '@mui/material/styles';
+
+import {
     Box,
     Chip,
     Select,
     MenuItem,
     InputLabel,
-    FormControl,
+    FormControl as MFormControl,
     FormHelperText,
     Skeleton,
     inputBaseClasses
@@ -20,6 +24,10 @@ import {
 import {
     yellow
 } from '@mui/material/colors';
+
+const FormControl = styled(MFormControl)(() => ({
+    minWidth: '60px'
+}));
 
 const loadingMenuItem = {
     id: 'skeleton',
@@ -52,6 +60,7 @@ const renderValue = (
 export default function SingleSelect({
     id = 'demo-simple-select',
 	size = 'medium',
+    variant = 'outlined',
     label,
 	helper,
     multiple = false,
@@ -59,6 +68,7 @@ export default function SingleSelect({
 	disabled = false,
 	highlight = false,
 	error = false,
+    fullWidth = true,
     menuItems,
     value,
     defaultValue,
@@ -97,22 +107,24 @@ export default function SingleSelect({
 
 	const innerComponents = loading ? <>
         <Skeleton variant="rounded" width="100%">
-            <InputLabel id={labelId} size={size}>{label}</InputLabel>
+            {label && <InputLabel id={labelId} size={size}>{label}</InputLabel>}
             <Select
                 sx={selectSx}
                 size={size}
+                variant={variant}
                 labelId={labelId}
                 label={label}
                 defaultValue={loadingMenuItem.id}
             >{renderedLoadingMenuItem}</Select>
         </Skeleton>
     </> : <>
-        <InputLabel id={labelId} size={size}>{label}</InputLabel>
+        {label && <InputLabel id={labelId} size={size}>{label}</InputLabel>}
         <Select
             id={id}
             ref={selectRef}
             sx={selectSx}
             size={size}
+            variant={variant}
             labelId={labelId}
 			aria-describedby={helperTextId} 
             label={label}
@@ -126,7 +138,7 @@ export default function SingleSelect({
             onOpen={handleOpen}>{renderedItems}</Select>
     </>;
 
-    return <FormControl fullWidth>
+    return <FormControl fullWidth={fullWidth}>
         {innerComponents}
 		{helper && <FormHelperText id={helperTextId} error={error}>{helper}</FormHelperText>}
     </FormControl>;

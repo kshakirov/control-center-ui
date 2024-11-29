@@ -6,11 +6,13 @@ import {
 } from 'react';
 
 import {
+    Stack,
     IconButton,
     Badge
 } from '@mui/material';
 
 import SearchIcon from '@mui/icons-material/Search';
+import ClearIcon from '@mui/icons-material/Clear';
 
 import FormControlInput from '../../FormControlInput';
 import SingleSelect from '../../SingleSelect';
@@ -58,25 +60,37 @@ export default function HeaderFilter({
         value
     }), [applyFilter, localFilter]);
 
+    const clearFilter = useCallback(() => applyFilter(undefined), [applyFilter]);
+
     useEffect(() => {
         setLocalFilter(filterUtils.prepare(type, filter));
     }, [type, filter]);
 
     const adornment = useMemo(() => ({
-        end: <IconButton
-            size={size}
-            disabled={disabled}
-            onClick={() => setOpenConfigDialog(true)}
-        >
-            <Badge
-                variant="dot"
-                color="warning"
-                invisible={!filter.operator}
+        end: <Stack direction="row">
+            <IconButton
+                size={size}
+                disabled={disabled}
+                onClick={() => setOpenConfigDialog(true)}
             >
-                <SearchIcon fontSize="inherit" />
-            </Badge>
-        </IconButton>
-    }), [size, disabled, filter.operator]);
+                <Badge
+                    variant="dot"
+                    color="warning"
+                    invisible={!filter.operator}
+                >
+                    <SearchIcon fontSize="inherit" />
+                </Badge>
+            </IconButton>
+            {(filter.operator || filter.value) && <IconButton
+                color="error"
+                size={size}
+                disabled={disabled}
+                onClick={clearFilter}
+            >
+                <ClearIcon fontSize="inherit" />
+            </IconButton>}
+        </Stack>
+    }), [size, disabled, filter.operator, filter.value, clearFilter]);
 
     const singleSelectOptions = useMemo(() => filterUtils.prepareSingleSelectOptions(column), [column]);
 

@@ -19,7 +19,7 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../PimsAppBar';
+import AppBar from '../../../views/common/AppBar';
 import SyncOperationView from '../../../views/syncModule/syncOperation/SyncOperation';
 
 export default function SyncOperation() {

@@ -21,7 +21,7 @@ import config from '../../../config/config';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../PimsAppBar';
+import AppBar from '../../../views/common/AppBar';
 import OnlineLogsView from '../../../views/syncModule/onlineLogs/OnlineLogs';
 
 const BREADCRUMBS = [{

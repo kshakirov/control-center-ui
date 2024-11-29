@@ -6,9 +6,9 @@ import {
     Link
 } from 'react-router-dom';
 
-import SimpleList, {
-    utils as simpleListUtils
-} from '../../common/simpleList/SimpleList';
+import DataList, {
+    utils as dataListUtils
+} from '../../container/DataList';
 
 import systemTypeUtils from '../externalSystem/utils/systemType';
 
@@ -16,7 +16,7 @@ const SYSTEM_TYPES_AS_OPTIONS = Object.values(systemTypeUtils.TYPES);
 
 const createColumns = () => [
     {
-        type: simpleListUtils.column.TYPES.NUMBER,
+        type: dataListUtils.column.TYPES.NUMBER,
         field: 'id',
         headerName: 'ID',
         width: 130,
@@ -29,7 +29,7 @@ const createColumns = () => [
         renderCell: ({ id, formattedValue }) => <Link to={`/external-systems/${id}`}>{formattedValue}</Link>
     },
     {
-        type: simpleListUtils.column.TYPES.SINGLE_SELECT,
+        type: dataListUtils.column.TYPES.SINGLE_SELECT,
         field: 'type',
         headerName: 'System type',
         width: 200,
@@ -40,17 +40,19 @@ const createColumns = () => [
 ];
 
 export default function ExternalSystems({
-    breadcrumbs = [],
+    title = 'External systems',
+    menu,
     loading = false,
     externalSystems = []
 }) {
     const columns = useMemo(() => createColumns(), []);
 
-    return <SimpleList
+    return <DataList
+        title={title}
+        menu={menu}
         loading={loading}
         columns={columns}
         rows={externalSystems}
-        breadcrumbs={breadcrumbs}
         newUrl="external-systems/new"
         newEntity="External system" />;
 };

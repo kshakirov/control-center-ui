@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import PimsAppBar from '../../PimsAppBar.js';
+import PimsAppBar from '../../views/common/AppBar';
 import Dashboard from '../../views/home/Dashboard';
 
 import MENUS from '../../navigation/menus';

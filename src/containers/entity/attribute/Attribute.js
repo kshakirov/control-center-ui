@@ -20,7 +20,7 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../PimsAppBar.js';
+import AppBar from '../../../views/common/AppBar';
 import AttributeView from '../../../views/entity/attribute/Attribute';
 
 export default function Attribute() {

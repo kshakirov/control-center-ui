@@ -6,9 +6,9 @@ import {
     Link
 } from 'react-router-dom';
 
-import SimpleList, {
-    utils as simpleListUtils
-} from '../../common/simpleList/SimpleList';
+import DataList, {
+    utils as dataListUtils
+} from '../../container/DataList';
 
 const createColumns = () => [
     {
@@ -24,7 +24,7 @@ const createColumns = () => [
         renderCell: ({ id, formattedValue }) => <Link to={`/entity-types/${id}`}>{formattedValue}</Link>
     },
     {
-        type: simpleListUtils.column.TYPES.BOOLEAN,
+        type: dataListUtils.column.TYPES.BOOLEAN,
         field: 'defaultType',
         headerName: 'Default',
         width: 130
@@ -32,17 +32,19 @@ const createColumns = () => [
 ];
 
 export default function EntityTypes({
-    breadcrumbs = [],
+    title = 'Entity types',
+    menu,
     loading = false,
     entityTypes = []
 }) {
     const columns = useMemo(() => createColumns(), []);
 
-    return <SimpleList
+    return <DataList
+        title={title}
+        menu={menu}
         loading={loading}
         columns={columns}
         rows={entityTypes}
-        breadcrumbs={breadcrumbs}
         newUrl="entity-types/new"
         newEntity="Entity type" />;
 };

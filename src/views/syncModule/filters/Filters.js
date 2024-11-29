@@ -1,6 +1,4 @@
 import {
-    useState,
-    useEffect,
     useMemo
 } from 'react';
 
@@ -8,9 +6,7 @@ import {
     Link
 } from 'react-router-dom';
 
-import axios from 'axios';
-
-import SimpleList from '../../common/simpleList/SimpleList';
+import DataList from '../../container/DataList';
 
 import typeUtils from '../filter/utils/type';
 
@@ -38,26 +34,19 @@ const createColumns = () => {
 };
 
 export default function Filters({
-    breadcrumbs = []
+    title = 'Filters',
+    menu,
+    loading = false,
+    filters = []
 }) {
-    const [filtersLoading, setFiltersLoading] = useState(true);
-    const [filters, setFilters] = useState([]);
-
     const columns = useMemo(() => createColumns(), []);
 
-    useEffect(() => {
-        setFiltersLoading(true);
-        axios.get('/sync-module/filters')
-            .then(res => setFilters(res.data))
-            .catch(e => console.log(e))
-            .finally(() => setFiltersLoading(false));
-    }, []);
-
-    return <SimpleList
-        loading={filtersLoading}
+    return <DataList
+        title={title}
+        menu={menu}
+        loading={loading}
         columns={columns}
         rows={filters}
-        breadcrumbs={breadcrumbs}
         newUrl="filters/new"
         newEntity="Filter" />;
 };

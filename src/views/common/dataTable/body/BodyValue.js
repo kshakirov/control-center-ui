@@ -21,7 +21,8 @@ export default function BodyValue({
     if (type === columnUtils.TYPES.ACTIONS) {
         const actions = columnUtils.getComputedActions(column, id);
 
-        return <Stack direction="row" spacing={0.5}>{actions.map(action => <IconButton
+        return <Stack direction="row" spacing={0.5}>{actions.map((action, index) => <IconButton
+            key={action.label || index.toString()}
             size={size}
             title={action.label}
             disabled={disabled}

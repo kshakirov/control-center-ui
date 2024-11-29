@@ -9,6 +9,7 @@ import {
 
 import DataTable from './DataTable';
 
+import tableUtils from './utils/table';
 import columnUtils from './utils/column';
 import rowUtils from './utils/row';
 import sortUtils from './utils/sort';
@@ -16,6 +17,7 @@ import filterUtils from './utils/filter';
 import paginationUtils from './utils/pagination';
 
 const utils = {
+    table: tableUtils,
     column: columnUtils,
     row: rowUtils,
     sort: sortUtils,
@@ -30,7 +32,8 @@ const DataTableClient = forwardRef(({
     disabled = false,
     columns = columnUtils.DEFAULT_ALL,
     rows = rowUtils.DEFAULT_ALL,
-    defaultSorts = sortUtils.DEFAULT_ALL
+    defaultSorts = sortUtils.DEFAULT_ALL,
+    slots = tableUtils.DEFAULT_SLOTS
 }, ref) => {
     const [sorts, setSorts] = useState(defaultSorts);
     const [filters, setFilters] = useState(filterUtils.DEFAULT_ALL);
@@ -90,7 +93,8 @@ const DataTableClient = forwardRef(({
         filters={filters}
         onFiltersChange={setFilters}
         pagination={pagination}
-        onPaginationChange={changePagination} />
+        onPaginationChange={changePagination}
+        slots={slots} />
 });
 
 export {

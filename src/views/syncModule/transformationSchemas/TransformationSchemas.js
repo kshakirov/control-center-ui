@@ -6,9 +6,9 @@ import {
     Link
 } from 'react-router-dom';
 
-import SimpleList, {
-    utils as simpleListUtils
-} from '../../common/simpleList/SimpleList';
+import DataList, {
+    utils as dataListUtils
+} from '../../container/DataList';
 
 const createColumns = (
     entityTypes = [],
@@ -16,7 +16,7 @@ const createColumns = (
 ) => {
     return [
         {
-            type: simpleListUtils.column.TYPES.NUMBER,
+            type: dataListUtils.column.TYPES.NUMBER,
             field: 'id',
             headerName: 'ID',
             width: 130,
@@ -30,7 +30,7 @@ const createColumns = (
             renderCell: ({ id, formattedValue }) => <Link to={`/transformation-schemas/${id}`}>{formattedValue}</Link>
         },
         {
-            type: simpleListUtils.column.TYPES.SINGLE_SELECT,
+            type: dataListUtils.column.TYPES.SINGLE_SELECT,
             field: 'entityTypeId',
             headerName: 'Entity type',
             width: 200,
@@ -39,7 +39,7 @@ const createColumns = (
             getOptionLabel: entityType => entityType?.name,
         },
         {
-            type: simpleListUtils.column.TYPES.SINGLE_SELECT,
+            type: dataListUtils.column.TYPES.SINGLE_SELECT,
             field: 'direction',
             headerName: 'Direction',
             width: 130,
@@ -49,7 +49,8 @@ const createColumns = (
 };
 
 export default function TransformationSchemas({
-    breadcrumbs = [],
+    title = 'Transformation schemas',
+    menu,
     loading = false,
     transformationSchemas = [],
     entityTypes = [],
@@ -57,11 +58,12 @@ export default function TransformationSchemas({
 }) {
     const columns = useMemo(() => createColumns(entityTypes, directions), [entityTypes, directions]);
 
-    return <SimpleList
+    return <DataList
+        title={title}
+        menu={menu}
         loading={loading}
         columns={columns}
         rows={transformationSchemas}
-        breadcrumbs={breadcrumbs}
         newUrl="transformation-schemas/new"
         newEntity="Transformation schema" />;
 };

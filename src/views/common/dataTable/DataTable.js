@@ -5,8 +5,8 @@ import {
 
 import {
     Stack,
-    Box,
     Paper,
+    Button,
     LinearProgress,
     TableContainer,
     Table,
@@ -15,11 +15,14 @@ import {
     TableRow
 } from '@mui/material';
 
+import Navigation from './navigation/Navigation';
 import HeaderTitle from './header/HeaderTitle';
 import HeaderFilter from './header/HeaderFilter';
 import BodyRow from './body/BodyRow';
 import Pagination from './pagination/Pagination';
+import LineSeparator from './common/LineSeparator';
 
+import tableUtils from './utils/table';
 import columnUtils from './utils/column';
 import rowUtils from './utils/row';
 import sortUtils from './utils/sort';
@@ -38,7 +41,8 @@ export default function DataTable({
     filters = filterUtils.DEFAULT_ALL,
     onFiltersChange = filterUtils.DEFAULT_ALL_ON_CHANGE,
     pagination = paginationUtils.DEFAULT,
-    onPaginationChange = paginationUtils.DEFAULT_ON_CHANGE
+    onPaginationChange = paginationUtils.DEFAULT_ON_CHANGE,
+    slots = tableUtils.DEFAULT_SLOTS
 }) {
     const changeSortDirection = useCallback((
         field,
@@ -92,6 +96,8 @@ export default function DataTable({
         return result;
     }), [onFiltersChange]);
 
+    const clearAllFilters = useCallback(() => onFiltersChange && onFiltersChange(filterUtils.DEFAULT_ALL), [onFiltersChange]);
+
     const headFilters = useMemo(() => columns.map(column => <HeaderFilter
         key={column.field}
         size={size}
@@ -117,32 +123,53 @@ export default function DataTable({
         ...(newPaginationProperties instanceof Function ? newPaginationProperties(oldPaginationProperties) : newPaginationProperties)
     })), [onPaginationChange]);
 
+    const hasFilters = useMemo(() => Object.keys(filters).length > 0, [filters]);
+
+    const navigationComponents = [
+        ...(slots.navigation || tableUtils.DEFAULT_SLOTS.navigation),
+        <Button
+            key="clear-all"
+            variant="outlined"
+            color="warning"
+            size={size}
+            disabled={loading || disabled || !hasFilters}
+            onClick={clearAllFilters}
+        >Clear filters</Button>
+    ];
+
     return <Paper>
         <Stack spacing={1} paddingTop={1} paddingBottom={1}>
-            <Box alignSelf="center">
-                <Pagination
-                    size={size}
-                    disabled={loading || disabled}
-                    pagination={pagination}
-                    onChange={changePagination} />
-            </Box>
-            <TableContainer>
-                {loading && <LinearProgress />}
-                <Table size={size}>
-                    <TableHead>
-                        <TableRow>{headTitles}</TableRow>
-                        <TableRow>{headFilters}</TableRow>
-                    </TableHead>
-                    <TableBody>{body}</TableBody>
-                </Table>
-            </TableContainer>
-            <Box alignSelf="center">
-                <Pagination
-                    size={size}
-                    disabled={loading || disabled}
-                    pagination={pagination}
-                    onChange={changePagination} />
-            </Box>
+            <Navigation
+                paddingLeft={2}
+                paddingRight={2}
+                components={navigationComponents} />
+            <LineSeparator />
+            <Pagination
+                paddingLeft={2}
+                paddingRight={2}
+                size={size}
+                disabled={loading || disabled}
+                pagination={pagination}
+                onChange={changePagination} />
+            <LineSeparator>
+                <TableContainer>
+                    {loading && <LinearProgress />}
+                    <Table size={size}>
+                        <TableHead>
+                            <TableRow>{headTitles}</TableRow>
+                            <TableRow>{headFilters}</TableRow>
+                        </TableHead>
+                        <TableBody>{body}</TableBody>
+                    </Table>
+                </TableContainer>
+            </LineSeparator>
+            <Pagination
+                paddingLeft={2}
+                paddingRight={2}
+                size={size}
+                disabled={loading || disabled}
+                pagination={pagination}
+                onChange={changePagination} />
         </Stack>
     </Paper>;
 };

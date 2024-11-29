@@ -3,22 +3,11 @@ import {
     useEffect
 } from 'react';
 
-import {
-    Container,
-    Stack
-} from '@mui/material';
-
 import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../PimsAppBar.js';
 import TransformationSchemasView from '../../../views/syncModule/transformationSchemas/TransformationSchemas';
-
-const BREADCRUMBS = [{
-    key: 'transformationSchemas',
-    title: 'Transformation schemas'
-}];
 
 export default function TransformationSchemas() {
     const [transformationSchemasLoading, setTransformationSchemasLoading] = useState(true);
@@ -38,15 +27,10 @@ export default function TransformationSchemas() {
             .finally(() => setTransformationSchemasLoading(false));
     }, []);
 
-    return <Stack spacing={1}>
-        <AppBar menu={MENUS.SYNC} />
-        <Container maxWidth={false}>
-            <TransformationSchemasView
-                breadcrumbs={BREADCRUMBS}
-                loading={transformationSchemasLoading}
-                transformationSchemas={transformationSchemas}
-                entityTypes={entityTypes}
-                directions={directions} />
-        </Container>
-    </Stack>;
+    return <TransformationSchemasView
+        menu={MENUS.SYNC}
+        loading={transformationSchemasLoading}
+        transformationSchemas={transformationSchemas}
+        entityTypes={entityTypes}
+        directions={directions} />;
 }

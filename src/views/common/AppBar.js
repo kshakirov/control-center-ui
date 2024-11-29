@@ -1,11 +1,15 @@
 import * as React from 'react';
-import AppBar from '@mui/material/AppBar';
+
+import {
+    AppBar as MAppBar,
+    Container
+} from '@mui/material';
+
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import Menu from '@mui/material/Menu';
-import Container from '@mui/material/Container';
 import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
@@ -14,7 +18,7 @@ import AdbIcon from '@mui/icons-material/Adb';
 import {Link} from "react-router-dom";
 import {useNavigate} from 'react-router-dom';
 import {Divider, Popover, Stack} from "@mui/material";
-import MENUS from "./navigation/menus";
+import MENUS from "../../navigation/menus";
 import {useState} from "react"; // version 5.2.0
 import AppsIcon from '@mui/icons-material/Apps';
 import MenuIcon from '@mui/icons-material/Menu';
@@ -22,7 +26,7 @@ import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 
 const settings = ['Profile', 'Account', 'Dashboard', 'Logout'];
 
-export default function ResponsiveAppBar(props) {
+export default function AppBar(props) {
     const [anchorFullMenu, setAnchorFullMenu] = useState(null);
     const [anchorElNav, setAnchorElNav] = useState(null);
     const [anchorElUser, setAnchorElUser] = useState(null);
@@ -57,11 +61,11 @@ export default function ResponsiveAppBar(props) {
     };
 
     return (
-        <AppBar position="static">
+        <MAppBar position="static">
             <Container maxWidth={false}>
                 <Toolbar disableGutters>
                     <Stack direction={"row"} alignItems={"center"} onClick={handleOpenFullMenu}
-                           sx={{cursor: 'pointer'}}>
+                            sx={{cursor: 'pointer'}}>
                         <AppsIcon sx={{display: {xs: 'none', md: 'flex'}, mr: 1}}/>
                         <Typography
                             variant="h6"
@@ -114,7 +118,7 @@ export default function ResponsiveAppBar(props) {
                                 display: {xs: 'block', md: 'none'},
                             }}
                         >
-                            {props.menu.children.map(m => {
+                            {props.menu?.children?.map(m => {
                                 return <MenuItem
                                     key={m.name.toLowerCase() + "m"}
                                     onClick={() => history(`/${m.url}`)}>
@@ -147,7 +151,7 @@ export default function ResponsiveAppBar(props) {
                     </Typography>
                     <Box sx={{flexGrow: 1, display: {xs: 'none', md: 'flex'}}}>
                         {
-                            props.menu.children.map(m => {
+                            props.menu?.children?.map(m => {
                                     if (m.hasOwnProperty('url')) {
                                         return <Link to={"/" + m.url} style={{textDecoration: 'none'}} key={m.name}>
                                             <Button
@@ -157,7 +161,7 @@ export default function ResponsiveAppBar(props) {
                                         </Link>;
                                     }
                                     return <Link to={"/" + m.toLowerCase()} style={{textDecoration: 'none'}}
-                                                 key={m.toLowerCase()}>
+                                                    key={m.toLowerCase()}>
                                         <Button key={m.toLowerCase()} sx={{
                                             my: 2,
                                             color: 'white',
@@ -201,7 +205,7 @@ export default function ResponsiveAppBar(props) {
                     </Box>
                 </Toolbar>
             </Container>
-        </AppBar>
+        </MAppBar>
     );
 }
 
@@ -244,12 +248,12 @@ function PopoverNavigationMenu(props) {
                             }}
                         >
                             <Typography variant={"body1"}>{menu.name}</Typography>
-                            {selectedMenu.name === menu.name && <ArrowForwardIosIcon fontSize="small" />}
+                            {selectedMenu?.name === menu.name && <ArrowForwardIosIcon fontSize="small" />}
                         </Button>;
                     })}
                 </Stack>
                 <Stack spacing={2} direction={"column"} width={200} p={1} sx={{ bgcolor: '#f4f4f4'}}>
-                    {selectedMenu.children.map(child => {
+                    {selectedMenu?.children?.map(child => {
                         return <Button
                             component={Link}
                             key={child.name}

@@ -12,7 +12,7 @@ import {
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../.././PimsAppBar.js';
+import AppBar from '../../../views/common/AppBar';
 import LogsView from '../../../views/syncModule/logs/Logs';
 
 const BREADCRUMBS = [{

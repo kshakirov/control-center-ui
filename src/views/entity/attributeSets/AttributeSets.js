@@ -1,6 +1,4 @@
 import {
-    useState,
-    useEffect,
     useMemo,
     useCallback
 } from 'react';
@@ -14,12 +12,10 @@ import {
     Link
 } from 'react-router-dom';
 
-import axios from 'axios';
-
 import Autocomplete from '../../common/Autocomplete';
-import SimpleList, {
-    utils as simpleListUtils
-} from '../../common/simpleList/SimpleList';
+import DataList, {
+    utils as dataListUtils
+} from '../../container/DataList';
 
 import roleUtils from '../attributeSet/utils/role';
 
@@ -67,7 +63,7 @@ const createColumns = entityTypeId => {
             }
         },
         {
-            type: simpleListUtils.column.TYPES.NUMBER,
+            type: dataListUtils.column.TYPES.NUMBER,
             field: 'order',
             headerName: 'Order',
             width: 130
@@ -87,53 +83,31 @@ export {
 };
 
 export default function AttributeSets({
-    breadcrumbs = [],
-    defaultEntityTypeId = ALL_ENTITY_TYPE.id,
+    title = 'Attribute Sets',
+    menu,
+    entityTypesLoading = false,
+    attributeSetsLoading = false,
+    entityTypes = [],
+    attributeSets = [],
+    entityTypeId = ALL_ENTITY_TYPE.id,
     onEntityTypeIdChange = () => {}
 }) {
-    const [entityTypesLoading, setEntityTypesLoading] = useState(true);
-    const [entityTypes, setEntityTypes] = useState([]);
-
-    const [attributeSetsLoading, setAttributeSetsLoading] = useState(true);
-    const [attributeSets, setAttributeSets] = useState([]);
-
-    const [initialEntityTypeId] = useState(
-        () => defaultEntityTypeId && !isNaN(defaultEntityTypeId) ? defaultEntityTypeId : ALL_ENTITY_TYPE.id);
-    const [entityTypeId, setEntityTypeId] = useState(initialEntityTypeId);
+    const columns = useMemo(() => createColumns(entityTypeId), [entityTypeId]);
 
     const entityTypeItems = useMemo(() => [
         ALL_ENTITY_TYPE,
         ...entityTypes
     ], [entityTypes]);
 
-    const columns = useMemo(() => createColumns(entityTypeId), [entityTypeId]);
+    const updateEntityTypeId = useCallback(
+        newEntityTypeId => onEntityTypeIdChange && onEntityTypeIdChange(newEntityTypeId), [onEntityTypeIdChange]);
 
-    const updateEntityTypeId = useCallback(newEntityTypeId => {
-        setEntityTypeId(newEntityTypeId);
-        onEntityTypeIdChange && onEntityTypeIdChange(newEntityTypeId);
-    }, [onEntityTypeIdChange]);
-
-    useEffect(() => {
-        setEntityTypesLoading(true);
-        axios.get('/entity-types/shorten')
-            .then(res => setEntityTypes(res.data))
-            .catch(e => console.log(e))
-            .finally(() => setEntityTypesLoading(false));
-    }, []);
-
-    useEffect(() => {
-        setAttributeSetsLoading(true);
-        axios.get(entityTypeId !== ALL_ENTITY_TYPE.id ? `/attributeSets/entity-type/${entityTypeId}` : '/attributeSets')
-            .then(res => setAttributeSets(res.data))
-            .catch(e => console.log(e))
-            .finally(() => setAttributeSetsLoading(false));
-    }, [entityTypeId]);
-
-    return <SimpleList
+    return <DataList
+        title={title}
+        menu={menu}
         loading={entityTypesLoading || attributeSetsLoading}
         columns={columns}
         rows={attributeSets}
-        breadcrumbs={breadcrumbs}
         newUrl={createUrl('attribute-sets/new', entityTypeId)}
         newEntity="Attribute Set"
         slots={({
@@ -144,7 +118,7 @@ export default function AttributeSets({
                         id="entity-type"
                         size="small"
                         label="Entity type"
-                        defaultValue={initialEntityTypeId}
+                        value={entityTypeId}
                         options={entityTypeItems}
                         onChange={entityTypeId => updateEntityTypeId(entityTypeId)} />
                 ]

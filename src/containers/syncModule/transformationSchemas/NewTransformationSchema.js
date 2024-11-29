@@ -17,7 +17,7 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../PimsAppBar';
+import AppBar from '../../../views/common/AppBar';
 import TransformationSchemaView from '../../../views/syncModule/transformationSchema/TransformationSchema';
 
 const BREADCRUMBS = [{

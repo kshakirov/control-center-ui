@@ -19,7 +19,7 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../PimsAppBar.js';
+import AppBar from '../../../views/common/AppBar';
 import EntityTypeView from '../../../views/entity/type/EntityType';
 
 export default function EntityType() {

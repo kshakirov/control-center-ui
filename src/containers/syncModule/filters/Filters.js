@@ -1,22 +1,28 @@
 import {
-    Container
-} from '@mui/material';
+    useState,
+    useEffect
+} from 'react';
+
+import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../PimsAppBar.js';
 import FiltersView from '../../../views/syncModule/filters/Filters';
 
-const BREADCRUMBS = [{
-    key: 'filters',
-    title: 'Filters'
-}];
-
 export default function Filters() {
-    return <>
-        <AppBar menu={MENUS.SYNC} />
-        <Container maxWidth={false}>
-            <FiltersView breadcrumbs={BREADCRUMBS} />
-        </Container>
-    </>;
+    const [filtersLoading, setFiltersLoading] = useState(true);
+    const [filters, setFilters] = useState([]);
+
+    useEffect(() => {
+        setFiltersLoading(true);
+        axios.get('/sync-module/filters')
+            .then(res => setFilters(res.data))
+            .catch(e => console.log(e))
+            .finally(() => setFiltersLoading(false));
+    }, []);
+
+    return <FiltersView
+        menu={MENUS.SYNC}
+        loading={filtersLoading}
+        filters={filters} />;
 }

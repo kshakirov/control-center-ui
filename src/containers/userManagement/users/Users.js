@@ -1,17 +1,53 @@
-import { useState, useEffect, useMemo } from "react";
-import * as React from 'react';
 import {
-    Container
-} from "@mui/material";
-import { Link } from "react-router-dom";
+    useState,
+    useEffect,
+    useMemo
+} from "react";
+
+import {
+    Link
+} from "react-router-dom";
+
 import axios from 'axios';
-import SimpleList from '../../../views/common/simpleList/SimpleList.js';
-import PimsAppBar from '../../../PimsAppBar.js';
+
+import DataListView from '../../../views/container/DataList';
 
 import MENUS from '../../../navigation/menus';
 
-export default function PimsUsers({
-    newUrl, newEntity
+const columns = [
+    {
+        field: 'id',
+        headerName: 'ID',
+        width: 130,
+        renderCell: ({
+            id
+        }) => <Link to={"/users/" + id}>{id}</Link>
+    },
+    {
+        field: 'login',
+        headerName: 'Login',
+        minWidth: 230
+    },
+    {
+        field: 'firstname',
+        headerName: 'First name',
+        width: 230
+    },
+    {
+        field: 'lastname',
+        headerName: 'Last name',
+        width: 230
+    },
+    {
+        field: 'email',
+        headerName: 'Email',
+        width: 330
+    },
+];
+
+export default function Users({
+    newUrl,
+    newEntity
 }) {
     const [usersLoading, setUsersLoading] = useState(true);
     const [users, setUsers] = useState([]);
@@ -26,30 +62,15 @@ export default function PimsUsers({
             .finally(() => setUsersLoading(false));
     }, []);
 
-    return <>
-        <PimsAppBar menu={MENUS.USER} />
-        <Container maxWidth={false}>
-            <SimpleList
-                loading={usersLoading}
-                columns={columns}
-                rows={usersRows}
-                breadcrumbs={["Users"]}
-                newUrl={newUrl}
-                newEntity={newEntity} />
-        </Container>
-    </>;
+    return <DataListView
+        title="Users"
+        menu={MENUS.USER}
+        loading={usersLoading}
+        columns={columns}
+        rows={usersRows}
+        newUrl={newUrl}
+        newEntity={newEntity} />;
 }
-
-const columns = [
-    {
-        field: 'id', headerName: 'ID', width: 130,
-        renderCell: (id) => <Link to={"/users/" + id.id}> {id.id}</Link>
-    },
-    { field: 'login', headerName: 'Login', minWidth: 230 },
-    { field: 'firstname', headerName: 'First name', width: 230 },
-    { field: 'lastname', headerName: 'Last name', width: 230 },
-    { field: 'email', headerName: 'Email', width: 330 },
-];
 
 function createTableRows(users) {
     return users.map(user => {

@@ -3,7 +3,7 @@ import { useState } from "react";
 import * as React from 'react';
 import axios from 'axios';
 import TopologiesView from '../../../views/system/topologies/Topologies.js';
-import PimsAppBar from '../../.././PimsAppBar.js';
+import PimsAppBar from '../../../views/common/AppBar';
 
 import MENUS from '../../../navigation/menus';
 

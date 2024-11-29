@@ -3,7 +3,7 @@ import { useState } from "react";
 import * as React from 'react';
 import axios from 'axios';
 import ProductsView from '../../../../views/entity/product/catalog/Product.js';
-import PimsAppBar from '../../../.././PimsAppBar.js';
+import PimsAppBar from '../../../../views/common/AppBar';
 import LinearProgress from '@mui/material/LinearProgress';
 import Box from '@mui/material/Box';
 

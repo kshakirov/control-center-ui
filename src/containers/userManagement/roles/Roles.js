@@ -1,17 +1,43 @@
-import { useState, useEffect, useMemo } from "react";
-import * as React from 'react';
 import {
-    Container
-} from "@mui/material";
-import { Link } from "react-router-dom";
+    useState,
+    useEffect,
+    useMemo
+} from "react";
+
+import {
+    Link
+} from "react-router-dom";
+
 import axios from 'axios';
-import SimpleList from '../../../views/common/simpleList/SimpleList.js';
-import PimsAppBar from '../../../PimsAppBar.js';
+
+import DataListView from '../../../views/container/DataList';
 
 import MENUS from '../../../navigation/menus';
 
-export default function PimsRoles({
-    newUrl, newEntity
+const columns = [
+    {
+        field: 'id',
+        headerName: 'ID',
+        width: 130,
+        renderCell: ({
+            id
+        }) => <Link to={"/roles/" + id}> {id}</Link>
+    },
+    {
+        field: 'name',
+        headerName: 'Name',
+        width: 300
+    },
+    {
+        field: 'description',
+        headerName: 'Description',
+        minWidth: 400
+    }
+];
+
+export default function Roles({
+    newUrl,
+    newEntity
 }) {
     const [rolesLoading, setRolesLoading] = useState(true);
     const [roles, setRoles] = useState([]);
@@ -26,28 +52,15 @@ export default function PimsRoles({
             .finally(() => setRolesLoading(false));
     }, []);
 
-    return <>
-        <PimsAppBar menu={MENUS.USER} />
-        <Container maxWidth={false}>
-            <SimpleList
-                loading={rolesLoading}
-                columns={columns}
-                rows={roleRows}
-                breadcrumbs={["Roles"]}
-                newUrl={newUrl}
-                newEntity={newEntity} />
-        </Container>
-    </>;
+    return <DataListView
+        title="Roles"
+        menu={MENUS.USER}
+        loading={rolesLoading}
+        columns={columns}
+        rows={roleRows}
+        newUrl={newUrl}
+        newEntity={newEntity} />;
 }
-
-const columns = [
-    {
-        field: 'id', headerName: 'ID', width: 130,
-        renderCell: (id) => <Link to={"/roles/" + id.id}> {id.id}</Link>
-    },
-    { field: 'name', headerName: 'Name', width: 300 },
-    { field: 'description', headerName: 'Description', minWidth: 400 }
-];
 
 function createTableRows(roles) {
     return roles.map(role => {

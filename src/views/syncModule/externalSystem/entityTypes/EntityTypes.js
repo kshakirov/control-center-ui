@@ -5,8 +5,6 @@ import {
 } from 'react';
 
 import {
-    Box,
-    Stack,
     Button
 } from '@mui/material';
 
@@ -61,7 +59,6 @@ export default function EntityTypes({
     disabled = false,
     externalSystem = {},
     entityTypes = [],
-    validationState = {},
     onChange = () => {}
 }) {
     const [adding, setAdding] = useState(false);
@@ -124,20 +121,26 @@ export default function EntityTypes({
     const columns = useMemo(
         () => createColumns(startEditing, startDeliting), [startEditing, startDeliting]);
 
+    const dataTableSlots = {
+        navigation: [
+            <Button
+                key="add"
+                size="small"
+                variant="outlined"
+                startIcon={<AddIcon fontSize="inherit" />}
+                disabled={loading || disabled}
+                onClick={() => setAdding(true)}
+            >Entity type</Button>
+        ]
+    };
+
     return <>
-        <Stack spacing={1}>
-            <Box alignSelf="flex-start">
-                <Button
-                    startIcon={<AddIcon />}
-                    disabled={loading || disabled}
-                    onClick={() => setAdding(true)}>Entity type</Button>
-            </Box>
-            <DataTable
-                loading={loading}
-                disabled={disabled}
-                columns={columns}
-                rows={externalSystem.entityTypes || []} />
-        </Stack>
+        <DataTable
+            loading={loading}
+            disabled={disabled}
+            columns={columns}
+            rows={externalSystem.entityTypes || []}
+            slots={dataTableSlots} />
         {adding && <AddDialog
             entityTypes={availableEntityTypes}
             onAdd={doAdd}

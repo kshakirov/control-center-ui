@@ -8,7 +8,6 @@ import {
 import JsFileDownloader from 'js-file-downloader';
 
 import {
-    Box,
     Stack,
     Button,
     IconButton
@@ -182,26 +181,29 @@ export default function Export({
             onDeleteFile ? markFileToDelete : undefined),
         [localDisabled, onDownloadFile, downloadFile, onDeleteFile, markFileToDelete]);
 
-    return <>
-        <Stack spacing={1}>
-            {onRefreshFiles && <Box alignSelf="flex-start">
-                <Button
-                    startIcon={<RefreshIcon />}
-                    disabled={localDisabled}
-                    onClick={refresh}
-                >
-                    Refresh
-                </Button>
-            </Box>}
-            <DataTable
-                ref={dataTableRef}
-                loading={loading}
+    const dataTableSlots = {
+        navigation: [
+            onRefreshFiles && <Button
+                key="refresh"
+                size="small"
+                variant="outlined"
+                startIcon={<RefreshIcon fontSize="inherit" />}
                 disabled={localDisabled}
-                columns={columns}
-                getRowId={row => row.operationId}
-                rows={syncOperation.files || []}
-                defaultSorts={DEFAULT_SORTS} />
-        </Stack>
+                onClick={refresh}
+            >Refresh</Button>
+        ]
+    };
+
+    return <>
+        <DataTable
+            ref={dataTableRef}
+            loading={loading}
+            disabled={localDisabled}
+            columns={columns}
+            getRowId={row => row.operationId}
+            rows={syncOperation.files || []}
+            defaultSorts={DEFAULT_SORTS}
+            slots={dataTableSlots} />
         {fileNameToDelete && <DeleteFileDialog
             fileName={fileNameToDelete}
             onDelete={() => {

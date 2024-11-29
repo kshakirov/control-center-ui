@@ -6,9 +6,9 @@ import {
     Link
 } from 'react-router-dom';
 
-import SimpleList, {
-    utils as simpleListUtils
-} from '../../common/simpleList/SimpleList';
+import DataList, {
+    utils as dataListUtils
+} from '../../container/DataList';
 
 const createColumns = (
     sourceSystems = [],
@@ -17,7 +17,7 @@ const createColumns = (
 ) => {
     return [
         {
-            type: simpleListUtils.column.TYPES.NUMBER,
+            type: dataListUtils.column.TYPES.NUMBER,
             field: 'id',
             headerName: 'ID',
             width: 130,
@@ -30,7 +30,7 @@ const createColumns = (
             renderCell: ({ id, formattedValue }) => <Link to={`/pipes/${id}`}>{formattedValue}</Link>
         },
         {
-            type: simpleListUtils.column.TYPES.SINGLE_SELECT,
+            type: dataListUtils.column.TYPES.SINGLE_SELECT,
             field: 'sourceSystemId',
             headerName: 'Source',
             width: 150,
@@ -39,7 +39,7 @@ const createColumns = (
             getOptionLabel: system => system?.name,
         },
         {
-            type: simpleListUtils.column.TYPES.SINGLE_SELECT,
+            type: dataListUtils.column.TYPES.SINGLE_SELECT,
             field: 'targetSystemId',
             headerName: 'Target',
             width: 150,
@@ -48,7 +48,7 @@ const createColumns = (
             getOptionLabel: system => system?.name,
         },
         {
-            type: simpleListUtils.column.TYPES.SINGLE_SELECT,
+            type: dataListUtils.column.TYPES.SINGLE_SELECT,
             field: 'direction',
             headerName: 'Direction',
             width: 130,
@@ -58,7 +58,8 @@ const createColumns = (
 };
 
 export default function Pipes({
-    breadcrumbs = [],
+    title = 'Pipes',
+    menu,
     loading = false,
     pipes = [],
     sourceSystems = [],
@@ -68,11 +69,12 @@ export default function Pipes({
     const columns = useMemo(
         () => createColumns(sourceSystems, targetSystems, directions),[sourceSystems, targetSystems, directions]);
 
-    return <SimpleList
+    return <DataList
+        title={title}
+        menu={menu}
         loading={loading}
         columns={columns}
         rows={pipes}
-        breadcrumbs={breadcrumbs}
         newUrl="pipes/new"
         newEntity="Pipe" />;
 };

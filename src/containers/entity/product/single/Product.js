@@ -16,7 +16,7 @@ import {
 
 import axios from 'axios';
 
-import AppBar from '../../../.././PimsAppBar';
+import AppBar from '../../../../views/common/AppBar';
 import ProductView from '../../../../views/entity/product/single/Product';
 
 import MENUS from '../../../../navigation/menus';

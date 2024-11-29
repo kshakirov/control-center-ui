@@ -1,6 +1,4 @@
 import {
-    useState,
-    useEffect,
     useMemo
 } from 'react';
 
@@ -8,9 +6,7 @@ import {
     Link
 } from 'react-router-dom';
 
-import axios from 'axios';
-
-import SimpleList from '../../common/simpleList/SimpleList';
+import DataList from '../../container/DataList';
 
 import languageUtils from '../converter/utils/language';
 import typeUtils from '../converter/utils/type';
@@ -45,26 +41,19 @@ const createColumns = () => {
 };
 
 export default function Converters({
-    breadcrumbs = []
+    title = 'Converters',
+    menu,
+    loading = false,
+    converters = []
 }) {
-    const [convertersLoading, setConvertersLoading] = useState(true);
-    const [converters, setConverters] = useState([]);
-
     const columns = useMemo(() => createColumns(), []);
 
-    useEffect(() => {
-        setConvertersLoading(true);
-        axios.get('/sync-module/converters')
-            .then(res => setConverters(res.data))
-            .catch(e => console.log(e))
-            .finally(() => setConvertersLoading(false));
-    }, []);
-
-    return <SimpleList
-        loading={convertersLoading}
+    return <DataList
+        title={title}
+        menu={menu}
+        loading={loading}
         columns={columns}
         rows={converters}
-        breadcrumbs={breadcrumbs}
         newUrl="converters/new"
         newEntity="Converter" />;
 };

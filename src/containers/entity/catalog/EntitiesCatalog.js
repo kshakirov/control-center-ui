@@ -10,7 +10,7 @@ import {
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../PimsAppBar.js';
+import AppBar from '../../../views/common/AppBar';
 import EntitiesCatalogView, {
     DATA_DEFAULT_PAGINATION
 } from '../../../views/entity/catalog/EntitiesCatalog';

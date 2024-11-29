@@ -1,6 +1,4 @@
 import {
-    useState,
-    useEffect,
     useMemo
 } from 'react';
 
@@ -8,11 +6,9 @@ import {
     Link
 } from 'react-router-dom';
 
-import axios from 'axios';
-
-import SimpleList, {
-    utils as simpleListUtils
-} from '../../common/simpleList/SimpleList';
+import DataList, {
+    utils as dataListUtils
+} from '../../container/DataList';
 
 const createColumns = (
     pipes = [],
@@ -21,7 +17,7 @@ const createColumns = (
 ) => {
     return [
         {
-            type: simpleListUtils.column.TYPES.NUMBER,
+            type: dataListUtils.column.TYPES.NUMBER,
             field: 'id',
             headerName: 'ID',
             width: 130,
@@ -35,7 +31,7 @@ const createColumns = (
             renderCell: ({ id, formattedValue }) => <Link to={`/sync-operations/${id}`}>{formattedValue}</Link>
         },
         {
-            type: simpleListUtils.column.TYPES.SINGLE_SELECT,
+            type: dataListUtils.column.TYPES.SINGLE_SELECT,
             field: 'pipeId',
             headerName: 'Pipe',
             width: 200,
@@ -44,7 +40,7 @@ const createColumns = (
             getOptionLabel: pipe => pipe?.name,
         },
         {
-            type: simpleListUtils.column.TYPES.SINGLE_SELECT,
+            type: dataListUtils.column.TYPES.SINGLE_SELECT,
             field: 'entityTypeId',
             headerName: 'Entity type',
             width: 200,
@@ -53,14 +49,14 @@ const createColumns = (
             getOptionLabel: entityType => entityType?.name,
         },
         {
-            type: simpleListUtils.column.TYPES.SINGLE_SELECT,
+            type: dataListUtils.column.TYPES.SINGLE_SELECT,
             field: 'direction',
             headerName: 'Direction',
             width: 130,
             valueOptions: directions
         },
         {
-            type: simpleListUtils.column.TYPES.BOOLEAN,
+            type: dataListUtils.column.TYPES.BOOLEAN,
             field: 'scheduled',
             headerName: 'Scheduled',
             width: 150
@@ -69,35 +65,23 @@ const createColumns = (
 };
 
 export default function SyncOperations({
-    breadcrumbs = []
+    title = 'Sync operations',
+    menu,
+    loading = false,
+    syncOperations = [],
+    pipes = [],
+    entityTypes = [],
+    directions = []
 }) {
-    const [syncOperationsLoading, setSyncOperationsLoading] = useState(true);
-    const [syncOperations, setSyncOperations] = useState([]);
-    const [pipes, setPipes] = useState([]);
-    const [entityTypes, setEntityTypes] = useState([]);
-    const [directions, setDirections] = useState([]);
-
     const columns = useMemo(
         () => createColumns(pipes, entityTypes, directions), [pipes, entityTypes, directions]);
 
-    useEffect(() => {
-        setSyncOperationsLoading(true);
-        axios.get('/operations')
-            .then(res => {
-                setSyncOperations(res.data?.operations || []);
-                setDirections(res.data?.directions || []);
-                setEntityTypes(res.data?.entityTypes || []);
-                setPipes(res.data?.pipes || []);
-            })
-            .catch(e => console.log(e))
-            .finally(() => setSyncOperationsLoading(false));
-    }, []);
-
-    return <SimpleList
-        loading={syncOperationsLoading}
+    return <DataList
+        title={title}
+        menu={menu}
+        loading={loading}
         columns={columns}
         rows={syncOperations}
-        breadcrumbs={breadcrumbs}
         newUrl="sync-operations/new"
         newEntity="Sync operation" />;
 };

@@ -1,8 +1,6 @@
 import Main from './main/Main';
 import TransformationSchemas from './transformationSchemas/TransformationSchemas';
 import Operations from './operations/Operations';
-import OperationsEdit from './operations/OperationsEdit';
-import OperationsView from './operations/OperationsView';
 import Arguments from './arguments/Arguments';
 import Attachments from './attachments/Attachments';
 import Schedule from './schedule/Schedule';
@@ -75,40 +73,6 @@ const TABS = {
             syncOperation={syncOperation}
             operations={operations}
             onChange={onChange} />
-    },
-    OPERATIONS_EDIT: {
-        id: 'operations-edit',
-        title: 'Operations (Edit)',
-        show: ({
-            syncOperation = {}
-        }) => syncOperation.type === typeUtils.TYPES.OPERATIONS_LIST.id,
-        render: ({
-            loading = false,
-            processing = false,
-            syncOperation = {},
-            operations = [],
-            onChange = () => {}
-        }) => <OperationsEdit
-            loading={loading}
-            disabled={processing}
-            syncOperation={syncOperation}
-            operations={operations}
-            onChange={onChange} />
-    },
-    OPERATIONS_VIEW: {
-        id: 'operations-view',
-        title: 'Operations (View)',
-        show: ({
-            syncOperation = {}
-        }) => syncOperation.type === typeUtils.TYPES.OPERATIONS_LIST.id,
-        render: ({
-            loading = false,
-            syncOperation = {},
-            operations = []
-        }) => <OperationsView
-            loading={loading}
-            syncOperation={syncOperation}
-            operations={operations} />
     },
     CUSTOM_ARGUMENTS: {
         id: 'custom-arguments',

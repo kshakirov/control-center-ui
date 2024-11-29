@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import * as React from 'react';
 import axios from 'axios';
 import AboutView from '../../../views/system/about/./About.js';
-import PimsAppBar from '../../.././PimsAppBar.js';
+import PimsAppBar from '../../../views/common/AppBar';
 
 import MENUS from '../../../navigation/menus';
 

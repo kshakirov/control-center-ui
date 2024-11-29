@@ -1,17 +1,43 @@
-import { useState, useEffect, useMemo } from "react";
-import * as React from 'react';
 import {
-    Container
-} from "@mui/material";
-import { Link } from "react-router-dom";
+    useState,
+    useEffect,
+    useMemo
+} from "react";
+
+import {
+    Link
+} from "react-router-dom";
+
 import axios from 'axios';
-import SimpleList from '../../../views/common/simpleList/SimpleList.js';
-import PimsAppBar from '../../../PimsAppBar.js';
+
+import DataListView from '../../../views/container/DataList';
 
 import MENUS from '../../../navigation/menus';
 
-export default function PimsResource({
-    newUrl, newEntity
+const columns = [
+    {
+        field: 'id',
+        headerName: 'ID',
+        width: 130,
+        renderCell: ({
+            id
+        }) => <Link to={"/resources/" + id}> {id}</Link>
+    },
+    {
+        field: 'name',
+        headerName: 'Name',
+        width: 300
+    },
+    {
+        field: 'description',
+        headerName: 'Description',
+        minWidth: 500
+    }
+];
+
+export default function Resource({
+    newUrl,
+    newEntity
 }) {
     const [resourcesLoading, setResourcesLoading] = useState(true);
     const [resources, setResources] = useState([]);
@@ -26,28 +52,15 @@ export default function PimsResource({
             .finally(() => setResourcesLoading(false));
     }, []);
 
-    return <>
-        <PimsAppBar menu={MENUS.USER} />
-        <Container maxWidth={false}>
-            <SimpleList
-                loading={resourcesLoading}
-                columns={columns}
-                rows={resourceRows}
-                breadcrumbs={["Resources"]}
-                newUrl={newUrl}
-                newEntity={newEntity} />
-        </Container>
-    </>;
+    return <DataListView
+        title="Resources"
+        menu={MENUS.USER}
+        loading={resourcesLoading}
+        columns={columns}
+        rows={resourceRows}
+        newUrl={newUrl}
+        newEntity={newEntity} />;
 }
-
-const columns = [
-    {
-        field: 'id', headerName: 'ID', width: 130,
-        renderCell: (id) => <Link to={"/resources/" + id.id}> {id.id}</Link>
-    },
-    { field: 'name', headerName: 'Name', width: 300 },
-    { field: 'description', headerName: 'Description', minWidth: 500 }
-];
 
 function createTableRows(resources) {
     return resources.map(resource => {
