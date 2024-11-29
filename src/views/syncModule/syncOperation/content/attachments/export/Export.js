@@ -28,7 +28,6 @@ import DeleteFileDialog from './DeleteFileDialog';
 import dateUtils from '../../../../../common/utils/date';
 import fileUtils from '../../../../../common/utils/file';
 
-
 const DEFAULT_SORTS = [
     {
         field: 'completedAt',

@@ -67,9 +67,22 @@ export default function ControlDialog({
                 onSearchValueChange={setSearchValue} />
         </DialogContent>
         <DialogActions>
-            {!!columnHeader.search && <Button color="error" onClick={handleClear}>Clear</Button>}
-            <Button onClick={handleCancel}>Cancel</Button>
-            <Button variant="outlined" onClick={handleSearch}>Search</Button>
+            {!!columnHeader.search && <Button
+                size="small"
+                variant="outlined"
+                color="error"
+                onClick={handleClear}
+            >Clear</Button>}
+            <Button
+                size="small"
+                variant="outlined"
+                onClick={handleCancel}
+            >Cancel</Button>
+            <Button
+                size="small"
+                variant="contained"
+                onClick={handleSearch}
+            >Search</Button>
         </DialogActions>
     </Dialog>;
 }

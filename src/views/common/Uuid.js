@@ -31,6 +31,7 @@ const StyledSpan = styled('span')(({
 const copyTextToClipboard = text => copy(text);
 
 export default function Uuid({
+    size = 'small',
     children = '',
     maxWidth = undefined
 }) {
@@ -39,7 +40,8 @@ export default function Uuid({
     return <>
         <Tooltip title={children}>
             <Button
-                startIcon={<ContentCopyIcon />}
+                size={size}
+                startIcon={<ContentCopyIcon fontSize="inherit" />}
                 onClick={() => {
                     copyTextToClipboard(children);
                     setCopied(true);

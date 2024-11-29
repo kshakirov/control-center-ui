@@ -14,6 +14,7 @@ import CodeEditor from './CodeEditor';
 
 export default function JsonViewer({
     maxWidth = 'sm',
+    size='small',
     json,
     onClose = () => {}
 }) {
@@ -33,7 +34,11 @@ export default function JsonViewer({
                 value={formattedJson} />
         </DialogContent>
         <DialogActions>
-            <Button onClick={onClose}>Cancel</Button>
+            <Button
+                variant="outlined"
+                size={size}
+                onClick={onClose}
+            >Cancel</Button>
         </DialogActions>
     </Dialog>
 };

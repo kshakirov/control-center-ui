@@ -26,7 +26,8 @@ export default function DataList({
     loading = false,
     columns = dataTableUtils.column.DEFAULT_ALL,
     rows = dataTableUtils.row.DEFAULT_ALL,
-    newUrl, newEntity,
+    defaultSorts = dataTableUtils.sort.DEFAULT_ALL,
+    newUrl,
     slots = {
         topComponents: {
             left: [],
@@ -63,6 +64,7 @@ export default function DataList({
                 loading={loading}
                 columns={columns}
                 rows={rows}
+                defaultSorts={defaultSorts}
                 slots={dataTableSlots} />
         </Container>
     </Stack>;

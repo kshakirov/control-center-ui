@@ -2,10 +2,8 @@ import {
     Stack,
 } from '@mui/material';
 
-import tableUtils from '../utils/table';
-
 export default function Navigation({
-    components = tableUtils.DEFAULT_SLOTS.navigation,
+    children,
     ...other
 }) {
     return <Stack
@@ -15,5 +13,5 @@ export default function Navigation({
         spacing={1}
         useFlexGap
         {...other}
-    >{components}</Stack>;
+    >{children}</Stack>;
 };

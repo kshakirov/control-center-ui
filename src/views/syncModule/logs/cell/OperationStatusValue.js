@@ -67,9 +67,10 @@ export default function OperationStatusValue({
         <Stack direction="row">
             {children?.requiredApproval && <Tooltip title="Review unapproved updates">
                 <IconButton
+                    size="small"
                     component={linkComponentRenderer(operationId ? `/unapproved-updates/${operationId}` : '/unapproved-updates')}
                 >
-                    <HelpIcon sx={{
+                    <HelpIcon fontSize="inherit" sx={{
                         color: yellow[800]
                     }} />
                 </IconButton>
@@ -77,17 +78,19 @@ export default function OperationStatusValue({
             {children?.completed && <>
                 <Tooltip title="Go to audit log">
                     <IconButton
+                        size="small"
                         component={linkComponentRenderer(operationId ? `/audit-logs?operationid=${operationId}` : '/audit-logs')}
                     >
-                        <CheckCircleIcon color="success" />
+                        <CheckCircleIcon fontSize="inherit" color="success" />
                     </IconButton>
                 </Tooltip>
                 {(!!operationId && !!syncOperationId) && <Tooltip title="Replay">
                     <IconButton
+                        size="small"
                         disabled={processing}
                         onClick={reRun}
                     >
-                        <PlayCircleFilledWhiteIcon color="primary" />
+                        <PlayCircleFilledWhiteIcon fontSize="inherit" color="primary" />
                     </IconButton>
                 </Tooltip>}
             </>}

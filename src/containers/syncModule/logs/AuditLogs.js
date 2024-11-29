@@ -6,19 +6,9 @@ import {
     useSearchParams
 } from 'react-router-dom';
 
-import {
-    Container,
-} from '@mui/material';
-
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import LogsView from '../../../views/syncModule/logs/Logs';
-
-const BREADCRUMBS = [{
-    key: 'audit-logs',
-    title: 'Audits'
-}];
 
 export default function AuditLogs() {
     const [searchParams] = useSearchParams();
@@ -27,13 +17,9 @@ export default function AuditLogs() {
         value
     })));
 
-    return <>
-        <AppBar menu={MENUS.SYNC} />
-        <Container maxWidth={false}>
-            <LogsView 
-                url="/sync-module/audits"
-                searchParams={logsSearchParams}
-                breadcrumbs={BREADCRUMBS} />
-        </Container>
-    </>;
+    return <LogsView
+        title="Audits"
+        menu={MENUS.SYNC}
+        url="/sync-module/audits"
+        searchParams={logsSearchParams} />;
 };

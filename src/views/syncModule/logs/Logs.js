@@ -13,6 +13,7 @@ import {
 } from '@mui/material/colors';
 
 import {
+    Container,
     TableContainer,
     Table,
     TableHead,
@@ -26,10 +27,9 @@ import {
 
 import axios from 'axios';
 
-import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
-import GridItem from '../../common/GridItem.js';
-
-import Pagination from '../../entity/product/catalog/./Pagination';
+import AppBar from "../../common/AppBar";
+import LineSeparator from "../../common/LineSeparator";
+import Pagination from '../../entity/product/catalog/Pagination';
 
 import LogsToolbar from './LogsToolbar';
 import HeaderCell from "./column/HeaderCell";
@@ -55,9 +55,10 @@ const DEFAULT_TABLE = {
 };
 
 export default function OperationLog({
+    title = 'Logs',
+    menu,
     url = '',
-    searchParams = [],
-    breadcrumbs = []
+    searchParams = []
 }) {
     const [initialLoading, setInitialLoading] = useState(true);
     const [loading, setLoading] = useState(false);
@@ -91,54 +92,61 @@ export default function OperationLog({
             });
     }, [url, initialSearchParams]);
 
-    return <Stack spacing={1}>
-        <GridItem>
-            <PimsBreadcrumbs breadcrumbs={breadcrumbs} />
-        </GridItem>
-        {(initialLoading || loading) && <LinearProgress />}
-        {!initialLoading && <LogsToolbar
-            table={table}
-            url={url}
-            loading={loading}
-            setLoadingFunc={setLoading}
-            setTableFunc={setTable} />}
-        {!initialLoading && <TableContainer component={Paper}>
-            <Table size="small">
-                <TableHead>
-                    <TableRow>
-                        <Pagination table={table} setTableFunc={setTable} setLoadingFunc={setLoading} url={url} />
-                    </TableRow>
-                    <TableRow>
-                        {table.columnHeaders.map(columnHeader => <HeaderCell
-                            key={columnHeader.id}
-                            disabled={loading}
-                            columnHeader={columnHeader}
-                            table={table}
-                            url={url}
-                            setLoadingFunc={setLoading}
-                            setTableFunc={setTable} />)}
-                    </TableRow>
-                </TableHead>
-                <TableBody>
-                    {table.rows.map(row => (
-                        <TableRowStyled
-                            sx={{
-                                '&:last-child td, &:last-child th': {
-                                    border: 0
-                                }
-                            }}
-                        >
-                            {row.map(cell => <TableCell
-                                component="th"
-                                scope="row"
-                                align="left"
-                            >
-                                <Cell cell={cell} />
-                            </TableCell>)}
-                        </TableRowStyled>
-                    ))}
-                </TableBody>
-            </Table>
-        </TableContainer>}
+    return <Stack spacing={1} marginBottom={1}>
+        <AppBar menu={menu} />
+        <Container maxWidth={false}>
+            <Paper>
+                <Stack spacing={1} paddingTop={1} paddingBottom={1}>
+                    {!initialLoading && <LogsToolbar
+                        table={table}
+                        title={title}
+                        url={url}
+                        loading={loading}
+                        setLoadingFunc={setLoading}
+                        setTableFunc={setTable} />}
+                    {(initialLoading || loading) && <LinearProgress />}
+                    {!initialLoading && <LineSeparator>
+                        <TableContainer>
+                            <Table size="small">
+                                <TableHead>
+                                    <TableRow>
+                                        <Pagination table={table} setTableFunc={setTable} setLoadingFunc={setLoading} url={url} />
+                                    </TableRow>
+                                    <TableRow>
+                                        {table.columnHeaders.map(columnHeader => <HeaderCell
+                                            key={columnHeader.id}
+                                            disabled={loading}
+                                            columnHeader={columnHeader}
+                                            table={table}
+                                            url={url}
+                                            setLoadingFunc={setLoading}
+                                            setTableFunc={setTable} />)}
+                                    </TableRow>
+                                </TableHead>
+                                <TableBody>
+                                    {table.rows.map(row => (
+                                        <TableRowStyled
+                                            sx={{
+                                                '&:last-child td, &:last-child th': {
+                                                    border: 0
+                                                }
+                                            }}
+                                        >
+                                            {row.map(cell => <TableCell
+                                                component="th"
+                                                scope="row"
+                                                align="left"
+                                            >
+                                                <Cell cell={cell} />
+                                            </TableCell>)}
+                                        </TableRowStyled>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </TableContainer>
+                    </LineSeparator>}
+                </Stack>
+            </Paper>
+        </Container>
     </Stack>;
 }

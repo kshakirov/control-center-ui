@@ -17,20 +17,19 @@ import {
 
 import Uuid from '../../common/Uuid';
 import DateTime from '../../common/DateTime';
-import DataGridWrapper from '../../common/simpleList/DataGridWrapper';
+
+import DataList, {
+    utils as dataListUtils
+} from '../../container/DataList';
 
 import Actions from './Actions';
 
-const gridInitialState = {
-    sorting: {
-        sortModel: [
-            {
-                field: 'started',
-                sort: 'desc'
-            }
-        ]
+const DEFAULT_SORTS = [
+    {
+        field: 'started',
+        direction: dataListUtils.sort.DIRECTION.DESC
     }
-};
+];
 
 const createColumns = (
     onResume = () => {},
@@ -49,7 +48,6 @@ const createColumns = (
         field: 'name',
         headerName: 'Name',
         minWidth: 200,
-        flex: 1,
         renderCell: ({
             formattedValue,
             row
@@ -58,17 +56,17 @@ const createColumns = (
     {
         field: 'processed',
         headerName: 'Processed',
-        width: 125
+        width: 150
     },
     {
         field: 'failed',
         headerName: 'Failed',
-        width: 125
+        width: 140
     },
     {
         field: 'totalSize',
         headerName: 'Total',
-        width: 125
+        width: 140
     },
     {
         field: 'started',
@@ -89,48 +87,55 @@ const createColumns = (
     {
         field: 'user',
         headerName: 'User',
-        width: 100
+        width: 150
     },
     {
         field: 'status',
         headerName: 'Status',
-        width: 100
+        width: 150
     },
     {
         field: 'actions',
         headerName: 'Actions',
         width: 150,
+        sortable: false,
+        filterable: false,
         renderCell: ({
             row
         }) => <Actions log={row} onResume={onResume} onPause={onPause} onStop={onStop} />
     }
 ];
 
+const EMPTY_CALLBACK =  () => {};
+
 export default function OnlineLogs({
-    breadcrumbs = [],
+    title = 'Online logs',
+    menu,
     loading = false,
     logs = [],
-    onRefresh = () => {},
-    onResume = () => {},
-    onPause = () => {},
-    onStop = () => {}
+    onRefresh = EMPTY_CALLBACK,
+    onResume = EMPTY_CALLBACK,
+    onPause = EMPTY_CALLBACK,
+    onStop = EMPTY_CALLBACK
 }) {
     const columns = useMemo(() => createColumns(onResume, onPause, onStop), [onResume, onPause, onStop]);
 
     const refresh = useCallback(onRefresh, [onRefresh]);
 
-    return <DataGridWrapper
+    return <DataList
+        title={title}
+        menu={menu}
         loading={loading}
-        initialState={gridInitialState}
         columns={columns}
         rows={logs}
-        breadcrumbs={breadcrumbs}
+        defaultSorts={DEFAULT_SORTS}
         slots={{
             topComponents: {
                 left: [
                     <Button
                         key="refresh"
-                        startIcon={<RefreshIcon />}
+                        size="small"
+                        startIcon={<RefreshIcon fontSize="inherit" />}
                         disabled={loading}
                         onClick={refresh}
                     >Refresh</Button>

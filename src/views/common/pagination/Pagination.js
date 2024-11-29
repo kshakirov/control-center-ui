@@ -8,7 +8,7 @@ import {
     Pagination as MPagination
 } from '@mui/material';
 
-import SingleSelect from '../../SingleSelect';
+import SingleSelect from '../SingleSelect';
 
 import paginationUtils from '../utils/pagination';
 

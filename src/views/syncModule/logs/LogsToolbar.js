@@ -4,8 +4,8 @@ import {
 } from "react";
 
 import {
+    Typography,
     Button,
-    Stack,
     Chip
 } from '@mui/material';
 
@@ -13,7 +13,7 @@ import {
     Refresh as RefreshIcon
 } from '@mui/icons-material';
 
-import GridItem from '../../common/GridItem.js';
+import Navigation from "../../common/navigation/Navigation";
 
 import logsUtils from './utils/logs.js';
 
@@ -30,6 +30,7 @@ const CHIP_SX = {
 
 export default function LogsToolbar({
     table = {},
+    title = 'Logs',
     url = '',
     loading = false,
     setLoadingFunc = () => {},
@@ -54,20 +55,25 @@ export default function LogsToolbar({
     const handleDelete = useCallback(searchCriteria => processRequest(
         (url, table) => logsUtils.removeSearchCriteria(url, table, searchCriteria.id)), [processRequest]);
 
-    return <GridItem>
-        <Stack direction="row" alignItems="center" spacing={1}>
-            <Button
-                startIcon={<RefreshIcon />}
-                disabled={loading}
-                onClick={handleRefresh}
-            >Refresh</Button>
-            {searchCriterias.map(searchCriteria => <Chip
-                sx={CHIP_SX}
-                key={searchCriteria.id}
-                label={searchCriteria.msg}
-                disabled={loading}
-                onDelete={() => handleDelete(searchCriteria)}
-            />)}
-        </Stack>
-    </GridItem>;
+    return <Navigation
+        paddingLeft={2}
+        paddingRight={2}
+    >
+        <Typography variant="h5">{title}</Typography>
+        <Button
+            size="small"
+            variant="contained"
+            startIcon={<RefreshIcon fontSize="inherit" />}
+            disabled={loading}
+            onClick={handleRefresh}
+        >Refresh</Button>
+        {searchCriterias.map(searchCriteria => <Chip
+            size="small"
+            sx={CHIP_SX}
+            key={searchCriteria.id}
+            label={searchCriteria.msg}
+            disabled={loading}
+            onDelete={() => handleDelete(searchCriteria)}
+        />)}
+    </Navigation>;
 }

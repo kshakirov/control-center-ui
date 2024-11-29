@@ -15,19 +15,21 @@ import {
     TableRow
 } from '@mui/material';
 
-import Navigation from './navigation/Navigation';
+import LineSeparator from '../LineSeparator';
+import Navigation from '../navigation/Navigation';
+import Pagination from '../pagination/Pagination';
+
 import HeaderTitle from './header/HeaderTitle';
 import HeaderFilter from './header/HeaderFilter';
 import BodyRow from './body/BodyRow';
-import Pagination from './pagination/Pagination';
-import LineSeparator from './common/LineSeparator';
+
+import paginationUtils from '../utils/pagination';
 
 import tableUtils from './utils/table';
 import columnUtils from './utils/column';
 import rowUtils from './utils/row';
 import sortUtils from './utils/sort';
 import filterUtils from './utils/filter';
-import paginationUtils from './utils/pagination';
 
 export default function DataTable({
     size = 'small',
@@ -142,7 +144,7 @@ export default function DataTable({
             <Navigation
                 paddingLeft={2}
                 paddingRight={2}
-                components={navigationComponents} />
+            >{navigationComponents}</Navigation>
             <LineSeparator />
             <Pagination
                 paddingLeft={2}

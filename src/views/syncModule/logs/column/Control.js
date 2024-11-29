@@ -48,9 +48,10 @@ export default function ColumnControl({
         <Tooltip title="Search">
             <Button
                 fullWidth
+                size="small"
                 disabled={disabled}
                 variant="outlined"
-                startIcon={<SearchIcon />}
+                startIcon={<SearchIcon fontSize="inherit" />}
                 onClick={() => setOpenDialog(true)}
             >
                 <Badge

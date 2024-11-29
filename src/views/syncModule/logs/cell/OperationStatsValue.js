@@ -49,6 +49,7 @@ export default function OperationStatsValue({
             <span>Failed: </span>
             <Tooltip title="See errors">
                 <ButtonText
+                    size="small"
                     color="error"
                     component={linkComponentRenderer(operationId ? `/error-logs?operationid=${operationId}` : '/error-logs')}
                 >{children.failed}</ButtonText>

@@ -9,12 +9,13 @@ import {
 
 import DataTable from './DataTable';
 
+import paginationUtils from '../utils/pagination';
+
 import tableUtils from './utils/table';
 import columnUtils from './utils/column';
 import rowUtils from './utils/row';
 import sortUtils from './utils/sort';
 import filterUtils from './utils/filter';
-import paginationUtils from './utils/pagination';
 
 const utils = {
     table: tableUtils,

@@ -28,43 +28,48 @@ const createActions = (
         return [
             <IconButton
                 key="resume"
+                size="small"
                 title="Resume"
                 color="success"
                 disabled={processing}
                 onClick={onResume}
             >
-                <PlayCircleFilledWhiteIcon />
+                <PlayCircleFilledWhiteIcon fontSize="inherit" />
             </IconButton>
         ];
     } else {
         return [
             <IconButton
                 key="pause"
+                size="small"
                 title="Pause"
                 color="warning"
                 disabled={processing}
                 onClick={onPause}
             >
-                <PauseCircleFilledIcon />
+                <PauseCircleFilledIcon fontSize="inherit" />
             </IconButton>,
             <IconButton
                 key="stop"
+                size="small"
                 title="Stop"
                 color="error"
                 disabled={processing}
                 onClick={onStop}
             >
-                <StopCircleIcon />
+                <StopCircleIcon fontSize="inherit" />
             </IconButton>
         ]
     }
 };
 
+const EMPTY_CALLBACK =  () => {};
+
 export default function Actions({
     log = {},
-    onResume = () => {},
-    onPause = () => {},
-    onStop = () => {}
+    onResume = EMPTY_CALLBACK,
+    onPause = EMPTY_CALLBACK,
+    onStop = EMPTY_CALLBACK
 }) {
     const [processing, setProcessing] = useState(false);
 
@@ -91,7 +96,7 @@ export default function Actions({
         () => createActions(log.status, processing, resume, pause, stop),
         [log.status, processing, resume, pause, stop]);
 
-    return <ButtonGroup variant="text">
+    return <ButtonGroup size="small" variant="text">
         {actions}
     </ButtonGroup>;
 }

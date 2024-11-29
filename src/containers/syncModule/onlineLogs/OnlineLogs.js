@@ -10,7 +10,6 @@ import useWebSocket, {
 } from 'react-use-websocket';
 
 import {
-    Container,
     Alert,
     Snackbar
 } from '@mui/material';
@@ -21,13 +20,7 @@ import config from '../../../config/config';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import OnlineLogsView from '../../../views/syncModule/onlineLogs/OnlineLogs';
-
-const BREADCRUMBS = [{
-    key: 'onlineLogs',
-    title: 'Online logs'
-}];
 
 const processLogs = (
     logs = [],
@@ -86,17 +79,14 @@ export default function OnlineLogs() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.SYNC} />
-        <Container maxWidth={false}>
-            <OnlineLogsView
-                loading={readyState === ReadyState.CONNECTING}
-                breadcrumbs={BREADCRUMBS}
-                logs={deferredLogs}
-                onRefresh={refresh}
-                onResume={resume}
-                onPause={pause}
-                onStop={stop} />
-        </Container>
+        <OnlineLogsView
+            menu={MENUS.SYNC}
+            loading={readyState === ReadyState.CONNECTING}
+            logs={deferredLogs}
+            onRefresh={refresh}
+            onResume={resume}
+            onPause={pause}
+            onStop={stop} />
         <Snackbar open={!!message} autoHideDuration={6000} onClose={closeMessage}>
             <Alert severity="info" variant="filled" onClose={closeMessage}>{message}</Alert>
         </Snackbar>

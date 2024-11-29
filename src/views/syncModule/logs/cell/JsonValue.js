@@ -14,7 +14,7 @@ export default function JsonValue({
     const [openJsonViewer, setOpenJsonViewer] = useState(false);
 
     return <>
-        <Button onClick={() => setOpenJsonViewer(true)}>Open</Button>
+        <Button size="small" onClick={() => setOpenJsonViewer(true)}>Open</Button>
         {openJsonViewer && <JsonViewer
             maxWidth="xl"
             json={children}
