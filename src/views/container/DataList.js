@@ -9,6 +9,8 @@ import {
     Button
 } from "@mui/material";
 
+import AddIcon from '@mui/icons-material/Add';
+
 import AppBar from "../common/AppBar";
 
 import DataTable, {
@@ -46,6 +48,7 @@ export default function DataList({
                 key="new-element"
                 variant="contained"
                 color="primary"
+                startIcon={<AddIcon fontSize="inherit" />}
                 size={size}
                 component={Link}
                 sx={{

@@ -15,6 +15,8 @@ import {
     TableRow
 } from '@mui/material';
 
+import ClearIcon from '@mui/icons-material/Clear';
+
 import LineSeparator from '../LineSeparator';
 import Navigation from '../navigation/Navigation';
 import Pagination from '../pagination/Pagination';
@@ -132,7 +134,8 @@ export default function DataTable({
         <Button
             key="clear-all"
             variant="outlined"
-            color="warning"
+            color="error"
+            startIcon={<ClearIcon fontSize="inherit" />}
             size={size}
             disabled={loading || disabled || !hasFilters}
             onClick={clearAllFilters}

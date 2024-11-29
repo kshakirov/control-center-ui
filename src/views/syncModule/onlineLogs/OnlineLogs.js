@@ -135,6 +135,7 @@ export default function OnlineLogs({
                     <Button
                         key="refresh"
                         size="small"
+                        variant="contained"
                         startIcon={<RefreshIcon fontSize="inherit" />}
                         disabled={loading}
                         onClick={refresh}
