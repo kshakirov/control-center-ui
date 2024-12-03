@@ -12,7 +12,6 @@ import {
 import SingleElementContainer from "../../container/SingleElement";
 
 import Navigation from './navigation/Navigation';
-// import Actions from './navigation/Actions';
 import Content from './content/Content';
 
 export default function EntityDetails({
@@ -90,11 +89,5 @@ export default function EntityDetails({
                 onDownloadFile={onDownloadFile}
                 onChange={changeItemValue} />
         </Stack>
-        {/* <Actions
-            loading={loading}
-            disabled={processing}
-            canSave={canSave}
-            onSave={save}
-            onClose={onClose} /> */}
     </SingleElementContainer>;
 }
