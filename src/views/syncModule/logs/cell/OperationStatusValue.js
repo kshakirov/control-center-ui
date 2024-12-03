@@ -75,25 +75,23 @@ export default function OperationStatusValue({
                     }} />
                 </IconButton>
             </Tooltip>}
-            {children?.completed && <>
-                <Tooltip title="Go to audit log">
-                    <IconButton
-                        size="small"
-                        component={linkComponentRenderer(operationId ? `/audit-logs?operationid=${operationId}` : '/audit-logs')}
-                    >
-                        <CheckCircleIcon fontSize="inherit" color="success" />
-                    </IconButton>
-                </Tooltip>
-                {(!!operationId && !!syncOperationId) && <Tooltip title="Replay">
-                    <IconButton
-                        size="small"
-                        disabled={processing}
-                        onClick={reRun}
-                    >
-                        <PlayCircleFilledWhiteIcon fontSize="inherit" color="primary" />
-                    </IconButton>
-                </Tooltip>}
-            </>}
+            <Tooltip title="Go to audit log">
+                <IconButton
+                    size="small"
+                    component={linkComponentRenderer(operationId ? `/audit-logs?operationid=${operationId}` : '/audit-logs')}
+                >
+                    <CheckCircleIcon fontSize="inherit" color="success" />
+                </IconButton>
+            </Tooltip>
+            {(!!operationId && !!syncOperationId) && <Tooltip title="Replay">
+                <IconButton
+                    size="small"
+                    disabled={processing}
+                    onClick={reRun}
+                >
+                    <PlayCircleFilledWhiteIcon fontSize="inherit" color="primary" />
+                </IconButton>
+            </Tooltip>}
         </Stack>
         
         <Snackbar open={!!message} autoHideDuration={6000} onClose={closeMessage}>
