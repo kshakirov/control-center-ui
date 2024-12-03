@@ -93,7 +93,7 @@ export default function TestArgRow({
     onRemove = () => {}
 }) {
     return <Stack direction="row" spacing={1}>
-        <DragIndicatorIcon sx={ALIGN_SELF_CENTER_SX} />
+        <DragIndicatorIcon fontSize="small" sx={ALIGN_SELF_CENTER_SX} />
         <NumberWrapper>
             <Typography variant="h6">#{number}</Typography>
         </NumberWrapper>
@@ -107,10 +107,12 @@ export default function TestArgRow({
             onChange={onUpdate} />
         <IconButton
             sx={ALIGN_SELF_CENTER_SX}
+            size="small"
             color="error"
             disabled={loading || disabled}
-            onClick={() => onRemove(testArgRow.id)}>
-            <DeleteIcon />
+            onClick={() => onRemove(testArgRow.id)}
+        >
+            <DeleteIcon fontSize="inherit" />
         </IconButton>
     </Stack>;
 }

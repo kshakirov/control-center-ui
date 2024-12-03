@@ -75,17 +75,19 @@ export default function Operations({
         changeOperations(newOperationIds);
     }, [selectedOperationIds, changeOperations]);
 
-    return <Stack spacing={2}>
-        <Stack alignSelf="flex-start" direction="row">
+    return <Stack spacing={1}>
+        <Stack alignSelf="flex-start" alignItems="center" direction="row">
             <FormGroup>
                 <FormControlLabel
-                    control={<Switch />} 
+                    control={<Switch size="small" />} 
                     label={viewMode ? 'View' : 'Edit'}
                     disabled={loading || disabled}
                     onChange={changeMode} />
             </FormGroup>
             {!viewMode && <Button
-                startIcon={<AddIcon />}
+                size="small"
+                variant="outlined"
+                startIcon={<AddIcon fontSize="inherit" />}
                 disabled={loading || disabled}
                 onClick={() => setSelectOperations(true)}>Operation</Button>}
         </Stack>

@@ -3,6 +3,7 @@ import {
 } from 'react';
 
 import {
+    Stack,
     Tabs,
     Tab
 } from '@mui/material';
@@ -83,7 +84,7 @@ export default function Content({
     
     const tabContext = useMemo(() => getTabsContext(properties, selectedTabIdentifier), [properties, selectedTabIdentifier]);
 
-    return <>
+    return <Stack spacing={1}>
         <Tabs
             variant="scrollable"
             scrollButtons
@@ -94,5 +95,5 @@ export default function Content({
             {tabContext.available.map(tab => <Tab key={tab.id} data-tab-id={tab.id} label={tab.title} />)}
         </Tabs>
         {tabContext.current?.render(properties)}
-    </>;
+    </Stack>;
 }

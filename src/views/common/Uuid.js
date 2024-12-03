@@ -32,24 +32,25 @@ const copyTextToClipboard = text => copy(text);
 
 export default function Uuid({
     size = 'small',
+    useTitle = true,
     children = '',
     maxWidth = undefined
 }) {
     const [copied, setCopied] = useState(false);
 
+    const body = <Button
+        size={size}
+        startIcon={<ContentCopyIcon fontSize="inherit" />}
+        onClick={() => {
+            copyTextToClipboard(children);
+            setCopied(true);
+        }}
+    >
+        <StyledSpan maxWidth={maxWidth}>{children}</StyledSpan>
+    </Button>;
+
     return <>
-        <Tooltip title={children}>
-            <Button
-                size={size}
-                startIcon={<ContentCopyIcon fontSize="inherit" />}
-                onClick={() => {
-                    copyTextToClipboard(children);
-                    setCopied(true);
-                }}
-            >
-                <StyledSpan maxWidth={maxWidth}>{children}</StyledSpan>
-            </Button>
-        </Tooltip>
+        {useTitle ? <Tooltip title={children}>{body}</Tooltip> : body}
         <Snackbar
             message="Copied!"
             open={copied}

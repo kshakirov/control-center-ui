@@ -19,7 +19,7 @@ export default function Operation({
     validationState = {},
     onChange = () => {}
 }) {
-    return <Stack spacing={2}>
+    return <Stack spacing={1}>
         <Autocomplete
             id="sync-operation-pipe"
             label="Pipe"

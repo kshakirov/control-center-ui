@@ -17,17 +17,12 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import ExternalSystemView from '../../../views/syncModule/externalSystem/ExternalSystem';
 
-const BREADCRUMBS = [{
-    key: 'externalSystems',
+const PARENT = {
     title: 'External systems',
-    url: 'external-systems'
-}, {
-    key: 'externalSystem',
-    title: 'New'
-}];
+    url: '/external-systems'
+};
 
 export default function NewExternalSystemjs() {
     const navigate = useNavigate();
@@ -65,9 +60,10 @@ export default function NewExternalSystemjs() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.SYNC} />
         <ExternalSystemView
-            breadcrumbs={BREADCRUMBS}
+            parent={PARENT}
+            title="New external system"
+            menu={MENUS.SYNC}
             loading={loading}
             externalSystem={initialExternalSystem}
             entityTypes={entityTypes}

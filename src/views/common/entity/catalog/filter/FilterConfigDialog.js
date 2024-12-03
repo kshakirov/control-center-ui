@@ -73,14 +73,19 @@ export default function FilterConfigDialog({
         </DialogContent>
         <DialogActions>
             <Button
+                size="small"
+                variant="outlined"
                 color="error"
                 onClick={clear}>Clear</Button>
             <Button
-                onClick={onClose}>Cancel</Button>
-            <Button
-                variant="outlined"
+                size="small"
+                variant="contained"
                 color="primary"
                 onClick={search}>Search</Button>
+            <Button
+                size="small"
+                variant="outlined"
+                onClick={onClose}>Cancel</Button>
         </DialogActions>
     </Dialog>;
 }

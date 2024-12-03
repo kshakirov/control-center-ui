@@ -17,17 +17,12 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import PipeView from '../../../views/syncModule/pipe/Pipe';
 
-const BREADCRUMBS = [{
-    key: 'pipes',
+const PARENT = {
     title: 'Pipes',
-    url: 'pipes'
-}, {
-    key: 'pipe',
-    title: 'New'
-}];
+    url: '/pipes'
+};
 
 export default function NewPipe() {
     const navigate = useNavigate();
@@ -71,9 +66,10 @@ export default function NewPipe() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.SYNC} />
         <PipeView
-            breadcrumbs={BREADCRUMBS}
+            parent={PARENT}
+            title="New pipe"
+            menu={MENUS.SYNC}
             loading={loading}
             pipe={initialPipe}
             systems={systems}

@@ -7,16 +7,13 @@ import {
 
 import {
     Alert,
-    Container,
     Stack,
     Snackbar,
-    Button,
     Tabs,
     Tab
 } from '@mui/material';
 
-import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
-import GridItem from '../../common/GridItem.js';
+import SingleElementContainer from "../../container/SingleElement";
 
 import Main from "./main/Main";
 import Schema from "./schema/Schema";
@@ -25,7 +22,9 @@ import directionUtils from './utils/direction';
 import transformationSchemaUtils from './utils/transformationSchema';
 
 export default function TransformationSchema({
-    breadcrumbs = [],
+    parent,
+    title = 'Transformation schema',
+    menu,
     loading = false,
     transformationSchema = {},
     entityTypes = [],
@@ -153,44 +152,40 @@ export default function TransformationSchema({
         [unsavedTransformationSchema.direction, localTargetEntityTypeAttributes, localEntityTypeAttributes]);
 
     return <>
-        <Container>
-            <Stack spacing={2}>
-                <GridItem>
-                    <PimsBreadcrumbs breadcrumbs={breadcrumbs} />
-                </GridItem>
-                <GridItem>
-                    <Stack spacing={2}>
-                        <Tabs value={tabIndex} onChange={(_event, newTabIndex) => setTabIndex(newTabIndex)}>
-                            <Tab label="Main" />
-                            <Tab label="Schema" />
-                        </Tabs>
-                        {tabIndex === 0 && <Main
-                            loading={localLoading}
-                            disabled={processing}
-                            transformationSchema={unsavedTransformationSchema}
-                            entityTypes={entityTypes}
-                            validationState={validationState}
-                            onChange={changeUnsavedTransformationSchema} />}
-                        {tabIndex === 1 && <Schema
-                            loading={localLoading}
-                            disabled={processing}
-                            transformationSchema={unsavedTransformationSchema}
-                            entityTypes={entityTypes}
-                            inputAvailableAttributes={inputAvailableAttributes}
-                            outputAvailableAttributes={outputAvailableAttributes}
-                            converters={converters}
-                            onChange={changeUnsavedTransformationSchema}
-                            attributesResolver={entityTypeAttributesResolver} />}
-                        <Stack spacing={2}>
-                            {onSave || onClose ? <Stack direction="row" spacing={2}>
-                                {onSave && <Button variant="contained" disabled={localLoading || processing} onClick={save}>Save</Button>}
-                                {onClose && <Button variant="outlined" disabled={processing} onClick={() => onClose()}>Close</Button>}
-                            </Stack> : <></>}
-                        </Stack>
-                    </Stack>
-                </GridItem>
+        <SingleElementContainer
+            parent={parent}
+            title={title}
+            menu={menu}
+            paper
+            loading={localLoading}
+            disabled={processing}
+            onSave={save}
+            onClose={onClose}
+        >
+            <Stack spacing={1}>
+                <Tabs value={tabIndex} onChange={(_event, newTabIndex) => setTabIndex(newTabIndex)}>
+                    <Tab label="Main" />
+                    <Tab label="Schema" />
+                </Tabs>
+                {tabIndex === 0 && <Main
+                    loading={localLoading}
+                    disabled={processing}
+                    transformationSchema={unsavedTransformationSchema}
+                    entityTypes={entityTypes}
+                    validationState={validationState}
+                    onChange={changeUnsavedTransformationSchema} />}
+                {tabIndex === 1 && <Schema
+                    loading={localLoading}
+                    disabled={processing}
+                    transformationSchema={unsavedTransformationSchema}
+                    entityTypes={entityTypes}
+                    inputAvailableAttributes={inputAvailableAttributes}
+                    outputAvailableAttributes={outputAvailableAttributes}
+                    converters={converters}
+                    onChange={changeUnsavedTransformationSchema}
+                    attributesResolver={entityTypeAttributesResolver} />}
             </Stack>
-        </Container>
+        </SingleElementContainer>
         <Snackbar open={reviseSchema} autoHideDuration={6000} onClose={closeRevise}>
             <Alert severity="warning" variant="filled" onClose={closeRevise}>
                 You have changed the direction or one of the entity types. All your rules must be revised

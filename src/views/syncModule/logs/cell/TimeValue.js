@@ -1,6 +1,6 @@
 import DateTime from '../../../common/DateTime';
 
-export default function JsonValue({
+export default function TimeValue({
     children = undefined
 }) {
     return <DateTime>{children}</DateTime>;

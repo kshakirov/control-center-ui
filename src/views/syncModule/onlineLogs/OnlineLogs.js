@@ -16,13 +16,14 @@ import {
 } from '@mui/icons-material';
 
 import Uuid from '../../common/Uuid';
-import DateTime from '../../common/DateTime';
 
 import DataList, {
     utils as dataListUtils
 } from '../../container/DataList';
 
 import Actions from './Actions';
+
+import dateUtils from '../../common/utils/date';
 
 const DEFAULT_SORTS = [
     {
@@ -42,7 +43,7 @@ const createColumns = (
         width: 150,
         renderCell: ({
             formattedValue
-        }) => <Uuid>{formattedValue}</Uuid>
+        }) => <Uuid useTitle={false}>{formattedValue}</Uuid>
     },
     {
         field: 'name',
@@ -72,17 +73,17 @@ const createColumns = (
         field: 'started',
         headerName: 'Started',
         width: 150,
-        renderCell: ({
-            formattedValue
-        }) => <DateTime>{formattedValue}</DateTime>
+        valueFormatter: ({
+            value
+        }) => dateUtils.formatDateTime(value)
     },
     {
         field: 'finished',
         headerName: 'Finished',
         width: 150,
-        renderCell: ({
-            formattedValue
-        }) => <DateTime>{formattedValue}</DateTime>
+        valueFormatter: ({
+            value
+        }) => dateUtils.formatDateTime(value)
     },
     {
         field: 'user',

@@ -1,24 +1,51 @@
 import {
     useState,
+    useMemo,
     useEffect,
     useCallback
 } from 'react';
 
-import {
-    Container,
-    Stack
-} from '@mui/material';
-
-import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
-import GridItem from '../../common/GridItem.js';
+import SingleElementContainer from "../../container/SingleElement";
 
 import Content from './content/Content'
-import Actions from './actions/Actions';
+import RunFullApproveDialog from './actions/RunFullApproveDialog';
 
+import TABS from './content/ContentTabs';
+
+import dateUtils from '../../common/utils/date';
 import syncOperationUtils from './utils/syncOperation';
 
+const SAVE_MODE = {
+    SAVE: 'save',
+    SCHEDULE: 'schedule'
+};
+
+const getSaveColor = (
+    saveMode = SAVE_MODE.SAVE,
+    syncOperation = {}
+) => {
+    if (saveMode === SAVE_MODE.SCHEDULE && syncOperation.schedule.scheduled) {
+        return 'error';
+    }
+
+    return 'primary';
+};
+
+const getSaveText = (
+    saveMode = SAVE_MODE.SAVE,
+    syncOperation = {}
+) => {
+    if (saveMode === SAVE_MODE.SCHEDULE) {
+        return syncOperation.schedule.scheduled ? 'Unschedule' : 'Schedule';
+    }
+
+    return 'Save';
+};
+
 export default function SyncOperation({
-    breadcrumbs = [],
+    parent,
+    title = 'Operation',
+    menu,
     loading = false,
     syncOperation = {},
     pipes = [],
@@ -42,15 +69,11 @@ export default function SyncOperation({
     const [validationState, setValidationState] = useState({});
     const [processing, setProcessing] = useState(false);
     const [selectedTabIdentifier, setSelectedTabIdentifier] = useState(undefined);
+    const [fullRunRequireApprove, setFullRunRequireApprove] = useState(false);
 
-    useEffect(() => {
-        setUnsavedSyncOperation(syncOperationUtils.normalizeProperties(
-            syncOperationUtils.createUnsaved(syncOperation), pipes, entityTypes, schemas, filters));
-    }, [syncOperation, pipes, entityTypes, schemas, filters]);
-
-    useEffect(() => {
-        setLocalLoading(loading);
-    }, [loading]);
+    const saveMode = useMemo(
+        () => selectedTabIdentifier === TABS.SCHEDULE.id && unsavedSyncOperation.id ? SAVE_MODE.SCHEDULE : SAVE_MODE.SAVE,
+        [selectedTabIdentifier, unsavedSyncOperation]);
 
     const changeUnsavedSyncOperation = useCallback(changedProperties => {
         setUnsavedSyncOperation(unsavedSyncOperation => {
@@ -63,44 +86,128 @@ export default function SyncOperation({
         });
     }, [entityTypes, pipes, schemas, filters, setUnsavedSyncOperation]);
 
-    return <Container>
-        <Stack spacing={2}>
-            <GridItem>
-                <PimsBreadcrumbs breadcrumbs={breadcrumbs} />
-            </GridItem>
-            <GridItem>
-                <Stack spacing={2}>
-                    <Content
-                        loading={localLoading}
-                        processing={processing}
-                        syncOperation={unsavedSyncOperation}
-                        pipes={pipes}
-                        entityTypes={entityTypes}
-                        attributes={attributes}
-                        schemas={schemas}
-                        filters={filters}
-                        operations={operations}
-                        validationState={validationState}
-                        selectedTabIdentifier={selectedTabIdentifier}
-                        onSelectedTabIdentifier={setSelectedTabIdentifier}
-                        onChange={changeUnsavedSyncOperation}
-                        onRefreshLastRun={onRefreshLastRun}
-                        onRefreshFiles={onRefreshFiles}
-                        onUploadFile={onUploadFile}
-                        onDownloadFile={onDownloadFile}
-                        onDeleteFile={onDeleteFile} />
-                    <Actions
-                        loading={localLoading}
-                        syncOperation={unsavedSyncOperation}
-                        selectedTabIdentifier={selectedTabIdentifier}
-                        onValidation={setValidationState}
-                        processing={processing}
-                        onProcessing={setProcessing}
-                        onSave={onSave}
-                        onRun={onRun}
-                        onClose={onClose} />
-                </Stack>
-            </GridItem>
-        </Stack>
-    </Container>;
+    const process = useCallback((
+        callback,
+        ...data
+    ) => {
+        if (!callback) {
+            return;
+        }
+
+        setProcessing(true);
+
+        const processResult = callback(...data);
+        if (processResult instanceof Promise) {
+            processResult
+                .catch(() => {}) // Ignore errors
+                .finally(() => setProcessing(false));
+        } else {
+            setProcessing(false);
+        }
+    }, []);
+
+    const validate = useCallback(validateSchedule => {
+        const validationResult = syncOperationUtils.validate(unsavedSyncOperation, validateSchedule);
+        setValidationState(validationResult);
+
+        return Object.keys(validationResult).length === 0;
+    }, [unsavedSyncOperation]);
+
+    const save = useCallback(() => {
+        if (!validate(saveMode === SAVE_MODE.SCHEDULE)) {
+            return;
+        }
+
+        const syncOperationForSave = syncOperationUtils.create(unsavedSyncOperation);
+
+        process(onSave, Object.assign(syncOperationForSave, {
+            ...(saveMode === SAVE_MODE.SCHEDULE && {
+                schedule: {
+                    ...syncOperationForSave.schedule,
+                    scheduled: !syncOperationForSave.schedule.scheduled
+                }
+            })
+        }), unsavedSyncOperation);
+    }, [validate, process, unsavedSyncOperation, onSave, saveMode]);
+
+    const runSince = useCallback(
+        () => validate() && process(onRun, Object.assign(syncOperationUtils.create(unsavedSyncOperation), {
+            runSince: dateUtils.valueOf(unsavedSyncOperation.runSince?.date),
+        })),
+        [validate, process, unsavedSyncOperation, onRun]);
+
+    const runFull = useCallback(() => validate() && setFullRunRequireApprove(true), [validate]);
+    
+    const runFullApprove = useCallback(() => {
+        setFullRunRequireApprove(false);
+        process(onRun, syncOperationUtils.create(unsavedSyncOperation));
+    }, [process, unsavedSyncOperation, onRun]);
+
+    useEffect(() => {
+        setUnsavedSyncOperation(syncOperationUtils.normalizeProperties(
+            syncOperationUtils.createUnsaved(syncOperation), pipes, entityTypes, schemas, filters));
+    }, [syncOperation, pipes, entityTypes, schemas, filters]);
+
+    useEffect(() => {
+        setLocalLoading(loading);
+    }, [loading]);
+
+    const containerSlots = {
+        actions: {
+            middle: onRun ? [
+                {
+                    key: 'run-since',
+                    color: 'success',
+                    disabled: loading || processing,
+                    text: 'Run since',
+                    onAction: runSince
+                }, {
+                    key: 'run-full',
+                    color: 'warning',
+                    disabled: loading || processing,
+                    text: 'Run full',
+                    onAction: runFull
+                }
+            ] : []
+        }
+    };
+
+    return <>
+        <SingleElementContainer
+            parent={parent}
+            title={title}
+            menu={menu}
+            paper
+            loading={localLoading}
+            disabled={processing}
+            saveColor={getSaveColor(saveMode, unsavedSyncOperation)}
+            saveText={getSaveText(saveMode, unsavedSyncOperation)}
+            onSave={save}
+            onClose={onClose}
+            slots={containerSlots}
+        >
+            <Content
+                loading={localLoading}
+                processing={processing}
+                syncOperation={unsavedSyncOperation}
+                pipes={pipes}
+                entityTypes={entityTypes}
+                attributes={attributes}
+                schemas={schemas}
+                filters={filters}
+                operations={operations}
+                validationState={validationState}
+                selectedTabIdentifier={selectedTabIdentifier}
+                onSelectedTabIdentifier={setSelectedTabIdentifier}
+                onChange={changeUnsavedSyncOperation}
+                onRefreshLastRun={onRefreshLastRun}
+                onRefreshFiles={onRefreshFiles}
+                onUploadFile={onUploadFile}
+                onDownloadFile={onDownloadFile}
+                onDeleteFile={onDeleteFile} />
+        </SingleElementContainer>
+        {fullRunRequireApprove && <RunFullApproveDialog
+            onRun={runFullApprove}
+            onClose={() => setFullRunRequireApprove(false)} />}
+    </>;
 }

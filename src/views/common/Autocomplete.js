@@ -53,10 +53,11 @@ const defaultOptionRenderer = (
 ) => <Item {...props}>{state.labels.get(optionId)}</Item>;
 
 const defaultTagRenderer = (
+    size = 'small',
     state = {},
     props = {},
     optionId = undefined
-) => <Chip {...props} label={state.labels.get(optionId)} />;
+) => <Chip {...props} size={size} label={state.labels.get(optionId)} />;
 
 const CLICKABLE_TAG_RENDERER_OPTIONS = {
     color: 'primary'
@@ -72,6 +73,7 @@ const createClickableTagRenderer = (
     };
 
     return (
+        size = 'small',
         state = {},
         props = {},
         optionId = undefined
@@ -89,6 +91,7 @@ const createClickableTagRenderer = (
                 onDelete && onDelete(event);
             }}
             {...otherProps}
+            size={size}
             label={state.labels.get(optionId)}
             component={Link}
             to={linkGenerator(state.options.get(optionId))}
@@ -102,7 +105,7 @@ export {
 
 const CustomAutocomplete = ({
     id = 'custom-autocomplete',
-    size = 'medium',
+    size = 'small',
     className = undefined,
     label,
 	helper,
@@ -140,9 +143,9 @@ const CustomAutocomplete = ({
     
     const renderOption = useCallback((props, option) => optionRenderer(state, props, option), [optionRenderer, state]);
 
-    const renderTags = useCallback((values, getTagProps) => values.map((optionId, index) => tagRenderer(state, getTagProps({
+    const renderTags = useCallback((values, getTagProps) => values.map((optionId, index) => tagRenderer(size, state, getTagProps({
         index
-    }), optionId)), [tagRenderer, state]);
+    }), optionId)), [tagRenderer, size, state]);
 
     const handleChange = useCallback(
         value => onChange && onChange(value), [onChange]);

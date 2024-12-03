@@ -3,9 +3,12 @@ import {
 } from 'react';
 
 import {
+    Box,
     Stack,
-    ButtonGroup,
-    Button
+    Container,
+    Paper,
+    Button,
+    Typography
 } from '@mui/material';
 
 import {
@@ -15,8 +18,9 @@ import {
 import AddIcon from '@mui/icons-material/Add';
 import RefreshIcon from '@mui/icons-material/Refresh';
 
-import PimsBreadcrumbs from "../../common/Breadcrumbs";
-import GridItem from '../../common/GridItem';
+import AppBar from "../../common/AppBar";
+import Navigation from "../../common/navigation/Navigation";
+import LineSeparator from "../../common/LineSeparator";
 import Autocomplete  from '../../common/Autocomplete';
 
 import EntitiesCatalogData, {
@@ -28,7 +32,8 @@ export {
 };
 
 export default function EntitiesCatalog({
-    breadcrumbs = [],
+    title = 'Entities',
+    menu,
     entityTypesLoading = false,
     entityTypes = [],
     entityTypeId = -1,
@@ -64,56 +69,64 @@ export default function EntitiesCatalog({
         pagination: (newPagination instanceof Function ? newPagination(oldDataParams.pagination || DATA_DEFAULT_PAGINATION) : newPagination)
     })), [onDataParamsChange]);
 
-    return <Stack spacing={1}>
-        <GridItem>
-            <PimsBreadcrumbs breadcrumbs={breadcrumbs} />
-        </GridItem>
-
-        <GridItem>
-            <Stack direction="row" spacing={1}>
-                <Autocomplete
-                    key="entity-type"
-                    id="entity-type"
-                    label="Entity type"
-                    size="small"
-                    loading={entityTypesLoading}
-                    value={entityTypeId}
-                    options={entityTypes}
-                    onChange={changeEntityTypeId} />
-                <Autocomplete
-                    key="entity-type-attribute-set"
-                    id="entity-type-attribute-set"
-                    label="Attribute set"
-                    size="small"
-                    loading={attributeSetsLoading}
-                    value={attributeSetId}
-                    options={attributeSets}
-                    onChange={changeAttributeSetId} />
-                <ButtonGroup variant="contained">
-                    <Button
-                        component={Link}
-                        startIcon={<AddIcon />}
-                        disabled={entityTypesLoading}
-                        to={`/entities/${entityTypeId}/new`}
-                    >New</Button>
-                    <Button
-                        color="warning"
-                        startIcon={<RefreshIcon />}
-                        disabled={dataLoading}
-                        onClick={resetDataFilters}
-                    >Clear</Button>
-                </ButtonGroup>
-            </Stack>
-        </GridItem>
-        
-        <EntitiesCatalogData
-            loading={dataLoading}
-            entityTypeId={entityTypeId}
-            columns={data.columns}
-            filters={data.filters}
-            entities={data.entities}
-            pagination={data.pagination}
-            onFiltersChange={changeDataFilters}
-            onPaginationChange={changeDataPagination} />
+    return <Stack spacing={1} marginBottom={1}>
+        <AppBar menu={menu} />
+        <Box>
+            <Container maxWidth={false}>
+                <Paper>
+                    <Stack spacing={1} paddingTop={1}>
+                        <Navigation
+                            paddingLeft={2}
+                            paddingRight={2}
+                        >
+                            <Typography variant="h5">{title}</Typography>
+                            <Stack direction="row" width="100%" spacing={1}>
+                                <Autocomplete
+                                    label="Entity type"
+                                    size="small"
+                                    loading={entityTypesLoading}
+                                    value={entityTypeId}
+                                    options={entityTypes}
+                                    onChange={changeEntityTypeId} />
+                                <Autocomplete
+                                    label="Attribute set"
+                                    size="small"
+                                    loading={attributeSetsLoading}
+                                    value={attributeSetId}
+                                    options={attributeSets}
+                                    onChange={changeAttributeSetId} />
+                            </Stack>
+                            <Button
+                                size="small"
+                                variant="contained"
+                                component={Link}
+                                startIcon={<AddIcon fontSize="small" />}
+                                disabled={entityTypesLoading}
+                                to={`/entities/${entityTypeId}/new`}
+                            >New</Button>
+                            <Button
+                                size="small"
+                                variant="outlined"
+                                color="warning"
+                                startIcon={<RefreshIcon fontSize="small" />}
+                                disabled={dataLoading}
+                                onClick={resetDataFilters}
+                            >Clear</Button>
+                        </Navigation>
+                        <LineSeparator>
+                            <EntitiesCatalogData
+                                loading={dataLoading}
+                                entityTypeId={entityTypeId}
+                                columns={data.columns}
+                                filters={data.filters}
+                                entities={data.entities}
+                                pagination={data.pagination}
+                                onFiltersChange={changeDataFilters}
+                                onPaginationChange={changeDataPagination} />
+                        </LineSeparator>
+                    </Stack>
+                </Paper>
+            </Container>
+        </Box>
     </Stack>;
 };

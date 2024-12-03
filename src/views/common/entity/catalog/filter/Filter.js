@@ -77,7 +77,7 @@ export default function Filter({
                 color="warning"
                 invisible={!filter.operator}
             >
-                <SearchIcon />
+                <SearchIcon fontSize="inherit" />
             </Badge>
         </IconButton>
     }), [disabled, filter.operator]);

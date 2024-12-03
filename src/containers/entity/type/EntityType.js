@@ -1,7 +1,6 @@
 import {
     useState,
     useEffect,
-    useMemo,
     useCallback
 } from 'react';
 
@@ -19,8 +18,12 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import EntityTypeView from '../../../views/entity/type/EntityType';
+
+const PARENT = {
+    title: 'Entity types',
+    url: '/entity-types'
+};
 
 export default function EntityType() {
     const {
@@ -47,17 +50,6 @@ export default function EntityType() {
             .finally(() => setLoading(false));
     }, [id]);
 
-    const breadcrumbs = useMemo(() => {
-        return [{
-            key: 'entityTypes',
-            title: 'Entity types',
-            url: 'entity-types'
-        }, {
-            key: 'entityType',
-            title: entityType.name || entityType.id
-        }];
-    }, [entityType]);
-
     const save = useCallback(data => {
         return axios.post('/entity-types', data)
             .then(({
@@ -73,9 +65,10 @@ export default function EntityType() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.ENTITY} />
         <EntityTypeView
-            breadcrumbs={breadcrumbs}
+            parent={PARENT}
+            title={entityType.name || entityType.id}
+            menu={MENUS.ENTITY}
             loading={loading}
             entityType={entityType}
             onSave={save}

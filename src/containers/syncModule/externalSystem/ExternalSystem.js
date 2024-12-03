@@ -1,7 +1,6 @@
 import {
     useState,
     useEffect,
-    useMemo,
     useCallback
 } from 'react';
 
@@ -19,8 +18,12 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import ExternalSystemView from '../../../views/syncModule/externalSystem/ExternalSystem';
+
+const PARENT = {
+    title: 'External systems',
+    url: '/external-systems'
+};
 
 export default function ExternalSystem() {
     const {
@@ -51,17 +54,6 @@ export default function ExternalSystem() {
             .finally(() => setLoading(false));
     }, [id]);
 
-    const breadcrumbs = useMemo(() => {
-        return [{
-            key: 'externalSystems',
-            title: 'External systems',
-            url: 'external-systems'
-        }, {
-            key: 'externalSystem',
-            title: externalSystem.name || externalSystem.id
-        }];
-    }, [externalSystem]);
-
     const save = useCallback(data => {
         return axios.post('/sync-module/external-systems', data)
             .then(({
@@ -77,9 +69,10 @@ export default function ExternalSystem() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.SYNC} />
         <ExternalSystemView
-            breadcrumbs={breadcrumbs}
+            parent={PARENT}
+            title={externalSystem.name || externalSystem.id}
+            menu={MENUS.SYNC}
             loading={loading}
             externalSystem={externalSystem}
             entityTypes={entityTypes}

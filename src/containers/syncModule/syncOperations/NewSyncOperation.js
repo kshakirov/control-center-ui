@@ -17,17 +17,12 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import SyncOperationView from '../../../views/syncModule/syncOperation/SyncOperation';
 
-const BREADCRUMBS = [{
-    key: 'syncOperations',
+const PARENT = {
     title: 'Sync operations',
-    url: 'sync-operations'
-}, {
-    key: 'syncOperationNew',
-    title: 'New'
-}];
+    url: '/sync-operations'
+};
 
 export default function NewSyncOperation() {
     const navigate = useNavigate();
@@ -77,9 +72,10 @@ export default function NewSyncOperation() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.SYNC} />
         <SyncOperationView
-            breadcrumbs={BREADCRUMBS}
+            parent={PARENT}
+            title="New operation"
+            menu={MENUS.SYNC}
             loading={loading}
             syncOperation={initialSyncOperation}
             pipes={pipes}

@@ -124,11 +124,13 @@ export default function ReferenceDialog({
         </DialogContent>
         <DialogActions>
             <Button
+                size="small"
                 variant="contained"
                 color="primary"
                 disabled={entityTypeIdChanging}
                 onClick={apply}>Apply</Button>
             <Button
+                size="small"
                 variant="outlined"
                 onClick={onClose}>Close</Button>
         </DialogActions>

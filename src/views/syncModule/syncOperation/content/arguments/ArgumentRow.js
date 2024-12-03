@@ -89,7 +89,7 @@ export default function ArgumentRow({
     onRemove = () => {}
 }) {
     return <Stack direction="row" /*alignItems="center"*/ spacing={1}>
-        <DragIndicatorIcon sx={ALIGN_SELF_CENTER_SX} />
+        <DragIndicatorIcon sx={ALIGN_SELF_CENTER_SX} fontSize="small" />
         <NameWrapper>
             <FormControlInput
                 loading={loading}
@@ -110,10 +110,12 @@ export default function ArgumentRow({
             onChange={onUpdate} />
         <IconButton
             sx={ALIGN_SELF_CENTER_SX}
+            size="small"
             color="error"
             disabled={loading || disabled}
-            onClick={() => onRemove(argumentRow.id)}>
-            <DeleteIcon />
+            onClick={() => onRemove(argumentRow.id)}
+        >
+            <DeleteIcon fontSize="inherit" />
         </IconButton>
     </Stack>;
 }

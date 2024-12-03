@@ -63,7 +63,7 @@ export default function ReferenceCriteria({
     })), [update]);
 
     return <Stack direction="row" alignItems="center" spacing={1}>
-        <DragIndicatorIcon />
+        <DragIndicatorIcon fontSize="small" />
         <Box flex={1}>
             <Grid container spacing={1}>
                 <Grid item xs={4}>
@@ -91,11 +91,12 @@ export default function ReferenceCriteria({
             </Grid>
         </Box>
         <IconButton
+            size="small"
             color="error"
             disabled={disabled}
             onClick={() => onRemove(criteria.id)}
         >
-            <DeleteIcon />
+            <DeleteIcon fontSize="inherit" />
         </IconButton>
     </Stack>;
 }

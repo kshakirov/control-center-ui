@@ -43,10 +43,10 @@ export default function Main({
     }, [constraints, onChange]);
 
     return <Box>
-        <Grid container spacing={2}>
+        <Grid container spacing={1}>
             <Grid item xs={12} md={6}>
                 <GridItem>
-                    <Stack spacing={2}>
+                    <Stack spacing={1}>
                         <General
                             loading={loading}
                             disabled={disabled}

@@ -78,7 +78,9 @@ export default function Enums({
         <Stack spacing={2}>
             <Box alignSelf="flex-start">
                 <Button
-                    startIcon={<AddIcon />}
+                    size="small"
+                    variant="outlined"
+                    startIcon={<AddIcon fontSize="inherit" />}
                     disabled={loading || disabled}
                     onClick={() => setSelectFilters(true)}>Filter</Button>
             </Box>

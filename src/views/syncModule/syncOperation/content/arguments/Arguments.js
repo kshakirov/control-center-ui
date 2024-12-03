@@ -66,10 +66,12 @@ export default function Arguments({
         changeArguments(newArguments);
     }, [customArguments, changeArguments]);
 
-    return <Stack spacing={2}>
+    return <Stack spacing={1}>
         <Box alignSelf="flex-start">
             <Button
-                startIcon={<AddIcon />}
+                size="small"
+                variant="outlined"
+                startIcon={<AddIcon fontSize="inherit" />}
                 disabled={loading || disabled}
                 onClick={create}>Argument</Button>
         </Box>

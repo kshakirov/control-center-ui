@@ -70,11 +70,12 @@ export default function ReferenceCriterias({
         <Stack direction="row" spacing={1} alignItems="center">
             <Typography textAlign="left" variant="subtitle2">Find an entity by attributes & values</Typography>
             <IconButton
+                size="small"
                 color="primary"
                 disabled={disabled}
                 onClick={create}
             >
-                <AddIcon />
+                <AddIcon fontSize="inherit" />
             </IconButton>
         </Stack>
         {showCriteriasHeader && <ReferenceCriteriaHeader

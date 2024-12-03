@@ -38,5 +38,5 @@ export default function ContentTabData({
         onDownloadFile={onDownloadFile}
         onChange={onChange} />), [loading, disabled, content, onLoadEntities, onLoadAudits, onDownloadFile, onChange]);
 
-    return <Stack spacing={2}>{renderedContent}</Stack>;
+    return <Stack spacing={1}>{renderedContent}</Stack>;
 }

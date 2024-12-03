@@ -15,7 +15,7 @@ import {
 } from '@mui/material/colors';
 
 export default function CheckBox({
-	size = 'medium',
+	size = 'small',
 	fullWidth = true,
 	loading = false,
 	disabled = false,

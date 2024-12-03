@@ -19,7 +19,7 @@ export default function Settings({
     validationState = {},
     onChange = () => {}
 }) {
-    return <Stack spacing={2}>
+    return <Stack spacing={1}>
         <FormControInput
             id="attribute-set-name"
             label="Name"

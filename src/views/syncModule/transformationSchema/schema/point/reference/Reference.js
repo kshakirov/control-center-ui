@@ -52,11 +52,12 @@ export default function Reference({
             highlight={searchState}
             adornment={({
                 end: <IconButton
+                    size="small"
                     color="warning"
                     disabled={loading || disabled}
                     onClick={() => setShowDialog(true)}
                 >
-                    <SearchIcon />
+                    <SearchIcon fontSize="inherit" />
                 </IconButton>
             })}
             value={displayValue} />

@@ -1,7 +1,6 @@
 import {
     useState,
     useEffect,
-    useMemo,
     useCallback
 } from 'react';
 
@@ -20,8 +19,12 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import AttributeView from '../../../views/entity/attribute/Attribute';
+
+const PARENT = {
+    title: 'Attributes',
+    url: '/attributes'
+};
 
 export default function Attribute() {
     const {
@@ -56,17 +59,6 @@ export default function Attribute() {
             .finally(() => setLoading(false));
     }, [id]);
 
-    const breadcrumbs = useMemo(() => {
-        return [{
-            key: 'attributes',
-            title: 'Attributes',
-            url: 'attributes'
-        }, {
-            key: 'attribute',
-            title: attribute.name || attribute.id
-        }];
-    }, [attribute]);
-
     const save = useCallback(data => {
         return axios.post('/attributes', data)
             .then(({
@@ -83,9 +75,10 @@ export default function Attribute() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.ENTITY} />
         <AttributeView
-            breadcrumbs={breadcrumbs}
+            parent={PARENT}
+            title={attribute.name || attribute.id}
+            menu={MENUS.ENTITY}
             loading={loading}
             attribute={attribute}
             validators={validators}

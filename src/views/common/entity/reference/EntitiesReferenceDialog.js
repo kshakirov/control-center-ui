@@ -115,6 +115,7 @@ export default function EntitiesReferenceDialog({
         <DialogTitle>Select reference</DialogTitle>
         <DialogContent dividers>
             <EntitiesCatalog
+                paper
                 loading={loading}
                 entityTypeId={entityTypeId}
                 selectedIds={selectedIds}
@@ -128,16 +129,21 @@ export default function EntitiesReferenceDialog({
         </DialogContent>
         <DialogActions>
             <Button
+                size="small"
+                variant="outlined"
                 color="warning"
                 disabled={loading}
                 onClick={resetFilters}>Clear filters</Button>
             <Button
-                onClick={onClose}>Cancel</Button>
-            <Button
-                variant="outlined"
+                size="small"
+                variant="contained"
                 color="primary"
                 disabled={loading || selected.size === 0}
                 onClick={apply}>Select</Button>
+            <Button
+                size="small"
+                variant="outlined"
+                onClick={onClose}>Cancel</Button>
         </DialogActions>
     </Dialog>;
 };

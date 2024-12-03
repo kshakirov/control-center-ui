@@ -21,7 +21,7 @@ export default function General({
     /*const pipe = useMemo(
         () => pipeUtils.getOneById(pipes, syncOperation.pipeId), [pipes, syncOperation.pipeId]);*/
 
-    return <Stack spacing={2}>
+    return <Stack spacing={1}>
         <FormControlInput
             id="sync-operation-description"
             label="Description"

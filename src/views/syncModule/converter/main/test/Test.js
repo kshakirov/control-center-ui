@@ -5,7 +5,6 @@ import {
 } from 'react';
 
 import {
-    Box,
     Stack,
     Button,
     Alert,
@@ -100,17 +99,22 @@ export default function Testing({
         onClose={() => changeTestResults(testResults.filter(testResultToFilter => testResult.id !== testResultToFilter.id))}
     >{testResult.value}</Alert>), [testResults, changeTestResults]);
 
-    return <Stack spacing={2}>
-        <Box alignSelf="flex-start">
+    return <Stack spacing={1}>
+        <Stack direction="row" spacing={1}>
             <Button
-                startIcon={<AddIcon />}
+                size="small"
+                variant="outlined"
+                startIcon={<AddIcon fontSize="inherit" />}
                 disabled={loading || disabled}
                 onClick={create}>Argument</Button>
             <Button
-                startIcon={<PlayCircleOutlineIcon />}
+                size="small"
+                variant="outlined"
+                color="success"
+                startIcon={<PlayCircleOutlineIcon fontSize="inherit" />}
                 disabled={loading || disabled || scriptExecuting}
                 onClick={run}>Run</Button>
-        </Box>
+        </Stack>
         <DragDropList
             droppableId="enums"
             emptyMessage="The list of arguments is empty. Use the button above to add new argument"

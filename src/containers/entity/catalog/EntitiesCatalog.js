@@ -4,23 +4,13 @@ import {
     useCallback
 } from 'react';
 
-import {
-    Container
-} from '@mui/material';
-
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import EntitiesCatalogView, {
     DATA_DEFAULT_PAGINATION
 } from '../../../views/entity/catalog/EntitiesCatalog';
 
 import catalogUtils from './utils/catalog';
-
-const BREADCRUMBS = [{
-    key: 'entities',
-    title: 'Entities'
-}];
 
 export default function EntitiesCatalog() {
     const [entityTypesLoading, setEntityTypesLoading] = useState(true);
@@ -140,22 +130,17 @@ export default function EntitiesCatalog() {
             .finally(() => setEntityTypesLoading(false));
     }, [changeEntityTypeId]);
 
-    return <>
-        <AppBar menu={MENUS.ENTITY} />
-        <Container maxWidth={false}>
-            <EntitiesCatalogView
-                breadcrumbs={BREADCRUMBS}
-                entityTypesLoading={entityTypesLoading}
-                entityTypes={entityTypes}
-                entityTypeId={entityTypeId}
-                onEntityTypeIdChange={changeEntityTypeId}
-                attributeSetsLoading={attributeSetsLoading}
-                attributeSets={attributeSets}
-                attributeSetId={attributeSetId}
-                onAttributeSetIdChange={changeAttributeSetId}
-                dataLoading={dataLoading}
-                data={data}
-                onDataParamsChange={changeDataParams} />
-        </Container>
-    </>;
+    return <EntitiesCatalogView
+        menu={MENUS.ENTITY}
+        entityTypesLoading={entityTypesLoading}
+        entityTypes={entityTypes}
+        entityTypeId={entityTypeId}
+        onEntityTypeIdChange={changeEntityTypeId}
+        attributeSetsLoading={attributeSetsLoading}
+        attributeSets={attributeSets}
+        attributeSetId={attributeSetId}
+        onAttributeSetIdChange={changeAttributeSetId}
+        dataLoading={dataLoading}
+        data={data}
+        onDataParamsChange={changeDataParams} />;
 }

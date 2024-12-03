@@ -117,14 +117,14 @@ export default function Search({
                 disabled={currentIndex >= total - 1}
                 onClick={focusNext}
             >
-                <KeyboardArrowDown />
+                <KeyboardArrowDown fontSize="inherit" />
             </IconButton>
             <IconButton
                 size="small"
                 disabled={currentIndex <= 0}
                 onClick={focusPrev}
             >
-                <KeyboardArrowUpIcon />
+                <KeyboardArrowUpIcon fontSize="inherit" />
             </IconButton>
         </Stack>;
     }, [searchState.total, searchState.focus?.currentIndex, focusNext, focusPrev]);

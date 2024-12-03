@@ -116,8 +116,16 @@ export default function UploadFromCSVFile({
                 </Stack>
             </DialogContent>
             <DialogActions>
-                <Button variant="contained" onClick={handleUpload}>Upload</Button>
-                <Button variant="outlined" onClick={handleClose}>Close</Button>
+                <Button
+                    size="small"
+                    variant="contained"
+                    onClick={handleUpload}
+                >Upload</Button>
+                <Button
+                    size="small"
+                    variant="outlined"
+                    onClick={handleClose}
+                >Close</Button>
             </DialogActions>
         </Dialog>}
     </>;

@@ -12,7 +12,7 @@ import {
     Stack,
     IconButton,
     Snackbar,
-    Alert, Checkbox
+    Alert
 } from '@mui/material';
 
 import {
@@ -22,6 +22,7 @@ import {
 import attributeValueTypeUtils from '../../../../../entity/attribute/utils/valueType';
 
 import SingleSelect from '../../../../../common/SingleSelect';
+import CheckBox from '../../../../../common/CheckBox';
 import DateTimePicker from '../../../../../common/DateTimePicker';
 
 import dateUtils from '../../../../../common/utils/date';
@@ -85,8 +86,6 @@ export default function RunSince({
     }, [syncOperation, attributes]);
 
     useEffect(() => {
-        console.log(`Selected custom last run field: ${customLastRunAttributeId}`);
-
         if (!customLastRunAttributeId || !useCustomLastRunField) {
             onChange({
                 lastModifiedByRefEntityTypeId: null,
@@ -135,8 +134,8 @@ export default function RunSince({
 
     const clearRefreshedLastRun = useCallback(() => setRefreshedLastRun(null), []);
 
-    return <>
-        <Stack spacing={2} direction="row">
+    return <Stack spacing={1}>
+        <Stack spacing={1} direction="row">
             <SingleSelect
                 id="sync-operation-run-since-type"
                 label="Run since"
@@ -163,26 +162,25 @@ export default function RunSince({
                     })} />
                 {syncOperation.runSince.typeId === sinceUtils.TYPES.LAST_RUN.id && <RefreshButtonWrapper>
                     <IconButton
+                        size="small"
                         disabled={loading || disabled || refreshingLastRun}
                         onClick={refreshLastRun}
                     >
-                        <RefreshIcon />
+                        <RefreshIcon fontSize="inherit" />
                     </IconButton>
                 </RefreshButtonWrapper>}
             </>}
         </Stack>
-
-        <Stack direction={"row"} spacing={2} marginTop={2}>
-            <Checkbox
-                checked={useCustomLastRunField}
+        <Stack direction="row">
+            <CheckBox
+                title="Use custom last run field"
+                fullWidth={false}
                 disabled={loading || disabled}
-                onChange={event => {
-                    setUseCustomLastRunField(event.target.checked);
-                }}
-                label="Use custom last run field" />
+                defaultValue={useCustomLastRunField}
+                onChange={setUseCustomLastRunField} />
             <SingleSelect
-                disabled={!useCustomLastRunField || loading || disabled}
                 label="Custom last modified entity reference"
+                disabled={!useCustomLastRunField || loading || disabled}
                 loading={loading}
                 value={customLastRunAttributeId}
                 menuItems={attributesForCustomLastRunField}
@@ -192,7 +190,7 @@ export default function RunSince({
                 valueFormatter={attribute => {
                     return !attribute || !attribute.entityTypeIds ? `` : `${entityTypesFormatted.get(attribute.entityTypeIds[0])} -> ${attribute.name}`;
                 }}
-                onChange={attributeId => setCustomLastRunAttributeId(attributeId)}
+                onChange={setCustomLastRunAttributeId}
             />
         </Stack>
         <Snackbar open={!!refreshedLastRun} autoHideDuration={3000} onClose={clearRefreshedLastRun}>
@@ -200,5 +198,5 @@ export default function RunSince({
                 Last run was updated to {refreshedLastRun}
             </Alert>
         </Snackbar>
-    </>;
+    </Stack>;
 }

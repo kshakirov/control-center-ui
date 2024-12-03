@@ -55,7 +55,9 @@ export default function CustomAttributes({
     return <Stack spacing={1}>
         <Box alignSelf="flex-start">
             <Button
-                startIcon={<AddIcon />}
+                size="small"
+                variant="outlined"
+                startIcon={<AddIcon fontSize="small" />}
                 onClick={create}>Custom Attribute</Button>
         </Box>
         <DragDropList

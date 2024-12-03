@@ -1,7 +1,6 @@
 import {
     useState,
     useEffect,
-    useMemo,
     useCallback
 } from 'react';
 
@@ -19,8 +18,12 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import SyncOperationView from '../../../views/syncModule/syncOperation/SyncOperation';
+
+const PARENT = {
+    title: 'Sync operations',
+    url: '/sync-operations'
+};
 
 export default function SyncOperation() {
     const {
@@ -66,17 +69,6 @@ export default function SyncOperation() {
             .catch(e => setError(e.response?.data?.error || e.message))
             .finally(() => setLoading(false));
     }, [id]);
-
-    const breadcrumbs = useMemo(() => {
-        return [{
-            key: 'syncOperations',
-            title: 'Sync operations',
-            url: 'sync-operations'
-        }, {
-            key: 'syncOperation',
-            title: syncOperation.name || syncOperation.id
-        }];
-    }, [syncOperation]);
 
     const save = useCallback((data, rawData) => {
         return axios.post('/operations', data)
@@ -189,9 +181,10 @@ export default function SyncOperation() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.SYNC} />
         <SyncOperationView
-            breadcrumbs={breadcrumbs}
+            parent={PARENT}
+            title={syncOperation.name || syncOperation.id}
+            menu={MENUS.SYNC}
             loading={loading}
             syncOperation={syncOperation}
             pipes={pipes}

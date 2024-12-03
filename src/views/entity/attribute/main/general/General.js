@@ -23,7 +23,7 @@ export default function General({
     onChange = () => {},
     onTabChange = () => {}
 }) {
-    return <Stack spacing={2}>
+    return <Stack spacing={1}>
         <FormControInput
             id="attribute-name"
             label="Name"

@@ -32,7 +32,7 @@ export default function Schedule({
         <Grid container>
             <Grid item xs={12} md={6}>
                 <GridItem>
-                    <Stack spacing={2}>
+                    <Stack spacing={1}>
                         <FormControlInput
                             id="sync-operation-schedule-cron"
                             label="Cron"

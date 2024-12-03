@@ -69,7 +69,9 @@ export default function Properties({
     return <Stack spacing={1}>
         <Box alignSelf="flex-start">
             <Button
-                startIcon={<AddIcon />}
+                size="small"
+                variant="outlined"
+                startIcon={<AddIcon fontSize="inherit" />}
                 disabled={loading || disabled}
                 onClick={create}>Property</Button>
         </Box>

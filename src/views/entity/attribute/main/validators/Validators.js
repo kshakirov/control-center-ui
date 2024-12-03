@@ -75,10 +75,12 @@ export default function Enums({
     }, [selectedValidatorIds, changeValidators]);
 
     return <>
-        <Stack spacing={2}>
+        <Stack spacing={1}>
             <Box alignSelf="flex-start">
                 <Button
-                    startIcon={<AddIcon />}
+                    size="small"
+                    variant="outlined"
+                    startIcon={<AddIcon fontSize="inherit" />}
                     disabled={loading || disabled}
                     onClick={() => setSelectValidators(true)}>Validator</Button>
             </Box>

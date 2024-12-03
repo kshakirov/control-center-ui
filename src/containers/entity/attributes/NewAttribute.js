@@ -18,17 +18,12 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import AttributeView from '../../../views/entity/attribute/Attribute';
 
-const BREADCRUMBS = [{
-    key: 'attributes',
+const PARENT = {
     title: 'Attributes',
-    url: 'attributes'
-}, {
-    key: 'attributeNew',
-    title: 'New'
-}];
+    url: '/attributes'
+};
 
 export default function NewAttribute() {
     const [searchParams] = useSearchParams();
@@ -75,9 +70,10 @@ export default function NewAttribute() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.ENTITY} />
         <AttributeView
-            breadcrumbs={BREADCRUMBS}
+            parent={PARENT}
+            title="New attribute"
+            menu={MENUS.ENTITY}
             loading={loading}
             attribute={initialAttribute}
             validators={validators}

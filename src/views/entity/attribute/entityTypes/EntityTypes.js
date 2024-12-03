@@ -47,10 +47,20 @@ export default function EntityTypes({
             </Grid>)
     }, [loading, disabled, entityTypes, selectedEntityTypeIds, onEntityTypeIdChange]);
 
-    return <Stack spacing={2}>
-        <Stack direction="row" spacing={2}>
-            <Button disabled={loading || disabled} onClick={selectAll}>Select all</Button>
-            <Button disabled={loading || disabled} onClick={unselectAll}>Unselect all</Button>
+    return <Stack spacing={1}>
+        <Stack direction="row" spacing={1}>
+            <Button
+                size="small"
+                variant="outlined"
+                disabled={loading || disabled}
+                onClick={selectAll}
+            >Select all</Button>
+            <Button
+                size="small"
+                variant="outlined"
+                disabled={loading || disabled}
+                onClick={unselectAll}
+            >Unselect all</Button>
         </Stack>
         <Box>
             <Grid container>{renderedEntityTypes}</Grid>

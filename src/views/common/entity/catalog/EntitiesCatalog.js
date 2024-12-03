@@ -61,6 +61,7 @@ export {
 };
 
 export default function EntitiesCatalog({
+    paper = false,
     loading = false,
     entityTypeId = -1,
     selectedIds = DEFAULT_SELECTED_IDS,
@@ -160,7 +161,7 @@ export default function EntitiesCatalog({
         rowsPerPage: parseInt(event.target.value)
     }), [changePagination]);
 
-    return <TableContainer component={Paper}>
+    return <TableContainer component={paper ? Paper : undefined}>
         {loading && <LinearProgress />}
         <Table size="small">
             <TableHead>

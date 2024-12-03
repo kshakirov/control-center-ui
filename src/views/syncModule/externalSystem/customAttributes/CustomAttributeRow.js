@@ -85,7 +85,7 @@ export default function CustomAttributeRow({
     onRemove = () => {}
 }) {
     return <Stack direction="row" spacing={1}>
-        <DragIndicatorIcon sx={ALIGN_SELF_CENTER_SX} />
+        <DragIndicatorIcon sx={ALIGN_SELF_CENTER_SX} fontSize="small" />
         <NameWrapper>
             <FormControlInput
                 loading={loading}
@@ -106,10 +106,12 @@ export default function CustomAttributeRow({
             onChange={onUpdate} />
         <IconButton
             sx={ALIGN_SELF_CENTER_SX}
+            size="small"
             color="error"
             disabled={loading || disabled}
-            onClick={() => onRemove(propertyRow.id)}>
-            <DeleteIcon />
+            onClick={() => onRemove(propertyRow.id)}
+        >
+            <DeleteIcon fontSize="inherit" />
         </IconButton>
     </Stack>;
 }

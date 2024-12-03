@@ -6,19 +6,19 @@ import {
 } from 'react';
 
 import {
-    Container,
     Stack
 } from '@mui/material';
 
-import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
-import GridItem from '../../common/GridItem.js';
+import SingleElementContainer from "../../container/SingleElement";
 
 import Navigation from './navigation/Navigation';
-import Actions from './navigation/Actions';
+// import Actions from './navigation/Actions';
 import Content from './content/Content';
 
 export default function EntityDetails({
-    breadcrumbs = [],
+    parent,
+    title = 'Entity',
+    menu,
     loading = false,
     entity = {},
     attributeSets = [],
@@ -38,11 +38,6 @@ export default function EntityDetails({
     useEffect(() => {
         setChangedProperties({});
     }, [entity]);
-
-    // TODO Remove
-    useEffect(() => {
-        console.log(changedProperties, 'changedProperties');
-    }, [changedProperties]);
 
     const changeItemValue = useCallback((item, value) => setChangedProperties(changedProperties => ({
         ...changedProperties,
@@ -67,36 +62,39 @@ export default function EntityDetails({
         }
     }, [onSave, changedProperties]);
 
-    return <Container>
+    return <SingleElementContainer
+        parent={parent}
+        title={title}
+        menu={menu}
+        paper
+        loading={loading}
+        disabled={processing}
+        canSave={canSave}
+        onSave={save}
+        onClose={onClose}
+    >
         <Stack spacing={1}>
-            <GridItem>
-                <PimsBreadcrumbs breadcrumbs={breadcrumbs} />
-            </GridItem>
-            <GridItem>
-                <Stack spacing={1}>
-                    <Navigation
-                        loading={loading}
-                        disabled={processing}
-                        currentAttributeSetId={currentAttributeSetId}
-                        attributeSets={attributeSets}
-                        onCurrentAttributeSetIdChange={onCurrentAttributeSetIdChange} />
-                    <Content
-                        loading={loading}
-                        disabled={processing}
-                        entity={entity}
-                        changedProperties={changedProperties}
-                        onLoadEntities={onLoadEntities}
-                        onLoadAudits={onLoadAudits}
-                        onDownloadFile={onDownloadFile}
-                        onChange={changeItemValue} />
-                </Stack>
-                <Actions
-                    loading={loading}
-                    disabled={processing}
-                    canSave={canSave}
-                    onSave={save}
-                    onClose={onClose} />
-            </GridItem>
+            <Navigation
+                loading={loading}
+                disabled={processing}
+                currentAttributeSetId={currentAttributeSetId}
+                attributeSets={attributeSets}
+                onCurrentAttributeSetIdChange={onCurrentAttributeSetIdChange} />
+            <Content
+                loading={loading}
+                disabled={processing}
+                entity={entity}
+                changedProperties={changedProperties}
+                onLoadEntities={onLoadEntities}
+                onLoadAudits={onLoadAudits}
+                onDownloadFile={onDownloadFile}
+                onChange={changeItemValue} />
         </Stack>
-    </Container>;
+        {/* <Actions
+            loading={loading}
+            disabled={processing}
+            canSave={canSave}
+            onSave={save}
+            onClose={onClose} /> */}
+    </SingleElementContainer>;
 }

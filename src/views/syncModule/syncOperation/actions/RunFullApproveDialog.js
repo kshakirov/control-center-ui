@@ -24,8 +24,17 @@ export default function RunFullApproveDialog({
             <DialogContentText>Operation will synchronize all the entities, which can be time consuming</DialogContentText>
         </DialogContent>
         <DialogActions>
-            <Button color="error" onClick={run}>Yes, run full</Button>
-            <Button onClick={close}>Close</Button>
+            <Button
+                size="small"
+                variant="contained"
+                color="error"
+                onClick={run}
+            >Yes, run full</Button>
+            <Button
+                size="small"
+                variant="outlined"
+                onClick={close}
+            >Close</Button>
         </DialogActions>
     </Dialog>;
 }

@@ -12,7 +12,7 @@ export default function General({
     validationState = {},
     onChange = () => {}
 }) {
-    return <Stack spacing={1}>
+    return <Stack>
         <FormControInput
             id="entity-type-name"
             label="Name"

@@ -16,7 +16,7 @@ export default function EnumRow({
     onRemove = () => {}
 }) {
     return <Stack direction="row" alignItems="center" spacing={1}>
-        <DragIndicatorIcon />
+        <DragIndicatorIcon fontSize="small" />
         <FormControInput
             loading={loading}
             disabled={disabled}
@@ -26,10 +26,12 @@ export default function EnumRow({
                 value: newValue
             })} />
         <IconButton
+            size="small"
             color="error"
             disabled={loading || disabled}
-            onClick={() => onRemove(enumRow.id)}>
-            <DeleteIcon />
+            onClick={() => onRemove(enumRow.id)}
+        >
+            <DeleteIcon fontSize="inherit" />
         </IconButton>
     </Stack>;
 }

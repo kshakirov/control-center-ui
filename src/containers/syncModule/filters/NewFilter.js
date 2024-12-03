@@ -16,17 +16,12 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import FilterView from '../../../views/syncModule/filter/Filter';
 
-const BREADCRUMBS = [{
-    key: 'filters',
+const PARENT = {
     title: 'Filters',
-    url: 'filters'
-}, {
-    key: 'filter',
-    title: 'New'
-}];
+    url: '/filters'
+};
 
 export default function NewFilter() {
     const navigate = useNavigate();
@@ -51,9 +46,10 @@ export default function NewFilter() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.SYNC} />
         <FilterView
-            breadcrumbs={BREADCRUMBS}
+            parent={PARENT}
+            title="New filter"
+            menu={MENUS.SYNC}
             filter={initialFilter}
             onSave={save}
             onClose={close} />

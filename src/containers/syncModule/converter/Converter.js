@@ -1,7 +1,6 @@
 import {
     useState,
     useEffect,
-    useMemo,
     useCallback
 } from 'react';
 
@@ -19,8 +18,12 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import ConverterView from '../../../views/syncModule/converter/Converter';
+
+const PARENT = {
+    title: 'Converters',
+    url: '/converters'
+};
 
 export default function Converter() {
     const {
@@ -49,17 +52,6 @@ export default function Converter() {
             .finally(() => setLoading(false));
     }, [id]);
 
-    const breadcrumbs = useMemo(() => {
-        return [{
-            key: 'converters',
-            title: 'Converters',
-            url: 'converters'
-        }, {
-            key: 'converter',
-            title: converter.name || converter.id
-        }];
-    }, [converter]);
-
     const save = useCallback(data => {
         return axios.post('/sync-module/converters', data)
             .then(({
@@ -75,9 +67,10 @@ export default function Converter() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.SYNC} />
         <ConverterView
-            breadcrumbs={breadcrumbs}
+            parent={PARENT}
+            title={converter.name || converter.id}
+            menu={MENUS.SYNC}
             loading={loading}
             converter={converter}
             onSave={save}

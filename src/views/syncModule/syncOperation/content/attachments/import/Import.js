@@ -17,7 +17,7 @@ export default function Import({
     onDownloadFile
 }) {
     return <Box>
-        <Grid container spacing={2}>
+        <Grid container spacing={1}>
             <Grid item xs={12} md={6}>
                 <GridItem>
                     <Settings

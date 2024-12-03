@@ -5,15 +5,12 @@ import {
 } from 'react';
 
 import {
-    Container,
     Stack,
-    Button,
     Tabs,
     Tab
 } from '@mui/material';
 
-import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
-import GridItem from '../../common/GridItem.js';
+import SingleElementContainer from "../../container/SingleElement";
 
 import Main from "./main/Main";
 import CodeEditor from "./code/CodeEditor";
@@ -21,7 +18,9 @@ import CodeEditor from "./code/CodeEditor";
 import converterUtils from './utils/converter';
 
 export default function Converter({
-    breadcrumbs = [],
+    parent,
+    title = 'Converter',
+    menu,
     loading = false,
     converter = {},
     onSave,
@@ -76,37 +75,33 @@ export default function Converter({
         }
     }, [unsavedConverter, onSave]);
 
-    return <Container>
-        <Stack spacing={2}>
-            <GridItem>
-                <PimsBreadcrumbs breadcrumbs={breadcrumbs} />
-            </GridItem>
-            <GridItem>
-                <Stack spacing={2}>
-                    <Tabs value={tabIndex} onChange={(_event, newTabIndex) => setTabIndex(newTabIndex)}>
-                        <Tab label="Main" />
-                        <Tab label="Code editor" />
-                    </Tabs>
-                    {tabIndex === 0 && <Main
-                        loading={localLoading}
-                        disabled={saving}
-                        converter={unsavedConverter}
-                        validationState={validationState}
-                        onChange={changeUnsavedConverter} />}
-                    {tabIndex === 1 && <CodeEditor
-                        loading={localLoading}
-                        disabled={saving}
-                        converter={unsavedConverter}
-                        validationState={validationState}
-                        onChange={changeUnsavedConverter} />}
-                    <Stack spacing={2}>
-                        {onSave || onClose ? <Stack direction="row" spacing={2}>
-                            {onSave && <Button variant="contained" disabled={localLoading || saving} onClick={save}>Save</Button>}
-                            {onClose && <Button variant="outlined" disabled={saving} onClick={() => onClose()}>Close</Button>}
-                        </Stack> : <></>}
-                    </Stack>
-                </Stack>
-            </GridItem>
+    return <SingleElementContainer
+        parent={parent}
+        title={title}
+        menu={menu}
+        paper
+        loading={localLoading}
+        disabled={saving}
+        onSave={save}
+        onClose={onClose}
+    >
+        <Stack spacing={1}>
+            <Tabs value={tabIndex} onChange={(_event, newTabIndex) => setTabIndex(newTabIndex)}>
+                <Tab label="Main" />
+                <Tab label="Code editor" />
+            </Tabs>
+            {tabIndex === 0 && <Main
+                loading={localLoading}
+                disabled={saving}
+                converter={unsavedConverter}
+                validationState={validationState}
+                onChange={changeUnsavedConverter} />}
+            {tabIndex === 1 && <CodeEditor
+                loading={localLoading}
+                disabled={saving}
+                converter={unsavedConverter}
+                validationState={validationState}
+                onChange={changeUnsavedConverter} />}
         </Stack>
-    </Container>;
+    </SingleElementContainer>;
 }

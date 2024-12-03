@@ -91,22 +91,24 @@ export default function FileField({
                 size={item.previewSize} />
             <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                 <FileUploadButton
-                    color="success"
                     size="small"
+                    variant="outlined"
+                    color="success"
                     disabled={loading || disabled || downloading}
                     onSelect={uploadFile} />
                 <WebcamCaptureButton
-                    color="warning"
                     size="small"
+                    variant="outlined"
+                    color="warning"
                     disabled={loading || disabled || downloading}
                     onCapture={uploadCapture} />
                 {(onDownloadFile && value.downloadUrl && !value.base64) && <ButtonGroup
-                    variant="outlined"
                     size="small"
+                    variant="outlined"
                     disabled={disabled || downloading}
                 >
                     <Button
-                        startIcon={<CloudDownloadIcon />}
+                        startIcon={<CloudDownloadIcon fontSize="inherit" />}
                         onClick={() => download()}
                     >Download file</Button>
                     <Button onClick={() => setShowAdvancedDownloadDialog(true)}>

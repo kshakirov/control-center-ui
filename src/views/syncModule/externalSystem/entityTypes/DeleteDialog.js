@@ -25,10 +25,12 @@ export default function DeleteDialog({
         </DialogContent>
         <DialogActions>
             <Button
+                size="small"
                 variant="contained"
                 color="error"
                 onClick={doDelete}>Delete</Button>
             <Button
+                size="small"
                 variant="outlined"
                 onClick={() => onClose && onClose()}>Close</Button>
         </DialogActions>

@@ -28,7 +28,7 @@ const handleChange = (event, onChange) => onChange && onChange(event.target.valu
 export default function FormControInput({
 	id,
 	type = 'text',
-	size = 'medium',
+	size = 'small',
 	multiline = false,
 	label,
 	helper,

@@ -78,7 +78,7 @@ export default function Content({
         })
     }), [tabsById, changedProperties]);
 
-    return <Stack spacing={2}>
+    return <Stack spacing={1}>
         <Tabs
             value={currentTab?.id}
             onChange={changeCurrentTabId}>{renderedTabs}</Tabs>

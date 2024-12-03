@@ -135,13 +135,14 @@ export default function Rule({
                 </Grid>
             </Box>
             <Stack spacing={1} alignItems="center">
-                <DragIndicatorIcon />
+                <DragIndicatorIcon fontSize="small" />
                 <IconButton
+                    size="small"
                     color="error"
                     disabled={loading || disabled}
                     onClick={() => onRemove(rule.id)}
                 >
-                    <DeleteIcon />
+                    <DeleteIcon fontSize="inherit" />
                 </IconButton>
             </Stack>
         </Stack>

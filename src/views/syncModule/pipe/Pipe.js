@@ -6,20 +6,19 @@ import {
 } from 'react';
 
 import {
-    Container,
-    Stack,
-    Button
+    Stack
 } from '@mui/material';
 
-import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
-import GridItem from '../../common/GridItem.js';
+import SingleElementContainer from "../../container/SingleElement";
 import FormControInput from '../../common/FormControlInput';
 import SingleSelect from '../../common/SingleSelect';
 
 import pipeUtils from './utils/pipe';
 
 export default function Pipe({
-    breadcrumbs = [],
+    parent,
+    title = 'Pipe',
+    menu,
     loading = false,
     pipe = {},
     systems = [],
@@ -80,80 +79,76 @@ export default function Pipe({
         }
     }, [unsavedPipe, onSave]);
 
-    return <Container>
-        <Stack spacing={2}>
-            <GridItem>
-                <PimsBreadcrumbs breadcrumbs={breadcrumbs} />
-            </GridItem>
-            <GridItem>
-                <Stack spacing={2}>
-                    <FormControInput
-                        id="pipe-name"
-                        label="Name"
-                        loading={localLoading}
-                        disabled={saving}
-                        error={!!validationState.name}
-                        helper={validationState.name}
-                        value={unsavedPipe.name}
-                        onChange={name => changeUnsavedPipe({
-                            name: name
-                        })} />
-                    <SingleSelect
-                        id="pipe-source-system"
-                        label="Source system"
-                        loading={localLoading}
-                        disabled={saving}
-                        error={!!validationState.sourceSystemId}
-                        helper={validationState.sourceSystemId}
-                        menuItems={systems}
-                        value={unsavedPipe.sourceSystemId}
-                        onChange={sourceSystemId => changeUnsavedPipe({
-                            sourceSystemId: sourceSystemId
-                        })} />
-                    <SingleSelect
-                        id="pipe-target-system"
-                        label="Target system"
-                        loading={localLoading}
-                        disabled={saving}
-                        error={!!validationState.targetSystemId}
-                        helper={validationState.targetSystemId}
-                        menuItems={systems}
-                        value={unsavedPipe.targetSystemId}
-                        onChange={targetSystemId => changeUnsavedPipe({
-                            targetSystemId: targetSystemId
-                        })} />
-                    <SingleSelect
-                        id="pipe-direction"
-                        label="Direction"
-                        loading={localLoading}
-                        disabled={saving}
-                        error={!!validationState.direction}
-                        helper={validationState.direction}
-                        menuItems={localDirections}
-                        value={unsavedPipe.direction}
-                        onChange={direction => changeUnsavedPipe({
-                            direction: direction
-                        })} />
-                    <SingleSelect
-                        id="pipe-topology"
-                        label="Topology"
-                        loading={localLoading}
-                        disabled={saving}
-                        error={!!validationState.topologyId}
-                        helper={validationState.topologyId}
-                        menuItems={topologies}
-                        value={unsavedPipe.topologyId}
-                        onChange={topologyId => changeUnsavedPipe({
-                            topologyId: topologyId
-                        })} />
-                    <Stack spacing={2}>
-                        {onSave || onClose ? <Stack direction="row" spacing={2}>
-                            {onSave && <Button variant="contained" disabled={localLoading || saving} onClick={save}>Save</Button>}
-                            {onClose && <Button variant="outlined" disabled={saving} onClick={() => onClose()}>Close</Button>}
-                        </Stack> : <></>}
-                    </Stack>
-                </Stack>
-            </GridItem>
+    return <SingleElementContainer
+        parent={parent}
+        title={title}
+        menu={menu}
+        paper
+        loading={localLoading}
+        disabled={saving}
+        onSave={save}
+        onClose={onClose}
+    >
+        <Stack spacing={1}>
+            <FormControInput
+                id="pipe-name"
+                label="Name"
+                loading={localLoading}
+                disabled={saving}
+                error={!!validationState.name}
+                helper={validationState.name}
+                value={unsavedPipe.name}
+                onChange={name => changeUnsavedPipe({
+                    name: name
+                })} />
+            <SingleSelect
+                id="pipe-source-system"
+                label="Source system"
+                loading={localLoading}
+                disabled={saving}
+                error={!!validationState.sourceSystemId}
+                helper={validationState.sourceSystemId}
+                menuItems={systems}
+                value={unsavedPipe.sourceSystemId}
+                onChange={sourceSystemId => changeUnsavedPipe({
+                    sourceSystemId: sourceSystemId
+                })} />
+            <SingleSelect
+                id="pipe-target-system"
+                label="Target system"
+                loading={localLoading}
+                disabled={saving}
+                error={!!validationState.targetSystemId}
+                helper={validationState.targetSystemId}
+                menuItems={systems}
+                value={unsavedPipe.targetSystemId}
+                onChange={targetSystemId => changeUnsavedPipe({
+                    targetSystemId: targetSystemId
+                })} />
+            <SingleSelect
+                id="pipe-direction"
+                label="Direction"
+                loading={localLoading}
+                disabled={saving}
+                error={!!validationState.direction}
+                helper={validationState.direction}
+                menuItems={localDirections}
+                value={unsavedPipe.direction}
+                onChange={direction => changeUnsavedPipe({
+                    direction: direction
+                })} />
+            <SingleSelect
+                id="pipe-topology"
+                label="Topology"
+                loading={localLoading}
+                disabled={saving}
+                error={!!validationState.topologyId}
+                helper={validationState.topologyId}
+                menuItems={topologies}
+                value={unsavedPipe.topologyId}
+                onChange={topologyId => changeUnsavedPipe({
+                    topologyId: topologyId
+                })} />
         </Stack>
-    </Container>;
+    </SingleElementContainer>;
 }

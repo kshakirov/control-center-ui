@@ -16,17 +16,12 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import ConverterView from '../../../views/syncModule/converter/Converter';
 
-const BREADCRUMBS = [{
-    key: 'converters',
+const PARENT = {
     title: 'Converters',
-    url: 'converters'
-}, {
-    key: 'converter',
-    title: 'New'
-}];
+    url: '/converters'
+};
 
 export default function NewConverter() {
     const navigate = useNavigate();
@@ -51,9 +46,10 @@ export default function NewConverter() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.SYNC} />
         <ConverterView
-            breadcrumbs={BREADCRUMBS}
+            parent={PARENT}
+            title="New converter"
+            menu={MENUS.SYNC}
             converter={initialConverter}
             onSave={save}
             onClose={close} />

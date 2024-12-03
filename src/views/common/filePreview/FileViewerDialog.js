@@ -32,7 +32,11 @@ export default function FileViewerDialog({
             <Image src={originalUrl} alt={fileInfo.fileName} />
         </DialogContent>
         <DialogActions>
-            <Button onClick={onClose}>Cancel</Button>
+            <Button
+                size="small"
+                variant="outlined"
+                onClick={onClose}
+            >Cancel</Button>
         </DialogActions>
     </Dialog>;
 };

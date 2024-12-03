@@ -105,7 +105,9 @@ export default function Inputs({
             onChange={reorder} />
         <Box key="add" alignSelf="flex-start">
             <Button
-                startIcon={<AddIcon />}
+                size="small"
+                variant="outlined"
+                startIcon={<AddIcon fontSize="inherit" />}
                 disabled={loading || disabled}
                 onClick={create}>Input</Button>
         </Box>

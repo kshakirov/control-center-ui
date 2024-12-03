@@ -59,7 +59,7 @@ const renderValue = (
 
 export default function SingleSelect({
     id = 'demo-simple-select',
-	size = 'medium',
+	size = 'small',
     variant = 'outlined',
     label,
 	helper,

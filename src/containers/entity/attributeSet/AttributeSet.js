@@ -1,7 +1,6 @@
 import {
     useState,
     useEffect,
-    useMemo,
     useCallback
 } from 'react';
 
@@ -20,8 +19,12 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import AttributeSetView from '../../../views/entity/attributeSet/AttributeSet';
+
+const PARENT = {
+    title: 'Attribute Sets',
+    url: '/attribute-sets'
+};
 
 export default function AttributeSet() {
     const {
@@ -57,17 +60,6 @@ export default function AttributeSet() {
             .finally(() => setLoading(false));
     }, [id]);
 
-    const breadcrumbs = useMemo(() => {
-        return [{
-            key: 'attributeSets',
-            title: 'Attribute Sets',
-            url: 'attribute-sets'
-        }, {
-            key: 'attributeSet',
-            title: attributeSet.name || attributeSet.id
-        }];
-    }, [attributeSet]);
-
     const save = useCallback((newAttributeSet, newRawAttributeSet) => {
         return axios.post('/attributeSets', newAttributeSet)
             .then(({
@@ -89,9 +81,10 @@ export default function AttributeSet() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.ENTITY} />
         <AttributeSetView
-            breadcrumbs={breadcrumbs}
+            parent={PARENT}
+            title={attributeSet.name || attributeSet.id}
+            menu={MENUS.ENTITY}
             loading={loading}
             attributeSet={attributeSet}
             attributes={attributes}

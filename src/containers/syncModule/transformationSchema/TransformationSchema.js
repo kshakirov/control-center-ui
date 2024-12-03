@@ -1,7 +1,6 @@
 import {
     useState,
     useEffect,
-    useMemo,
     useCallback
 } from 'react';
 
@@ -19,8 +18,12 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import TransformationSchemaView from '../../../views/syncModule/transformationSchema/TransformationSchema';
+
+const PARENT = {
+    title: 'Transformation schemas',
+    url: '/transformation-schemas'
+};
 
 export default function TransformationSchema() {
     const {
@@ -58,17 +61,6 @@ export default function TransformationSchema() {
             .finally(() => setLoading(false));
     }, [id]);
 
-    const breadcrumbs = useMemo(() => {
-        return [{
-            key: 'transformationSchemas',
-            title: 'Transformation schemas',
-            url: 'transformation-schemas'
-        }, {
-            key: 'transformationSchema',
-            title: transformationSchema.name || transformationSchema.id
-        }];
-    }, [transformationSchema]);
-
     const save = useCallback((data, rawData) => {
         return axios.post('/sync-module/transformation-schemas', data)
             .then(({
@@ -97,9 +89,10 @@ export default function TransformationSchema() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.SYNC} />
         <TransformationSchemaView
-            breadcrumbs={breadcrumbs}
+            parent={PARENT}
+            title={transformationSchema.name || transformationSchema.id}
+            menu={MENUS.SYNC}
             loading={loading}
             transformationSchema={transformationSchema}
             entityTypes={entityTypes}

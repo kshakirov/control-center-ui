@@ -185,17 +185,18 @@ export default function AddDialog({
                     })} />
                 <CustomAttributes
                     customAttributes={localEntityType.customAttributes}
-                    onChange={customAttributes =>
-                        changeLocalEntityType({
-                            customAttributes: customAttributes
-                        })} />
+                    onChange={customAttributes => changeLocalEntityType({
+                        customAttributes: customAttributes
+                    })} />
             </Stack>
         </DialogContent>
         <DialogActions>
             <Button
+                size="small"
                 variant="contained"
                 onClick={save}>Save</Button>
             <Button
+                size="small"
                 variant="outlined"
                 onClick={() => onClose && onClose()}>Close</Button>
         </DialogActions>

@@ -17,17 +17,12 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import TransformationSchemaView from '../../../views/syncModule/transformationSchema/TransformationSchema';
 
-const BREADCRUMBS = [{
-    key: 'transformationSchemas',
+const PARENT = {
     title: 'Transformation schemas',
-    url: 'transformation-schemas'
-}, {
-    key: 'transformationSchemaNew',
-    title: 'New'
-}];
+    url: '/transformation-schemas'
+};
 
 export default function NewTransformationSchema() {
     const navigate = useNavigate();
@@ -78,9 +73,10 @@ export default function NewTransformationSchema() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.SYNC} />
         <TransformationSchemaView
-            breadcrumbs={BREADCRUMBS}
+            parent={PARENT}
+            title="New transformation schema"
+            menu={MENUS.SYNC}
             loading={loading}
             transformationSchema={initialTransformationSchema}
             entityTypes={entityTypes}

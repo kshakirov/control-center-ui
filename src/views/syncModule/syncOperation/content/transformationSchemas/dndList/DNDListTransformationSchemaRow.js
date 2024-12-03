@@ -38,16 +38,18 @@ export default function DNDListTransformationSchemaRow({
     </TransformationSchemaLink>;
 
     return <Stack direction="row" alignItems="center" spacing={1}>
-        <DragIndicatorIcon />
+        <DragIndicatorIcon fontSize="small" />
         <NumberWrapper>
-            <Typography variant="h6">#{number}</Typography>
+            <Typography>#{number}</Typography>
         </NumberWrapper>
         {loading ? <Skeleton variant="rounded" width="100%">{innerComponent}</Skeleton> : innerComponent}
         <IconButton
+            size="small"
             color="error"
             disabled={loading || disabled}
-            onClick={() => onRemove(transformationSchemaRow.id)}>
-            <DeleteIcon />
+            onClick={() => onRemove(transformationSchemaRow.id)}
+        >
+            <DeleteIcon fontSize="inherit" />
         </IconButton>
     </Stack>;
 }

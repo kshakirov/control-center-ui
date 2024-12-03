@@ -61,10 +61,12 @@ export default function Attributes({
         changeAttributeChains(newAttributeChains);
     }, [attributeChains, changeAttributeChains]);
 
-    return <Stack spacing={2}>
+    return <Stack spacing={1}>
         <Box alignSelf="flex-start">
             <Button
-                startIcon={<AddIcon />}
+                size="small"
+                variant="outlined"
+                startIcon={<AddIcon fontSize="inherit" />}
                 disabled={loading || disabled}
                 onClick={() => setSelectAttributes(true)}>Attribute</Button>
         </Box>

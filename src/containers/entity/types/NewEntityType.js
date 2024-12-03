@@ -16,17 +16,12 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import EntityTypeView from '../../../views/entity/type/EntityType';
 
-const BREADCRUMBS = [{
-    key: 'entityTypes',
+const PARENT = {
     title: 'Entity types',
-    url: 'entity-types'
-}, {
-    key: 'entityTypeNew',
-    title: 'New'
-}];
+    url: '/entity-types'
+};
 
 export default function NewEntityType() {
     const navigate = useNavigate();
@@ -51,9 +46,10 @@ export default function NewEntityType() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.ENTITY} />
         <EntityTypeView
-            breadcrumbs={BREADCRUMBS}
+            parent={PARENT}
+            title="New entity type"
+            menu={MENUS.ENTITY}
             entityType={initialEntityType}
             onSave={save}
             onClose={close} />

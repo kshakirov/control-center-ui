@@ -1,7 +1,6 @@
 import {
     useState,
     useEffect,
-    useMemo,
     useCallback
 } from 'react';
 
@@ -19,8 +18,12 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import PipeView from '../../../views/syncModule/pipe/Pipe';
+
+const PARENT = {
+    title: 'Pipes',
+    url: '/pipes'
+};
 
 export default function Pipe() {
     const {
@@ -55,17 +58,6 @@ export default function Pipe() {
             .finally(() => setLoading(false));
     }, [id]);
 
-    const breadcrumbs = useMemo(() => {
-        return [{
-            key: 'pipes',
-            title: 'Pipes',
-            url: 'pipes'
-        }, {
-            key: 'pipe',
-            title: pipe.name || pipe.id
-        }];
-    }, [pipe]);
-
     const save = useCallback(data => {
         return axios.post('/sync-module/pipes', data)
             .then(({
@@ -81,9 +73,10 @@ export default function Pipe() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.SYNC} />
         <PipeView
-            breadcrumbs={breadcrumbs}
+            parent={PARENT}
+            title={pipe.name || pipe.id}
+            menu={MENUS.SYNC}
             loading={loading}
             pipe={pipe}
             systems={systems}

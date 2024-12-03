@@ -19,7 +19,6 @@ import {
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import EntityDetailsView from '../../../views/entity/details/EntityDetails';
 
 import catalogUtils from '../catalog/utils/catalog';
@@ -59,16 +58,10 @@ export default function NewEntityDetails() {
         loadData(entityTypeId);
     }, [loadData, entityTypeId]);
 
-    const breadcrumbs = useMemo(() => {
-        return [{
-            key: 'entities',
-            title: 'Entities',
-            url: entityTypeId >= 0 ? `entities?entityTypeId=${entityTypeId}` : 'entities'
-        }, {
-            key: 'entityNew',
-            title: 'New'
-        }];
-    }, [entityTypeId]);
+    const parent = useMemo(() => ({
+        title: 'Entities',
+        url: entityTypeId >= 0 ? `/entities?entityTypeId=${entityTypeId}` : '/entities'
+    }), [entityTypeId]);
 
     const changeCurrentAttributeSetId = useCallback(
         attributeSetId => loadData(entityTypeId, attributeSetId), [loadData, entityTypeId]);
@@ -98,9 +91,10 @@ export default function NewEntityDetails() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.ENTITY} />
         <EntityDetailsView
-            breadcrumbs={breadcrumbs}
+            parent={parent}
+            title="New entity"
+            menu={MENUS.ENTITY}
             loading={loading}
             entity={initialEntity}
             attributeSets={attributeSets}

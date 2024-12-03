@@ -123,8 +123,9 @@ export default function Schema({
             onChange={reorder} />
         <Box alignSelf="flex-end">
             <Button
+                size="small"
                 variant="outlined"
-                startIcon={<AddIcon />}
+                startIcon={<AddIcon fontSize="inherit" />}
                 disabled={loading || disabled}
                 onClick={create}>Rule</Button>
         </Box>

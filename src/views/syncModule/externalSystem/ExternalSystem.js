@@ -6,15 +6,12 @@ import {
 } from 'react';
 
 import {
-    Container,
     Stack,
-    Button,
     Tabs,
     Tab
 } from '@mui/material';
 
-import PimsBreadcrumbs from "../../common/Breadcrumbs";
-import GridItem from '../../common/GridItem';
+import SingleElementContainer from "../../container/SingleElement";
 
 import Main from "./main/Main";
 import Properties from "./properties/Properties";
@@ -26,7 +23,9 @@ import systemTypeUtils from './utils/systemType';
 import externalSystemUtils from './utils/externalSystem';
 
 export default function ExternalSystem({
-    breadcrumbs = [],
+    parent,
+    title = 'External system',
+    menu,
     loading = false,
     externalSystem = {},
     entityTypes = [],
@@ -84,49 +83,45 @@ export default function ExternalSystem({
         }
     }, [unsavedExternalSystem, onSave]);
 
-    return <Container>
-        <Stack spacing={2}>
-            <GridItem>
-                <PimsBreadcrumbs breadcrumbs={breadcrumbs} />
-            </GridItem>
-            <GridItem>
-                <Stack spacing={2}>
-                    <Tabs value={tabIndex} onChange={(_event, newTabIndex) => setTabIndex(newTabIndex)}>
-                        <Tab label="Main" />
-                        <Tab label="Properties" />
-                        <Tab label="Entity types" />
-                        {hasRestTemplates && <Tab label="URL templates" />}
-                        {hasRestTemplates && <Tab label="Request templates" />}
-                    </Tabs>
-                    {tabIndex === 0 && <Main
-                        loading={localLoading}
-                        disabled={saving}
-                        externalSystem={unsavedExternalSystem}
-                        validationState={validationState}
-                        onChange={changeUnsavedExternalSystem} />}
-                    {tabIndex === 1 && <Properties
-                        loading={localLoading}
-                        disabled={saving}
-                        externalSystem={unsavedExternalSystem}
-                        validationState={validationState}
-                        onChange={changeUnsavedExternalSystem} />}
-                    {tabIndex === 2 && <EntityTypes
-                        loading={localLoading}
-                        disabled={saving}
-                        externalSystem={unsavedExternalSystem}
-                        entityTypes={entityTypes}
-                        validationState={validationState}
-                        onChange={changeUnsavedExternalSystem} />}
-                    {(hasRestTemplates && tabIndex === 3) && <UrlTemplates />}
-                    {(hasRestTemplates && tabIndex === 4) && <RequestTemplates />}
-                    <Stack spacing={2}>
-                        {onSave || onClose ? <Stack direction="row" spacing={2}>
-                            {onSave && <Button variant="contained" disabled={localLoading || saving} onClick={save}>Save</Button>}
-                            {onClose && <Button variant="outlined" disabled={saving} onClick={() => onClose()}>Close</Button>}
-                        </Stack> : <></>}
-                    </Stack>
-                </Stack>
-            </GridItem>
+    return <SingleElementContainer
+        parent={parent}
+        title={title}
+        menu={menu}
+        paper
+        loading={localLoading}
+        disabled={saving}
+        onSave={save}
+        onClose={onClose}
+    >
+        <Stack spacing={1}>
+            <Tabs value={tabIndex} onChange={(_event, newTabIndex) => setTabIndex(newTabIndex)}>
+                <Tab label="Main" />
+                <Tab label="Properties" />
+                <Tab label="Entity types" />
+                {hasRestTemplates && <Tab label="URL templates" />}
+                {hasRestTemplates && <Tab label="Request templates" />}
+            </Tabs>
+            {tabIndex === 0 && <Main
+                loading={localLoading}
+                disabled={saving}
+                externalSystem={unsavedExternalSystem}
+                validationState={validationState}
+                onChange={changeUnsavedExternalSystem} />}
+            {tabIndex === 1 && <Properties
+                loading={localLoading}
+                disabled={saving}
+                externalSystem={unsavedExternalSystem}
+                validationState={validationState}
+                onChange={changeUnsavedExternalSystem} />}
+            {tabIndex === 2 && <EntityTypes
+                loading={localLoading}
+                disabled={saving}
+                externalSystem={unsavedExternalSystem}
+                entityTypes={entityTypes}
+                validationState={validationState}
+                onChange={changeUnsavedExternalSystem} />}
+            {(hasRestTemplates && tabIndex === 3) && <UrlTemplates />}
+            {(hasRestTemplates && tabIndex === 4) && <RequestTemplates />}
         </Stack>
-    </Container>;
+    </SingleElementContainer>;
 }

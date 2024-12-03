@@ -36,7 +36,7 @@ const FileUploadButton = forwardRef(({
     mode = 'full',
     variant = 'text',
     color = 'primary',
-    size = 'medium',
+    size = 'small',
     accept = '',
     onSelect = () => {},
     ...otherProps // Tooltip or other wrappers

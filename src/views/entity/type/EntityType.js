@@ -4,21 +4,16 @@ import {
     useCallback
 } from 'react';
 
-import {
-    Button,
-    Container,
-    Stack
-} from '@mui/material';
-
-import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
-import GridItem from '../../common/GridItem.js';
+import SingleElementContainer from "../../container/SingleElement";
 
 import Main from "./main/Main";
 
 import entityTypeUtils from './utils/entityType';
 
 export default function EntityType({
-    breadcrumbs = [],
+    parent,
+    title = 'Entity type',
+    menu,
     loading = false,
     entityType = {},
     onSave,
@@ -71,25 +66,21 @@ export default function EntityType({
         }
     }, [unsavedEntityType, onSave]);
 
-    return <Container>
-        <Stack spacing={1}>
-            <GridItem>
-                <PimsBreadcrumbs breadcrumbs={breadcrumbs} />
-            </GridItem>
-            <GridItem>
-                <Stack spacing={1}>
-                    <Main
-                        loading={localLoading}
-                        disabled={saving}
-                        entityType={unsavedEntityType}
-                        validationState={validationState}
-                        onChange={changeUnsavedEntityType} />
-                    {onSave || onClose ? <Stack direction="row" spacing={1}>
-                        {onSave && <Button variant="contained" disabled={localLoading || saving} onClick={save}>Save</Button>}
-                        {onClose && <Button variant="outlined" disabled={saving} onClick={() => onClose()}>Close</Button>}
-                    </Stack> : <></>}
-                </Stack>
-            </GridItem>
-        </Stack>
-    </Container>;
+    return <SingleElementContainer
+        parent={parent}
+        title={title}
+        menu={menu}
+        paper
+        loading={localLoading}
+        disabled={saving}
+        onSave={save}
+        onClose={onClose}
+    >
+        <Main
+            loading={localLoading}
+            disabled={saving}
+            entityType={unsavedEntityType}
+            validationState={validationState}
+            onChange={changeUnsavedEntityType} />
+    </SingleElementContainer>;
 }

@@ -1,4 +1,5 @@
 import {
+    useMemo,
     useCallback
 } from "react";
 
@@ -24,6 +25,7 @@ const DATE_TIME_PICKER_SX = {
 
 export default function CustomDateTimePicker({
     id = 'date-time-picker',
+    size = 'small',
     label,
 	helper,
 	loading = false,
@@ -35,6 +37,12 @@ export default function CustomDateTimePicker({
     defaultValue,
     onChange
 }) {
+    const slotProps = useMemo(() => ({
+        field: {
+            size: size
+        }
+    }), [size]);
+
     const handleChange = useCallback(
         newValue => onChange && onChange(newValue), [onChange]);
 
@@ -42,7 +50,8 @@ export default function CustomDateTimePicker({
 		<Skeleton variant="rounded" width="100%">
             <DateTimePicker
                 sx={DATE_TIME_PICKER_SX}
-                label={label} />
+                label={label}
+                slotProps={slotProps} />
 		</Skeleton>
 	</> : <>
         <DateTimePicker
@@ -54,7 +63,8 @@ export default function CustomDateTimePicker({
             maxDateTime={maxDateTime}
             value={value}
             defaultValue={defaultValue}
-            onChange={handleChange} />
+            onChange={handleChange}
+            slotProps={slotProps} />
 	</>;
 
     return <LocalizationProvider dateAdapter={AdapterMoment}>

@@ -36,10 +36,12 @@ export default function AddDialog({
         </DialogContent>
         <DialogActions>
             <Button
+                size="small"
                 variant="contained"
                 disabled={!selectedId}
                 onClick={add}>Add</Button>
             <Button
+                size="small"
                 variant="outlined"
                 onClick={() => onClose && onClose()}>Close</Button>
         </DialogActions>

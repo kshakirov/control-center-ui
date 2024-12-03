@@ -5,15 +5,12 @@ import {
 } from 'react';
 
 import {
-    Button,
-    Container,
     Stack,
     Tabs,
     Tab
 } from '@mui/material';
 
-import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
-import GridItem from '../../common/GridItem.js';
+import SingleElementContainer from "../../container/SingleElement";
 
 import Main from "./main/Main";
 import EntityTypes from "./entityTypes/EntityTypes";
@@ -21,7 +18,9 @@ import EntityTypes from "./entityTypes/EntityTypes";
 import attributeUtils from './utils/attribute';
 
 export default function Attribute({
-    breadcrumbs = [],
+    parent,
+    title = 'Attribute',
+    menu,
     loading = false,
     attribute = {},
     validators = [],
@@ -84,39 +83,37 @@ export default function Attribute({
         }
     }, [unsavedAttribute, onSave]);
 
-    return <Container>
-        <Stack spacing={2}>
-            <GridItem>
-                <PimsBreadcrumbs breadcrumbs={breadcrumbs} />
-            </GridItem>
-            <GridItem>
-                <Stack spacing={2}>
-                    <Tabs value={tabIndex} onChange={(_event, newTabIndex) => setTabIndex(newTabIndex)}>
-                        <Tab label="Main" />
-                        <Tab label="Entity types" />
-                    </Tabs>
-                    {tabIndex === 0 && <Main
-                        loading={localLoading}
-                        disabled={saving}
-                        attribute={unsavedAttribute}
-                        validators={validators}
-                        entityTypes={entityTypes}
-                        vbrEntityTypes={vbrEntityTypes}
-                        validationState={validationState}
-                        onChange={changeUnsavedAttribute}
-                        onTabChange={changeTab} />}
-                    {tabIndex === 1 && <EntityTypes
-                        loading={localLoading}
-                        disabled={saving}
-                        attribute={unsavedAttribute}
-                        entityTypes={entityTypes}
-                        onChange={changeUnsavedAttribute} />}
-                    {onSave || onClose ? <Stack direction="row" spacing={2}>
-                        {onSave && <Button variant="contained" disabled={localLoading || saving} onClick={save}>Save</Button>}
-                        {onClose && <Button variant="outlined" disabled={saving} onClick={() => onClose()}>Close</Button>}
-                    </Stack> : <></>}
-                </Stack>
-            </GridItem>
+    return <SingleElementContainer
+        parent={parent}
+        title={title}
+        menu={menu}
+        paper
+        loading={localLoading}
+        disabled={saving}
+        onSave={save}
+        onClose={onClose}
+    >
+        <Stack spacing={1}>
+            <Tabs value={tabIndex} onChange={(_event, newTabIndex) => setTabIndex(newTabIndex)}>
+                <Tab label="Main" />
+                <Tab label="Entity types" />
+            </Tabs>
+            {tabIndex === 0 && <Main
+                loading={localLoading}
+                disabled={saving}
+                attribute={unsavedAttribute}
+                validators={validators}
+                entityTypes={entityTypes}
+                vbrEntityTypes={vbrEntityTypes}
+                validationState={validationState}
+                onChange={changeUnsavedAttribute}
+                onTabChange={changeTab} />}
+            {tabIndex === 1 && <EntityTypes
+                loading={localLoading}
+                disabled={saving}
+                attribute={unsavedAttribute}
+                entityTypes={entityTypes}
+                onChange={changeUnsavedAttribute} />}
         </Stack>
-    </Container>;
+    </SingleElementContainer>;
 }

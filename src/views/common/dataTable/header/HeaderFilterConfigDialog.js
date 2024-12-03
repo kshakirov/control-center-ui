@@ -80,14 +80,14 @@ export default function HeaderFilterConfigDialog({
                 size={size}
                 onClick={clear}>Clear</Button>
             <Button
-                variant="outlined"
-                size={size}
-                onClick={onClose}>Cancel</Button>
-            <Button
                 variant="contained"
                 color="primary"
                 size={size}
                 onClick={search}>Search</Button>
+            <Button
+                variant="outlined"
+                size={size}
+                onClick={onClose}>Cancel</Button>
         </DialogActions>
     </Dialog>;
 }

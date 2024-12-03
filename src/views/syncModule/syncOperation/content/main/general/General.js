@@ -21,7 +21,7 @@ export default function General({
     validationState = {},
     onChange = () => {}
 }) {
-    return <Stack spacing={2}>
+    return <Stack spacing={1}>
         <SingleSelect
             id="sync-operation-type"
             label="Type"

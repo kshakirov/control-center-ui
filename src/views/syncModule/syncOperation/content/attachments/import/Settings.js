@@ -94,10 +94,11 @@ export default function Settings({
         {syncOperation.fileName && <Stack direction="row" alignItems="center">
             <Typography noWrap flex={1}>{syncOperation.fileName}</Typography>
             <IconButton
+                size="small"
                 disabled={loading || disabled || processing}
                 onClick={() => downloadFile(syncOperation.fileName)}
             >
-                <DownloadIcon />
+                <DownloadIcon fontSize="inherit" />
             </IconButton>
         </Stack>}
         {onUploadFile && <FileUploadButton

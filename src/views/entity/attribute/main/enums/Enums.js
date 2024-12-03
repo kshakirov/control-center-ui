@@ -78,11 +78,13 @@ export default function Enums({
         ]);
     }, [enumValues, changeEnumValues]);
 
-    return <Stack spacing={2}>
+    return <Stack spacing={1}>
         <Stack spacing={1} direction="row">
             <Button
+                size="small"
+                variant="outlined"
                 disabled={loading || disabled}
-                startIcon={<AddIcon />}
+                startIcon={<AddIcon fontSize="inherit" />}
                 onClick={create}>Enum value</Button>
             <UploadFromCSVFile
                 disabled={loading || disabled}

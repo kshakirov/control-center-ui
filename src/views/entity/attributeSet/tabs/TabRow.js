@@ -17,13 +17,15 @@ export default function TabRow({
     const innerComponent = <Typography flexGrow={1}>{tabRow.name || tabRow.id}</Typography>;
 
     return <Stack direction="row" alignItems="center" spacing={1}>
-        <DragIndicatorIcon />
+        <DragIndicatorIcon fontSize="small" />
         {loading ? <Skeleton variant="rounded" width="100%">{innerComponent}</Skeleton> : innerComponent}
         <IconButton
+            size="small"
             color="error"
             disabled={loading || disabled}
-            onClick={() => onRemove(tabRow.id)}>
-            <DeleteIcon />
+            onClick={() => onRemove(tabRow.id)}
+        >
+            <DeleteIcon fontSize="inherit" />
         </IconButton>
     </Stack>;
 }

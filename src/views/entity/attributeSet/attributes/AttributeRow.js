@@ -32,7 +32,7 @@ export default function AttributeRow({
     }, [onUpdate]);
 
     return <Stack direction="row" alignItems="center" spacing={1}>
-        <DragIndicatorIcon />
+        <DragIndicatorIcon fontSize="small" />
         <AttributeChain
             loading={loading}
             disabled={disabled}
@@ -40,10 +40,12 @@ export default function AttributeRow({
             value={attributeChain}
             onChange={update} />
         <IconButton
+            size="small"
             color="error"
             disabled={loading || disabled}
-            onClick={() => onRemove(attributeChain.id)}>
-            <DeleteIcon />
+            onClick={() => onRemove(attributeChain.id)}
+        >
+            <DeleteIcon fontSize="inherit" />
         </IconButton>
     </Stack>;
 }

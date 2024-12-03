@@ -58,7 +58,7 @@ export default function AdvancedDownloadDialog({
                     onChange={setLocalFileName} />
                 <FormGroup>
                     <FormControlLabel
-                        control={<Switch />} 
+                        control={<Switch size="small" />} 
                         label={customResolution ? 'Custom resolution' : 'Native / default resolution'}
                         checked={customResolution}
                         onChange={changeCustomResolution} />
@@ -81,11 +81,14 @@ export default function AdvancedDownloadDialog({
         </DialogContent>
         <DialogActions>
             <Button
-                onClick={onClose}>Cancel</Button>
-            <Button
-                variant="outlined"
+                size="small"
+                variant="contained"
                 color="primary"
                 onClick={download}>Download</Button>
+            <Button
+                size="small"
+                variant="outlined"
+                onClick={onClose}>Cancel</Button>
         </DialogActions>
     </Dialog>;
 };

@@ -60,15 +60,20 @@ export default function WebcamCaptureDialog({
         </DialogContent>
         <DialogActions>
             <Button
+                size="small"
+                variant="outlined"
                 color="warning"
                 onClick={capture}>{label}</Button>
             <Button
-                onClick={onClose}>Cancel</Button>
-            <Button
-                variant="outlined"
+                size="small"
+                variant="contained"
                 color="primary"
                 disabled={!result}
                 onClick={apply}>Apply</Button>
+            <Button
+                size="small"
+                variant="outlined"
+                onClick={onClose}>Cancel</Button>
         </DialogActions>
     </Dialog>;
 };

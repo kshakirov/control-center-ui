@@ -21,7 +21,7 @@ export default function ReferenceCriteriaHeader({
     outputName = undefined
 }) {
     return <Stack direction="row" alignItems="center" spacing={1}>
-        <SpacePlaceholder width={24} />
+        <SpacePlaceholder width={20} />
         <Box flex={1}>
             <Grid container spacing={1}>
                 <Grid item xs={4}>
@@ -33,6 +33,6 @@ export default function ReferenceCriteriaHeader({
                 </Grid>
             </Grid>
         </Box>
-        <SpacePlaceholder width={40} />
+        <SpacePlaceholder width={28} />
     </Stack>;
 }

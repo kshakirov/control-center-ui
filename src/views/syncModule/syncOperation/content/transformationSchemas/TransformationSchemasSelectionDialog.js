@@ -39,8 +39,16 @@ export default function TransformationSchemasSelectionDialog({
                 onChange={setSelectedIds} />
         </DialogContent>
         <DialogActions>
-            <Button variant="contained" onClick={handleSelect}>Select</Button>
-            <Button variant="outlined" onClick={handleClose}>Close</Button>
+            <Button
+                size="small"
+                variant="contained"
+                onClick={handleSelect}
+            >Select</Button>
+            <Button
+                size="small"
+                variant="outlined"
+                onClick={handleClose}
+            >Close</Button>
         </DialogActions>
     </Dialog>;
 }

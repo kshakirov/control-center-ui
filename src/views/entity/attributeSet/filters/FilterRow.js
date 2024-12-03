@@ -17,13 +17,15 @@ export default function FilterRow({
     const innerComponent = <Typography flexGrow={1}>{filterRow.name || filterRow.id}</Typography>;
 
     return <Stack direction="row" alignItems="center" spacing={1}>
-        <DragIndicatorIcon />
+        <DragIndicatorIcon fontSize="small" />
         {loading ? <Skeleton variant="rounded" width="100%">{innerComponent}</Skeleton> : innerComponent}
         <IconButton
+            size="small"
             color="error"
             disabled={loading || disabled}
-            onClick={() => onRemove(filterRow.id)}>
-            <DeleteIcon />
+            onClick={() => onRemove(filterRow.id)}
+        >
+            <DeleteIcon fontSize="inherit" />
         </IconButton>
     </Stack>;
 }

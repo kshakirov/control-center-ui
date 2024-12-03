@@ -1,7 +1,6 @@
 import {
     useState,
     useEffect,
-    useMemo,
     useCallback
 } from 'react';
 
@@ -19,8 +18,12 @@ import axios from 'axios';
 
 import MENUS from '../../../navigation/menus';
 
-import AppBar from '../../../views/common/AppBar';
 import FilterView from '../../../views/syncModule/filter/Filter';
+
+const PARENT = {
+    title: 'Filters',
+    url: '/filters'
+};
 
 export default function Filter() {
     const {
@@ -49,17 +52,6 @@ export default function Filter() {
             .finally(() => setLoading(false));
     }, [id]);
 
-    const breadcrumbs = useMemo(() => {
-        return [{
-            key: 'filters',
-            title: 'Filters',
-            url: 'filters'
-        }, {
-            key: 'filter',
-            title: filter.name || filter.id
-        }];
-    }, [filter]);
-
     const save = useCallback(data => {
         return axios.post('/sync-module/filters', data)
             .then(({
@@ -75,9 +67,10 @@ export default function Filter() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.SYNC} />
         <FilterView
-            breadcrumbs={breadcrumbs}
+            parent={PARENT}
+            title={filter.name || filter.id}
+            menu={MENUS.SYNC}
             loading={loading}
             filter={filter}
             onSave={save}

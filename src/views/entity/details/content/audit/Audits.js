@@ -65,8 +65,10 @@ const createTableColumns = (
         type: 'actions',
         getActions: ({ row }) => [
             <GridActionsCellItem
-                icon={<OpenInFullIcon fontSize="small" color="primary" />}
+                size="small"
+                color="primary"
                 label="Open"
+                icon={<OpenInFullIcon fontSize="inherit" />}
                 onClick={() => onDiffOpen(row.diff)} />
         ]
     }
@@ -151,7 +153,8 @@ export default function Audits({
             <Stack direction="row" spacing={1}>
                 <Button
                     size="small"
-                    startIcon={<RefreshIcon />}
+                    variant="outlined"
+                    startIcon={<RefreshIcon fontSize="inherit" />}
                     disabled={loading}
                     onClick={refresh}
                 >Refresh</Button>

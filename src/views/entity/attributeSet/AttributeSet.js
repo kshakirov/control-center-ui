@@ -6,14 +6,12 @@ import {
 
 import {
     Box,
-    Container,
     Stack,
-    Grid,
-    Button
+    Grid
 } from '@mui/material';
 
-import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
-import GridItem from '../../common/GridItem.js';
+import GridItem from "../../common/GridItem";
+import SingleElementContainer from "../../container/SingleElement";
 
 import Settings from "./settings/Settings";
 import Attributes from "./attributes/Attributes";
@@ -24,7 +22,9 @@ import roleUtils from './utils/role';
 import attributeSetUtils from './utils/attributeSet';
 
 export default function AttributeSet({
-    breadcrumbs = [],
+    parent,
+    title = 'Attribute set',
+    menu,
     loading = false,
     attributeSet = {},
     attributes = [],
@@ -83,65 +83,59 @@ export default function AttributeSet({
         }
     }, [unsavedAttributeSet, onSave]);
 
-    return <Container>
-        <Stack spacing={2}>
-            <GridItem>
-                <PimsBreadcrumbs breadcrumbs={breadcrumbs} />
-            </GridItem>
-            <GridItem>
-                <Stack spacing={2}>
-                    <Box>
-                        <Grid container spacing={2}>
-                            <Grid item xs={12} md={6}>
-                                <GridItem>
-                                    <Settings
-                                        loading={localLoading}
-                                        disabled={saving}
-                                        attributeSet={unsavedAttributeSet}
-                                        validationState={validationState}
-                                        onChange={changeUnsavedAttributeSet} />
-                                </GridItem>
-                            </Grid>
-                            <Grid item xs={12} md={6}>
-                                <Stack spacing={2}>
-                                    {unsavedAttributeSet.role !== roleUtils.ROLES.ENTITY_DETAILS_TABS_COLLECTION.id && <GridItem>
-                                        <Attributes
-                                            loading={localLoading}
-                                            disabled={saving}
-                                            attributeSet={unsavedAttributeSet}
-                                            availableAttributes={attributes}
-                                            onChange={changeUnsavedAttributeSet} />
-                                    </GridItem>}
-                                    {unsavedAttributeSet.role === roleUtils.ROLES.ENTITY_DETAILS_TABS_COLLECTION.id && <>
-                                        <GridItem>
-                                            <Tabs
-                                                loading={localLoading}
-                                                disabled={saving}
-                                                attributeSet={unsavedAttributeSet}
-                                                tabs={tabs}
-                                                onChange={changeUnsavedAttributeSet} />
-                                        </GridItem>
-                                        <GridItem>
-                                            <Filters
-                                                loading={localLoading}
-                                                disabled={saving}
-                                                attributeSet={unsavedAttributeSet}
-                                                filters={filters}
-                                                onChange={changeUnsavedAttributeSet} />
-                                        </GridItem>
-                                    </>}
-                                </Stack>
-                            </Grid>
-                        </Grid>
-                    </Box>
-                    <Stack spacing={2}>
-                        {onSave || onClose ? <Stack direction="row" spacing={2}>
-                            {onSave && <Button variant="contained" disabled={localLoading || saving} onClick={save}>Save</Button>}
-                            {onClose && <Button variant="outlined" disabled={saving} onClick={() => onClose()}>Close</Button>}
-                        </Stack> : <></>}
+    return <SingleElementContainer
+        parent={parent}
+        title={title}
+        menu={menu}
+        paper
+        loading={localLoading}
+        disabled={saving}
+        onSave={save}
+        onClose={onClose}
+    >
+        <Box>
+            <Grid container spacing={1}>
+                <Grid item xs={12} md={6}>
+                    <GridItem>
+                        <Settings
+                            loading={localLoading}
+                            disabled={saving}
+                            attributeSet={unsavedAttributeSet}
+                            validationState={validationState}
+                            onChange={changeUnsavedAttributeSet} />
+                    </GridItem>
+                </Grid>
+                <Grid item xs={12} md={6}>
+                    <Stack spacing={1}>
+                        {unsavedAttributeSet.role !== roleUtils.ROLES.ENTITY_DETAILS_TABS_COLLECTION.id && <GridItem>
+                            <Attributes
+                                loading={localLoading}
+                                disabled={saving}
+                                attributeSet={unsavedAttributeSet}
+                                availableAttributes={attributes}
+                                onChange={changeUnsavedAttributeSet} />
+                        </GridItem>}
+                        {unsavedAttributeSet.role === roleUtils.ROLES.ENTITY_DETAILS_TABS_COLLECTION.id && <>
+                            <GridItem>
+                                <Tabs
+                                    loading={localLoading}
+                                    disabled={saving}
+                                    attributeSet={unsavedAttributeSet}
+                                    tabs={tabs}
+                                    onChange={changeUnsavedAttributeSet} />
+                            </GridItem>
+                            <GridItem>
+                                <Filters
+                                    loading={localLoading}
+                                    disabled={saving}
+                                    attributeSet={unsavedAttributeSet}
+                                    filters={filters}
+                                    onChange={changeUnsavedAttributeSet} />
+                            </GridItem>
+                        </>}
                     </Stack>
-                </Stack>
-            </GridItem>
-        </Stack>
-    </Container>;
+                </Grid>
+            </Grid>
+        </Box>
+    </SingleElementContainer>;
 }

@@ -48,13 +48,14 @@ export default function Input({
 
     return <Stack direction="row" spacing={1} flex={1}>
         <Stack spacing={1} alignItems="center">
-            <DragIndicatorIcon />
+            <DragIndicatorIcon fontSize="small" />
             <IconButton
+                size="small"
                 color="error"
                 disabled={loading || disabled}
                 onClick={() => onRemove(input.id)}
             >
-                <DeleteIcon />
+                <DeleteIcon fontSize="inherit" />
             </IconButton>
         </Stack>
         <Box flex={1}>
