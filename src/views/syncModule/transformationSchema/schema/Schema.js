@@ -20,6 +20,8 @@ import Search, {
 } from './search/Search';
 import Rule from './rule/Rule';
 
+import attributeChainUtils from '../../../common/utils/attributeChain';
+
 import ruleUtils from '../utils/rule';
 
 const schemaForLoading = Array.from({
@@ -35,7 +37,7 @@ export default function Schema({
     outputAvailableAttributes = [],
     converters = [],
     onChange = () => {},
-    attributesResolver = () => Promise.resolve([])
+    attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
 }) {
     const [searchState, setSearchState] = useState(DEFAULT_SEARCH_STATE);
 

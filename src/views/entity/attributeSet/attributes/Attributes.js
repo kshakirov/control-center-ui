@@ -17,18 +17,19 @@ import DragDropList from '../../../common/dragDropList/DragDropList';
 import AttributeRow from './AttributeRow';
 import AttributesSelectionDialog from './AttributesSelectionDialog';
 
-import attributeUtils from '../utils/attribute';
+import attributeChainUtils from '../../../common/utils/attributeChain';
 
-const attributeChainsForLoading = attributeUtils.createChainsForLoading(2);
+const attributeChainsForLoading = attributeChainUtils.createChainsForLoading(2);
 
 export default function Attributes({
     loading = false,
     disabled = false,
     attributeSet = {},
     availableAttributes = [],
+    attributeChainAttributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
     onChange = () => {}
 }) {
-    const localAvailableAttributes = useMemo(() => attributeUtils.createAvailableAttributes(availableAttributes), [availableAttributes]);
+    const localAvailableAttributes = useMemo(() => attributeChainUtils.createAvailableAttributes(availableAttributes), [availableAttributes]);
     const attributeChains = useMemo(() => attributeSet.attributeChains || [], [attributeSet.attributeChains]);
 
     const [selectAttributes, setSelectAttributes] = useState(false);
@@ -37,12 +38,12 @@ export default function Attributes({
         attributeChains: attributeChains
     }), [onChange]);
 
-    const add = useCallback(newAttributeIds => attributeUtils.createChains(availableAttributes, newAttributeIds)
+    const add = useCallback(newAttributeIds => attributeChainUtils.createChains(attributeChainAttributesResolver, availableAttributes, newAttributeIds)
         .then(newAttributeChains => changeAttributeChains([
             ...attributeChains,
             ...newAttributeChains
         ]))
-        .catch(error => console.log(error)), [attributeChains, availableAttributes, changeAttributeChains]);
+        .catch(error => console.log(error)), [attributeChainAttributesResolver, attributeChains, availableAttributes, changeAttributeChains]);
 
     const update = useCallback(newAttributeChain => changeAttributeChains(
         attributeChains.map(attributeChain => attributeChain.id === newAttributeChain.id ? newAttributeChain : attributeChain)), [attributeChains, changeAttributeChains]);
@@ -82,6 +83,7 @@ export default function Attributes({
                 loading={loading}
                 disabled={disabled}
                 attributeChain={attributeChain}
+                attributeChainAttributesResolver={attributeChainAttributesResolver}
                 onUpdate={update}
                 onRemove={remove} />}
             onChange={reorder} />

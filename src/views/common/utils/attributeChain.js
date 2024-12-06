@@ -1,8 +1,13 @@
-import attributeValueTypeUtils from '../../../entity/attribute/utils/valueType';
+import attributeValueTypeUtils from '../../entity/attribute/utils/valueType';
 
-let attributeCounter = 0;
+let attributeChainCounter = 0;
 
-const createIndex = () => `attribute-${attributeCounter++}`;
+const DEFAULT_ATTRIBUTES_RESOLVER = () => Promise.resolve([]);
+const DEFAULT_DEFAULT_ATTRIBUTE_RESOLVER = (
+    availableAttributes = []
+) => availableAttributes[0];
+
+const createIndex = () => `attribute-chain-${attributeChainCounter++}`;
 
 const createAvailableAttributes = (
     availableAttributes = []
@@ -16,11 +21,11 @@ const createAvailableAttributes = (
 ];
 
 const processChain = (
-    attributesResolver = () => Promise.resolve([]),
+    attributesResolver = DEFAULT_ATTRIBUTES_RESOLVER,
     chain = {},
     attribute = {}
 ) => {
-    if (attribute.referencedEntityTypeId) {
+    if (attribute?.referencedEntityTypeId) {
         return attributesResolver(attribute.referencedEntityTypeId)
             .then(data => {
                 const referencedEntityTypeAvailableAttributes = createAvailableAttributes(data);
@@ -45,19 +50,20 @@ const createChainsForLoading = length => Array.from({
 }));
 
 const createChain = (
-    attributesResolver = () => Promise.resolve([]),
+    attributesResolver = DEFAULT_ATTRIBUTES_RESOLVER,
     availableAttributes = [],
-    attributeId
+    attributeId,
+    defaultAttributeResolver = DEFAULT_DEFAULT_ATTRIBUTE_RESOLVER
 ) => {
     const localAvailableAttributes = createAvailableAttributes(availableAttributes);
 
-    const attribute = localAvailableAttributes.find(attribute => attribute.id === attributeId) || localAvailableAttributes[0];
+    const attribute = localAvailableAttributes.find(attribute => attribute.id === attributeId) || defaultAttributeResolver(localAvailableAttributes);
 
     return processChain(attributesResolver, {
         id: createIndex(),
         chain: [
             {
-                attributeId: attribute.id,
+                attributeId: attribute?.id || null,
                 availableAttributes: localAvailableAttributes
             }
         ]
@@ -65,13 +71,14 @@ const createChain = (
 };
 
 const createChains = (
-    attributesResolver = () => Promise.resolve([]),
+    attributesResolver = DEFAULT_ATTRIBUTES_RESOLVER,
     availableAttributes = [],
-    attributeIds
-) => Promise.all(attributeIds.map(attributeId => createChain(attributesResolver, availableAttributes, attributeId)));
+    attributeIds,
+    defaultAttributeResolver = DEFAULT_DEFAULT_ATTRIBUTE_RESOLVER
+) => Promise.all(attributeIds.map(attributeId => createChain(attributesResolver, availableAttributes, attributeId, defaultAttributeResolver)));
 
 const updateChain = (
-    attributesResolver = () => Promise.resolve([]),
+    attributesResolver = DEFAULT_ATTRIBUTES_RESOLVER,
     chain = {},
     chainItemIndex,
     newAttributeId
@@ -113,29 +120,29 @@ const formatChain = chain => {
         .join(' > ');
 };
 
-const cleanup = attribute => {
-    if (!attribute) {
+const cleanup = chain => {
+    if (!chain) {
         return;
     }
 
-    attribute.chain?.forEach(chainItem => {
+    chain.chain?.forEach(chainItem => {
         delete chainItem.attribute;
         delete chainItem.availableAttributes;
     });
 };
 
 const search = (
-    attribute,
+    chain,
     searchText = ''
 ) => {
-    if (!attribute) {
+    if (!chain) {
         return {};
     }
 
     const result = {};
     let found = false;
 
-    attribute.chain?.forEach((chainItem, index) => {
+    chain.chain?.forEach((chainItem, index) => {
         const chainItemFound = chainItem.availableAttributes
             ?.find(availableAttribute => availableAttribute.id === chainItem.attributeId)
             ?.name
@@ -150,7 +157,7 @@ const search = (
 };
 
 const utils = {
-    createIndex,
+    DEFAULT_ATTRIBUTES_RESOLVER,
     createAvailableAttributes,
     createChainsForLoading,
     createChain,

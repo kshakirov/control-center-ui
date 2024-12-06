@@ -1,7 +1,7 @@
+import attributeChainUtils from '../../../common/utils/attributeChain';
 import dataUtils from '../../../common/utils/data';
 
 import entityPropertyUtils from './entityProperty';
-import attributeUtils from './attribute';
 import referenceUtils from './reference';
 
 const TYPES = {
@@ -75,7 +75,7 @@ const normalize = (
 };
 
 const normalizeAttribute = async (
-    attributesResolver = () => Promise.resolve([]),
+    attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
     availableAttributes = [],
     value = {},
     oldValue = {}
@@ -83,7 +83,7 @@ const normalizeAttribute = async (
     if (oldValue.typeId !== value.typeId && value.typeId === TYPES.ATTRIBUTE.id) {
         return {
             ...value,
-            value: await attributeUtils.createChain(attributesResolver, availableAttributes)
+            value: await attributeChainUtils.createChain(attributesResolver, availableAttributes)
         };
     }
 
@@ -114,7 +114,7 @@ const cleanup = point => {
     }
 
     if (point.typeId === TYPES.ATTRIBUTE.id) {
-        attributeUtils.cleanup(point.value);
+        attributeChainUtils.cleanup(point.value);
     }
 
     if (point.typeId === TYPES.REFERENCE.id) {
@@ -136,7 +136,7 @@ const search = (
             value: true
         };
     } else if (point.typeId === TYPES.ATTRIBUTE.id) {
-        const attributeResult = attributeUtils.search(point.value, searchText);
+        const attributeResult = attributeChainUtils.search(point.value, searchText);
 
         if (Object.keys(attributeResult).length > 0) {
             return {

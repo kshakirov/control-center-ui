@@ -1,7 +1,6 @@
+import attributeChainUtils from '../../../common/utils/attributeChain';
 import dataUtils from '../../../common/utils/data';
 import attributeValueTypeUtils from '../../../entity/attribute/utils/valueType';
-
-import attributeUtils from './attribute';
 
 const CRITERIA_OPERATORS = {
     JSON_PATH: {
@@ -30,17 +29,17 @@ let counter = 0;
 const createCriteriaIndex = () => `schema-reference-criteria-${counter++}`;
 
 const createCriteria = async (
-    attributesResolver = () => Promise.resolve([]),
+    attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
     availableAttributes = []
 ) => ({
     id: createCriteriaIndex(),
-    key: await attributeUtils.createChain(attributesResolver, availableAttributes),
+    key: await attributeChainUtils.createChain(attributesResolver, availableAttributes),
     operator: CRITERIA_OPERATORS.JSON_PATH.id,
     value: ''
 });
 
 const normalizeCriteria = async (
-    attributesResolver = () => Promise.resolve([]),
+    attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
     availableAttributes = [],
     criteria = {},
     oldCriteria = {}
@@ -49,7 +48,7 @@ const normalizeCriteria = async (
         if (criteria.operator === CRITERIA_OPERATORS.ATTRIBUTE.id) {
             return {
                 ...criteria,
-                value: await attributeUtils.createChain(attributesResolver, availableAttributes)
+                value: await attributeChainUtils.createChain(attributesResolver, availableAttributes)
             };
         }
         
@@ -124,7 +123,7 @@ const cleanupCriteriaValue = (
 
         return value;
     } else if (operator === CRITERIA_OPERATORS.ATTRIBUTE.id) {
-        attributeUtils.cleanup(value);
+        attributeChainUtils.cleanup(value);
     }
 
     return value;
@@ -137,7 +136,7 @@ const cleanup = reference => {
 
     delete reference.entityTypeAttributes;
 
-    attributeUtils.cleanup(reference.return);
+    attributeChainUtils.cleanup(reference.return);
 
     reference.criterias?.forEach(criteria => {
         const criteriaKeyAttributeId = criteria.key?.chain[0]?.attributeId;
@@ -146,7 +145,7 @@ const cleanup = reference => {
 
         delete criteria.id;
 
-        attributeUtils.cleanup(criteria.key);
+        attributeChainUtils.cleanup(criteria.key);
 
         criteria.value = cleanupCriteriaValue(criteriaKeyAttributeType, criteria.operator, criteria.value);
 

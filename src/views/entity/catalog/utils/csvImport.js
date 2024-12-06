@@ -1,20 +1,14 @@
+import attributeChainUtils from '../../../common/utils/attributeChain';
 import fileUtils from "../../../common/utils/file";
+
+const attributeChainDefaultAttributeResolver = () => undefined;
 
 const prepareData = async (
     file,
-    attributes = []
+    attributes = [],
+    attributeChainAttributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
 ) => {
-    const csvHeaders = await fileUtils
-        .readFile(file)
-        .then(csvAsText => fileUtils.parseCSVHeaders(csvAsText))
-
-    const availableAttributes = [{
-        id: 'id',
-        name: 'Id'
-    }].concat(attributes.map(attribute => ({
-        id: attribute.id,
-        name: attribute.name
-    })))
+    const availableAttributes = attributeChainUtils.createAvailableAttributes(attributes);
 
     const availableAttributeIdsByName = availableAttributes.reduce((result, attribute) => {
         if (attribute.name) {
@@ -24,29 +18,39 @@ const prepareData = async (
         return result;
     }, new Map());
 
-    return {
-        attributes: availableAttributes,
-        mappings: csvHeaders.map((csvHeader, index) => {
-            const attributeId = availableAttributeIdsByName.get(csvHeader.toLowerCase());
+    const csvHeaders = (await fileUtils
+        .readFile(file)
+        .then(csvAsText => fileUtils.parseCSVHeaders(csvAsText)));
 
-            return {
-                path: `csv-header-${index}`,
-                name: csvHeader,
-                attributeId: attributeId || null,
-                export: !!attributeId
-            };
-        })
+    const mappings = await Promise.all(csvHeaders.map(async (csvHeader, index) => {
+        const attributeId = availableAttributeIdsByName.get(csvHeader.toLowerCase());
+        const attributeChain = await attributeChainUtils.createChain(attributeChainAttributesResolver, attributes, attributeId, attributeChainDefaultAttributeResolver);
+
+        return {
+            path: `csv-header-${index}`,
+            name: csvHeader,
+            attributeChain: attributeChain,
+            export: attributeId >= 0
+        };
+    }));
+
+    return {
+        requireApproval: true,
+        mappings: mappings
     };
 };
 
 const prepareRequest = (
-    mappings = []
-) => mappings
-    .filter(mapping => mapping.export)
-    .map(mapping => ({
-        path: mapping.path,
-        output: mapping.output
-    }));
+    data = {}
+) => ({
+    ...data,
+    mappings: (data.mappings || [])
+        .filter(mapping => mapping.export)
+        .map(mapping => ({
+            columnName: mapping.name,
+            output: mapping.attributeChain.chain?.map(chainItem => chainItem.attributeId).join('.')
+        }))
+});
 
 const utils = {
     prepareData,

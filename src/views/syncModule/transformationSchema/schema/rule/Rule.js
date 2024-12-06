@@ -29,6 +29,8 @@ import Inputs from '../input/Inputs';
 import Converters from '../converter/Converters';
 import Output from '../output/Output';
 
+import attributeChainUtils from '../../../../common/utils/attributeChain';
+
 import directionUtils from '../../utils/direction';
 
 const RuleCard = styled(Card, {
@@ -59,7 +61,7 @@ export default function Rule({
     searchState = {},
     onUpdate = () => {},
     onRemove = () => {},
-    attributesResolver = () => Promise.resolve([])
+    attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
 }) {
     const cardRef = useRef(null);
 

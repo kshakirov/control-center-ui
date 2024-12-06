@@ -18,6 +18,8 @@ import {
 import Point from '../point/Point';
 import Default from '../default/Default';
 
+import attributeChainUtils from '../../../../common/utils/attributeChain';
+
 import directionUtils from '../../utils/direction';
 import inputUtils from '../../utils/input';
 
@@ -32,7 +34,7 @@ export default function Input({
     searchState = {},
     onUpdate = () => {},
     onRemove = () => {},
-    attributesResolver = () => Promise.resolve([])
+    attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
 }) {
     const pointTypePredicator = useMemo(() => inputUtils.createPointTypePredicator(direction), [direction]);
     

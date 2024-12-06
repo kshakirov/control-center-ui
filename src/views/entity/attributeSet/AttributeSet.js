@@ -18,6 +18,8 @@ import Attributes from "./attributes/Attributes";
 import Tabs from "./tabs/Tabs";
 import Filters from "./filters/Filters";
 
+import attributeChainUtils from '../../common/utils/attributeChain';
+
 import roleUtils from './utils/role';
 import attributeSetUtils from './utils/attributeSet';
 
@@ -30,6 +32,7 @@ export default function AttributeSet({
     attributes = [],
     tabs = [],
     filters = [],
+    attributeChainAttributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
     onSave,
     onClose
 }) {
@@ -113,6 +116,7 @@ export default function AttributeSet({
                                 disabled={saving}
                                 attributeSet={unsavedAttributeSet}
                                 availableAttributes={attributes}
+                                attributeChainAttributesResolver={attributeChainAttributesResolver}
                                 onChange={changeUnsavedAttributeSet} />
                         </GridItem>}
                         {unsavedAttributeSet.role === roleUtils.ROLES.ENTITY_DETAILS_TABS_COLLECTION.id && <>

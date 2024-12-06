@@ -18,6 +18,8 @@ import SingleElementContainer from "../../container/SingleElement";
 import Main from "./main/Main";
 import Schema from "./schema/Schema";
 
+import attributeChainUtils from '../../common/utils/attributeChain';
+
 import directionUtils from './utils/direction';
 import transformationSchemaUtils from './utils/transformationSchema';
 
@@ -33,7 +35,7 @@ export default function TransformationSchema({
     converters = [],
     onSave,
     onClose,
-    entityTypeAttributesResolver = () => Promise.resolve([])
+    entityTypeAttributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
 }) {
     const [tabIndex, setTabIndex] = useState(0);
 

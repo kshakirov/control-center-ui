@@ -23,7 +23,11 @@ import {
     Checkbox
 } from '@mui/material';
 
-import Autocomplete from '../../../common/Autocomplete';
+import AttributeChain from '../../../common/attributeChain/AttributeChain';
+import CheckBox from '../../../common/CheckBox';
+import TextWrapper from '../../../common/dataTable/common/TextWrapper';
+
+import attributeChainUtils from '../../../common/utils/attributeChain';
 
 import csvImportUtils from '../utils/csvImport';
 
@@ -31,6 +35,7 @@ const DEFAULT_CALLBACK = () => {};
 
 export default function CSVImportDialog({
     file,
+    attributeChainAttributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
     onAttributsLoad = DEFAULT_CALLBACK,
     onImport = DEFAULT_CALLBACK,
     onClose = DEFAULT_CALLBACK
@@ -46,7 +51,7 @@ export default function CSVImportDialog({
         
         setProcessing(true);
 
-        const result = onImport(data.mappings);
+        const result = onImport(file, csvImportUtils.prepareRequest(data));
         if (result instanceof Promise) {
             return result
                 .then(() => onClose())
@@ -56,7 +61,12 @@ export default function CSVImportDialog({
             onClose();
             setProcessing(false);
         }
-    }, [onImport, onClose, data.mappings]);
+    }, [onImport, onClose, file, data]);
+
+    const changeDataRequireApproval = useCallback(requireApproval => setData(data => ({
+        ...data,
+        requireApproval
+    })), []);
 
     const changeDataMappings = useCallback((index, changedProperties) => setData(data => ({
         ...(data || {}),
@@ -66,17 +76,31 @@ export default function CSVImportDialog({
         } : mapping)
     })), []);
 
+    const changeDataMappingsAttributeChain = useCallback((dataMappingIndex, {
+        chain,
+        index,
+        newAttributeId
+    }) => {
+        return attributeChainUtils.updateChain(attributeChainAttributesResolver, chain, index, newAttributeId)
+            .then(newValue => changeDataMappings(dataMappingIndex, {
+                attributeChain: newValue
+            }))
+            .catch(error => console.log(error));
+    }, [attributeChainAttributesResolver, changeDataMappings]);
+
     useEffect(() => {
         if (!onAttributsLoad) {
             setLoading(false);
         }
 
         onAttributsLoad()
-            .then(attributes => csvImportUtils.prepareData(file, attributes))
+            .then(attributes => csvImportUtils.prepareData(file, attributes, attributeChainAttributesResolver))
             .then(setData)
             .finally(() => setLoading(false));
-    }, [onAttributsLoad, file]);
+    }, [onAttributsLoad, file, attributeChainAttributesResolver]);
 
+    console.log(data, 'data');
+    
     return <Dialog open maxWidth="md" fullWidth onClose={onClose}>
         <DialogTitle>Import from CSV</DialogTitle>
         <DialogContent dividers>
@@ -89,14 +113,14 @@ export default function CSVImportDialog({
                     <Table size="small">
                         <TableHead>
                             <TableRow>
-                                <TableCell></TableCell>
-                                <TableCell>Name</TableCell>
+                                <TableCell width={50}></TableCell>
+                                <TableCell width={150}>Name</TableCell>
                                 <TableCell>Attribute</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
                             {(data.mappings || []).map((mapping, index) => <TableRow key={mapping.path}>
-                                <TableCell padding="checkbox">
+                                <TableCell padding="checkbox" width={50}>
                                     <Checkbox
                                         size="small"
                                         disabled={processing}
@@ -105,20 +129,25 @@ export default function CSVImportDialog({
                                             export: event.target.checked
                                         })} />
                                 </TableCell>
-                                <TableCell>{mapping.name}</TableCell>
+                                <TableCell width={150}>
+                                    <TextWrapper title={mapping.name}>{mapping.name}</TextWrapper>
+                                </TableCell>
                                 <TableCell>
-                                    <Autocomplete
+                                    <AttributeChain
+                                        inline
                                         disabled={processing}
-                                        options={data.attributes || []}
-                                        value={mapping.attributeId}
-                                        onChange={attributeId => changeDataMappings(index, {
-                                            attributeId
-                                        })} />
+                                        value={mapping.attributeChain}
+                                        onChange={changeEvent => changeDataMappingsAttributeChain(index, changeEvent)} />
                                 </TableCell>
                             </TableRow>)}
                         </TableBody>
                     </Table>
                 </TableContainer>
+                {!loading && <CheckBox
+                    label="Require approval"
+                    disabled={processing}
+                    defaultValue={data.requireApproval}
+                    onChange={changeDataRequireApproval} />}
             </Stack>
         </DialogContent>
         <DialogActions>

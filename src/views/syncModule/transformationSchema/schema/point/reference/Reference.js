@@ -16,7 +16,7 @@ import FormControlInput from '../../../../../common/FormControlInput';
 
 import ReferenceDialog from './ReferenceDialog';
 
-import attributeUtils from '../../../utils/attribute';
+import attributeChainUtils from '../../../../../common/utils/attributeChain';
 
 export default function Reference({
     loading = false,
@@ -27,7 +27,7 @@ export default function Reference({
     inputAttributes = [],
     searchState = false,
     onChange = () => {},
-    attributesResolver = () => Promise.resolve([])
+    attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
 }) {
     const [showDialog, setShowDialog] = useState(false);
 
@@ -38,7 +38,7 @@ export default function Reference({
 
         const entityType = value.entityTypeId ? entityTypes.find(entityType => entityType.id === value.entityTypeId) : value.entityTypeId;
 
-        return entityType && value.return ? `${entityType.name || entityType} => ${attributeUtils.formatChain(value.return)}` : '';
+        return entityType && value.return ? `${entityType.name || entityType} => ${attributeChainUtils.formatChain(value.return)}` : '';
     }, [value, entityTypes]);
 
     const change = useCallback(newValue => {

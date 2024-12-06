@@ -17,7 +17,8 @@ import AttributeChain from '../../../../../common/attributeChain/AttributeChain'
 
 import ReferenceCriteriaValue from './ReferenceCriteriaValue';
 
-import attributeUtils from '../../../utils/attribute';
+import attributeChainUtils from '../../../../../common/utils/attributeChain';
+
 import referenceUtils from '../../../utils/reference';
 
 const CRITERIA_OPERATORS_AS_MENU_ITEMS = Object.values(referenceUtils.CRITERIA_OPERATORS);
@@ -30,7 +31,7 @@ export default function ReferenceCriteria({
     validationState = {},
     onUpdate = () => {},
     onRemove = () => {},
-    attributesResolver = () => Promise.resolve([])
+    attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
 }) {
     const update = useCallback(async changeFunction => onUpdate && onUpdate(await changeFunction(criteria || {})), [criteria, onUpdate]);
 
@@ -39,7 +40,7 @@ export default function ReferenceCriteria({
         index,
         newAttributeId
     }) => {
-        return attributeUtils.updateChain(attributesResolver, chain, index, newAttributeId)
+        return attributeChainUtils.updateChain(attributesResolver, chain, index, newAttributeId)
             .then(newKey => update(criteria => ({
                 ...criteria,
                 key: newKey

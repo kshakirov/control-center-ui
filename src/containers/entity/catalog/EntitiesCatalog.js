@@ -152,8 +152,23 @@ export default function EntitiesCatalog() {
             throw error;
         }), []);
 
+    const runCSVImport = useCallback((
+        file,
+        request = {}
+    ) => catalogUtils.runCSVImport(file,{
+            ...request,
+            entityTypeId
+        })
+        .then(operationId => setMessage(`Operation '${operationId}' started`))
+        .catch(error => {
+            setError(error.response?.data?.error || error.message);
+            throw error;
+        }), [entityTypeId]);
+
+    const attributeChainAttributesResolver = useCallback(entityTypeId => catalogUtils.loadEntityTypeAttributes(entityTypeId), []);
+
     const loadCSVAttributes = useCallback(() => catalogUtils
-        .loadCSVAttributes(entityTypeId)
+        .loadEntityTypeAttributes(entityTypeId)
         .catch(error => {
             setError(error.response?.data?.error || error.message);
             throw error;
@@ -207,11 +222,10 @@ export default function EntitiesCatalog() {
     }), [runCSVExport, loadCSVExports, downloadCSVExport, deleteCSVExport]);
 
     const csvImportContext = useMemo(() => ({
-        onAttributesLoad: loadCSVAttributes,
-        onImport: () => {
-            console.log('TODO');
-        }
-    }), [loadCSVAttributes]);
+        onImport: runCSVImport,
+        attributeChainAttributesResolver: attributeChainAttributesResolver,
+        onAttributesLoad: loadCSVAttributes
+    }), [runCSVImport, attributeChainAttributesResolver, loadCSVAttributes]);
 
     const closeMessage = useCallback(() => setMessage(undefined), []);
     const closeError = useCallback(() => setError(undefined), []);

@@ -4,7 +4,7 @@ import {
 
 import AttributeChain from '../../../../common/attributeChain/AttributeChain';
 
-import attributeUtils from '../../utils/attribute';
+import attributeChainUtils from '../../../../common/utils/attributeChain';
 
 export default function Attribute({
     loading = false,
@@ -12,14 +12,14 @@ export default function Attribute({
     value = {},
     searchState = {},
     onChange = () => {},
-    attributesResolver = () => Promise.resolve([])
+    attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
 }) {
     const change = useCallback(({
         chain,
         index,
         newAttributeId
     }) => {
-        return attributeUtils.updateChain(attributesResolver, chain, index, newAttributeId)
+        return attributeChainUtils.updateChain(attributesResolver, chain, index, newAttributeId)
             .then(updatedChain => onChange && onChange(updatedChain))
             .catch(error => console.log(error));
     }, [attributesResolver, onChange]);

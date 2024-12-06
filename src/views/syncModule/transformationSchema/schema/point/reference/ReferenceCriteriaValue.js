@@ -5,7 +5,8 @@ import {
 import FormControlInput from '../../../../../common/FormControlInput';
 import AttributeChain from '../../../../../common/attributeChain/AttributeChain';
 
-import attributeUtils from '../../../utils/attribute';
+import attributeChainUtils from '../../../../../common/utils/attributeChain';
+
 import referenceUtils from '../../../utils/reference';
 
 export default function ReferenceCriteriaValue({
@@ -14,7 +15,7 @@ export default function ReferenceCriteriaValue({
     value = undefined,
     validationState = undefined,
     onChange = () => {},
-    attributesResolver = () => Promise.resolve([])
+    attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
 }) {
     const changeSimple = useCallback(newValue => onChange && onChange(newValue), [onChange]);
     
@@ -23,7 +24,7 @@ export default function ReferenceCriteriaValue({
         index,
         newAttributeId
     }) => {
-        return attributeUtils.updateChain(attributesResolver, chain, index, newAttributeId)
+        return attributeChainUtils.updateChain(attributesResolver, chain, index, newAttributeId)
             .then(newValue => onChange && onChange(newValue))
             .catch(error => console.log(error));
     }, [attributesResolver, onChange]);

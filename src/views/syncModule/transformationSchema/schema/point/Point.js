@@ -12,6 +12,8 @@ import TypeValue from '../../../../common/type/TypeValue';
 import Attribute from './Attribute';
 import Reference from './reference/Reference';
 
+import attributeChainUtils from '../../../../common/utils/attributeChain';
+
 import pointUtils from '../../utils/point';
 import entityPropertyUtils from '../../utils/entityProperty';
 
@@ -46,7 +48,7 @@ const TYPES = [
             value = {},
             searchState = {},
             onChange = () => {},
-            attributesResolver = () => Promise.resolve([])
+            attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
         }) => <Attribute
             loading={loading}
             disabled={disabled}
@@ -80,7 +82,7 @@ const TYPES = [
             availableAttributes = [],
             searchState = {},
             onChange = () => {},
-            attributesResolver = () => Promise.resolve([])
+            attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
         }) => <Reference
             loading={loading}
             disabled={disabled}
@@ -105,7 +107,7 @@ export default function Point({
     searchState = {},
     onChange = () => {},
     typePredicator = () => true,
-    attributesResolver = () => Promise.resolve([])
+    attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
 }) {
     const [processing, setProcessing] = useState(false);
 

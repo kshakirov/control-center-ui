@@ -34,6 +34,8 @@ import EntitiesCatalogData, {
 import CSVExportDialog from './export/CSVExportDialog';
 import CSVImportDialog from './import/CSVImportDialog';
 
+import attributeChainUtils from '../../common/utils/attributeChain';
+
 const DEFAULT_CALLBACK = () => {};
 
 const DEFAULT_ENTITY_TYPE_CONTEXT = {
@@ -69,6 +71,7 @@ const DEFAULT_CSV_EXPORT_CONTEXT = {
 };
 
 const DEFAULT_CSV_IMPORT_CONTEXT = {
+    attributeChainAttributesResolver: attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
     onAttributesLoad: DEFAULT_CALLBACK,
     onImport: DEFAULT_CALLBACK
 };
@@ -209,6 +212,7 @@ export default function EntitiesCatalog({
             onClose={() => setCSVExport(false)} />}
         {csvImportFile && <CSVImportDialog
             file={csvImportFile}
+            attributeChainAttributesResolver={csvImportContext.attributeChainAttributesResolver || DEFAULT_CSV_IMPORT_CONTEXT.attributeChainAttributesResolver}
             onAttributsLoad={csvImportContext.onAttributesLoad || DEFAULT_CSV_IMPORT_CONTEXT.onAttributesLoad}
             onImport={csvImportContext.onImport || DEFAULT_CSV_IMPORT_CONTEXT.onImport}
             onClose={closeCSVImport} />}

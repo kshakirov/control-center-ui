@@ -19,7 +19,8 @@ import AttributeChain from '../../../../../common/attributeChain/AttributeChain'
 
 import ReferenceCriterias from './ReferenceCriterias';
 
-import attributeUtils from '../../../utils/attribute';
+import attributeChainUtils from '../../../../../common/utils/attributeChain';
+
 import referenceUtils from '../../../utils/reference';
 
 export default function ReferenceDialog({
@@ -29,7 +30,7 @@ export default function ReferenceDialog({
     inputAttributes = [],
     onChange = () => {},
     onClose = () => {},
-    attributesResolver = () => Promise.resolve([])
+    attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
 }) {
     const [reference, setReference] = useState(() => value || {});
     const [validationState, setValidationState] = useState({});
@@ -45,7 +46,7 @@ export default function ReferenceDialog({
 
         attributesResolver(newEntityTypeId)
             .then(async (attributes) => {
-                const referenceReturn = await attributeUtils.createChain(attributesResolver, attributes);
+                const referenceReturn = await attributeChainUtils.createChain(attributesResolver, attributes);
                 const referenceCriteria = await referenceUtils.createCriteria(attributesResolver, attributes);
 
                 setReference({
@@ -71,7 +72,7 @@ export default function ReferenceDialog({
         index,
         newAttributeId
     }) => {
-        return attributeUtils.updateChain(attributesResolver, chain, index, newAttributeId)
+        return attributeChainUtils.updateChain(attributesResolver, chain, index, newAttributeId)
             .then(referenceReturn => setReference(reference => ({
                 ...reference,
                 return: referenceReturn

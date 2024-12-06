@@ -16,6 +16,8 @@ import DragDropList from '../../../../common/dragDropList/DragDropList';
 
 import Input from './Input';
 
+import attributeChainUtils from '../../../../common/utils/attributeChain';
+
 import directionUtils from '../../utils/direction';
 import inputUtils from '../../utils/input';
 
@@ -34,7 +36,7 @@ export default function Inputs({
     availableAttributes = [],
     searchState = {},
     onChange = () => {},
-    attributesResolver = () => Promise.resolve([])
+    attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
 }) {
     const changeInputs = useCallback(
         changeInputsFunction => onChange && onChange(changeInputsFunction(inputs || [])), [inputs, onChange]);

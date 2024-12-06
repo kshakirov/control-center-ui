@@ -12,12 +12,13 @@ import DeleteIcon from '@mui/icons-material/Delete';
 
 import AttributeChain from '../../../common/attributeChain/AttributeChain';
 
-import attributeUtils from '../utils/attribute';
+import attributeChainUtils from '../../../common/utils/attributeChain';
 
 export default function AttributeRow({
     loading = false,
     disabled = false,
     attributeChain = {},
+    attributeChainAttributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
     onUpdate = () => {},
     onRemove = () => {}
 }) {
@@ -26,10 +27,10 @@ export default function AttributeRow({
         index,
         newAttributeId
     }) => {
-        return attributeUtils.updateChain(chain, index, newAttributeId)
+        return attributeChainUtils.updateChain(attributeChainAttributesResolver, chain, index, newAttributeId)
             .then(updatedAttributeChain => onUpdate(updatedAttributeChain))
             .catch(error => console.log(error));
-    }, [onUpdate]);
+    }, [attributeChainAttributesResolver, onUpdate]);
 
     return <Stack direction="row" alignItems="center" spacing={1}>
         <DragIndicatorIcon fontSize="small" />

@@ -18,6 +18,8 @@ import DragDropList from '../../../../../common/dragDropList/DragDropList';
 import ReferenceCriteriaHeader from './ReferenceCriteriaHeader';
 import ReferenceCriteria from './ReferenceCriteria';
 
+import attributeChainUtils from '../../../../../common/utils/attributeChain';
+
 import referenceUtils from '../../../utils/reference';
 
 export default function ReferenceCriterias({
@@ -29,7 +31,7 @@ export default function ReferenceCriterias({
     outputAttributes = [],
     validationState = {},
     onChange = () => {},
-    attributesResolver = () => Promise.resolve([])
+    attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
 }) {
     const showCriteriasOutputHeader = useMemo(
         () => outputEntityTypeName && criterias?.some(criteria => criteria.operator === referenceUtils.CRITERIA_OPERATORS.ATTRIBUTE.id),
