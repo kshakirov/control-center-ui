@@ -48,7 +48,9 @@ const prepareRequest = (
         .filter(mapping => mapping.export)
         .map(mapping => ({
             columnName: mapping.name,
-            output: mapping.attributeChain.chain?.map(chainItem => chainItem.attributeId).join('.')
+            output: mapping.attributeChain.chain
+                ?.map(chainItem => chainItem.attributeId)
+                .join('.')
         }))
 });
 

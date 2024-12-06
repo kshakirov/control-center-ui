@@ -98,8 +98,6 @@ export default function CSVImportDialog({
             .then(setData)
             .finally(() => setLoading(false));
     }, [onAttributsLoad, file, attributeChainAttributesResolver]);
-
-    console.log(data, 'data');
     
     return <Dialog open maxWidth="md" fullWidth onClose={onClose}>
         <DialogTitle>Import from CSV</DialogTitle>
