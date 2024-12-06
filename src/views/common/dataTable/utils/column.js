@@ -1,3 +1,5 @@
+import dateUtils from '../../utils/date';
+
 import rowUtils from './row';
 
 const TYPES = {
@@ -77,13 +79,19 @@ const getFormattedValue = (
     column = DEFAULT_SINGLE,
     value
 ) => {
-    if (column.type === TYPES.SINGLE_SELECT && column.valueOptions?.length > 0) {
+    const type = column.type || DEFAULT_SINGLE.type;
+
+    if (type === TYPES.SINGLE_SELECT && column.valueOptions?.length > 0) {
         const getOptionValue = resolveGetOptionValue(column);
         const getOptionLabel = resolveGetOptionLabel(column);
 
         const option = column.valueOptions.find(option => getOptionValue(option) === value);
 
         return option ? getOptionLabel(option) : value;
+    }
+
+    if (type === TYPES.DATE && column.valueFormatter !== valueFormatter) {
+        return dateUtils.formatDateTime(value);
     }
 
     return (column.valueFormatter || valueFormatter)({
@@ -106,8 +114,10 @@ const getRenderedCell = (
 
 const getComputedActions = (
     column = DEFAULT_SINGLE,
+    row = rowUtils.DEFAULT_SINGLE,
     id
 ) => (column.getActions || getActions)({
+    row,
     id
 });
 

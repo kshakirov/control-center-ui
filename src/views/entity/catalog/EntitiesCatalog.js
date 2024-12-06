@@ -1,5 +1,7 @@
 import {
-    useCallback
+    useState,
+    useCallback,
+    useEffect
 } from 'react';
 
 import {
@@ -17,15 +19,59 @@ import {
 
 import AddIcon from '@mui/icons-material/Add';
 import RefreshIcon from '@mui/icons-material/Refresh';
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import AppBar from "../../common/AppBar";
 import Navigation from "../../common/navigation/Navigation";
 import LineSeparator from "../../common/LineSeparator";
 import Autocomplete  from '../../common/Autocomplete';
+import FileUploadButton from '../../common/FileUploadButton';
 
 import EntitiesCatalogData, {
     DEFAULT_PAGINATION as DATA_DEFAULT_PAGINATION
 } from '../../common/entity/catalog/EntitiesCatalog';
+
+import CSVExportDialog from './export/CSVExportDialog';
+import CSVImportDialog from './import/CSVImportDialog';
+
+const DEFAULT_CALLBACK = () => {};
+
+const DEFAULT_ENTITY_TYPE_CONTEXT = {
+    loading: false,
+    options: [],
+    currentId: -1,
+    onCurrentIdChange: DEFAULT_CALLBACK
+};
+
+const DEFAULT_ATTRIBUTE_SET_CONTEXT = {
+    loading: false,
+    options: [],
+    currentId: -1,
+    onCurrentIdChange: DEFAULT_CALLBACK
+};
+
+const DEFAULT_DATA_CONTEXT = {
+    loading: false,
+    data: {
+        columns: [],
+        filters: {},
+        entities: [],
+        pagination: DATA_DEFAULT_PAGINATION
+    },
+    onParamsChange: DEFAULT_CALLBACK
+};
+
+const DEFAULT_CSV_EXPORT_CONTEXT = {
+    onExport: DEFAULT_CALLBACK,
+    onLoad: DEFAULT_CALLBACK,
+    onDownload: DEFAULT_CALLBACK,
+    onDelete: DEFAULT_CALLBACK
+};
+
+const DEFAULT_CSV_IMPORT_CONTEXT = {
+    onAttributesLoad: DEFAULT_CALLBACK,
+    onImport: DEFAULT_CALLBACK
+};
 
 export {
     DATA_DEFAULT_PAGINATION
@@ -34,99 +80,137 @@ export {
 export default function EntitiesCatalog({
     title = 'Entities',
     menu,
-    entityTypesLoading = false,
-    entityTypes = [],
-    entityTypeId = -1,
-    onEntityTypeIdChange = () => {},
-    attributeSetsLoading = false,
-    attributeSets = [],
-    attributeSetId = -1,
-    onAttributeSetIdChange = () => {},
-    dataLoading = false,
-    data = {
-        columns: [],
-        filters: {},
-        entities: [],
-        pagination: DATA_DEFAULT_PAGINATION
-    },
-    onDataParamsChange = () => {}
+    entityTypeContext = DEFAULT_ENTITY_TYPE_CONTEXT,
+    attributeSetContext = DEFAULT_ATTRIBUTE_SET_CONTEXT,
+    dataContext = DEFAULT_DATA_CONTEXT,
+    csvExportContext = DEFAULT_CSV_EXPORT_CONTEXT,
+    csvImportContext = DEFAULT_CSV_IMPORT_CONTEXT
 }) {
-    const changeEntityTypeId = useCallback(
-        newEntityTypeId => onEntityTypeIdChange && onEntityTypeIdChange(newEntityTypeId), [onEntityTypeIdChange]);
+    const [selectedIds, setSelectedIds] = useState(() => new Set());
+    const [csvExport, setCSVExport] = useState(false);
+    const [csvImportFile, setCSVImportFile] = useState(undefined);
 
-    const changeAttributeSetId = useCallback(
-        newAttributeSetId => onAttributeSetIdChange && onAttributeSetIdChange(newAttributeSetId), [onAttributeSetIdChange]);
+    const select = useCallback((entity, value) => setSelectedIds(selectedIds => {
+        if (value) {
+            selectedIds.add(entity.id)
+        } else {
+            selectedIds.delete(entity.id);
+        }
 
-    const changeDataFilters = useCallback(newFilters => onDataParamsChange && onDataParamsChange(oldDataParams => ({
+        return new Set(selectedIds);
+    }), []);
+
+    const closeCSVImport = useCallback(() => setCSVImportFile(undefined), []);
+
+    const onDataParamsChange = dataContext.onParamsChange || DEFAULT_DATA_CONTEXT.onParamsChange;
+
+    const changeDataFilters = useCallback(newFilters => onDataParamsChange(oldDataParams => ({
         ...oldDataParams,
         filters: (newFilters instanceof Function ? newFilters(oldDataParams.filters || {}) : newFilters)
     })), [onDataParamsChange]);
 
     const resetDataFilters = useCallback(() => changeDataFilters({}), [changeDataFilters]);
 
-    const changeDataPagination = useCallback(newPagination => onDataParamsChange && onDataParamsChange(oldDataParams => ({
+    const changeDataPagination = useCallback(newPagination => onDataParamsChange(oldDataParams => ({
         ...oldDataParams,
         pagination: (newPagination instanceof Function ? newPagination(oldDataParams.pagination || DATA_DEFAULT_PAGINATION) : newPagination)
     })), [onDataParamsChange]);
 
-    return <Stack spacing={1} marginBottom={1}>
-        <AppBar menu={menu} />
-        <Box>
-            <Container maxWidth={false}>
-                <Paper>
-                    <Stack spacing={1} paddingTop={1}>
-                        <Navigation
-                            paddingLeft={2}
-                            paddingRight={2}
-                        >
-                            <Typography variant="h5">{title}</Typography>
-                            <Stack direction="row" width="100%" spacing={1}>
-                                <Autocomplete
-                                    label="Entity type"
+    useEffect(() => {
+        setSelectedIds(new Set());
+    }, [dataContext.data?.entities]);
+
+    return <>
+        <Stack spacing={1} marginBottom={1}>
+            <AppBar menu={menu} />
+            <Box>
+                <Container maxWidth={false}>
+                    <Paper>
+                        <Stack spacing={1} paddingTop={1}>
+                            <Navigation
+                                paddingLeft={2}
+                                paddingRight={2}
+                            >
+                                <Typography variant="h5">{title}</Typography>
+                                <Stack direction="row" width="100%" spacing={1}>
+                                    <Autocomplete
+                                        label="Entity type"
+                                        size="small"
+                                        loading={entityTypeContext.loading}
+                                        value={entityTypeContext.currentId}
+                                        options={entityTypeContext.options || DEFAULT_ENTITY_TYPE_CONTEXT.options}
+                                        onChange={entityTypeContext.onCurrentIdChange} />
+                                    <Autocomplete
+                                        label="Attribute set"
+                                        size="small"
+                                        loading={attributeSetContext.loading}
+                                        value={attributeSetContext.currentId}
+                                        options={attributeSetContext.options || DEFAULT_ATTRIBUTE_SET_CONTEXT.options}
+                                        onChange={attributeSetContext.onCurrentIdChange} />
+                                </Stack>
+                                <Button
                                     size="small"
-                                    loading={entityTypesLoading}
-                                    value={entityTypeId}
-                                    options={entityTypes}
-                                    onChange={changeEntityTypeId} />
-                                <Autocomplete
-                                    label="Attribute set"
+                                    variant="contained"
+                                    component={Link}
+                                    startIcon={<AddIcon fontSize="small" />}
+                                    disabled={entityTypeContext.loading}
+                                    to={`/entities/${entityTypeContext.currentId}/new`}
+                                >New</Button>
+                                <Button
                                     size="small"
-                                    loading={attributeSetsLoading}
-                                    value={attributeSetId}
-                                    options={attributeSets}
-                                    onChange={changeAttributeSetId} />
-                            </Stack>
-                            <Button
-                                size="small"
-                                variant="contained"
-                                component={Link}
-                                startIcon={<AddIcon fontSize="small" />}
-                                disabled={entityTypesLoading}
-                                to={`/entities/${entityTypeId}/new`}
-                            >New</Button>
-                            <Button
-                                size="small"
-                                variant="outlined"
-                                color="warning"
-                                startIcon={<RefreshIcon fontSize="small" />}
-                                disabled={dataLoading}
-                                onClick={resetDataFilters}
-                            >Clear</Button>
-                        </Navigation>
-                        <LineSeparator>
-                            <EntitiesCatalogData
-                                loading={dataLoading}
-                                entityTypeId={entityTypeId}
-                                columns={data.columns}
-                                filters={data.filters}
-                                entities={data.entities}
-                                pagination={data.pagination}
-                                onFiltersChange={changeDataFilters}
-                                onPaginationChange={changeDataPagination} />
-                        </LineSeparator>
-                    </Stack>
-                </Paper>
-            </Container>
-        </Box>
-    </Stack>;
+                                    variant="outlined"
+                                    color="warning"
+                                    startIcon={<RefreshIcon fontSize="small" />}
+                                    disabled={entityTypeContext.loading || attributeSetContext.loading || dataContext.loading}
+                                    onClick={resetDataFilters}
+                                >Clear</Button>
+                                <Button
+                                    size="small"
+                                    variant="outlined"
+                                    color="success"
+                                    startIcon={<CloudDownloadIcon fontSize="small" />}
+                                    disabled={entityTypeContext.loading || attributeSetContext.loading || dataContext.loading}
+                                    onClick={() => setCSVExport(true)}
+                                >Export CSV</Button>
+                                <FileUploadButton
+                                    disabled={entityTypeContext.loading || attributeSetContext.loading || dataContext.loading}
+                                    label="Import CSV"
+                                    variant="outlined"
+                                    color="secondary"
+                                    accept=".csv"
+                                    onSelect={setCSVImportFile} />
+                            </Navigation>
+                            <LineSeparator>
+                                <EntitiesCatalogData
+                                    loading={dataContext.loading}
+                                    entityTypeId={entityTypeContext.currentId}
+                                    selectedIds={selectedIds}
+                                    columns={dataContext.data?.columns || DEFAULT_DATA_CONTEXT.data.columns}
+                                    filters={dataContext.data?.filters || DEFAULT_DATA_CONTEXT.data.filters}
+                                    entities={dataContext.data?.entities || DEFAULT_DATA_CONTEXT.data.entities}
+                                    pagination={dataContext.data?.pagination || DEFAULT_DATA_CONTEXT.data.pagination}
+                                    onSelect={select}
+                                    onFiltersChange={changeDataFilters}
+                                    onPaginationChange={changeDataPagination} />
+                            </LineSeparator>
+                        </Stack>
+                    </Paper>
+                </Container>
+            </Box>
+        </Stack>
+        {csvExport && <CSVExportDialog
+            columns={dataContext.data?.columns || DEFAULT_DATA_CONTEXT.data.columns}
+            filters={dataContext.data?.filters || DEFAULT_DATA_CONTEXT.data.filters}
+            selectedIds={selectedIds}
+            onExport={csvExportContext.onExport || DEFAULT_CSV_EXPORT_CONTEXT.onExport}
+            onLoad={csvExportContext.onLoad || DEFAULT_CSV_EXPORT_CONTEXT.onLoad}
+            onDownload={csvExportContext.onDownload || DEFAULT_CSV_EXPORT_CONTEXT.onDownload}
+            onDelete={csvExportContext.onDelete || DEFAULT_CSV_EXPORT_CONTEXT.onDelete}
+            onClose={() => setCSVExport(false)} />}
+        {csvImportFile && <CSVImportDialog
+            file={csvImportFile}
+            onAttributsLoad={csvImportContext.onAttributesLoad || DEFAULT_CSV_IMPORT_CONTEXT.onAttributesLoad}
+            onImport={csvImportContext.onImport || DEFAULT_CSV_IMPORT_CONTEXT.onImport}
+            onClose={closeCSVImport} />}
+    </>;
 };

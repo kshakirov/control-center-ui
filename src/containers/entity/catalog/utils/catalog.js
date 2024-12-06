@@ -106,6 +106,52 @@ const loadData = async (
         data
     }) => data || []);
 
+const runCSVExport = (
+    request = {}
+) => axios.post('/operations/csv-export/run', request)
+    .then(({
+        data
+    }) => data?.operationId);
+
+const loadCSVExports = entityTypeId => axios.get(`/operations/csv-export/files?entityTypeId=${entityTypeId}`)
+    .then(({
+        data
+    }) => data?.files || []);
+
+const downloadCSVExport = fileName => {
+    if (!fileName) {
+        return Promise.reject('File name is required');
+    }
+
+    return axios.post('/operations/csv-export/files', {
+        fileName
+    }, {
+        responseType: 'blob'
+    }).then(({
+        data
+    }) => ({
+        data: data,
+        fileName: fileName
+    }));
+};
+
+const deleteCSVExport = fileName => {
+    if (!fileName) {
+        return Promise.reject('File name is required');
+    }
+
+    return axios.delete('/operations/csv-export/files', {
+        data: {
+            fileName: fileName
+        }
+    });
+};
+
+const loadCSVAttributes = entityTypeId => axios.get(`/attributes/entity-type/${entityTypeId}`)
+    .then(({
+        data
+    }) => data || []);
+
 const utils = {
     getSearchParams,
     changeSearchParams,
@@ -115,7 +161,12 @@ const utils = {
     getInitialData,
     loadEntityTypes,
     loadAttributeSets,
-    loadData
+    loadData,
+    runCSVExport,
+    loadCSVExports,
+    downloadCSVExport,
+    deleteCSVExport,
+    loadCSVAttributes
 };
 
 export default utils;

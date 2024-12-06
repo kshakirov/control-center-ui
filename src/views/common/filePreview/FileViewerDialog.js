@@ -36,7 +36,7 @@ export default function FileViewerDialog({
                 size="small"
                 variant="outlined"
                 onClick={onClose}
-            >Cancel</Button>
+            >Close</Button>
         </DialogActions>
     </Dialog>;
 };

@@ -19,10 +19,10 @@ export default function BodyValue({
     const type = column.type || columnUtils.DEFAULT_SINGLE.type;
 
     if (type === columnUtils.TYPES.ACTIONS) {
-        const actions = columnUtils.getComputedActions(column, id);
+        const actions = columnUtils.getComputedActions(column, row, id);
 
         return <Stack direction="row" spacing={0.5}>{actions.map((action, index) => <IconButton
-            key={action.label || index.toString()}
+            key={action.key || action.label || index.toString()}
             size={size}
             title={action.label}
             disabled={disabled}

@@ -38,7 +38,7 @@ export default function JsonViewer({
                 variant="outlined"
                 size={size}
                 onClick={onClose}
-            >Cancel</Button>
+            >Close</Button>
         </DialogActions>
     </Dialog>
 };

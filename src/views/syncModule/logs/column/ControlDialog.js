@@ -77,7 +77,7 @@ export default function ControlDialog({
                 size="small"
                 variant="outlined"
                 onClick={handleCancel}
-            >Cancel</Button>
+            >Close</Button>
             <Button
                 size="small"
                 variant="contained"

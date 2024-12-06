@@ -25,8 +25,17 @@ export default function DeleteFileDialog({
             <DialogContentText>Are you sure you want to delete the "{fileName}" file?</DialogContentText>
         </DialogContent>
         <DialogActions>
-            <Button color="error" onClick={delette}>Yes</Button>
-            <Button onClick={close}>Close</Button>
+            <Button
+                size="small"
+                variant="contained"
+                color="error"
+                onClick={delette}
+            >Yes</Button>
+            <Button
+                size="small"
+                variant="outlined"
+                onClick={close}
+            >Close</Button>
         </DialogActions>
     </Dialog>;
 }

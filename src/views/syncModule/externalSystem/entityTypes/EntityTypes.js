@@ -21,7 +21,7 @@ import EditDialog from './EditDialog';
 import DeleteDialog from './DeleteDialog';
 
 const createColumns = (
-    onSelect  = () => {},
+    onSelect = () => {},
     onDelete = () => {}
 ) => [
     {

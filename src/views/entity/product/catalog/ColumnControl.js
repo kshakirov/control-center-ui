@@ -103,7 +103,7 @@ export default function Controls(props) {
               />
             </DialogContent>
             <DialogActions>
-              <Button onClick={handleCancel}>Cancel</Button>
+              <Button onClick={handleCancel}>Close</Button>
               <Button onClick={handleClose}>Search</Button>
             </DialogActions>
           </Dialog>

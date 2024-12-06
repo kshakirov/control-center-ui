@@ -73,7 +73,7 @@ export default function WebcamCaptureDialog({
             <Button
                 size="small"
                 variant="outlined"
-                onClick={onClose}>Cancel</Button>
+                onClick={onClose}>Close</Button>
         </DialogActions>
     </Dialog>;
 };

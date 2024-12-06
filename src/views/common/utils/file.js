@@ -11,9 +11,8 @@ const readFile = async file => {
     return await file.text();
 };
 
-const parseCSV = (
-    text = '',
-    useHeader = true
+const parseCSVData = (
+    text = ''
 ) => {
     const csv = Papa.parse(text, {
         delimiter: ',',
@@ -27,6 +26,23 @@ const parseCSV = (
             message
         }) => console.warn(`[${code}]: ${message}`));
     }
+
+    return csv;
+};
+
+const parseCSVHeaders = (
+    text = ''
+) => {
+    const csv = parseCSVData(text);
+
+    return csv.data.length > 0 ? csv.data[0] : [];
+};
+
+const parseCSV = (
+    text = '',
+    useHeader = true
+) => {
+    const csv = parseCSVData(text);
 
     if (csv.data.length === 0) {
         return {};
@@ -87,6 +103,7 @@ const formatSizeWithUnit = (
 const utils = {
     readFile,
     parseCSV,
+    parseCSVHeaders,
     formatSize,
     formatSizeUnit,
     formatSizeWithUnit

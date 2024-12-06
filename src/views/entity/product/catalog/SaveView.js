@@ -84,7 +84,7 @@ export default function SaveView(props) {
               }
             </DialogContent>
             <DialogActions>
-              <Button onClick={handleCancel}>Cancel</Button>
+              <Button onClick={handleCancel}>Close</Button>
               <Button onClick={handleSave}>Save</Button>
             </DialogActions>
           </Dialog>

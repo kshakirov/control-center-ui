@@ -1,8 +1,14 @@
 import {
     useState,
+    useMemo,
     useEffect,
     useCallback
 } from 'react';
+
+import {
+    Alert,
+    Snackbar
+} from '@mui/material';
 
 import MENUS from '../../../navigation/menus';
 
@@ -13,6 +19,9 @@ import EntitiesCatalogView, {
 import catalogUtils from './utils/catalog';
 
 export default function EntitiesCatalog() {
+    const [message, setMessage] = useState(undefined);
+    const [error, setError] = useState(undefined);
+
     const [entityTypesLoading, setEntityTypesLoading] = useState(true);
     const [entityTypes, setEntityTypes] = useState([]);
     const [entityTypeId, setEntityTypeId] = useState(catalogUtils.getInitialEntityTypeId);
@@ -110,6 +119,46 @@ export default function EntitiesCatalog() {
         return newEntityTypeId;
     }), [changeAttributeSetIdImpl]);
 
+    const runCSVExport = useCallback((
+        request = {}
+    ) => catalogUtils.runCSVExport({
+            ...request,
+            entityTypeId
+        })
+        .then(operationId => setMessage(`Operation '${operationId}' started`))
+        .catch(error => {
+            setError(error.response?.data?.error || error.message);
+            throw error;
+        }), [entityTypeId]);
+
+    const loadCSVExports = useCallback(() => catalogUtils
+        .loadCSVExports(entityTypeId)
+        .catch(error => {
+            setError(error.response?.data?.error || error.message);
+            throw error;
+        }), [entityTypeId]);
+
+    const downloadCSVExport = useCallback(exportToDownload => catalogUtils
+        .downloadCSVExport(exportToDownload.fileName)
+        .catch(error => {
+            setError(error.response?.data?.error || error.message);
+            throw error;
+        }), []);
+
+    const deleteCSVExport = useCallback(exportToDelete => catalogUtils
+        .deleteCSVExport(exportToDelete.fileName)
+        .catch(error => {
+            setError(error.response?.data?.error || error.message);
+            throw error;
+        }), []);
+
+    const loadCSVAttributes = useCallback(() => catalogUtils
+        .loadCSVAttributes(entityTypeId)
+        .catch(error => {
+            setError(error.response?.data?.error || error.message);
+            throw error;
+        }), [entityTypeId]);
+
     useEffect(() => {
         setEntityTypesLoading(true);
         catalogUtils.loadEntityTypes()
@@ -130,17 +179,56 @@ export default function EntitiesCatalog() {
             .finally(() => setEntityTypesLoading(false));
     }, [changeEntityTypeId]);
 
-    return <EntitiesCatalogView
-        menu={MENUS.ENTITY}
-        entityTypesLoading={entityTypesLoading}
-        entityTypes={entityTypes}
-        entityTypeId={entityTypeId}
-        onEntityTypeIdChange={changeEntityTypeId}
-        attributeSetsLoading={attributeSetsLoading}
-        attributeSets={attributeSets}
-        attributeSetId={attributeSetId}
-        onAttributeSetIdChange={changeAttributeSetId}
-        dataLoading={dataLoading}
-        data={data}
-        onDataParamsChange={changeDataParams} />;
+    const entityTypeContext = useMemo(() => ({
+        loading: entityTypesLoading,
+        options: entityTypes,
+        currentId: entityTypeId,
+        onCurrentIdChange: changeEntityTypeId
+    }), [entityTypesLoading, entityTypes, entityTypeId, changeEntityTypeId]);
+
+    const attributeSetContext = useMemo(() => ({
+        loading: attributeSetsLoading,
+        options: attributeSets,
+        currentId: attributeSetId,
+        onCurrentIdChange: changeAttributeSetId
+    }), [attributeSetsLoading, attributeSets, attributeSetId, changeAttributeSetId]);
+
+    const dataContext = useMemo(() => ({
+        loading: dataLoading,
+        data: data,
+        onParamsChange: changeDataParams
+    }), [dataLoading, data, changeDataParams]);
+
+    const csvExportContext = useMemo(() => ({
+        onExport: runCSVExport,
+        onLoad: loadCSVExports,
+        onDownload: downloadCSVExport,
+        onDelete: deleteCSVExport
+    }), [runCSVExport, loadCSVExports, downloadCSVExport, deleteCSVExport]);
+
+    const csvImportContext = useMemo(() => ({
+        onAttributesLoad: loadCSVAttributes,
+        onImport: () => {
+            console.log('TODO');
+        }
+    }), [loadCSVAttributes]);
+
+    const closeMessage = useCallback(() => setMessage(undefined), []);
+    const closeError = useCallback(() => setError(undefined), []);
+
+    return <>
+        <EntitiesCatalogView
+            menu={MENUS.ENTITY}
+            entityTypeContext={entityTypeContext}
+            attributeSetContext={attributeSetContext}
+            dataContext={dataContext}
+            csvExportContext={csvExportContext}
+            csvImportContext={csvImportContext} />
+        <Snackbar open={!!message} autoHideDuration={6000} onClose={closeMessage}>
+            <Alert severity="info" variant="filled" onClose={closeMessage}>{message}</Alert>
+        </Snackbar>
+        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
+            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
+        </Snackbar>
+    </>;
 }

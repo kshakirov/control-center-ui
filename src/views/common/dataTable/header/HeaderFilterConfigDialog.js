@@ -87,7 +87,7 @@ export default function HeaderFilterConfigDialog({
             <Button
                 variant="outlined"
                 size={size}
-                onClick={onClose}>Cancel</Button>
+                onClick={onClose}>Close</Button>
         </DialogActions>
     </Dialog>;
 }

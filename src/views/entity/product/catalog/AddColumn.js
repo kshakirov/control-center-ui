@@ -94,7 +94,7 @@ export default function AddColumns(props) {
               </FormControl>
             </DialogContent>
             <DialogActions>
-              <Button onClick={handleCancel}>Cancel</Button>
+              <Button onClick={handleCancel}>Close</Button>
             </DialogActions>
           </Dialog>
           

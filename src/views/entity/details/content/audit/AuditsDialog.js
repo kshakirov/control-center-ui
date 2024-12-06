@@ -23,7 +23,7 @@ export default function AuditsDialog({
                 size="small"
                 variant="outlined"
                 onClick={onClose}
-            >Cancel</Button>
+            >Close</Button>
         </DialogActions>
     </Dialog>;
 }
