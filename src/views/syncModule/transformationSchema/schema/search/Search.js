@@ -34,7 +34,7 @@ const Content = styled(Stack)(({
 const Counter = styled('div')(({
     theme
 }) => ({
-    textWrap: 'nowrap',
+    whiteSpace: 'nowrap',
     color: theme.palette.grey[500]
 }));
 

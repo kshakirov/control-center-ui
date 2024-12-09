@@ -54,9 +54,6 @@ export default function DataList({
                 startIcon={<AddIcon fontSize="inherit" />}
                 size={size}
                 component={Link}
-                sx={{
-                    textWrap: 'nowrap'
-                }}
                 to={`/${newUrl}`}>New</Button>,
             ...(slots?.topComponents?.right || []),
         ]

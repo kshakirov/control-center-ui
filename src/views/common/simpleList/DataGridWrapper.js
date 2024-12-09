@@ -49,7 +49,7 @@ export default function PimsDataGridWrapper({
                     color="primary"
                     component={Link}
                     sx={{
-                        textWrap: 'nowrap'
+                        whiteSpace: 'nowrap'
                     }}
                     to={`/${newUrl}`}>{newEntity ? `NEW ${newEntity}` : 'NEW'}</Button>}
                 {slots?.topComponents?.right || []}

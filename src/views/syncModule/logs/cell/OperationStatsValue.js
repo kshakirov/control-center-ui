@@ -16,7 +16,7 @@ import {
 } from 'react-router-dom';
 
 const Row = styled('div')(() => ({
-    textWrap: 'nowrap'
+    whiteSpace: 'nowrap'
 }));
 
 const RowHilight = styled('span')(() => ({

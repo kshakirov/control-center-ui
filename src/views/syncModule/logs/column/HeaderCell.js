@@ -9,7 +9,7 @@ import {
 import ColumnControl from './Control';
 
 const HeaderCellContent = styled(TableCell)(() => ({
-    textWrap: 'nowrap'
+    whiteSpace: 'nowrap'
 }));
 
 export default function HeaderCell({

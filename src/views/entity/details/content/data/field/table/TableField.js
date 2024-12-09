@@ -38,7 +38,7 @@ import useValue from '../hooks/useValue';
 import useIdGenerator from '../hooks/useIdGenerator';
 
 const HeaderTitle = styled('div')(() => ({
-    textWrap: 'nowrap'
+    whiteSpace: 'nowrap'
 }));
 
 const calculateVbrActionChanges = (

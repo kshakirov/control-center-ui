@@ -3,7 +3,7 @@ import {
 } from '@mui/material/styles';
 
 const TextWrapperComponent = styled('div')(() => ({
-    textWrap: 'nowrap',
+    whiteSpace: 'nowrap',
     overflow: 'hidden',
     textOverflow: 'ellipsis'
 }));

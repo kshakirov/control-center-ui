@@ -31,7 +31,7 @@ import DataValue from './data/DataValue';
 import filterUtils from './utils/filter';
 
 const HeaderTitle = styled('div')(() => ({
-    textWrap: 'nowrap'
+    whiteSpace: 'nowrap'
 }));
 
 const ROWS_PER_PAGE_OPTIONS = [10, 25, 50, 100];

@@ -19,7 +19,7 @@ import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 const StyledSpan = styled('span')(({
     maxWidth
 }) => ({
-    textWrap: 'nowrap',
+    whiteSpace: 'nowrap',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
     textTransform: 'initial',
