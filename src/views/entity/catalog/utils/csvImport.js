@@ -45,12 +45,15 @@ const prepareRequest = (
 ) => ({
     ...data,
     mappings: (data.mappings || [])
-        .filter(mapping => mapping.export)
+        .filter(mapping => mapping.export && mapping.attributeChain?.chain?.length > 0 && !!mapping.attributeChain.chain[0].attributeId)
         .map(mapping => ({
             columnName: mapping.name,
-            output: mapping.attributeChain.chain
-                ?.map(chainItem => chainItem.attributeId)
-                .join('.')
+            attribute: {
+                id: mapping.attributeChain.chain[0].attributeId,
+                searchBy: mapping.attributeChain.chain
+                    ?.map(chainItem => chainItem.attributeId)
+                    .join('.')
+            }
         }))
 });
 
