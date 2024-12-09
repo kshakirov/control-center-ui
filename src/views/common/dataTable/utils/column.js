@@ -90,7 +90,19 @@ const getFormattedValue = (
         return option ? getOptionLabel(option) : value;
     }
 
-    if (type === TYPES.DATE && column.valueFormatter !== valueFormatter) {
+    if (type === TYPES.BOOLEAN && (!column.valueFormatter || column.valueFormatter === valueFormatter)) {
+        if (value === true) {
+            return 'Yes';
+        }
+
+        if (value === false) {
+            return 'No';
+        }
+
+        return undefined;
+    }
+
+    if (type === TYPES.DATE && (!column.valueFormatter || column.valueFormatter === valueFormatter)) {
         return dateUtils.formatDateTime(value);
     }
 

@@ -13,8 +13,7 @@ export default function BodyValue({
     disabled = false,
     column = columnUtils.DEFAULT_SINGLE,
     row = rowUtils.DEFAULT_SINGLE,
-    id,
-    value
+    id
 }) {
     const type = column.type || columnUtils.DEFAULT_SINGLE.type;
 
@@ -30,6 +29,7 @@ export default function BodyValue({
         >{action.icon}</IconButton>)}</Stack>;
     }
 
+    const value = rowUtils.getValue(row, column.field);
     const realValue = columnUtils.getRealValue(column, value);
     const formattedValue = columnUtils.getFormattedValue(column, realValue);
     const renderedCell = columnUtils.getRenderedCell(column, row, id, realValue, formattedValue);

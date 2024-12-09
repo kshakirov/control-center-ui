@@ -4,29 +4,13 @@ import {
 } from 'react';
 
 import {
-    styled
-} from '@mui/material/styles';
-
-import {
     Link
 } from 'react-router-dom';
 
-import {
-    Tooltip
-} from '@mui/material';
-
-import StorageIcon from '@mui/icons-material/Storage';
-import StarRateIcon from '@mui/icons-material/StarRate';
-import PriorityHighIcon from '@mui/icons-material/PriorityHigh';
-import VisibilityIcon from '@mui/icons-material/Visibility';
-
 import Autocomplete  from '../../common/Autocomplete';
-import DataList from '../../container/DataList';
-
-const ConstraintsWrapper = styled('div')(() => ({
-    display: 'flex',
-    alignItems: 'center'
-}));
+import DataList, {
+    utils as dataListUtils
+} from '../../container/DataList';
 
 const ALL_ENTITY_TYPE = {
     id: -1,
@@ -66,17 +50,28 @@ const createColumns = entityTypeId => {
             width: 130
         },
         {
-            field: 'constraints',
-            headerName: 'Constraints',
-            width: 120,
-            filterable: false,
-            sortable: false,
-            renderCell: ({ value }) => <ConstraintsWrapper>
-                {value.indexed && <Tooltip title="Indexed"><StorageIcon fontSize="small" /></Tooltip>}
-                {value.unique && <Tooltip title="Unique"><StarRateIcon fontSize="small" /></Tooltip>}
-                {value.required && <Tooltip title="Required"><PriorityHighIcon fontSize="small" /></Tooltip>}
-                {value.readOnly && <Tooltip title="Read-Only"><VisibilityIcon fontSize="small" /></Tooltip>}
-            </ConstraintsWrapper>
+            type: dataListUtils.column.TYPES.BOOLEAN,
+            field: 'constraints.indexed',
+            headerName: 'Indexed',
+            width: 130
+        },
+        {
+            type: dataListUtils.column.TYPES.BOOLEAN,
+            field: 'constraints.unique',
+            headerName: 'Unique',
+            width: 130
+        },
+        {
+            type: dataListUtils.column.TYPES.BOOLEAN,
+            field: 'constraints.required',
+            headerName: 'Required',
+            width: 130
+        },
+        {
+            type: dataListUtils.column.TYPES.BOOLEAN,
+            field: 'constraints.readOnly',
+            headerName: 'Read only',
+            width: 130
         },
         {
             field: 'entityTypes',

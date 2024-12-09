@@ -25,8 +25,7 @@ export default function BodyRow({
                 disabled={disabled}
                 column={column}
                 row={row}
-                id={id}
-                value={row[column.field]} />
+                id={id} />
         </Cell>)}
     </TableRow>;
 };

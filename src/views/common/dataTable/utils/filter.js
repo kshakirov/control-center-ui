@@ -33,11 +33,11 @@ const BOOLEAN_OPTIONS = {
     },
     TRUE: {
         id: 'true',
-        name: 'True'
+        name: 'Yes'
     },
     FALSE: {
         id: 'false',
-        name: 'False'
+        name: 'No'
     }
 };
 
@@ -314,7 +314,6 @@ const evaluateFilter = (
     value
 ) => {
     const realValue = columnUtils.getRealValue(column, value);
-    const formattedValue = columnUtils.getFormattedValue(column, realValue);
 
     // General
 
@@ -328,27 +327,29 @@ const evaluateFilter = (
     
     // Specific
 
-    if (filter.type === columnUtils.TYPES.STRING) {
-        return evaluateStringFilter(filter, formattedValue);
+    const type = column.type || columnUtils.DEFAULT_SINGLE.type;
+
+    if (type === columnUtils.TYPES.STRING) {
+        return evaluateStringFilter(filter, columnUtils.getFormattedValue(column, realValue));
     }
 
-    if (filter.type === columnUtils.TYPES.NUMBER || filter.type === columnUtils.TYPES.DECIMAL) {
+    if (type === columnUtils.TYPES.NUMBER || type === columnUtils.TYPES.DECIMAL) {
         return evaluateNumberFilter(filter, realValue);
     }
 
-    if (filter.type === columnUtils.TYPES.BOOLEAN) {
+    if (type === columnUtils.TYPES.BOOLEAN) {
         return realValue === filter.value;
     }
 
-    if (filter.type === columnUtils.TYPES.DATE) {
+    if (type === columnUtils.TYPES.DATE) {
         // TODO
     }
 
-    if (filter.type === columnUtils.TYPES.SINGLE_SELECT) {
+    if (type === columnUtils.TYPES.SINGLE_SELECT) {
         return realValue === filter.value;
     }
 
-    if (filter.type === columnUtils.TYPES.ARRAY) {
+    if (type === columnUtils.TYPES.ARRAY) {
         return evaluateArrayFilter(filter, realValue);
     }
 
@@ -375,7 +376,7 @@ const filter = (
             ] = parsedFilters[i];
 
             const column = columns.get(field);
-            if (column && !evaluateFilter(column, filter, sourceItem[field])) {
+            if (column && !evaluateFilter(column, filter, rowUtils.getValue(sourceItem, column.field))) {
                 return false;
             }
         }

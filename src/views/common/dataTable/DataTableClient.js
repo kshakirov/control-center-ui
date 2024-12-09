@@ -51,7 +51,7 @@ const DataTableClient = forwardRef(({
         total: filteredRows.length
     }));
 
-    const sortedRows = useMemo(() => sortUtils.sort(sorts, filteredRows), [filteredRows, sorts]);
+    const sortedRows = useMemo(() => sortUtils.sort(columnsAsMapByField, sorts, filteredRows), [columnsAsMapByField, filteredRows, sorts]);
 
     const currentPageRows = useMemo(() => {
         const start = pagination.page * pagination.rowsPerPage;
