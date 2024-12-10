@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 
 export default function DashboardCard(props) {
     return (
-        <Link to={`/${props.url}`}>
+        <Link to={props.url}>
           <Card sx={{ maxWidth: 345 }}>
             <CardActionArea>
               <CardMedia
