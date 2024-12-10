@@ -46,15 +46,22 @@ const prepareRequest = (
     ...data,
     mappings: (data.mappings || [])
         .filter(mapping => mapping.export && mapping.attributeChain?.chain?.length > 0 && !!mapping.attributeChain.chain[0].attributeId)
-        .map(mapping => ({
-            columnName: mapping.name,
-            attribute: {
-                id: mapping.attributeChain.chain[0].attributeId,
-                searchBy: mapping.attributeChain.chain
-                    ?.map(chainItem => chainItem.attributeId)
-                    .join('.')
+        .map(mapping => {
+            const mappingResult = {
+                columnName: mapping.name,
+                attribute: {
+                    id: mapping.attributeChain.chain[0].attributeId
+                }
+            };
+
+            if (mapping.attributeChain.chain.length > 1) {
+                mappingResult.attribute.searchBy = mapping.attributeChain.chain
+                    .map(chainItem => chainItem.attributeId)
+                    .join('.');
             }
-        }))
+
+            return mappingResult;
+        })
 });
 
 const utils = {
