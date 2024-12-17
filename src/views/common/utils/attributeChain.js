@@ -2,6 +2,12 @@ import attributeValueTypeUtils from '../../entity/attribute/utils/valueType';
 
 let attributeChainCounter = 0;
 
+const ID_ATTRIBUTE = {
+    id: 'id',
+    name: 'PIMS ID',
+    type: attributeValueTypeUtils.TYPES.INTEGER.id
+};
+
 const DEFAULT_ATTRIBUTES_RESOLVER = () => Promise.resolve([]);
 const DEFAULT_DEFAULT_ATTRIBUTE_RESOLVER = (
     availableAttributes = []
@@ -12,11 +18,7 @@ const createIndex = () => `attribute-chain-${attributeChainCounter++}`;
 const createAvailableAttributes = (
     availableAttributes = []
 ) => [
-    {
-        id: 'id',
-        name: 'PIMS ID',
-        type: attributeValueTypeUtils.TYPES.INTEGER.id
-    },
+    ID_ATTRIBUTE,
     ...availableAttributes
 ];
 
@@ -157,6 +159,7 @@ const search = (
 };
 
 const utils = {
+    ID_ATTRIBUTE,
     DEFAULT_ATTRIBUTES_RESOLVER,
     createAvailableAttributes,
     createChainsForLoading,

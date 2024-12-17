@@ -10,6 +10,7 @@ import {
     DialogTitle,
     DialogContent,
     DialogActions,
+    Paper,
     Button
 } from '@mui/material';
 
@@ -114,18 +115,19 @@ export default function EntitiesReferenceDialog({
     return <Dialog open maxWidth="xl" fullWidth onClose={onClose}>
         <DialogTitle>Select reference</DialogTitle>
         <DialogContent dividers>
-            <EntitiesCatalog
-                paper
-                loading={loading}
-                entityTypeId={entityTypeId}
-                selectedIds={selectedIds}
-                columns={data.columns}
-                filters={data.filters}
-                entities={data.entities}
-                pagination={data.pagination}
-                onSelect={select}
-                onFiltersChange={changeFilters}
-                onPaginationChange={changePagination} />
+            <Paper>
+                <EntitiesCatalog
+                    loading={loading}
+                    entityTypeId={entityTypeId}
+                    selectedIds={selectedIds}
+                    columns={data.columns}
+                    filters={data.filters}
+                    entities={data.entities}
+                    pagination={data.pagination}
+                    onSelect={select}
+                    onFiltersChange={changeFilters}
+                    onPaginationChange={changePagination} />
+            </Paper>
         </DialogContent>
         <DialogActions>
             <Button

@@ -5,6 +5,7 @@ import {
 } from 'react';
 
 import {
+    Badge,
     Box,
     Stack,
     Container,
@@ -20,6 +21,7 @@ import {
 import AddIcon from '@mui/icons-material/Add';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
+import SettingsIcon from '@mui/icons-material/Settings';
 
 import AppBar from "../../common/AppBar";
 import Navigation from "../../common/navigation/Navigation";
@@ -31,6 +33,7 @@ import EntitiesCatalogData, {
     DEFAULT_PAGINATION as DATA_DEFAULT_PAGINATION
 } from '../../common/entity/catalog/EntitiesCatalog';
 
+import AttributeSetAdvancedDialog from './attributeSet/AttributeSetAdvancedDialog';
 import CSVExportDialog from './export/CSVExportDialog';
 import CSVImportDialog from './import/CSVImportDialog';
 
@@ -50,6 +53,13 @@ const DEFAULT_ATTRIBUTE_SET_CONTEXT = {
     options: [],
     currentId: -1,
     onCurrentIdChange: DEFAULT_CALLBACK
+};
+
+const DEFAULT_MASKS_CONTEXT = {
+    active: false,
+    attributeChainAttributesResolver: attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
+    onDataLoad: DEFAULT_CALLBACK,
+    onApply: DEFAULT_CALLBACK
 };
 
 const DEFAULT_DATA_CONTEXT = {
@@ -85,11 +95,13 @@ export default function EntitiesCatalog({
     menu,
     entityTypeContext = DEFAULT_ENTITY_TYPE_CONTEXT,
     attributeSetContext = DEFAULT_ATTRIBUTE_SET_CONTEXT,
+    masksContext = DEFAULT_MASKS_CONTEXT,
     dataContext = DEFAULT_DATA_CONTEXT,
     csvExportContext = DEFAULT_CSV_EXPORT_CONTEXT,
     csvImportContext = DEFAULT_CSV_IMPORT_CONTEXT
 }) {
     const [selectedIds, setSelectedIds] = useState(() => new Set());
+    const [attributeSetAdvanced, setAttributeSetAdvanced] = useState(false);
     const [csvExport, setCSVExport] = useState(false);
     const [csvImportFile, setCSVImportFile] = useState(undefined);
 
@@ -150,6 +162,20 @@ export default function EntitiesCatalog({
                                         value={attributeSetContext.currentId}
                                         options={attributeSetContext.options || DEFAULT_ATTRIBUTE_SET_CONTEXT.options}
                                         onChange={attributeSetContext.onCurrentIdChange} />
+                                    <Button
+                                        size="small"
+                                        variant="outlined"
+                                        disabled={attributeSetContext.loading}
+                                        onClick={() => setAttributeSetAdvanced(true)}
+                                    >
+                                        <Badge
+                                            variant="dot"
+                                            color="warning"
+                                            invisible={!masksContext.active}
+                                        >
+                                            <SettingsIcon fontSize="small" />
+                                        </Badge>
+                                    </Button>
                                 </Stack>
                                 <Button
                                     size="small"
@@ -201,6 +227,12 @@ export default function EntitiesCatalog({
                 </Container>
             </Box>
         </Stack>
+        {attributeSetAdvanced && <AttributeSetAdvancedDialog
+            active={masksContext.active || DEFAULT_MASKS_CONTEXT.active}
+            attributeChainAttributesResolver={masksContext.attributeChainAttributesResolver || DEFAULT_MASKS_CONTEXT.attributeChainAttributesResolver}
+            onDataLoad={masksContext.onDataLoad || DEFAULT_MASKS_CONTEXT.onDataLoad}
+            onApply={masksContext.onApply || DEFAULT_MASKS_CONTEXT.onApply}
+            onClose={() => setAttributeSetAdvanced(false)} />}
         {csvExport && <CSVExportDialog
             columns={dataContext.data?.columns || DEFAULT_DATA_CONTEXT.data.columns}
             filters={dataContext.data?.filters || DEFAULT_DATA_CONTEXT.data.filters}

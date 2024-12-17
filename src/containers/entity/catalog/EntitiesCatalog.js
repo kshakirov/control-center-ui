@@ -30,6 +30,8 @@ export default function EntitiesCatalog() {
     const [attributeSets, setAttributeSets] = useState([]);
     const [attributeSetId, setAttributeSetId] = useState(catalogUtils.getInitialAttributeSetId);
 
+    const [masks, setMasks] = useState(catalogUtils.getInitialMasks);
+
     const [dataLoading, setDataLoading] = useState(true);
     const [data, setData] = useState(catalogUtils.getInitialData);
 
@@ -39,13 +41,18 @@ export default function EntitiesCatalog() {
             ...(newDataParams instanceof Function ? newDataParams(oldData) : newDataParams)
         };
 
-        if (oldData.entityTypeId !== newData.entityTypeId || oldData.attributeSetId !== newData.attributeSetId) {
+        if (
+            oldData.entityTypeId !== newData.entityTypeId ||
+            oldData.attributeSetId !== newData.attributeSetId ||
+            JSON.stringify(oldData.masks) !== JSON.stringify(newData.masks)
+        ) {
             newData.filters = {};
         }
 
         if (
             oldData.entityTypeId !== newData.entityTypeId ||
             oldData.attributeSetId !== newData.attributeSetId ||
+            JSON.stringify(oldData.masks) !== JSON.stringify(newData.masks) ||
             oldData.pagination?.rowsPerPage !== newData.pagination?.rowsPerPage ||
             JSON.stringify(oldData.filters) !== JSON.stringify(newData.filters)
         ) {
@@ -65,7 +72,7 @@ export default function EntitiesCatalog() {
         });
 
         setDataLoading(true);
-        catalogUtils.loadData(newData.entityTypeId, newData.attributeSetId, [], newData.filters, newData.pagination)
+        catalogUtils.loadData(newData.entityTypeId, newData.attributeSetId, newData.masks, newData.filters, newData.pagination)
             .then(setData)
             .catch(e => console.log(e))
             .finally(() => setDataLoading(false));
@@ -73,23 +80,45 @@ export default function EntitiesCatalog() {
         return newData;
     }), []);
 
-    const changeAttributeSetIdImpl = useCallback((entityTypeId, attributeSetIdToChange) => setAttributeSetId(attributeSetId => {
-        const newAttributeSetId = (attributeSetIdToChange instanceof Function ? attributeSetIdToChange(attributeSetId) : attributeSetIdToChange);
+    const changeMasksImpl = useCallback((
+        masksToChange,
+        additionalDataParamsToChange = {}
+    ) => setMasks(masks => {
+        const newMasks = (masksToChange instanceof Function ? masksToChange(masks) : masksToChange);
+
+        catalogUtils.changeSearchParams({
+            masks: newMasks.length > 0 ? JSON.stringify(newMasks) : undefined
+        });
         
+        changeDataParams(data => ({
+            ...(additionalDataParamsToChange instanceof Function ? additionalDataParamsToChange(data) : additionalDataParamsToChange),
+            masks: newMasks
+        }));
+        
+        return newMasks;
+    }), [changeDataParams]);
+
+    const changeMasks = useCallback(attributeChains => changeMasksImpl(catalogUtils.prepareMasks(attributeChains)), [changeMasksImpl]);
+
+    const changeAttributeSetIdImpl = useCallback((
+        attributeSetIdToChange,
+        additionalDataParamsToChange = {}
+    ) => setAttributeSetId(attributeSetId => {
+        const newAttributeSetId = (attributeSetIdToChange instanceof Function ? attributeSetIdToChange(attributeSetId) : attributeSetIdToChange);
+
         catalogUtils.changeSearchParams({
             attributeSetId: newAttributeSetId
         });
-        
-        changeDataParams({
-            entityTypeId,
+
+        changeMasksImpl(oldMasks => newAttributeSetId !== attributeSetId ? [] : oldMasks, data => ({
+            ...(additionalDataParamsToChange instanceof Function ? additionalDataParamsToChange(data) : additionalDataParamsToChange),
             attributeSetId: newAttributeSetId
-        });
+        }));
         
         return newAttributeSetId;
-    }), [changeDataParams]);
+    }), [changeMasksImpl]);
 
-    const changeAttributeSetId = useCallback(
-        attributeSetIdToChange => changeAttributeSetIdImpl(entityTypeId, attributeSetIdToChange), [changeAttributeSetIdImpl, entityTypeId]);
+    const changeAttributeSetId = useCallback(attributeSetIdToChange => changeAttributeSetIdImpl(attributeSetIdToChange), [changeAttributeSetIdImpl]);
 
     const changeEntityTypeId = useCallback(entityTypeIdToChange => setEntityTypeId(entityTypeId => {
         const newEntityTypeId = (entityTypeIdToChange instanceof Function ? entityTypeIdToChange(entityTypeId) : entityTypeIdToChange);
@@ -102,7 +131,7 @@ export default function EntitiesCatalog() {
         catalogUtils.loadAttributeSets(newEntityTypeId)
             .then(attributeSets => {
                 setAttributeSets(attributeSets);
-                changeAttributeSetIdImpl(newEntityTypeId, oldAttributeSetId => {
+                changeAttributeSetIdImpl(oldAttributeSetId => {
                     if (oldAttributeSetId >= 0) {
                         const oldAttributeSet = attributeSets.find(attributeSet => attributeSet.id === oldAttributeSetId);
                         if (oldAttributeSet) {
@@ -111,6 +140,8 @@ export default function EntitiesCatalog() {
                     }
 
                     return attributeSets.length > 0 ? attributeSets[0].id : -1;
+                }, {
+                    entityTypeId: newEntityTypeId
                 });
             })
             .catch(e => console.log(e))
@@ -118,6 +149,22 @@ export default function EntitiesCatalog() {
         
         return newEntityTypeId;
     }), [changeAttributeSetIdImpl]);
+
+    const loadMasksData = useCallback(() => catalogUtils
+        .loadMasksData(entityTypeId, attributeSetId, masks)
+        .catch(error => {
+            setError(error.response?.data?.error || error.message);
+            throw error;
+        }), [entityTypeId, attributeSetId, masks]);
+
+    const attributeChainAttributesResolver = useCallback(entityTypeId => catalogUtils.loadEntityTypeAttributes(entityTypeId), []);
+
+    const loadCurrentEntityTypeAttributes = useCallback(() => catalogUtils
+        .loadEntityTypeAttributes(entityTypeId)
+        .catch(error => {
+            setError(error.response?.data?.error || error.message);
+            throw error;
+        }), [entityTypeId]);
 
     const runCSVExport = useCallback((
         request = {}
@@ -165,15 +212,6 @@ export default function EntitiesCatalog() {
             throw error;
         }), [entityTypeId]);
 
-    const attributeChainAttributesResolver = useCallback(entityTypeId => catalogUtils.loadEntityTypeAttributes(entityTypeId), []);
-
-    const loadCSVAttributes = useCallback(() => catalogUtils
-        .loadEntityTypeAttributes(entityTypeId)
-        .catch(error => {
-            setError(error.response?.data?.error || error.message);
-            throw error;
-        }), [entityTypeId]);
-
     useEffect(() => {
         setEntityTypesLoading(true);
         catalogUtils.loadEntityTypes()
@@ -208,6 +246,13 @@ export default function EntitiesCatalog() {
         onCurrentIdChange: changeAttributeSetId
     }), [attributeSetsLoading, attributeSets, attributeSetId, changeAttributeSetId]);
 
+    const masksContext = useMemo(() => ({
+        active: masks.length > 0,
+        attributeChainAttributesResolver: attributeChainAttributesResolver,
+        onDataLoad: loadMasksData,
+        onApply: changeMasks
+    }), [masks, attributeChainAttributesResolver, loadMasksData, changeMasks]);
+
     const dataContext = useMemo(() => ({
         loading: dataLoading,
         data: data,
@@ -224,8 +269,8 @@ export default function EntitiesCatalog() {
     const csvImportContext = useMemo(() => ({
         onImport: runCSVImport,
         attributeChainAttributesResolver: attributeChainAttributesResolver,
-        onAttributesLoad: loadCSVAttributes
-    }), [runCSVImport, attributeChainAttributesResolver, loadCSVAttributes]);
+        onAttributesLoad: loadCurrentEntityTypeAttributes
+    }), [runCSVImport, attributeChainAttributesResolver, loadCurrentEntityTypeAttributes]);
 
     const closeMessage = useCallback(() => setMessage(undefined), []);
     const closeError = useCallback(() => setError(undefined), []);
@@ -235,6 +280,7 @@ export default function EntitiesCatalog() {
             menu={MENUS.ENTITY}
             entityTypeContext={entityTypeContext}
             attributeSetContext={attributeSetContext}
+            masksContext={masksContext}
             dataContext={dataContext}
             csvExportContext={csvExportContext}
             csvImportContext={csvImportContext} />

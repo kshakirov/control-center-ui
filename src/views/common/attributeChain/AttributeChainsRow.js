@@ -10,15 +10,15 @@ import {
 import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
 import DeleteIcon from '@mui/icons-material/Delete';
 
-import AttributeChain from '../../../common/attributeChain/AttributeChain';
+import AttributeChain from './AttributeChain';
 
-import attributeChainUtils from '../../../common/utils/attributeChain';
+import attributeChainUtils from '../utils/attributeChain';
 
-export default function AttributeRow({
+export default function AttributeChainsRow({
     loading = false,
     disabled = false,
     attributeChain = {},
-    attributeChainAttributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
+    attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
     onUpdate = () => {},
     onRemove = () => {}
 }) {
@@ -27,10 +27,10 @@ export default function AttributeRow({
         index,
         newAttributeId
     }) => {
-        return attributeChainUtils.updateChain(attributeChainAttributesResolver, chain, index, newAttributeId)
+        return attributeChainUtils.updateChain(attributesResolver, chain, index, newAttributeId)
             .then(updatedAttributeChain => onUpdate(updatedAttributeChain))
             .catch(error => console.log(error));
-    }, [attributeChainAttributesResolver, onUpdate]);
+    }, [attributesResolver, onUpdate]);
 
     return <Stack direction="row" alignItems="center" spacing={1}>
         <DragIndicatorIcon fontSize="small" />

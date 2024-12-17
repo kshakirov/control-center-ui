@@ -8,15 +8,13 @@ import {
 } from '@mui/material/styles';
 
 import {
-    Paper,
+    Stack,
     LinearProgress,
     Checkbox,
     TableContainer,
     Table,
-    TablePagination,
     TableHead,
     TableBody,
-    TableFooter,
     TableRow,
     TableCell
 } from '@mui/material';
@@ -25,8 +23,13 @@ import {
     Link
 } from 'react-router-dom';
 
+import LineSeparator from '../../LineSeparator';
+import Pagination from '../../pagination/Pagination';
+
 import Filter from './filter/Filter';
 import DataValue from './data/DataValue';
+
+import paginationUtils from '../../utils/pagination';
 
 import filterUtils from './utils/filter';
 
@@ -34,13 +37,7 @@ const HeaderTitle = styled('div')(() => ({
     whiteSpace: 'nowrap'
 }));
 
-const ROWS_PER_PAGE_OPTIONS = [10, 25, 50, 100];
-
-const DEFAULT_PAGINATION = {
-    page: 0,
-    rowsPerPage: ROWS_PER_PAGE_OPTIONS[0],
-    total: 0
-};
+const DEFAULT_PAGINATION = paginationUtils.DEFAULT;
 
 const SELECT_COLUMN = {
     path: '___select___',
@@ -61,7 +58,6 @@ export {
 };
 
 export default function EntitiesCatalog({
-    paper = false,
     loading = false,
     entityTypeId = -1,
     selectedIds = DEFAULT_SELECTED_IDS,
@@ -150,51 +146,35 @@ export default function EntitiesCatalog({
 
     const changePagination = useCallback(newPaginationProperties => onPaginationChange && onPaginationChange(oldPaginationProperties => ({
         ...oldPaginationProperties,
-        ...newPaginationProperties
+        ...(newPaginationProperties instanceof Function ? newPaginationProperties(oldPaginationProperties) : newPaginationProperties)
     })), [onPaginationChange]);
 
-    const changePage = useCallback((_event, page) => changePagination({
-        page
-    }), [changePagination]);
-
-    const changeRowsPerPage = useCallback(event => changePagination({
-        rowsPerPage: parseInt(event.target.value)
-    }), [changePagination]);
-
-    return <TableContainer component={paper ? Paper : undefined}>
-        {loading && <LinearProgress />}
-        <Table size="small">
-            <TableHead>
-                <TableRow>
-                    <TablePagination
-                        showFirstButton
-                        showLastButton
-                        rowsPerPageOptions={ROWS_PER_PAGE_OPTIONS}
-                        disabled={loading}
-                        page={pagination.page || 0}
-                        rowsPerPage={pagination.rowsPerPage || 0}
-                        count={pagination.total || 0}
-                        onPageChange={changePage}
-                        onRowsPerPageChange={changeRowsPerPage} />
-                </TableRow>
-                <TableRow>{headTitles}</TableRow>
-                <TableRow>{headFilters}</TableRow>
-            </TableHead>
-            <TableBody>{body}</TableBody>
-            <TableFooter>
-                <TableRow>
-                    <TablePagination
-                        showFirstButton
-                        showLastButton
-                        rowsPerPageOptions={ROWS_PER_PAGE_OPTIONS}
-                        disabled={loading}
-                        page={pagination.page || 0}
-                        rowsPerPage={pagination.rowsPerPage || 0}
-                        count={pagination.total || 0}
-                        onPageChange={changePage}
-                        onRowsPerPageChange={changeRowsPerPage} />
-                </TableRow>
-            </TableFooter>
-        </Table>
-    </TableContainer>;
+    return <Stack spacing={1} paddingTop={1} paddingBottom={1}>
+        <Pagination
+            paddingLeft={2}
+            paddingRight={2}
+            size="small"
+            disabled={loading}
+            pagination={pagination}
+            onChange={changePagination} />
+        <LineSeparator>
+            {loading && <LinearProgress />}
+            <TableContainer>
+                <Table size="small">
+                    <TableHead>
+                        <TableRow>{headTitles}</TableRow>
+                        <TableRow>{headFilters}</TableRow>
+                    </TableHead>
+                    <TableBody>{body}</TableBody>
+                </Table>
+            </TableContainer>
+        </LineSeparator>
+        <Pagination
+            paddingLeft={2}
+            paddingRight={2}
+            size="small"
+            disabled={loading}
+            pagination={pagination}
+            onChange={changePagination} />
+    </Stack>;
 };

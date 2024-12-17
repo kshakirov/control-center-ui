@@ -11,9 +11,9 @@ import {
     Button
 } from '@mui/material';
 
-import Autocomplete from '../../../common/Autocomplete';
+import Autocomplete from '../Autocomplete';
 
-export default function AttribuesSelectionDialog({
+export default function AttributeChainsSelectionDialog({
     attributes = [],
     onSelect = () => {},
     onClose = () => {}

@@ -157,8 +157,8 @@ export default function DataTable({
                 pagination={pagination}
                 onChange={changePagination} />
             <LineSeparator>
+                {loading && <LinearProgress />}
                 <TableContainer>
-                    {loading && <LinearProgress />}
                     <Table size={size}>
                         <TableHead>
                             <TableRow>{headTitles}</TableRow>

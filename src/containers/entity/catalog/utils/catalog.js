@@ -4,6 +4,8 @@ import {
     DEFAULT_PAGINATION
 } from '../../../../views/common/entity/catalog/EntitiesCatalog';
 
+import attributeChainUtils from '../../../../views/common/utils/attributeChain';
+
 const getSearchParams = (
     keys = []
 ) => {
@@ -50,16 +52,22 @@ const getInitialAttributeSetId = () => parse(getSearchParams([
     'attributeSetId'
 ]).attributeSetId, parseInt, -1);
 
+const getInitialMasks = () => parse(getSearchParams([
+    'masks'
+]).masks, JSON.parse, []);
+
 const getInitialData = () => {
     const {
         entityTypeId,
         attributeSetId,
+        masks,
         page,
         rowsPerPage,
         filters
     } = getSearchParams([
         'entityTypeId',
         'attributeSetId',
+        'masks',
         'page',
         'rowsPerPage',
         'filters'
@@ -68,6 +76,7 @@ const getInitialData = () => {
     return {
         entityTypeId: parse(entityTypeId, parseInt, undefined),
         attributeSetId: parse(attributeSetId, parseInt, undefined),
+        masks: parse(masks, JSON.parse, []),
         columns: [],
         filters: parse(filters, JSON.parse, {}),
         entities: [],
@@ -110,6 +119,26 @@ const loadEntityTypeAttributes = entityTypeId => axios.get(`/attributes/entity-t
     .then(({
         data
     }) => data || []);
+
+const loadMasksData = (
+    entityTypeId = undefined,
+    attributeSetId = undefined,
+    masks = []
+) => axios.post(`/entity/entity-type/${entityTypeId}/masks-data`, {
+    attributeSetId,
+    masks
+}).then(({
+    data
+}) => data);
+
+const prepareMasks = (
+    attributeChains = []
+) => attributeChains
+    .map(attributeChain => (attributeChain.chain || [])
+        .map(chainItem => chainItem?.attributeId)
+        .filter(attributeId => !!attributeId && attributeId !== attributeChainUtils.ID_ATTRIBUTE.id)
+        .join('_'))
+    .filter(mask => mask.length > 0);
 
 const runCSVExport = (
     request = {}
@@ -175,11 +204,14 @@ const utils = {
     parse,
     getInitialEntityTypeId,
     getInitialAttributeSetId,
+    getInitialMasks,
     getInitialData,
     loadEntityTypes,
     loadAttributeSets,
     loadData,
     loadEntityTypeAttributes,
+    loadMasksData,
+    prepareMasks,
     runCSVExport,
     loadCSVExports,
     downloadCSVExport,
