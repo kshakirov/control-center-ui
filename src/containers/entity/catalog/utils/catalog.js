@@ -113,7 +113,7 @@ const loadData = async (
 })
     .then(({
         data
-    }) => data || []);
+    }) => data || {});
 
 const loadEntityTypeAttributes = entityTypeId => axios.get(`/attributes/entity-type/${entityTypeId}`)
     .then(({
