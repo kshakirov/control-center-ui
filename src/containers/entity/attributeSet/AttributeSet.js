@@ -1,5 +1,6 @@
 import {
     useState,
+    useMemo,
     useEffect,
     useCallback
 } from 'react';
@@ -21,11 +22,6 @@ import MENUS from '../../../navigation/menus';
 
 import AttributeSetView from '../../../views/entity/attributeSet/AttributeSet';
 
-const PARENT = {
-    title: 'Attribute Sets',
-    url: '/attribute-sets'
-};
-
 export default function AttributeSet() {
     const {
         id
@@ -41,6 +37,15 @@ export default function AttributeSet() {
     const [attributes, setAttributes] = useState([]);
     const [tabs, setTabs] = useState([]);
     const [filters, setFilters] = useState([]);
+
+    const parentUrl = useMemo(
+        () => searchParams.has('entityTypeId') ? `/attribute-sets?entityTypeId=${parseInt(searchParams.get('entityTypeId'))}` : '/attribute-sets',
+        [searchParams]);
+
+    const parent = useMemo(() => ({
+        title: 'Attribute Sets',
+        url: parentUrl
+    }), [parentUrl]);
     
     useEffect(() => {
         setLoading(true);
@@ -78,16 +83,13 @@ export default function AttributeSet() {
             .catch(e => setError(e.response?.data?.error || e.message));
     }, []);
 
-    const close = useCallback(() => navigate({
-        pathname: '/attribute-sets',
-        search: searchParams.has('entityTypeId') ? `entityTypeId=${parseInt(searchParams.get('entityTypeId'))}` : ''
-    }), [searchParams, navigate]);
+    const close = useCallback(() => navigate(parentUrl), [navigate, parentUrl]);
 
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
         <AttributeSetView
-            parent={PARENT}
+            parent={parent}
             title={attributeSet.name || attributeSet.id}
             menu={MENUS.ENTITY}
             loading={loading}

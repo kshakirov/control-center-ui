@@ -1,5 +1,6 @@
 import {
     useState,
+    useMemo,
     useEffect,
     useCallback
 } from 'react';
@@ -21,11 +22,6 @@ import MENUS from '../../../navigation/menus';
 
 import AttributeView from '../../../views/entity/attribute/Attribute';
 
-const PARENT = {
-    title: 'Attributes',
-    url: '/attributes'
-};
-
 export default function Attribute() {
     const {
         id
@@ -41,6 +37,15 @@ export default function Attribute() {
     const [validators, setValidators] = useState([]);
     const [entityTypes, setEntityTypes] = useState([]);
     const [vbrEntityTypes, setVBREntityTypes] = useState({});
+
+    const parentUrl = useMemo(
+        () => searchParams.has('entityTypeId') ? `/attributes?entityTypeId=${parseInt(searchParams.get('entityTypeId'))}` : '/attributes',
+        [searchParams]);
+
+    const parent = useMemo(() => ({
+        title: 'Attributes',
+        url: parentUrl
+    }), [parentUrl]);
     
     useEffect(() => {
         setLoading(true);
@@ -67,16 +72,13 @@ export default function Attribute() {
             .catch(e => setError(e.response?.data?.error || e.message));
     }, []);
 
-    const close = useCallback(() => navigate({
-        pathname: '/attributes',
-        search: searchParams.has('entityTypeId') ? `entityTypeId=${parseInt(searchParams.get('entityTypeId'))}` : ''
-    }), [searchParams, navigate]);
+    const close = useCallback(() => navigate(parentUrl), [navigate, parentUrl]);
 
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
         <AttributeView
-            parent={PARENT}
+            parent={parent}
             title={attribute.name || attribute.id}
             menu={MENUS.ENTITY}
             loading={loading}

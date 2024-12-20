@@ -1,5 +1,6 @@
 import {
     useState,
+    useMemo,
     useEffect,
     useCallback
 } from 'react';
@@ -20,11 +21,6 @@ import MENUS from '../../../navigation/menus';
 
 import AttributeView from '../../../views/entity/attribute/Attribute';
 
-const PARENT = {
-    title: 'Attributes',
-    url: '/attributes'
-};
-
 export default function NewAttribute() {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
@@ -39,6 +35,13 @@ export default function NewAttribute() {
     const [validators, setValidators] = useState([]);
     const [entityTypes, setEntityTypes] = useState([]);
     const [vbrEntityTypes, setVBREntityTypes] = useState({});
+    
+    const parentUrl = useMemo(() => entityTypeId ? `/attributes?entityTypeId=${entityTypeId}` : '/attributes', [entityTypeId]);
+
+    const parent = useMemo(() => ({
+        title: 'Attributes',
+        url: parentUrl
+    }), [parentUrl]);
 
     useEffect(() => {
         setLoading(true);
@@ -52,26 +55,24 @@ export default function NewAttribute() {
             .finally(() => setLoading(false));
     }, []);
 
-    const navigateTo = useCallback(path => navigate({
-        pathname: path,
-        search: entityTypeId ? `entityTypeId=${entityTypeId}` : ''
-    }), [navigate, entityTypeId]);
-
     const save = useCallback(data => {
         return axios.post('/attributes', data)
             .then(({
                 data
-            }) => navigateTo(`/attributes/${data?.attribute?.id || ''}`))
+            }) => navigate({
+                pathname: `/attributes/${data?.attribute?.id || ''}`,
+                search: entityTypeId ? `entityTypeId=${entityTypeId}` : ''
+            }))
             .catch(e => setError(e.response?.data?.error || e.message));
-    }, [navigateTo]);
+    }, [navigate, entityTypeId]);
 
-    const close = useCallback(() => navigateTo('/attributes'), [navigateTo]);
+    const close = useCallback(() => navigate(parentUrl), [navigate, parentUrl]);
 
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
         <AttributeView
-            parent={PARENT}
+            parent={parent}
             title="New attribute"
             menu={MENUS.ENTITY}
             loading={loading}

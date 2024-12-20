@@ -1,5 +1,6 @@
 import {
     useState,
+    useMemo,
     useEffect,
     useCallback
 } from 'react';
@@ -20,11 +21,6 @@ import MENUS from '../../../navigation/menus';
 
 import AttributeSetView from '../../../views/entity/attributeSet/AttributeSet';
 
-const PARENT = {
-    title: 'Attribute Sets',
-    url: '/attribute-sets'
-};
-
 export default function NewAttributeSet() {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
@@ -39,6 +35,13 @@ export default function NewAttributeSet() {
     const [attributes, setAttributes] = useState([]);
     const [tabs, setTabs] = useState([]);
     const [filters, setFilters] = useState([]);
+
+    const parentUrl = useMemo(() => entityTypeId ? `/attribute-sets?entityTypeId=${entityTypeId}` : '/attribute-sets', [entityTypeId]);
+
+    const parent = useMemo(() => ({
+        title: 'Attribute Sets',
+        url: parentUrl
+    }), [parentUrl]);
     
     useEffect(() => {
         setLoading(true);
@@ -55,26 +58,24 @@ export default function NewAttributeSet() {
             .finally(() => setLoading(false));
     }, [entityTypeId]);
 
-    const navigateTo = useCallback(path => navigate({
-        pathname: path,
-        search: entityTypeId ? `entityTypeId=${entityTypeId}` : ''
-    }), [navigate, entityTypeId]);
-
     const save = useCallback(newAttributeSet => {
         return axios.post('/attributeSets', newAttributeSet)
             .then(({
                 data
-            }) => navigateTo(`/attribute-sets/${data?.attributeSet?.id || ''}`))
+            }) => navigate({
+                pathname: `/attribute-sets/${data?.attributeSet?.id || ''}`,
+                search: entityTypeId ? `entityTypeId=${entityTypeId}` : ''
+            }))
             .catch(e => setError(e.response?.data?.error || e.message));
-    }, [navigateTo]);
+    }, [navigate, entityTypeId]);
 
-    const close = useCallback(() => navigateTo('/attribute-sets'), [navigateTo]);
+    const close = useCallback(() => navigate(parentUrl), [navigate, parentUrl]);
 
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
         <AttributeSetView
-            parent={PARENT}
+            parent={parent}
             title="New attribute set"
             menu={MENUS.ENTITY}
             loading={loading}
