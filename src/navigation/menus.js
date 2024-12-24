@@ -1,123 +1,163 @@
 const MENUS = {
     HOME: {
+        id: 'home',
         name: 'Home',
-        url: '',
+        url: '/',
         children: [
             {
+                id: 'entities',
                 name: 'Entities',
-                url: 'entities'
-            },
-            {
+                url: '/entities'
+            }, {
+                id: 'pipes',
                 name: 'Sync module',
-                url: 'pipes'
-            },
-            {
+                url: '/pipes'
+            }, {
+                id: 'products',
                 name: 'Products',
-                url: 'products'
-            },
-            {
+                url: '/products'
+            }, {
+                id: 'users',
                 name: 'Users',
-                url: 'users'
-            },
-            {
+                url: '/users'
+            }, {
+                id: 'systems',
                 name: 'Systems',
-                url: 'systems'
+                url: '/systems'
             }
         ]
     },
     ENTITY: {
+        id: 'entities',
         name: 'Entities',
-        url: 'entities',
-        children: [{
-            name: 'Entities',
-            url: 'entities'
-        }, {
-            name: 'Types',
-            url: 'entity-types'
-        }, {
-            name: 'Attributes',
-            url: 'attributes'
-        }, {
-            name: 'Attribute Sets',
-            url: 'attribute-sets'
-        }]
+        url: '/entities',
+        children: [
+            {
+                id: 'entities',
+                name: 'Entities',
+                url: '/entities'
+            }, {
+                id: 'entity-types',
+                name: 'Types',
+                url: '/entity-types'
+            }, {
+                id: 'attributes',
+                name: 'Attributes',
+                url: '/attributes'
+            }, {
+                id: 'attribute-sets',
+                name: 'Attribute Sets',
+                url: '/attribute-sets'
+            }
+        ]
     },
     SYNC: {
+        id: 'sync-module',
         name: 'Sync module',
-        url: 'pipes',
-        children: [{
-            name: 'Pipes',
-            url: 'pipes'
-        }, {
-            name: 'External systems',
-            url: 'external-systems'
-        }, {
-            name: 'Converters',
-            url: 'converters'
-        }, {
-            name: 'Filters',
-            url: 'filters'
-        }, {
-            name: 'Transformation schemas',
-            url: 'transformation-schemas'
-        }, {
-            name: 'Sync operations',
-            url: 'sync-operations'
-        }, {
-            name: 'Operation logs',
-            url: 'operation-logs'
-        }, {
-            name: 'Audits',
-            url: 'audit-logs'
-        }, {
-            name: 'Error logs',
-            url: 'error-logs'
-        }, {
-            name: 'Online logs',
-            url: 'online-logs'
-        }]
+        url: '/pipes',
+        children: [
+            {
+                id: 'pipes',
+                name: 'Pipes',
+                url: '/pipes'
+            }, {
+                id: 'external-systems',
+                name: 'External systems',
+                url: '/external-systems'
+            }, {
+                id: 'converters',
+                name: 'Converters',
+                url: '/converters'
+            }, {
+                id: 'filters',
+                name: 'Filters',
+                url: '/filters'
+            }, {
+                id: 'transformation-schemas',
+                name: 'Transformation schemas',
+                url: '/transformation-schemas'
+            }, {
+                id: 'sync-operations',
+                name: 'Sync operations',
+                url: '/sync-operations'
+            }, {
+                id: 'operation-logs',
+                name: 'Operation logs',
+                url: '/operation-logs'
+            }, {
+                id: 'audit-logs',
+                name: 'Audits',
+                url: '/audit-logs'
+            }, {
+                id: 'error-logs',
+                name: 'Error logs',
+                url: '/error-logs'
+            }, {
+                id: 'online-logs',
+                name: 'Online logs',
+                url: '/online-logs'
+            }
+        ]
     },
     PRODUCT: {
+        id: 'products',
         name: 'Products',
-        url: 'products',
-        children: [{
-            name: 'Products',
-            url: 'products'
-        }]
+        url: '/products',
+        children: [
+            {
+                id: 'products',
+                name: 'Products',
+                url: '/products'
+            }
+        ]
     },
     USER: {
+        id: 'users',
         name: 'Users',
-        url: 'users',
-        children: [{
-            name: 'Users',
-            url: 'users'
-        }, {
-            name: 'Groups',
-            url: 'groups'
-        }, {
-            name: 'Roles',
-            url: 'roles'
-        }, {
-            name: 'Resources',
-            url: 'resources'
-        }, {
-            name: 'Operations',
-            url: 'operations'
-        }, {
-            name: 'Rules',
-            url: 'rules'
-        }]
+        url: '/users',
+        children: [
+            {
+                id: 'users',
+                name: 'Users',
+                url: '/users'
+            }, {
+                id: 'groups',
+                name: 'Groups',
+                url: '/groups'
+            }, {
+                id: 'roles',
+                name: 'Roles',
+                url: '/roles'
+            }, {
+                id: 'resources',
+                name: 'Resources',
+                url: '/resources'
+            }, {
+                id: 'operations',
+                name: 'Operations',
+                url: '/operations'
+            }, {
+                id: 'rules',
+                name: 'Rules',
+                url: '/rules'
+            }
+        ]
     },
     SYSTEM: {
+        id: 'systems',
         name: 'Systems',
-        url: 'systems',
-        children: [{
-            name: 'Topologies',
-            url: 'topologies'
-        }, {
-            name: 'About',
-            url: 'about'
-        }]
+        url: '/systems',
+        children: [
+            {
+                id: 'topologies',
+                name: 'Topologies',
+                url: '/topologies'
+            }, {
+                id: 'about',
+                name: 'About',
+                url: '/about'
+            }
+        ]
     }
 };
 

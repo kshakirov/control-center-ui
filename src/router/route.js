@@ -1,3 +1,7 @@
+import {
+    generatePath
+} from "react-router-dom";
+
 import HomeContainer from '../containers/home/Home';
 
 import Login from '../Login';
@@ -80,12 +84,14 @@ import UnapprovedUpdatesContainer from '../containers/syncModule/unapprovedUpdat
 import TopologiesContainer from '../containers/system/topologies/Topologies';
 import AboutContainer from '../containers/system/topologies/About';
 
+const HOME_ROUTE = {
+    id: 'home',
+    path: '/',
+    component: <HomeContainer />
+};
+
 const ROUTES = [
-    {
-        id: 'home',
-        path: '/',
-        component: <HomeContainer />
-    },
+    HOME_ROUTE,
     {
         id: 'login',
         path: '/login',
@@ -395,12 +401,42 @@ const ROUTES_AS_MAP = Object.values(ROUTES).reduce((result, route) => {
 
 const findById = id => ROUTES_AS_MAP.get(id);
 
-const utils = {
-    findById
+const createPath = (
+    routeId,
+    routeParameters = {},
+    routeSearchParameters = {}
+) => {
+    const route = findById(routeId);
+    if (!route) {
+        return undefined;
+    }
+
+    try {
+        const path = generatePath(route.path, routeParameters);
+
+        if (Object.keys(routeSearchParameters).length > 0) {
+            const urlSearchParams = Object.entries(routeSearchParameters).reduce((result, [key, value]) => {
+                result.set(key, value);
+                return result;
+            }, new URLSearchParams());
+            
+            return path + '?' + urlSearchParams.toString();
+        }
+
+        return path;
+    } catch (error) {
+        console.warn(`Can't generate link due to error '${error.message}'`);
+        return HOME_ROUTE.path;
+    }
 };
 
 export {
     ROUTES
+};
+
+const utils = {
+    findById,
+    createPath
 };
 
 export default utils;

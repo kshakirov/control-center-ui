@@ -198,6 +198,36 @@ const runCSVImport = (
     }) => data?.operationId);
 };
 
+const createFavoriteContextData = (
+    entityTypes = [],
+    entityTypeId = -1,
+    attributeSetId = -1,
+    masks = [],
+    filters = {}
+) => {
+    if (entityTypeId >= 0) {
+        const entityType = entityTypes.find(entityType => entityType.id === entityTypeId);
+
+        return {
+            viewId: `entity/entities/entity-type-${entityTypeId}`,
+            name: `Entities (${entityType?.name || entityTypeId})`,
+            routeId: 'entities',
+            routeSearchParameters: {
+                entityTypeId,
+                attributeSetId: attributeSetId >= 0 ? attributeSetId : undefined,
+                masks: masks.length > 0 ? JSON.stringify(masks) : undefined,
+                filters: Object.keys(filters).length > 0 ? JSON.stringify(filters) : undefined
+            }
+        };
+    }
+
+    return {
+        viewId: 'entity/entities',
+        name: 'Entities',
+        routeId: 'entities'
+    };
+};
+
 const utils = {
     getSearchParams,
     changeSearchParams,
@@ -216,7 +246,8 @@ const utils = {
     loadCSVExports,
     downloadCSVExport,
     deleteCSVExport,
-    runCSVImport
+    runCSVImport,
+    createFavoriteContextData
 };
 
 export default utils;

@@ -3,7 +3,7 @@ import { useState } from "react";
 import * as React from 'react';
 import axios from 'axios';
 import ResourceView from '../../../views/userManagement/resource/./Resource.js';
-import PimsAppBar from '../../../views/common/AppBar';
+import PimsAppBar from '../../../views/common/appBar/AppBar';
 
 import MENUS from '../../../navigation/menus';
 

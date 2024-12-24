@@ -1,30 +1,41 @@
 import * as React from 'react';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import CardMedia from '@mui/material/CardMedia';
-import Typography from '@mui/material/Typography';
-import { CardActionArea } from '@mui/material';
-import { Link } from "react-router-dom";
 
-export default function DashboardCard(props) {
-    return (
-        <Link to={props.url}>
-          <Card sx={{ maxWidth: 345 }}>
-            <CardActionArea>
-              <CardMedia
+import {
+    Card,
+    CardContent,
+    CardMedia,
+    Typography
+} from '@mui/material';
+
+import {
+    styled
+} from '@mui/material/styles';
+
+import {
+    Link
+} from "react-router-dom";
+
+const Title = styled(Typography)(() => ({
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap'
+}));
+
+export default function DashboardCard({
+    url,
+    image,
+    title
+}) {
+    return <Link to={url}>
+        <Card>
+            <CardMedia
                 component="img"
-                width ="50%"
-                height="auto"
-                image={props.image}
-                alt="green iguana"
-              />
-              <CardContent>
-                <Typography gutterBottom variant="h6" component="div">
-                  {props.title}
-                </Typography>
-              </CardContent>
-            </CardActionArea>
-          </Card>
-        </Link>
-    );
+                image={image}
+                alt={title}
+            />
+            <CardContent>
+                <Title variant="h6">{title}</Title>
+            </CardContent>
+        </Card>
+    </Link>;
 }

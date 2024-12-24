@@ -16,6 +16,8 @@ import EntitiesCatalogView, {
     DATA_DEFAULT_PAGINATION
 } from '../../../views/entity/catalog/EntitiesCatalog';
 
+import useFavoriteContext from '../../hooks/useFavoriteContext';
+
 import catalogUtils from './utils/catalog';
 
 export default function EntitiesCatalog() {
@@ -232,6 +234,10 @@ export default function EntitiesCatalog() {
             .finally(() => setEntityTypesLoading(false));
     }, [changeEntityTypeId]);
 
+    const favoriteContextData = useMemo(() => catalogUtils.createFavoriteContextData(
+        entityTypes, entityTypeId, attributeSetId, masks, data.filters), [entityTypes, entityTypeId, attributeSetId, masks, data.filters]);
+    const favoriteContext = useFavoriteContext(favoriteContextData);
+
     const entityTypeContext = useMemo(() => ({
         loading: entityTypesLoading,
         options: entityTypes,
@@ -278,6 +284,7 @@ export default function EntitiesCatalog() {
     return <>
         <EntitiesCatalogView
             menu={MENUS.ENTITY}
+            favoriteContext={favoriteContext}
             entityTypeContext={entityTypeContext}
             attributeSetContext={attributeSetContext}
             masksContext={masksContext}

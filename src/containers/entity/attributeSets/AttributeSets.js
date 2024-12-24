@@ -1,5 +1,6 @@
 import {
     useState,
+    useMemo,
     useEffect,
     useCallback
 } from 'react';
@@ -16,6 +17,32 @@ import AttributeSetsView, {
     ALL_ENTITY_TYPE
 }  from '../../../views/entity/attributeSets/AttributeSets.js';
 
+import useFavoriteContext from '../../hooks/useFavoriteContext';
+
+const createFavoriteContextData = (
+    entityTypes = [],
+    entityTypeId = -1
+) => {
+    if (entityTypeId !== ALL_ENTITY_TYPE.id) {
+        const entityType = entityTypes.find(entityType => entityType.id === entityTypeId);
+
+        return {
+            viewId: `entity/attribute-sets/entity-type-${entityTypeId}`,
+            name: `Attribute Sets (${entityType?.name || entityTypeId})`,
+            routeId: 'attribute-sets',
+            routeSearchParameters: {
+                entityTypeId
+            }
+        };
+    }
+
+    return {
+        viewId: 'entity/attribute-sets',
+        name: 'Attribute Sets',
+        routeId: 'attribute-sets'
+    };
+};
+
 export default function AttributeSets() {
     const [searchParams, setSearchParams] = useSearchParams();
 
@@ -29,6 +56,9 @@ export default function AttributeSets() {
         () => searchParams.has('entityTypeId') ? parseInt(searchParams.get('entityTypeId')) : ALL_ENTITY_TYPE.id);
     const [entityTypeId, setEntityTypeId] = useState(
         () => defaultEntityTypeId && !isNaN(defaultEntityTypeId) ? defaultEntityTypeId : ALL_ENTITY_TYPE.id);
+
+    const favoriteContextData = useMemo(() => createFavoriteContextData(entityTypes, entityTypeId), [entityTypes, entityTypeId]);
+    const favoriteContext = useFavoriteContext(favoriteContextData);
 
     const onEntityTypeIdChange = useCallback(newEntityTypeId => {
         setEntityTypeId(newEntityTypeId);
@@ -63,6 +93,7 @@ export default function AttributeSets() {
 
     return <AttributeSetsView
         menu={MENUS.ENTITY}
+        favoriteContext={favoriteContext}
         entityTypesLoading={entityTypesLoading}
         attributeSetsLoading={attributeSetsLoading}
         entityTypes={entityTypes}

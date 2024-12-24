@@ -90,6 +90,7 @@ export {
 export default function Attributes({
     title = 'Attributes',
     menu,
+    favoriteContext,
     entityTypesLoading = false,
     attributesLoading = false,
     entityTypes = [],
@@ -110,6 +111,7 @@ export default function Attributes({
     return <DataList
         title={title}
         menu={menu}
+        favoriteContext={favoriteContext}
         loading={entityTypesLoading || attributesLoading}
         columns={columns}
         rows={attributes}

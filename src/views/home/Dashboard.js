@@ -1,82 +1,109 @@
-import * as React from 'react';
-import Box from '@mui/material/Box';
-import GridMarginItem from "../common/GridMarginItem";
-import GridItem from "../common/GridItem";
-import { Typography } from '@mui/material';
-import DashboardCard from "./DashboardCard";
-import Grid from '@mui/material/Grid';
+import {
+    useMemo
+} from 'react';
+
 import '@fontsource/roboto/300.css';
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
-import productImage from "./product.jpg";
-import categoryImage from "./category.png";
-import attributeImage from "./attribute.png";
-import attributesGroupImage from "./attributesGroup.png";
-import AssetsUsage from "./AssetsUsage";
-import AssetsUtilization from "./AssetsUtilization";
-import operationsImage from "./operations.png";
 
-export default function Dashboard(props) {
+import {
+    Container,
+    Box,
+    Grid,
+    Stack,
+    Typography
+} from '@mui/material';
 
-  return (
-    <Box sx={{ flexGrow: 1 }}>
-      <Grid container spacing={1}>
-        <Grid item xs={12}>
-          <GridMarginItem>
-            <Typography variant="h4" gutterBottom>
+import AppBar from '../common/appBar/AppBar';
 
-            </Typography>
-          </GridMarginItem>
-        </Grid>
-        <Grid item xs={1}>
-          <GridMarginItem>
-          </GridMarginItem>
-        </Grid>
-        <Grid item xs={10}>
-          <Grid container item spacing={3}>
-            <Grid item xs={2.4}>
-              <GridItem>
-                <DashboardCard image={productImage} title="Entities" url="/entities" />
-              </GridItem>
-            </Grid>
-            <Grid item xs={2.4}>
-              <GridItem>
-                <DashboardCard image={categoryImage} title="User management" url="/users" />
-              </GridItem>
-            </Grid>
-            <Grid item xs={2.4}>
-              <GridItem>
-                <DashboardCard image={attributeImage} title="Attributes" url="/attributes" />
-              </GridItem>
-            </Grid>
-            <Grid item xs={2.4}>
-              <GridItem>
-                <DashboardCard image={attributesGroupImage} title="Attribute Sets" url="/attribute-sets" />
-              </GridItem>
-            </Grid>
-            <Grid item xs={2.4}>
-              <GridItem>
-                <DashboardCard image={operationsImage} title="Operations" url="/sync-operations" />
-              </GridItem>
-            </Grid>
-            <Grid item xs={6}>
-              <GridItem>
-                <AssetsUsage />
-              </GridItem>
-            </Grid>
-            <Grid item xs={6}>
-              <GridItem>
-                <AssetsUtilization />
-              </GridItem>
-            </Grid>
-          </Grid>
-        </Grid>
-        <Grid item xs={1}>
-          <GridMarginItem>
-          </GridMarginItem>
-        </Grid>
-      </Grid>
-    </Box>
-  );
-}
+import DashboardCard from './DashboardCard';
+import DashboardFavorite from './DashboardFavorite';
+
+import productImage from './product.jpg';
+import categoryImage from './category.png';
+import attributeImage from './attribute.png';
+import attributesGroupImage from './attributesGroup.png';
+import operationsImage from './operations.png';
+
+import routeUtils from '../../router/route';
+
+const TOP_CARDS = [
+    {
+        id: 'entities',
+        url: '/entities',
+        title: 'Entities',
+        image: productImage
+    }, {
+        id: 'users',
+        url: '/users',
+        title: 'User management',
+        image: categoryImage
+    }, {
+        id: 'attributes',
+        url: '/attributes',
+        title: 'Attributes',
+        image: attributeImage
+    }, {
+        id: 'attribute-sets',
+        url: '/attribute-sets',
+        title: 'Attribute Sets',
+        image: attributesGroupImage
+    }, {
+        id: 'sync-operations',
+        url: '/sync-operations',
+        title: 'Operations',
+        image: operationsImage
+    }
+];
+
+export default function Dashboard({
+    menu,
+    favorites = [],
+    onFavoriteRemove
+}) {
+    const availableFavorites = useMemo(() => favorites.map(favorite => ({
+        ...favorite,
+        url: routeUtils.createPath(favorite.routeId, favorite.routeParameters, favorite.routeSearchParameters)
+    })), [favorites]);
+
+    return <Stack spacing={1} marginBottom={1}>
+        <AppBar menu={menu} />
+        <Box>
+            <Container maxWidth="lg">
+                <Box>
+                    <Grid container spacing={1}>
+                        {TOP_CARDS.map(topCard => <Grid
+                            key={topCard.id}
+                            item
+                            xs={12 / TOP_CARDS.length}
+                        >
+                            <DashboardCard
+                                url={topCard.url}
+                                image={topCard.image}
+                                title={topCard.title} />
+                        </Grid>)}
+                        {favorites.length > 0 && <>
+                            <Grid item xs={12}>
+                                <Typography variant="h4">Favorites</Typography>
+                            </Grid>
+                            {availableFavorites.map(favorite => <Grid
+                                key={favorite.viewId}
+                                item
+                                xs={12}
+                                sm={6}
+                                md={4}
+                            >
+                                <DashboardFavorite
+                                    viewId={favorite.viewId}
+                                    url={favorite.url}
+                                    title={favorite.name}
+                                    onRemove={onFavoriteRemove} />
+                            </Grid>)}
+                        </>}
+                    </Grid>
+                </Box>
+            </Container>
+        </Box>
+    </Stack>;
+};

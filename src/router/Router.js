@@ -2,8 +2,11 @@ import {useEffect, useMemo, useState} from 'react';
 
 import {Route, Routes, useLocation} from "react-router-dom";
 
-import {ROUTES} from "./route";
 import axios from "axios";
+
+import {
+    ROUTES
+} from "./route";
 
 export default function Router() {
     const renderedRoutes = useMemo(

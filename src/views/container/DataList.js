@@ -12,7 +12,11 @@ import {
 
 import AddIcon from '@mui/icons-material/Add';
 
-import AppBar from "../common/AppBar";
+import AppBar from "../common/appBar/AppBar";
+
+import Favorite, {
+    utils as favoriteUtils
+} from "../common/favorite/Favorite";
 
 import DataTable, {
     utils as dataTableUtils
@@ -33,6 +37,7 @@ export default function DataList({
     size = 'small',
     title = 'List',
     menu,
+    favoriteContext,
     loading = false,
     columns = dataTableUtils.column.DEFAULT_ALL,
     rows = dataTableUtils.row.DEFAULT_ALL,
@@ -42,10 +47,22 @@ export default function DataList({
 }) {
     const dataTableSlots = {
         navigation: [
-            <Typography
-                key="title"
-                variant="h5"
-            >{title}</Typography>,
+            <Stack
+                key="title-section"
+                useFlexGap
+                direction="row"
+                alignItems="center"
+                spacing={0.5}
+            >
+                <Typography variant="h5">{title}</Typography>
+                {favoriteContext && <Favorite
+                    size={size}
+                    loading={favoriteContext.loading || false}
+                    disabled={favoriteContext.disabled || false}
+                    value={favoriteContext.value || false}
+                    onAdd={favoriteContext.add || favoriteUtils.DEFAULT_ON_ADD}
+                    onRemove={favoriteContext.remove || favoriteUtils.DEFAULT_ON_REMOVE} />}
+            </Stack>,
             ...(slots?.topComponents?.left || []),
             newUrl?.length && <Button
                 key="new-element"

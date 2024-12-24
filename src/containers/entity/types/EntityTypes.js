@@ -9,9 +9,19 @@ import MENUS from '../../../navigation/menus';
 
 import EntityTypesView from '../../../views/entity/types/EntityTypes';
 
+import useFavoriteContext from '../../hooks/useFavoriteContext';
+
+const FAVORITE_DATA = {
+    viewId: 'entity/entity-types',
+    name: 'Entity types',
+    routeId: 'entity-types'
+};
+
 export default function EntityTypes() {
     const [entityTypesLoading, setEntityTypesLoading] = useState(true);
     const [entityTypes, setEntityTypes] = useState([]);
+
+    const favoriteContext = useFavoriteContext(FAVORITE_DATA);
 
     useEffect(() => {
         setEntityTypesLoading(true);
@@ -23,6 +33,7 @@ export default function EntityTypes() {
 
     return <EntityTypesView
         menu={MENUS.ENTITY}
+        favoriteContext={favoriteContext}
         loading={entityTypesLoading}
         entityTypes={entityTypes} />;
 }

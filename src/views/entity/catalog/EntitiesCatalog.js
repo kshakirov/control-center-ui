@@ -23,11 +23,15 @@ import RefreshIcon from '@mui/icons-material/Refresh';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 import SettingsIcon from '@mui/icons-material/Settings';
 
-import AppBar from "../../common/AppBar";
+import AppBar from "../../common/appBar/AppBar";
 import Navigation from "../../common/navigation/Navigation";
 import LineSeparator from "../../common/LineSeparator";
 import Autocomplete  from '../../common/Autocomplete';
 import FileUploadButton from '../../common/FileUploadButton';
+
+import Favorite, {
+    utils as favoriteUtils
+} from "../../common/favorite/Favorite";
 
 import EntitiesCatalogData, {
     DEFAULT_PAGINATION as DATA_DEFAULT_PAGINATION
@@ -93,6 +97,7 @@ export {
 export default function EntitiesCatalog({
     title = 'Entities',
     menu,
+    favoriteContext,
     entityTypeContext = DEFAULT_ENTITY_TYPE_CONTEXT,
     attributeSetContext = DEFAULT_ATTRIBUTE_SET_CONTEXT,
     masksContext = DEFAULT_MASKS_CONTEXT,
@@ -146,7 +151,20 @@ export default function EntitiesCatalog({
                                 paddingLeft={2}
                                 paddingRight={2}
                             >
-                                <Typography variant="h5">{title}</Typography>
+                                <Stack
+                                    useFlexGap
+                                    direction="row"
+                                    alignItems="center"
+                                    spacing={0.5}
+                                >
+                                    <Typography variant="h5">{title}</Typography>
+                                    {favoriteContext && <Favorite
+                                        loading={favoriteContext.loading || false}
+                                        disabled={favoriteContext.disabled || false}
+                                        value={favoriteContext.value || false}
+                                        onAdd={favoriteContext.add || favoriteUtils.DEFAULT_ON_ADD}
+                                        onRemove={favoriteContext.remove || favoriteUtils.DEFAULT_ON_REMOVE} />}
+                                </Stack>
                                 <Stack direction="row" width="100%" spacing={1}>
                                     <Autocomplete
                                         label="Entity type"

@@ -9,11 +9,21 @@ import MENUS from '../../../navigation/menus';
 
 import TransformationSchemasView from '../../../views/syncModule/transformationSchemas/TransformationSchemas';
 
+import useFavoriteContext from '../../hooks/useFavoriteContext';
+
+const FAVORITE_DATA = {
+    viewId: 'sync-module/transformation-schemas',
+    name: 'Transformation schemas',
+    routeId: 'transformation-schemas'
+};
+
 export default function TransformationSchemas() {
     const [transformationSchemasLoading, setTransformationSchemasLoading] = useState(true);
     const [transformationSchemas, setTransformationSchemas] = useState([]);
     const [entityTypes, setEntityTypes] = useState([]);
     const [directions, setDirections] = useState([]);
+
+    const favoriteContext = useFavoriteContext(FAVORITE_DATA);
 
     useEffect(() => {
         setTransformationSchemasLoading(true);
@@ -29,6 +39,7 @@ export default function TransformationSchemas() {
 
     return <TransformationSchemasView
         menu={MENUS.SYNC}
+        favoriteContext={favoriteContext}
         loading={transformationSchemasLoading}
         transformationSchemas={transformationSchemas}
         entityTypes={entityTypes}

@@ -34,6 +34,7 @@ const createColumns = () => [
 export default function EntityTypes({
     title = 'Entity types',
     menu,
+    favoriteContext,
     loading = false,
     entityTypes = []
 }) {
@@ -42,6 +43,7 @@ export default function EntityTypes({
     return <DataList
         title={title}
         menu={menu}
+        favoriteContext={favoriteContext}
         loading={loading}
         columns={columns}
         rows={entityTypes}

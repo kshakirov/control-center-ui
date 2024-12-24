@@ -27,7 +27,7 @@ import {
 
 import axios from 'axios';
 
-import AppBar from "../../common/AppBar";
+import AppBar from "../../common/appBar/AppBar";
 import LineSeparator from "../../common/LineSeparator";
 import Pagination from '../../entity/product/catalog/Pagination';
 

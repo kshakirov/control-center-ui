@@ -15,7 +15,7 @@ import {
     Button
 } from "@mui/material";
 
-import AppBar from "../common/AppBar";
+import AppBar from "../common/appBar/AppBar";
 import Navigation from "../common/navigation/Navigation";
 
 import SingleElementActions from './SingleElementActions';

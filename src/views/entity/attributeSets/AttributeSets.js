@@ -85,6 +85,7 @@ export {
 export default function AttributeSets({
     title = 'Attribute Sets',
     menu,
+    favoriteContext,
     entityTypesLoading = false,
     attributeSetsLoading = false,
     entityTypes = [],
@@ -105,6 +106,7 @@ export default function AttributeSets({
     return <DataList
         title={title}
         menu={menu}
+        favoriteContext={favoriteContext}
         loading={entityTypesLoading || attributeSetsLoading}
         columns={columns}
         rows={attributeSets}

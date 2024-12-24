@@ -51,6 +51,7 @@ const createColumns = (
 export default function TransformationSchemas({
     title = 'Transformation schemas',
     menu,
+    favoriteContext,
     loading = false,
     transformationSchemas = [],
     entityTypes = [],
@@ -61,6 +62,7 @@ export default function TransformationSchemas({
     return <DataList
         title={title}
         menu={menu}
+        favoriteContext={favoriteContext}
         loading={loading}
         columns={columns}
         rows={transformationSchemas}
