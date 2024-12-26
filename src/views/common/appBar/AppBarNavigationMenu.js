@@ -1,11 +1,9 @@
 import {
     useMemo,
     useState,
-    useEffect
+    useEffect,
+    useContext
 } from 'react';
-
-// TODO Move from here to container or state management
-import axios from 'axios';
 
 import {
     Divider,
@@ -14,6 +12,8 @@ import {
 } from '@mui/material';
 
 import AppBarNavigationMenuList from './AppBarNavigationMenuList';
+
+import FavoritesContext from '../../../context/FavoritesContext';
 
 import MENUS from "../../../navigation/menus";
 import routeUtils from '../../../router/route';
@@ -27,6 +27,10 @@ export default function AppBarNavigationMenu({
     menu,
     onClose = DEFAULT_CALLBACK
 }) {
+    const {
+        loadAll: loadAllFavorites
+    } = useContext(FavoritesContext);
+
     const [selectedMenuId, setSelectedMenuId] = useState(menu?.id);
 
     const [favoritesLoading, setFavoritesLoading] = useState(true);
@@ -66,13 +70,14 @@ export default function AppBarNavigationMenu({
         }
 
         setFavoritesLoading(true);
-        axios.get('/user-favorites?size=10')
-            .then(({
-                data
-            }) => setFavorites(data))
-            .catch(e => console.log(e))
+        
+        loadAllFavorites({
+            size: 10
+        })
+            .then(setFavorites)
+            .catch(console.log)
             .finally(() => setFavoritesLoading(false));
-    }, [open]);
+    }, [open, loadAllFavorites]);
 
     return <Popover
         open={open}
