@@ -5,6 +5,10 @@ import {
     Skeleton
 } from '@mui/material';
 
+import {
+    Link
+} from 'react-router-dom';
+
 import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
 import DeleteIcon from '@mui/icons-material/Delete';
 
@@ -14,7 +18,9 @@ export default function ValidatorRow({
     validatorRow = {},
     onRemove = () => {}
 }) {
-    const innerComponent = <Typography flexGrow={1}>{validatorRow.name || validatorRow.id}</Typography>;
+    const innerComponent = <Typography flexGrow={1}>
+        <Link to={`/converters/${validatorRow.id}`}>{validatorRow.name || validatorRow.id}</Link>
+    </Typography>;
 
     return <Stack direction="row" alignItems="center" spacing={1}>
         <DragIndicatorIcon fontSize="small" />

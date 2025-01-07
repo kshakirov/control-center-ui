@@ -34,6 +34,7 @@ export default function OperationStatusValue({
     children = {
         requiredApproval: false,
         completed: false,
+        allowReplay: false,
         operationId: null,
         syncOperationId: null
     }
@@ -45,7 +46,12 @@ export default function OperationStatusValue({
     const [message, setMessage] = useState(undefined);
     const [error, setError] = useState(undefined);
 
-    const reRun = useCallback(() => {
+    const replay = useCallback(() => {
+        if (!operationId || !syncOperationId || syncOperationId <= 0) {
+            setMessage(`Replay is not allowed. Operation id - ${operationId}, Sync operation id - ${syncOperationId}`);
+            return;
+        }
+
         setProcessing(true);
 
         axios.post('/scheduler/operations/run', {
@@ -83,11 +89,11 @@ export default function OperationStatusValue({
                     <CheckCircleIcon fontSize="inherit" color={children?.completed ? 'success' : 'inherit'} />
                 </IconButton>
             </Tooltip>
-            {(children?.completed && !!operationId && !!syncOperationId) && <Tooltip title="Replay">
+            {children?.allowReplay && <Tooltip title="Replay">
                 <IconButton
                     size="small"
                     disabled={processing}
-                    onClick={reRun}
+                    onClick={replay}
                 >
                     <PlayCircleFilledWhiteIcon fontSize="inherit" color="primary" />
                 </IconButton>

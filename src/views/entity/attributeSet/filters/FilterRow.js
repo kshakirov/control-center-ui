@@ -5,6 +5,10 @@ import {
     Skeleton
 } from '@mui/material';
 
+import {
+    Link
+} from 'react-router-dom';
+
 import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
 import DeleteIcon from '@mui/icons-material/Delete';
 
@@ -14,7 +18,9 @@ export default function FilterRow({
     filterRow = {},
     onRemove = () => {}
 }) {
-    const innerComponent = <Typography flexGrow={1}>{filterRow.name || filterRow.id}</Typography>;
+    const innerComponent = <Typography flexGrow={1}>
+        <Link to={`/filters/${filterRow.id}`}>{filterRow.name || filterRow.id}</Link>
+    </Typography>;
 
     return <Stack direction="row" alignItems="center" spacing={1}>
         <DragIndicatorIcon fontSize="small" />

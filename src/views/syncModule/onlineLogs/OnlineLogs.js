@@ -52,7 +52,7 @@ const createColumns = (
         renderCell: ({
             formattedValue,
             row
-        }) => row.operationId ? <Link to={`/sync-operations/${row.operationId}`}>{formattedValue}</Link> : formattedValue
+        }) => row.operationId > 0 ? <Link to={`/sync-operations/${row.operationId}`}>{formattedValue}</Link> : formattedValue
     },
     {
         field: 'processed',
