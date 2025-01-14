@@ -43,6 +43,7 @@ export default function SyncOperation() {
     const [schemas, setSchemas] = useState([]);
     const [filters, setFilters] = useState([]);
     const [operations, setOperations] = useState([]);
+    const [fileValidators, setFileValidators] = useState([]);
     
     useEffect(() => {
         setLoading(true);
@@ -65,6 +66,7 @@ export default function SyncOperation() {
                 setSchemas(data?.schemas || []);
                 setFilters(data?.filters || []);
                 setOperations(data?.operations || []);
+                setFileValidators(data?.fileValidators || []);
             })
             .catch(e => setError(e.response?.data?.error || e.message))
             .finally(() => setLoading(false));
@@ -123,11 +125,14 @@ export default function SyncOperation() {
 
     const uploadFile = useCallback((
         file,
-        options = {}
+        options = {},
+        onProgress = () => {}
     ) => {
         return axios.postForm('/files/upload/operation-attachment', {
             ...options,
             file: file
+        }, {
+            onUploadProgress: progressEvent => onProgress && onProgress(progressEvent.progress)
         })
             .then(({
                 data
@@ -143,12 +148,14 @@ export default function SyncOperation() {
 
     const downloadFile = useCallback((
         fileName, 
-        type = 'attachment'
+        type = 'attachment',
+        onProgress = () => {}
     ) => {
         return axios.post(`/files/download/operation-${type}`, {
             fileName: fileName
         }, {
-            responseType: 'blob'
+            responseType: 'blob',
+            onDownloadProgress: progressEvent => onProgress && onProgress(progressEvent.progress)
         })
             .then(({
                 data
@@ -193,6 +200,7 @@ export default function SyncOperation() {
             schemas={schemas}
             filters={filters}
             operations={operations}
+            fileValidators={fileValidators}
             onSave={save}
             onRun={run}
             onRefreshLastRun={refreshLastRun}

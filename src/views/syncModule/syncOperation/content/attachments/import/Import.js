@@ -12,6 +12,7 @@ export default function Import({
     loading = false,
     disabled = false,
     syncOperation = {},
+    fileValidators = [],
     onChange = () => {},
     onUploadFile,
     onDownloadFile
@@ -35,6 +36,7 @@ export default function Import({
                         loading={loading}
                         disabled={disabled}
                         syncOperation={syncOperation}
+                        fileValidators={fileValidators}
                         onChange={onChange} />
                 </GridItem>
             </Grid>

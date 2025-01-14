@@ -61,6 +61,15 @@ export default function General({
                 onChange={requireApproval => onChange({
                     requireApproval: requireApproval
                 })} />
+            {syncOperation.uploadValidatorId && <CheckBox
+                label="Use upload validator"
+                title="Configured validation script will be run on uploaded file and validation result will be used as the import data source."
+                loading={loading}
+                disabled={disabled}
+                defaultValue={syncOperation.useValidatedFile || false}
+                onChange={useValidatedFile => onChange({
+                    useValidatedFile: useValidatedFile
+                })} />}
         </Box>}
     </Stack>;
 }

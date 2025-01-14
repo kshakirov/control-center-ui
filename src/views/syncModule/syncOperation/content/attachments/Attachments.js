@@ -13,6 +13,7 @@ export default function Attrachments({
     disabled = false,
     syncOperation = {},
     pipes = [],
+    fileValidators = [],
     onChange = () => {},
     onRefreshFiles,
     onUploadFile,
@@ -32,6 +33,7 @@ export default function Attrachments({
             loading={loading}
             disabled={disabled}
             syncOperation={syncOperation}
+            fileValidators={fileValidators}
             onChange={onChange}
             onUploadFile={onUploadFile}
             onDownloadFile={onDownloadFile} />}

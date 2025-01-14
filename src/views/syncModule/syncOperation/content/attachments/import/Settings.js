@@ -8,7 +8,9 @@ import JsFileDownloader from 'js-file-downloader';
 import {
     Stack,
     IconButton,
-    Typography
+    Typography,
+    LinearProgress,
+    CircularProgress
 } from '@mui/material';
 
 import {
@@ -28,20 +30,21 @@ export default function Settings({
     onUploadFile,
     onDownloadFile
 }) {
-    const [processing, setProcessing] = useState(false);
     const [fileAlreadyExists, setFileAlreadyExists] = useState(undefined);
+
+    const [uploading, setUploading] = useState(false);
+    const [uploadProgress, setUploadProgress] = useState(0);
+
+    const [downloading, setDownloading] = useState(false);
+    const [downloadProgress, setDownloadProgress] = useState(0);
 
     const process = useCallback((
         execute = () => {}
     ) => {
-        setProcessing(true);
-
         const result = execute();
         if (result instanceof Promise) {
             return result
-                .finally(() => setProcessing(false));
         } else {
-            setProcessing(false);
             return Promise.resolve(result);
         }
     }, []);
@@ -61,17 +64,20 @@ export default function Settings({
             return;
         }
 
-        process(() => onUploadFile(file, options))
+        setUploading(true);
+        process(() => onUploadFile(file, options, progress => setUploadProgress(progress * 100)))
             .then(fileName => onChange({
                 fileName: fileName
-            }))
-            .catch(error => {
+            })).catch(error => {
                 if (error.response?.status === 409) {
                     setFileAlreadyExists({
                         file: file,
                         fileName: error.response.data?.fileName || file.name
                     });
                 }
+            }).finally(() => {
+                setUploading(false);
+                setUploadProgress(0);
             });
     }, [process, onChange, onUploadFile]);
 
@@ -80,32 +86,46 @@ export default function Settings({
             return;
         }
 
-        process(() => onDownloadFile(fileName, 'attachment'))
+        setDownloading(true);
+        process(() => onDownloadFile(fileName, 'attachment', progress => setDownloadProgress(progress * 100)))
             .then(result => result.data && result.fileName ? new JsFileDownloader({
                 url: window.URL.createObjectURL(result.data),
                 filename: result.fileName
             }) : new JsFileDownloader({
                 url: result
             }))
-            .catch(() => {}); // Ignore errors
+            .catch(() => {}) // Ignore errors
+            .finally(() => {
+                setDownloading(false);
+                setDownloadProgress(0);
+            });
     }, [process, onDownloadFile]);
+
+    const processing = uploading || downloading;
 
     return <Stack spacing={1}>
         {syncOperation.fileName && <Stack direction="row" alignItems="center">
             <Typography noWrap flex={1}>{syncOperation.fileName}</Typography>
-            <IconButton
+            {!downloading && <IconButton
                 size="small"
                 disabled={loading || disabled || processing}
                 onClick={() => downloadFile(syncOperation.fileName)}
             >
                 <DownloadIcon fontSize="inherit" />
-            </IconButton>
+            </IconButton>}
+            {downloading && <CircularProgress
+                variant={downloadProgress > 0 ? 'determinate' : 'indeterminate'}
+                size={18}
+                value={downloadProgress} />}
         </Stack>}
         {onUploadFile && <FileUploadButton
             disabled={loading || disabled || processing}
             label="Upload file"
             variant="outlined"
             onSelect={file => uploadFile(file)} />}
+        {uploading && <LinearProgress
+            variant="determinate"
+            value={uploadProgress} />}
         <FormControlInput
             id="sync-operation-attachments-import-settings-sheet"
             label="Workbook sheet"

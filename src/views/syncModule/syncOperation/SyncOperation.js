@@ -54,6 +54,7 @@ export default function SyncOperation({
     schemas = [],
     filters = [],
     operations = [],
+    fileValidators = [],
     onSave,
     onRun,
     onRefreshLastRun,
@@ -65,7 +66,7 @@ export default function SyncOperation({
 }) {
     const [localLoading, setLocalLoading] = useState(loading);
     const [unsavedSyncOperation, setUnsavedSyncOperation] = useState(() => syncOperationUtils.normalizeProperties(
-        syncOperationUtils.createUnsaved(syncOperation), pipes, entityTypes, schemas, filters));
+        syncOperationUtils.createUnsaved(syncOperation), pipes, entityTypes, schemas, filters, fileValidators));
     const [validationState, setValidationState] = useState({});
     const [processing, setProcessing] = useState(false);
     const [selectedTabIdentifier, setSelectedTabIdentifier] = useState(undefined);
@@ -82,9 +83,9 @@ export default function SyncOperation({
                 ...(changedProperties instanceof Function ? changedProperties(unsavedSyncOperation) : changedProperties)
             };
             
-            return syncOperationUtils.normalizeProperties(newSyncOperation, pipes, entityTypes, schemas, filters);
+            return syncOperationUtils.normalizeProperties(newSyncOperation, pipes, entityTypes, schemas, filters, fileValidators);
         });
-    }, [entityTypes, pipes, schemas, filters, setUnsavedSyncOperation]);
+    }, [entityTypes, pipes, schemas, filters, fileValidators, setUnsavedSyncOperation]);
 
     const process = useCallback((
         callback,
@@ -145,8 +146,8 @@ export default function SyncOperation({
 
     useEffect(() => {
         setUnsavedSyncOperation(syncOperationUtils.normalizeProperties(
-            syncOperationUtils.createUnsaved(syncOperation), pipes, entityTypes, schemas, filters));
-    }, [syncOperation, pipes, entityTypes, schemas, filters]);
+            syncOperationUtils.createUnsaved(syncOperation), pipes, entityTypes, schemas, filters, fileValidators));
+    }, [syncOperation, pipes, entityTypes, schemas, filters, fileValidators]);
 
     useEffect(() => {
         setLocalLoading(loading);
@@ -196,6 +197,7 @@ export default function SyncOperation({
                 schemas={schemas}
                 filters={filters}
                 operations={operations}
+                fileValidators={fileValidators}
                 validationState={validationState}
                 selectedTabIdentifier={selectedTabIdentifier}
                 onSelectedTabIdentifier={setSelectedTabIdentifier}

@@ -46,7 +46,8 @@ const normalizeProperties = (
     pipes = [],
     entityTypes = [],
     schemas = [],
-    filters = []
+    filters = [],
+    fileValidators = []
 ) => {
     !element.type && (element.type = typeUtils.TYPES.OPERATION.id);
     !element.name && (element.name = '');
@@ -91,11 +92,27 @@ const normalizeProperties = (
         } */
 
         // Attachments
-        if (!pipe?.hasAttachments) {
+        if (pipe && pipe.hasAttachments) {
+            if (pipe.direction === pipeUtils.DIRECTIONS.IMPORT.id) {
+                if (element.uploadValidatorId) {
+                    const fileValidator = fileValidators.find(fileValidator => fileValidator.id === element.uploadValidatorId);
+                    element.uploadValidatorId = fileValidator ? fileValidator.id : undefined;
+                }
+
+                if (!element.uploadValidatorId) {
+                    delete element.useValidatedFile;
+                }
+            } else {
+                delete element.uploadValidatorId;
+                delete element.useValidatedFile;
+            }
+        } else {
             delete element.fileName;
             delete element.fileSheet;
             delete element.fileStartCell;
             delete element.files;
+            delete element.uploadValidatorId;
+            delete element.useValidatedFile;
         }
     } else {
         delete element.pipeId;
@@ -112,6 +129,8 @@ const normalizeProperties = (
         delete element.fileSheet;
         delete element.fileStartCell;
         delete element.files;
+        delete element.uploadValidatorId;
+        delete element.useValidatedFile;
     }
 
     // Operations

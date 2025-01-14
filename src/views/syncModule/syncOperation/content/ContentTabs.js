@@ -107,6 +107,7 @@ const TABS = {
             processing = false,
             syncOperation = {},
             pipes = [],
+            fileValidators = [],
             onChange = () => {},
             onRefreshFiles,
             onUploadFile,
@@ -117,6 +118,7 @@ const TABS = {
             disabled={processing}
             syncOperation={syncOperation}
             pipes={pipes}
+            fileValidators={fileValidators}
             onChange={onChange}
             onRefreshFiles={onRefreshFiles}
             onUploadFile={onUploadFile}
