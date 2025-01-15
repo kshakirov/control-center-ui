@@ -1,5 +1,6 @@
 import IdField from './IdField';
 import TextField from './TextField';
+import DateField from './DateField';
 import NumberField from './NumberField';
 import SelectField from './SelectField';
 import MultiselectField from './MultiselectField';
@@ -36,6 +37,13 @@ export default function Field({
                 onChange={onChange} />
         case attributeFrontendTypeUtils.TYPES.NUMBER.id:
             return <NumberField
+                loading={loading}
+                disabled={disabled}
+                item={item}
+                onLoadAudits={onLoadAudits}
+                onChange={onChange} />
+        case attributeFrontendTypeUtils.TYPES.DATE.id:
+            return <DateField
                 loading={loading}
                 disabled={disabled}
                 item={item}
