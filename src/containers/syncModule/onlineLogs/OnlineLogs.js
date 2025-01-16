@@ -31,7 +31,12 @@ const processLogs = (
     }
 
     if (Array.isArray(newData)) {
-        return newData;
+        const newDataIds = newData.map(newLog => newLog.id);
+
+        return [
+            ...logs.filter(log => !newDataIds.includes(log.id)),
+            ...newData
+        ];
     }
 
     return [
