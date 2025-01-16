@@ -1,7 +1,7 @@
 const getAllByEntityTypeId = (
     schemas = [],
     entityTypeId = -1
-) => schemas.filter(schema => schema.entityTypeId === entityTypeId);
+) => entityTypeId > 0 ? schemas.filter(schema => schema.entityTypeId === entityTypeId) : schemas;
 
 const utils = {
     getAllByEntityTypeId

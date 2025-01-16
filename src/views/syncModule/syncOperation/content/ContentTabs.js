@@ -13,6 +13,9 @@ const TABS = {
         id: 'main',
         title: 'Main',
         show: true,
+        error: ({
+            validationState = {}
+        }) => !!validationState.type || !!validationState.name || !!validationState.pipeId || !!validationState.batchSize,
         render: ({
             loading = false,
             processing = false,
@@ -42,17 +45,22 @@ const TABS = {
         show: ({
             syncOperation = {}
         }) => syncOperation.type === typeUtils.TYPES.OPERATION.id,
+        error: ({
+            validationState = {}
+        }) => !!validationState.schemaIds,
         render: ({
             loading = false,
             processing = false,
             syncOperation = {},
             schemas = [],
+            validationState = {},
             onChange = () => {}
         }) => <TransformationSchemas
             loading={loading}
             disabled={processing}
             syncOperation={syncOperation}
             transformationSchemas={schemas}
+            validationState={validationState}
             onChange={onChange} />
     },
     OPERATIONS: {
@@ -129,6 +137,9 @@ const TABS = {
         id: 'schedule',
         title: 'Schedule',
         show: true,
+        error: ({
+            validationState = {}
+        }) => !!validationState.schedule,
         render: ({
             loading = false,
             processing = false,

@@ -9,7 +9,8 @@ import {
     Button,
     Switch,
     FormGroup,
-    FormControlLabel
+    FormControlLabel,
+    FormHelperText
 } from '@mui/material';
 
 import {
@@ -27,6 +28,7 @@ export default function TransformationSchemas({
     disabled = false,
     syncOperation = {},
     transformationSchemas = [],
+    validationState = {},
     onChange = () => {}
 }) {
     const [viewMode, setViewMode] = useState(false);
@@ -95,6 +97,7 @@ export default function TransformationSchemas({
                 disabled={loading || disabled}
                 onClick={() => setSelectTransformationSchemas(true)}>Transformation schema</Button>}
         </Stack>
+        {validationState.schemaIds && <FormHelperText error>{validationState.schemaIds}</FormHelperText>}
         {!viewMode && <DNDListTransformationSchemas
             loading={loading}
             disabled={disabled}

@@ -65,8 +65,6 @@ const normalizeProperties = (
             const entityType = entityTypes.find(entityType => entityType.id === element.entityTypeId);
             element.entityTypeId = entityType ? entityType.id : undefined;
         }
-    
-        !element.entityTypeId && (element.entityTypeId = entityTypes.length ? entityTypes[0].id : '');
 
         if (!element.schemaIds) {
             element.schemaIds = [];
@@ -175,7 +173,6 @@ const validate = (
     // Operation
     if (element.type === typeUtils.TYPES.OPERATION.id) {
         !element.pipeId && (result.pipeId = 'Pipe is required');
-        !element.entityTypeId && (result.entityTypeId = 'Entity type is required');
         (!element.schemaIds || element.schemaIds.length === 0) && (result.schemaIds = 'At least one transformation schema is required');
         (!element.batchSize || element.batchSize <= 0) && (result.batchSize = 'Batch size must be greater than 0');
     }

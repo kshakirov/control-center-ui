@@ -12,18 +12,17 @@ import {
 } from '@mui/material';
 
 export default function RunFullApproveDialog({
+    open = false,
     onConfirm,
-    onClose,
-    isOpen = false
+    onClose
 }) {
-    const run = useCallback(() => onConfirm && onConfirm
-    (), [onConfirm]);
+    const run = useCallback(() => onConfirm && onConfirm(), [onConfirm]);
     const close = useCallback(() => onClose && onClose(), [onClose]);
 
-    return <Dialog open={isOpen} onClose={close}>
+    return <Dialog open={open} onClose={close}>
         <DialogTitle>Run operation using "Run since"?</DialogTitle>
         <DialogContent dividers>
-            <DialogContentText>Be sure to check operation setup before running.</DialogContentText>
+            <DialogContentText>Be sure to check operation setup before running</DialogContentText>
         </DialogContent>
         <DialogActions>
             <Button

@@ -8,6 +8,7 @@ import {
 import SingleElementContainer from "../../container/SingleElement";
 
 import Content from './content/Content'
+import ValidationStateDialog from './ValidationStateDialog';
 import RunFullApproveDialog from './actions/RunFullApproveDialog';
 import RunSinceConfirmDialog from './actions/RunSinceConfirmDialog';
 
@@ -15,6 +16,9 @@ import TABS from './content/ContentTabs';
 
 import dateUtils from '../../common/utils/date';
 import syncOperationUtils from './utils/syncOperation';
+
+const DEFAULT_OBJECT = {};
+const DEFAULT_ARRAY = [];
 
 const SAVE_MODE = {
     SAVE: 'save',
@@ -48,14 +52,14 @@ export default function SyncOperation({
     title = 'Operation',
     menu,
     loading = false,
-    syncOperation = {},
-    pipes = [],
-    entityTypes = [],
-    attributes = [],
-    schemas = [],
-    filters = [],
-    operations = [],
-    fileValidators = [],
+    syncOperation = DEFAULT_OBJECT,
+    pipes = DEFAULT_ARRAY,
+    entityTypes = DEFAULT_ARRAY,
+    attributes = DEFAULT_ARRAY,
+    schemas = DEFAULT_ARRAY,
+    filters = DEFAULT_ARRAY,
+    operations = DEFAULT_ARRAY,
+    fileValidators = DEFAULT_ARRAY,
     onSave,
     onRun,
     onRefreshLastRun,
@@ -69,6 +73,7 @@ export default function SyncOperation({
     const [unsavedSyncOperation, setUnsavedSyncOperation] = useState(() => syncOperationUtils.normalizeProperties(
         syncOperationUtils.createUnsaved(syncOperation), pipes, entityTypes, schemas, filters, fileValidators));
     const [validationState, setValidationState] = useState({});
+    const [validationStateDialogIsOpen, setValidationStateDialogIsOpen] = useState(false);
     const [processing, setProcessing] = useState(false);
     const [selectedTabIdentifier, setSelectedTabIdentifier] = useState(undefined);
     const [fullRunConfirmDialogIsOpen, setFullRunConfirmDialogIsOpen] = useState(false);
@@ -113,7 +118,10 @@ export default function SyncOperation({
         const validationResult = syncOperationUtils.validate(unsavedSyncOperation, validateSchedule);
         setValidationState(validationResult);
 
-        return Object.keys(validationResult).length === 0;
+        const valid = Object.keys(validationResult).length === 0;
+        setValidationStateDialogIsOpen(!valid);
+
+        return valid;
     }, [unsavedSyncOperation]);
 
     const save = useCallback(() => {
@@ -135,14 +143,12 @@ export default function SyncOperation({
 
     const onRunSincePressed = useCallback(() => validate() && setRunSinceConfirmDialogIsOpen(true), [validate]);
 
-    const runSince = useCallback(
-        () => {
-            setRunSinceConfirmDialogIsOpen(false);
-            process(onRun, Object.assign(syncOperationUtils.create(unsavedSyncOperation), {
-                runSince: dateUtils.valueOf(unsavedSyncOperation.runSince?.date),
-            }));
-        },
-        [process, unsavedSyncOperation, onRun]);
+    const runSince = useCallback(() => {
+        setRunSinceConfirmDialogIsOpen(false);
+        process(onRun, Object.assign(syncOperationUtils.create(unsavedSyncOperation), {
+            runSince: dateUtils.valueOf(unsavedSyncOperation.runSince?.date),
+        }));
+    }, [process, unsavedSyncOperation, onRun]);
 
     const onRunFullPressed = useCallback(() => validate() && setFullRunConfirmDialogIsOpen(true), [validate]);
 
@@ -215,9 +221,17 @@ export default function SyncOperation({
                 onDownloadFile={onDownloadFile}
                 onDeleteFile={onDeleteFile} />
         </SingleElementContainer>
-        <RunFullApproveDialog isOpen={fullRunConfirmDialogIsOpen} onRun={runFull}
-                              onClose={() => setFullRunConfirmDialogIsOpen(false)}/>
-        <RunSinceConfirmDialog isOpen={runSinceConfirmDialogIsOpen} onConfirm={runSince}
-                               onClose={() => setRunSinceConfirmDialogIsOpen(false)}/>
+        <ValidationStateDialog
+            open={validationStateDialogIsOpen}
+            state={validationState}
+            onClose={() => setValidationStateDialogIsOpen(false)} />
+        <RunFullApproveDialog
+            open={fullRunConfirmDialogIsOpen}
+            onRun={runFull}
+            onClose={() => setFullRunConfirmDialogIsOpen(false)} />
+        <RunSinceConfirmDialog
+            open={runSinceConfirmDialogIsOpen}
+            onConfirm={runSince}
+            onClose={() => setRunSinceConfirmDialogIsOpen(false)} />
     </>;
 }

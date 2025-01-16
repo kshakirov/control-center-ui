@@ -35,14 +35,15 @@ export default function Operation({
         <Autocomplete
             id="sync-operation-entity-type"
             label="Entity type"
+            clearable
             loading={loading}
             disabled={disabled}
             error={!!validationState.entityTypeId}
             helper={validationState.entityTypeId}
             options={entityTypes}
-            value={syncOperation.entityTypeId}
+            value={syncOperation.entityTypeId || null} // null to prevent component warning
             onChange={entityTypeId => onChange({
-                entityTypeId: entityTypeId
+                entityTypeId: entityTypeId || undefined // replace null with undefined for clear action
             })} />
         <FormControlInput
             id="sync-operation-batch-size"
