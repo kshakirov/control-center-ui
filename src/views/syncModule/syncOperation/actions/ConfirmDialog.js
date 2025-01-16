@@ -11,18 +11,20 @@ import {
     Button
 } from '@mui/material';
 
-export default function RunFullApproveDialog({
+export default function ConfirmDialog({
     open = false,
-    onRun,
+    title = '',
+    description = '',
+    onConfirm,
     onClose
 }) {
-    const run = useCallback(() => onRun && onRun(), [onRun]);
+    const run = useCallback(() => onConfirm && onConfirm(), [onConfirm]);
     const close = useCallback(() => onClose && onClose(), [onClose]);
 
     return <Dialog open={open} onClose={close}>
-        <DialogTitle>Run full operation?</DialogTitle>
+        <DialogTitle>{title}</DialogTitle>
         <DialogContent dividers>
-            <DialogContentText>Operation will synchronize all the entities, which can be time consuming</DialogContentText>
+            <DialogContentText>{description}</DialogContentText>
         </DialogContent>
         <DialogActions>
             <Button
@@ -30,7 +32,7 @@ export default function RunFullApproveDialog({
                 variant="contained"
                 color="error"
                 onClick={run}
-            >Yes, run full</Button>
+            >Yes</Button>
             <Button
                 size="small"
                 variant="outlined"
