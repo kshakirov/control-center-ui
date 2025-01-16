@@ -1,8 +1,4 @@
 import {
-    useCallback
-} from 'react';
-
-import {
     Link
 } from "react-router-dom";
 
@@ -56,9 +52,6 @@ export default function SingleElement({
     onClose,
     slots = DEFAULT_SLOTS
 }) {
-    const save = useCallback(() => onSave && onSave(), [onSave]);
-    const close = useCallback(() => onClose && onClose(), [onClose]);
-
     const hasLeftActions = slots.actions?.left?.length > 0;
     const hasMiddleActions = slots.actions?.middle?.length > 0;
     const hasRightActions = slots.actions?.right?.length > 0;
@@ -98,14 +91,14 @@ export default function SingleElement({
                 size={size}
                 color={saveColor}
                 disabled={loading || disabled || !canSave}
-                onClick={save}
+                onClick={onSave}
             >{saveText}</Button>}
             {hasMiddleActions && renderActions(size, slots.actions?.middle)}
             {onClose && <Button
                 variant="outlined"
                 size={size}
                 disabled={disabled}
-                onClick={close}
+                onClick={onClose}
             >Close</Button>}
             {hasRightActions && renderActions(size, slots.actions?.right)}
         </SingleElementActions> : <></>}

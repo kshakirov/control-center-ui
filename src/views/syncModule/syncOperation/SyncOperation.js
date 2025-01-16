@@ -17,6 +17,8 @@ import TABS from './content/ContentTabs';
 import dateUtils from '../../common/utils/date';
 import syncOperationUtils from './utils/syncOperation';
 
+const DEFAULT_TAB = Object.values(TABS)[0];
+
 const DEFAULT_OBJECT = {};
 const DEFAULT_ARRAY = [];
 
@@ -75,7 +77,7 @@ export default function SyncOperation({
     const [validationState, setValidationState] = useState({});
     const [validationStateDialogIsOpen, setValidationStateDialogIsOpen] = useState(false);
     const [processing, setProcessing] = useState(false);
-    const [selectedTabIdentifier, setSelectedTabIdentifier] = useState(undefined);
+    const [selectedTabIdentifier, setSelectedTabIdentifier] = useState(DEFAULT_TAB.id);
     const [fullRunConfirmDialogIsOpen, setFullRunConfirmDialogIsOpen] = useState(false);
     const [runSinceConfirmDialogIsOpen, setRunSinceConfirmDialogIsOpen] = useState(false);
 
@@ -166,9 +168,9 @@ export default function SyncOperation({
         setLocalLoading(loading);
     }, [loading]);
 
-    const containerSlots = {
+    const containerSlots = useMemo(() => ({
         actions: {
-            middle: onRun ? [
+            middle: selectedTabIdentifier === TABS.MAIN.id && onRun ? [
                 {
                     key: 'run-since',
                     color: 'success',
@@ -184,7 +186,7 @@ export default function SyncOperation({
                 }
             ] : []
         }
-    };
+    }), [selectedTabIdentifier, onRun, loading, processing, onRunSincePressed, onRunFullPressed]);
 
     return <>
         <SingleElementContainer
@@ -196,8 +198,8 @@ export default function SyncOperation({
             disabled={processing}
             saveColor={getSaveColor(saveMode, unsavedSyncOperation)}
             saveText={getSaveText(saveMode, unsavedSyncOperation)}
-            onSave={save}
-            onClose={onClose}
+            onSave={selectedTabIdentifier === TABS.MAIN.id || selectedTabIdentifier === TABS.SCHEDULE.id ? save : undefined}
+            onClose={selectedTabIdentifier === TABS.MAIN.id ? onClose : undefined}
             slots={containerSlots}
         >
             <Content
