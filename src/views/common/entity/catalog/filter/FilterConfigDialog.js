@@ -13,10 +13,32 @@ import {
     Stack
 } from '@mui/material';
 
+import {
+    DateRangePicker
+} from 'react-date-range';
+
 import FormControlInput from '../../../FormControlInput';
 import SingleSelect from '../../../SingleSelect';
 
 import filterUtils from '../utils/filter';
+
+import 'react-date-range/dist/styles.css'; // main style file
+import 'react-date-range/dist/theme/default.css';
+
+const prepareValue = (
+    typeId = filterUtils.TYPES.STRING.id,
+    operator,
+    value
+) => {
+    if (typeId === filterUtils.TYPES.DATE.id && operator === filterUtils.OPERATORS.RANGE.id) {
+        return {
+            from: value?.from || new Date(),
+            to: value?.to || new Date()
+        };
+    }
+
+    return value;
+};
 
 export default function FilterConfigDialog({
     column = {},
@@ -33,20 +55,34 @@ export default function FilterConfigDialog({
             newFilter.operator = filterUtils.prepareOperators(column.type)[0].id;
         }
 
+        newFilter.value = prepareValue(column.type, newFilter.operator, newFilter.value);
+
         return newFilter;
     });
 
     const operators = useMemo(() => filterUtils.prepareOperators(column.type), [column.type]);
 
+    const dateRanges = useMemo(() => [{
+        key: 'selection',
+        startDate: localFilter.value?.from || new Date(),
+        endDate: localFilter.value?.to || new Date()
+    }], [localFilter.value?.from, localFilter.value?.to]);
+
     const changeOperator = useCallback(operator => setLocalFilter(localFilter => ({
         ...localFilter,
-        operator
-    })), []);
+        operator,
+        value: prepareValue(column.type, operator, localFilter.value)
+    })), [column.type]);
 
     const changeValue = useCallback(value => setLocalFilter(localFilter => ({
         ...localFilter,
-        value
-    })), []);
+        value: prepareValue(column.type, localFilter.operator, value)
+    })), [column.type]);
+
+    const changeDateRanges = useCallback(ranges => changeValue({
+        from: ranges.selection.startDate,
+        to: ranges.selection.endDate
+    }), [changeValue]);
 
     const clear = useCallback(() => onChange && onChange(undefined), [onChange]);
     const search = useCallback(() => onChange && onChange(localFilter), [onChange, localFilter]);
@@ -62,13 +98,16 @@ export default function FilterConfigDialog({
                     menuItems={operators}
                     value={localFilter.operator}
                     onChange={changeOperator} />
-                {(localFilter.operator !== filterUtils.OPERATORS.HAS_VALUE.id && localFilter.operator !== filterUtils.OPERATORS.NO_VALUE.id) && <FormControlInput
+                {(localFilter.operator === filterUtils.OPERATORS.EQUALS.id || localFilter.operator === filterUtils.OPERATORS.CONTAINS.id || localFilter.operator === filterUtils.OPERATORS.IN.id) && <FormControlInput
                     id={`filter-${column.path}-value`}
                     size="small"
                     label="Value"
                     multiline={localFilter.operator === filterUtils.OPERATORS.IN.id}
                     value={localFilter.value}
                     onChange={changeValue} />}
+                {localFilter.operator === filterUtils.OPERATORS.RANGE.id && <DateRangePicker
+                    ranges={dateRanges}
+                    onChange={changeDateRanges} />}
             </Stack>
         </DialogContent>
         <DialogActions>

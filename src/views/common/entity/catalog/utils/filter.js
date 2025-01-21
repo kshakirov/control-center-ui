@@ -1,4 +1,5 @@
 import dataUtils from '../../../utils/data';
+import dateUtils from '../../../utils/date';
 
 const TYPES = {
     NONE: {
@@ -46,11 +47,11 @@ const OPERATORS = {
     },
     HAS_VALUE: {
         id: 'has-value',
-        name: 'Has Value'
+        name: 'Has value'
     },
     NO_VALUE: {
         id: 'no-value',
-        name: 'No Value'
+        name: 'No value'
     },
     CONTAINS: {
         id: 'contains',
@@ -59,6 +60,10 @@ const OPERATORS = {
     IN: {
         id: 'in',
         name: 'In'
+    },
+    RANGE: {
+        id: 'range',
+        name: 'Range'
     }
 };
 
@@ -95,6 +100,14 @@ const prepareOperators = (typeId = TYPES.STRING.id) => {
             OPERATORS.CONTAINS,
             OPERATORS.EQUALS,
             OPERATORS.IN,
+            OPERATORS.HAS_VALUE,
+            OPERATORS.NO_VALUE
+        ];
+    }
+
+    if (typeId === TYPES.DATE.id) {
+        return [
+            OPERATORS.RANGE,
             OPERATORS.HAS_VALUE,
             OPERATORS.NO_VALUE
         ];
@@ -176,7 +189,10 @@ const prepareValue = (
     }
 
     if (typeId === TYPES.DATE.id) {
-        return {}; // TODO
+        return value?.from && value?.to ? {
+            from: dateUtils.parse(value.from * 1000).toDate(),
+            to: dateUtils.parse(value.to * 1000).toDate()
+        } : undefined;
     }
 
     if (typeId === TYPES.ENUM.id) {
@@ -243,7 +259,10 @@ const extractValue = (
     }
 
     if (typeId === TYPES.DATE.id) {
-        return {}; // TODO
+        return value?.from && value?.to ? {
+            from: dateUtils.parse(value.from).startOf('day').unix(),
+            to: dateUtils.parse(value.to).endOf('day').unix()
+        } : undefined;
     }
 
     if (typeId === TYPES.ENUM.id) {

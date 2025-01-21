@@ -34,6 +34,15 @@ const valueOf = value => {
     return value.valueOf();
 };
 
+const formatDate = value => {
+    const date = parse(value);
+    if (!date) {
+        return '';
+    }
+
+    return date.format('L');
+};
+
 const formatDateTime = value => {
     const dateTime = parse(value);
     if (!dateTime) {
@@ -48,6 +57,7 @@ const utils = {
     now,
     parse,
     valueOf,
+    formatDate,
     formatDateTime
 };
 
