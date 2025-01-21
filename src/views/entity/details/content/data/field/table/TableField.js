@@ -27,7 +27,7 @@ import ClearIcon from '@mui/icons-material/Clear';
 import LinkIcon from '@mui/icons-material/Link';
 import LinkOffIcon from '@mui/icons-material/LinkOff';
 
-import FileUploadButton from '../../../../../../common/FileUploadButton';
+import FileUploadButton from '../../../../../../common/fileUpload/FileUploadButton';
 import WebcamCaptureButton from '../../../../../../common/webcamCapture/WebcamCaptureButton';
 import EntitiesReferenceDialog from '../../../../../../common/entity/reference/EntitiesReferenceDialog';
 

@@ -17,7 +17,7 @@ import {
     Search as SearchIcon
 } from '@mui/icons-material';
 
-import FormControlInput from '../../../../../common/FormControlInput';
+import FormControlInput from '../FormControlInput';
 
 export default function FileAlreadyExistsDialog({
     fileName = 'unknown',

@@ -14,7 +14,7 @@ import {
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 import SettingsIcon from '@mui/icons-material/Settings';
 
-import FileUploadButton from '../../../../../../common/FileUploadButton';
+import FileUploadButton from '../../../../../../common/fileUpload/FileUploadButton';
 import WebcamCaptureButton from '../../../../../../common/webcamCapture/WebcamCaptureButton';
 import FilePreview from '../../../../../../common/filePreview/FilePreview';
 

@@ -15,8 +15,9 @@ export default function Attrachments({
     pipes = [],
     fileValidators = [],
     onChange = () => {},
-    onRefreshFiles,
     onUploadFile,
+    onValidateFile,
+    onRefreshFiles,
     onDownloadFile,
     onDeleteFile
 }) {
@@ -36,7 +37,10 @@ export default function Attrachments({
             fileValidators={fileValidators}
             onChange={onChange}
             onUploadFile={onUploadFile}
-            onDownloadFile={onDownloadFile} />}
+            onValidateFile={onValidateFile}
+            onRefreshFiles={onRefreshFiles}
+            onDownloadFile={onDownloadFile}
+            onDeleteFile={onDeleteFile} />}
         {pipe?.direction === pipeUtils.DIRECTIONS.EXPORT.id && <Export
             loading={loading}
             disabled={disabled}

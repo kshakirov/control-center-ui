@@ -56,6 +56,9 @@ export default function SyncOperation() {
                     ...data.operation,
                     ...(data.operationExportedFiles && {
                         files: data.operationExportedFiles
+                    }),
+                    ...(data.fileValidations && {
+                        fileValidations: data.fileValidations
                     })
                 } : {
                     id: id
@@ -112,17 +115,6 @@ export default function SyncOperation() {
         pathname: '/sync-operations'
     }), [navigate]);
 
-    const refreshFiles = useCallback(() => {
-        return axios.get(`/files/operation/exported-files/${syncOperation.id}`)
-            .then(({
-                data
-            }) => data?.files || [])
-            .catch(error => {
-                setError(error.response?.data?.error || error.message);
-                throw error;
-            });
-    }, [syncOperation.id]);
-
     const uploadFile = useCallback((
         file,
         options = {},
@@ -145,6 +137,37 @@ export default function SyncOperation() {
                 throw error;
             });
     }, []);
+    
+    const validateFile = useCallback((
+        fileName,
+        converterId = -1
+    ) => {
+        return axios.post('/files/validate', {
+            operationId: syncOperation.id,
+            fileName,
+            converterId
+        })
+            .then(({
+                data
+            }) => data)
+            .catch(error => {
+                setError(error.response?.data?.error || error.message);
+                throw error;
+            });
+    }, [syncOperation.id]);
+
+    const refreshFiles = useCallback((
+        type = 'exported'
+    ) => {
+        return axios.get(`/files/operation/${type}-files/${syncOperation.id}`)
+            .then(({
+                data
+            }) => data?.files || [])
+            .catch(error => {
+                setError(error.response?.data?.error || error.message);
+                throw error;
+            });
+    }, [syncOperation.id]);
 
     const downloadFile = useCallback((
         fileName, 
@@ -152,6 +175,7 @@ export default function SyncOperation() {
         onProgress = () => {}
     ) => {
         return axios.post(`/files/download/operation-${type}`, {
+            operationId: syncOperation.id,
             fileName: fileName
         }, {
             responseType: 'blob',
@@ -167,7 +191,7 @@ export default function SyncOperation() {
                 setError(error.response?.data?.error || error.message);
                 throw error;
             });
-    }, []);
+    }, [syncOperation.id]);
 
     const deleteFile = useCallback((
         fileName, 
@@ -175,6 +199,7 @@ export default function SyncOperation() {
     ) => {
         return axios.delete(`/files/delete/operation-${type}`, {
             data: {
+                operationId: syncOperation.id,
                 fileName: fileName
             }
         })
@@ -182,7 +207,7 @@ export default function SyncOperation() {
                 setError(error.response?.data?.error || error.message);
                 throw error;
             });
-    }, []);
+    }, [syncOperation.id]);
 
     const closeMessage = useCallback(() => setMessage(undefined), []);
     const closeError = useCallback(() => setError(undefined), []);
@@ -205,8 +230,9 @@ export default function SyncOperation() {
             onRun={run}
             onRefreshLastRun={refreshLastRun}
             onClose={close}
-            onRefreshFiles={refreshFiles}
             onUploadFile={uploadFile}
+            onValidateFile={validateFile}
+            onRefreshFiles={refreshFiles}
             onDownloadFile={downloadFile}
             onDeleteFile={deleteFile} />
         <Snackbar open={!!message} autoHideDuration={6000} onClose={closeMessage}>

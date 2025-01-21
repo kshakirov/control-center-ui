@@ -37,6 +37,7 @@ const create = (
     delete forCreate.lastRun;
     delete forCreate.runSince;
     delete forCreate.files;
+    delete forCreate.fileValidations;
 
     return forCreate;
 };
@@ -103,6 +104,7 @@ const normalizeProperties = (
             } else {
                 delete element.uploadValidatorId;
                 delete element.useValidatedFile;
+                delete element.fileValidations;
             }
         } else {
             delete element.fileName;
@@ -111,6 +113,7 @@ const normalizeProperties = (
             delete element.files;
             delete element.uploadValidatorId;
             delete element.useValidatedFile;
+            delete element.fileValidations;
         }
     } else {
         delete element.pipeId;
@@ -129,6 +132,7 @@ const normalizeProperties = (
         delete element.files;
         delete element.uploadValidatorId;
         delete element.useValidatedFile;
+        delete element.fileValidations;
     }
 
     // Operations

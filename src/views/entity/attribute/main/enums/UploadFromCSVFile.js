@@ -12,7 +12,7 @@ import {
     Button
 } from '@mui/material';
 
-import FileUploadButton from '../../../../common/FileUploadButton';
+import FileUploadButton from '../../../../common/fileUpload/FileUploadButton';
 import CheckBox from '../../../../common/CheckBox';
 import SingleSelect from '../../../../common/SingleSelect';
 

@@ -117,8 +117,9 @@ const TABS = {
             pipes = [],
             fileValidators = [],
             onChange = () => {},
-            onRefreshFiles,
             onUploadFile,
+            onValidateFile,
+            onRefreshFiles,
             onDownloadFile,
             onDeleteFile
         }) => <Attachments
@@ -128,8 +129,9 @@ const TABS = {
             pipes={pipes}
             fileValidators={fileValidators}
             onChange={onChange}
-            onRefreshFiles={onRefreshFiles}
             onUploadFile={onUploadFile}
+            onValidateFile={onValidateFile}
+            onRefreshFiles={onRefreshFiles}
             onDownloadFile={onDownloadFile}
             onDeleteFile={onDeleteFile} />
     },

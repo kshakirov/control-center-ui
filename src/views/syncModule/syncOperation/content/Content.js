@@ -61,8 +61,9 @@ export default function Content({
     onSelectedTabIdentifier = () => {},
     onChange = () => {},
     onRefreshLastRun,
-    onRefreshFiles,
     onUploadFile,
+    onValidateFile,
+    onRefreshFiles,
     onDownloadFile,
     onDeleteFile
 }) {
@@ -80,8 +81,9 @@ export default function Content({
         validationState,
         onChange,
         onRefreshLastRun,
-        onRefreshFiles,
         onUploadFile,
+        onValidateFile,
+        onRefreshFiles,
         onDownloadFile,
         onDeleteFile
     }), [
@@ -98,8 +100,9 @@ export default function Content({
         validationState,
         onChange,
         onRefreshLastRun,
-        onRefreshFiles,
         onUploadFile,
+        onValidateFile,
+        onRefreshFiles,
         onDownloadFile,
         onDeleteFile
     ]);

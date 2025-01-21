@@ -27,7 +27,7 @@ import AppBar from "../../common/appBar/AppBar";
 import Navigation from "../../common/navigation/Navigation";
 import LineSeparator from "../../common/LineSeparator";
 import Autocomplete  from '../../common/Autocomplete';
-import FileUploadButton from '../../common/FileUploadButton';
+import FileUploadButton from '../../common/fileUpload/FileUploadButton';
 
 import Favorite, {
     utils as favoriteUtils

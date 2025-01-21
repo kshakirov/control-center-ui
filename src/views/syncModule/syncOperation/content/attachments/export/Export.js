@@ -73,7 +73,6 @@ const createColumns = (
         sortable: false,
         filterable: false,
         width: 100,
-        valueFormatter: ({ value }) => fileUtils.formatSizeWithUnit(value),
         renderCell: ({ row }) => <Stack direction="row" spacing={0.5}>
             {downloadFile && <IconButton
                 color="info"
@@ -134,7 +133,7 @@ export default function Export({
             page: 0
         }));
 
-        process(() => onRefreshFiles())
+        process(() => onRefreshFiles('exported'))
             .then(result => onChange({
                 files: result
             }))

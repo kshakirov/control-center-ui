@@ -37,6 +37,7 @@ const renderActions = (
 >{action.text}</Button>);
 
 export default function SingleElement({
+    maxWidth = 'lg',
     size = 'small',
     parent,
     title = 'Element',
@@ -107,7 +108,7 @@ export default function SingleElement({
     return <Stack spacing={1} marginBottom={1}>
         <AppBar menu={menu} />
         <Box>
-            <Container maxWidth="lg">
+            <Container maxWidth={maxWidth}>
                 {paper ? <Paper>{body}</Paper> : body}
             </Container>
         </Box>

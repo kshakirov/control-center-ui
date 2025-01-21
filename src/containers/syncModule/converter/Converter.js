@@ -44,7 +44,12 @@ export default function Converter() {
             .then(({
                 data
             }) => {
-                setConverter(data?.converter || {
+                setConverter(data?.converter ? {
+                    ...data.converter,
+                    ...(data.fileValidations && {
+                        fileValidations: data.fileValidations
+                    })
+                } : {
                     id: id
                 });
             })
@@ -52,17 +57,105 @@ export default function Converter() {
             .finally(() => setLoading(false));
     }, [id]);
 
-    const save = useCallback(data => {
+    const save = useCallback((data, rawData) => {
         return axios.post('/sync-module/converters', data)
             .then(({
-                data
-            }) => data?.converter && setConverter(data.converter))
+                data: responseData
+            }) => responseData?.converter && setConverter({
+                ...(rawData || {}),
+                ...responseData.converter
+            }))
             .catch(e => setError(e.response?.data?.error || e.message));
     }, []);
 
     const close = useCallback(() => navigate({
         pathname: '/converters'
     }), [navigate]);
+
+    const uploadFile = useCallback((
+        file,
+        options = {},
+        onProgress = () => {}
+    ) => {
+        return axios.postForm('/files/upload/operation-attachment', {
+            ...options,
+            file: file
+        }, {
+            onUploadProgress: progressEvent => onProgress && onProgress(progressEvent.progress)
+        })
+            .then(({
+                data
+            }) => data?.fileName)
+            .catch(error => {
+                if (error.response?.status !== 409) {
+                    setError(error.response?.data?.error || error.message);
+                }
+
+                throw error;
+            });
+    }, []);
+
+    const validateFile = useCallback(fileName => {
+        return axios.post('/files/validate', {
+            operationId: `file_validator_${converter.id}`,
+            converterId: converter.id,
+            fileName
+        })
+            .then(({
+                data
+            }) => data)
+            .catch(error => {
+                setError(error.response?.data?.error || error.message);
+                throw error;
+            });
+    }, [converter.id]);
+
+    const refreshFiles = useCallback(() => {
+        return axios.get(`/files/operation/validated-files/file_validator_${converter.id}`)
+            .then(({
+                data
+            }) => data?.files || [])
+            .catch(error => {
+                setError(error.response?.data?.error || error.message);
+                throw error;
+            });
+    }, [converter.id]);
+
+    const downloadFile = useCallback((
+        fileName,
+        onProgress = () => {}
+    ) => {
+        return axios.post('/files/download/operation-validation', {
+            operationId: `file_validator_${converter.id}`,
+            fileName: fileName
+        }, {
+            responseType: 'blob',
+            onDownloadProgress: progressEvent => onProgress && onProgress(progressEvent.progress)
+        })
+            .then(({
+                data
+            }) => ({
+                data: data,
+                fileName: fileName
+            }))
+            .catch(error => {
+                setError(error.response?.data?.error || error.message);
+                throw error;
+            });
+    }, [converter.id]);
+
+    const deleteFile = useCallback(fileName => {
+        return axios.delete('/files/delete/operation-validation', {
+            data: {
+                operationId: `file_validator_${converter.id}`,
+                fileName: fileName
+            }
+        })
+            .catch(error => {
+                setError(error.response?.data?.error || error.message);
+                throw error;
+            });
+    }, [converter.id]);
 
     const closeError = useCallback(() => setError(undefined), []);
 
@@ -74,7 +167,12 @@ export default function Converter() {
             loading={loading}
             converter={converter}
             onSave={save}
-            onClose={close} />
+            onClose={close}
+            onUploadFile={uploadFile}
+            onValidateFile={validateFile}
+            onRefreshFiles={refreshFiles}
+            onDownloadFile={downloadFile}
+            onDeleteFile={deleteFile} />
         <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
             <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
         </Snackbar>

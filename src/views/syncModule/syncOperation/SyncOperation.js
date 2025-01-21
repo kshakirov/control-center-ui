@@ -3,13 +3,13 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import SingleElementContainer from '../../container/SingleElement';
 
 import Content from './content/Content';
-import ValidationStateDialog from './ValidationStateDialog';
+import ValidationStateDialog from './validation/ValidationStateDialog';
+import ConfirmDialog from './actions/ConfirmDialog';
 
 import TABS from './content/ContentTabs';
 
 import dateUtils from '../../common/utils/date';
 import syncOperationUtils from './utils/syncOperation';
-import ConfirmDialog from './actions/ConfirmDialog';
 
 const DEFAULT_TAB = Object.values(TABS)[0];
 
@@ -60,8 +60,9 @@ export default function SyncOperation({
     onRun,
     onRefreshLastRun,
     onClose,
-    onRefreshFiles,
     onUploadFile,
+    onValidateFile,
+    onRefreshFiles,
     onDownloadFile,
     onDeleteFile
 }) {
@@ -184,6 +185,7 @@ export default function SyncOperation({
 
     return <>
         <SingleElementContainer
+            maxWidth="xl"
             parent={parent}
             title={title}
             menu={menu}
@@ -212,26 +214,27 @@ export default function SyncOperation({
                 onSelectedTabIdentifier={setSelectedTabIdentifier}
                 onChange={changeUnsavedSyncOperation}
                 onRefreshLastRun={onRefreshLastRun}
-                onRefreshFiles={onRefreshFiles}
                 onUploadFile={onUploadFile}
+                onValidateFile={onValidateFile}
+                onRefreshFiles={onRefreshFiles}
                 onDownloadFile={onDownloadFile}
-                onDeleteFile={onDeleteFile}/>
+                onDeleteFile={onDeleteFile} />
         </SingleElementContainer>
         <ValidationStateDialog
             open={validationStateDialogIsOpen}
             state={validationState}
-            onClose={() => setValidationStateDialogIsOpen(false)}/>
+            onClose={() => setValidationStateDialogIsOpen(false)} />
         <ConfirmDialog
             open={fullRunConfirmDialogIsOpen}
             title="Run full operation?"
             description="Operation will synchronize all the entities, which can be time consuming"
             onConfirm={runFull}
-            onClose={() => setFullRunConfirmDialogIsOpen(false)}/>
+            onClose={() => setFullRunConfirmDialogIsOpen(false)} />
         <ConfirmDialog
             open={runSinceConfirmDialogIsOpen}
             title="Run operation using 'Run since'?"
             description={`Run since: ${dateUtils.formatDateTime(unsavedSyncOperation.runSince?.date)}`}
             onConfirm={runSince}
-            onClose={() => setRunSinceConfirmDialogIsOpen(false)}/>
+            onClose={() => setRunSinceConfirmDialogIsOpen(false)} />
     </>;
 }

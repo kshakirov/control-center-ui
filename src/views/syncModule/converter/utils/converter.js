@@ -28,6 +28,7 @@ const createConverter = (
     }));
 
     delete converter.testResults;
+    delete converter.fileValidations;
 
     return converter;
 };
@@ -39,19 +40,27 @@ const normalizeProperties = (
     !converter.language && (converter.language = languageUtils.LANGUAGES.JAVASCRIPT.id);
     !converter.type && (converter.type = typeUtils.TYPES.CONVERTER.id);
     
-    converter.testArgs && converter.testArgs.forEach(testArg => {
-        if (testArg.typeId === testUtils.TYPES.JSON.id) {
-            testArg.value = dataUtils.convert(dataUtils.CONVERT_TYPES.JSON, testArg.value);
-        } else if (testArg.typeId === testUtils.TYPES.STRING.id) {
-            testArg.value = dataUtils.convert(dataUtils.CONVERT_TYPES.STRING, testArg.value);
-        } else if (testArg.typeId === testUtils.TYPES.NUMBER.id) {
-            testArg.value = dataUtils.convert(dataUtils.CONVERT_TYPES.NUMBER, testArg.value);
-        } else if (testArg.typeId === testUtils.TYPES.BOOLEAN.id) {
-            testArg.value = dataUtils.convert(dataUtils.CONVERT_TYPES.BOOLEAN, testArg.value);
-        } else {
-            delete testArg.value;
-        }
-    });
+    if (converter.type === typeUtils.TYPES.FILE_VALIDATOR.id) {
+        delete converter.testArgs;
+        delete converter.testResults;
+    } else {
+        converter.testArgs && converter.testArgs.forEach(testArg => {
+            if (testArg.typeId === testUtils.TYPES.JSON.id) {
+                testArg.value = dataUtils.convert(dataUtils.CONVERT_TYPES.JSON, testArg.value);
+            } else if (testArg.typeId === testUtils.TYPES.STRING.id) {
+                testArg.value = dataUtils.convert(dataUtils.CONVERT_TYPES.STRING, testArg.value);
+            } else if (testArg.typeId === testUtils.TYPES.NUMBER.id) {
+                testArg.value = dataUtils.convert(dataUtils.CONVERT_TYPES.NUMBER, testArg.value);
+            } else if (testArg.typeId === testUtils.TYPES.BOOLEAN.id) {
+                testArg.value = dataUtils.convert(dataUtils.CONVERT_TYPES.BOOLEAN, testArg.value);
+            } else {
+                delete testArg.value;
+            }
+        });
+
+        delete converter.fileName;
+        delete converter.fileValidations;
+    }
 
     return converter;
 };

@@ -36,6 +36,7 @@ export default function NewSyncOperation() {
     const [schemas, setSchemas] = useState([]);
     const [filters, setFilters] = useState([]);
     const [operations, setOperations] = useState([]);
+    const [fileValidators, setFileValidators] = useState([]);
     
     useEffect(() => {
         setLoading(true);
@@ -50,6 +51,7 @@ export default function NewSyncOperation() {
                 setSchemas(data?.schemas || []);
                 setFilters(data?.filters || []);
                 setOperations(data?.operations || []);
+                setFileValidators(data?.fileValidators || []);
             })
             .catch(e => setError(e.response?.data?.error || e.message))
             .finally(() => setLoading(false));
@@ -84,6 +86,7 @@ export default function NewSyncOperation() {
             schemas={schemas}
             filters={filters}
             operations={operations}
+            fileValidators={fileValidators}
             onSave={save}
             onClose={close} />
         <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>

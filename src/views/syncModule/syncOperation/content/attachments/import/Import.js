@@ -15,11 +15,14 @@ export default function Import({
     fileValidators = [],
     onChange = () => {},
     onUploadFile,
-    onDownloadFile
+    onValidateFile,
+    onRefreshFiles,
+    onDownloadFile,
+    onDeleteFile
 }) {
     return <Box>
         <Grid container spacing={1}>
-            <Grid item xs={12} md={6}>
+            <Grid item xs={12} md={4}>
                 <GridItem>
                     <Settings
                         loading={loading}
@@ -30,14 +33,18 @@ export default function Import({
                         onDownloadFile={onDownloadFile} />
                 </GridItem>
             </Grid>
-            <Grid item xs={12} md={6}>
+            <Grid item xs={12} md={8}>
                 <GridItem>
                     <Validations
                         loading={loading}
                         disabled={disabled}
                         syncOperation={syncOperation}
                         fileValidators={fileValidators}
-                        onChange={onChange} />
+                        onChange={onChange}
+                        onValidateFile={onValidateFile}
+                        onRefreshFiles={onRefreshFiles}
+                        onDownloadFile={onDownloadFile}
+                        onDeleteFile={onDeleteFile} />
                 </GridItem>
             </Grid>
         </Grid>

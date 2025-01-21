@@ -24,7 +24,12 @@ export default function Converter({
     loading = false,
     converter = {},
     onSave,
-    onClose
+    onClose,
+    onUploadFile,
+    onValidateFile,
+    onRefreshFiles,
+    onDownloadFile,
+    onDeleteFile
 }) {
     const [tabIndex, setTabIndex] = useState(0);
     const [localLoading, setLocalLoading] = useState(loading);
@@ -67,7 +72,7 @@ export default function Converter({
 
         setSaving(true);
 
-        const saveResult = onSave(converterUtils.createConverter(unsavedConverter));
+        const saveResult = onSave(converterUtils.createConverter(unsavedConverter), unsavedConverter);
         if (saveResult instanceof Promise) {
             saveResult.finally(() => setSaving(false));
         } else {
@@ -76,6 +81,7 @@ export default function Converter({
     }, [unsavedConverter, onSave]);
 
     return <SingleElementContainer
+        maxWidth="xl"
         parent={parent}
         title={title}
         menu={menu}
@@ -95,7 +101,12 @@ export default function Converter({
                 disabled={saving}
                 converter={unsavedConverter}
                 validationState={validationState}
-                onChange={changeUnsavedConverter} />}
+                onChange={changeUnsavedConverter}
+                onUploadFile={onUploadFile}
+                onValidateFile={onValidateFile}
+                onRefreshFiles={onRefreshFiles}
+                onDownloadFile={onDownloadFile}
+                onDeleteFile={onDeleteFile} />}
             {tabIndex === 1 && <CodeEditor
                 loading={localLoading}
                 disabled={saving}
