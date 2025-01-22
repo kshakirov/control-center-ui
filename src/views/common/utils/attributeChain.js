@@ -131,6 +131,8 @@ const cleanup = chain => {
         delete chainItem.attribute;
         delete chainItem.availableAttributes;
     });
+
+    return chain;
 };
 
 const search = (

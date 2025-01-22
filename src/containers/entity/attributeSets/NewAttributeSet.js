@@ -58,6 +58,11 @@ export default function NewAttributeSet() {
             .finally(() => setLoading(false));
     }, [entityTypeId]);
 
+    const attributeChainAttributesResolver = useCallback(
+        entityTypeId => entityTypeId >= 0 ? axios.get(`/attributes/entity-type/${entityTypeId}`).then(({
+            data
+        }) => data) : Promise.resolve([]), []);
+
     const save = useCallback(newAttributeSet => {
         return axios.post('/attributeSets', newAttributeSet)
             .then(({
@@ -83,6 +88,7 @@ export default function NewAttributeSet() {
             attributes={attributes}
             tabs={tabs}
             filters={filters}
+            attributeChainAttributesResolver={attributeChainAttributesResolver}
             onSave={save}
             onClose={close} />
         <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>

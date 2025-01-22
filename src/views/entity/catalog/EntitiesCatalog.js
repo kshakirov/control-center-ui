@@ -63,6 +63,7 @@ const DEFAULT_MASKS_CONTEXT = {
     active: false,
     attributeChainAttributesResolver: attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
     onDataLoad: DEFAULT_CALLBACK,
+    onAttributeSetSave: DEFAULT_CALLBACK,
     onApply: DEFAULT_CALLBACK
 };
 
@@ -120,6 +121,8 @@ export default function EntitiesCatalog({
         return new Set(selectedIds);
     }), []);
 
+    const closeAttributeSetAdvanced = useCallback(() => setAttributeSetAdvanced(false), []);
+    const closeCSVExport = useCallback(() => setCSVExport(false), []);
     const closeCSVImport = useCallback(() => setCSVImportFile(undefined), []);
 
     const onDataParamsChange = dataContext.onParamsChange || DEFAULT_DATA_CONTEXT.onParamsChange;
@@ -250,7 +253,8 @@ export default function EntitiesCatalog({
             attributeChainAttributesResolver={masksContext.attributeChainAttributesResolver || DEFAULT_MASKS_CONTEXT.attributeChainAttributesResolver}
             onDataLoad={masksContext.onDataLoad || DEFAULT_MASKS_CONTEXT.onDataLoad}
             onApply={masksContext.onApply || DEFAULT_MASKS_CONTEXT.onApply}
-            onClose={() => setAttributeSetAdvanced(false)} />}
+            onAttributeSetSave={masksContext.onAttributeSetSave || DEFAULT_MASKS_CONTEXT.onAttributeSetSave}
+            onClose={closeAttributeSetAdvanced} />}
         {csvExport && <CSVExportDialog
             columns={dataContext.data?.columns || DEFAULT_DATA_CONTEXT.data.columns}
             filters={dataContext.data?.filters || DEFAULT_DATA_CONTEXT.data.filters}
@@ -259,7 +263,7 @@ export default function EntitiesCatalog({
             onLoad={csvExportContext.onLoad || DEFAULT_CSV_EXPORT_CONTEXT.onLoad}
             onDownload={csvExportContext.onDownload || DEFAULT_CSV_EXPORT_CONTEXT.onDownload}
             onDelete={csvExportContext.onDelete || DEFAULT_CSV_EXPORT_CONTEXT.onDelete}
-            onClose={() => setCSVExport(false)} />}
+            onClose={closeCSVExport} />}
         {csvImportFile && <CSVImportDialog
             file={csvImportFile}
             attributeChainAttributesResolver={csvImportContext.attributeChainAttributesResolver || DEFAULT_CSV_IMPORT_CONTEXT.attributeChainAttributesResolver}

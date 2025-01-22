@@ -5,6 +5,8 @@ import {
 } from '../../../../views/common/entity/catalog/EntitiesCatalog';
 
 import attributeChainUtils from '../../../../views/common/utils/attributeChain';
+import attributeSetRoleUtils from '../../../../views/entity/attributeSet/utils/role';
+import attributeSetShareUtils from '../../../../views/entity/attributeSet/utils/share';
 
 const getSearchParams = (
     keys = []
@@ -131,6 +133,25 @@ const loadMasksData = (
     data
 }) => data);
 
+const saveAttributeSet = (
+    entityTypeId = undefined,
+    name = 'Custom',
+    attributeChains = []
+) => axios.post('/attributeSets', {
+    role: attributeSetRoleUtils.ROLES.ENTITY_CATALOG_VIEW.id,
+    shareMode: attributeSetShareUtils.MODES.PRIVATE.id,
+    isDefault: false,
+    order: 0,
+    version: 0,
+    entityTypeIds: entityTypeId ? [
+        entityTypeId
+    ] : [],
+    name,
+    attributeChains: attributeChains.map(attributeChainUtils.cleanup)
+}).then(({
+    data
+}) => data.attributeSet);
+
 const prepareMasks = (
     attributeChains = []
 ) => attributeChains
@@ -241,6 +262,7 @@ const utils = {
     loadData,
     loadEntityTypeAttributes,
     loadMasksData,
+    saveAttributeSet,
     prepareMasks,
     runCSVExport,
     loadCSVExports,
