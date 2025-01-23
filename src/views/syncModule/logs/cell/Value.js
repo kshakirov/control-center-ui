@@ -3,23 +3,28 @@ import JsonValue from './JsonValue';
 import TimeValue from './TimeValue';
 import OperationStatsValue from './OperationStatsValue';
 import OperationStatusValue from './OperationStatusValue';
+import ParentOperationValue from './ParentOperationValue';
 import DefaultValue from './DefaultValue';
 
 export default function Value({
-    cell = {}
+    type = 'unknown',
+    link,
+    children
 }) {
-    switch (cell.type.name) {
+    switch (type) {
         case 'uuid':
-            return <UuidValue>{cell.value}</UuidValue>;
+            return <UuidValue>{children}</UuidValue>;
         case 'json':
-            return <JsonValue>{cell.value}</JsonValue>;
+            return <JsonValue>{children}</JsonValue>;
         case 'unixtime':
-            return <TimeValue>{cell.value}</TimeValue>;
+            return <TimeValue link={link}>{children}</TimeValue>;
         case 'operation_stats':
-            return <OperationStatsValue>{cell.value}</OperationStatsValue>;
+            return <OperationStatsValue>{children}</OperationStatsValue>;
         case 'operation_status':
-            return <OperationStatusValue>{cell.value}</OperationStatusValue>;
+            return <OperationStatusValue>{children}</OperationStatusValue>;
+        case 'parent_operation':
+            return <ParentOperationValue link={link}>{children}</ParentOperationValue>;
         default:
-            return <DefaultValue>{cell.value?.toString()}</DefaultValue>;
+            return <DefaultValue link={link}>{children}</DefaultValue>;
     }
 }
