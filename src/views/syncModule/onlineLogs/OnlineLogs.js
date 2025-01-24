@@ -40,10 +40,11 @@ const createColumns = (
     {
         field: 'id',
         headerName: 'ID',
-        width: 150,
+        width: 200,
+        showTitle: false,
         renderCell: ({
             formattedValue
-        }) => <Uuid useTitle={false}>{formattedValue}</Uuid>
+        }) => <Uuid>{formattedValue}</Uuid>
     },
     {
         field: 'name',

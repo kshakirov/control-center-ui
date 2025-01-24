@@ -34,5 +34,7 @@ export default function BodyValue({
     const formattedValue = columnUtils.getFormattedValue(column, realValue);
     const renderedCell = columnUtils.getRenderedCell(column, row, id, realValue, formattedValue);
 
-    return <TextWrapper title={formattedValue?.toString()}>{renderedCell}</TextWrapper>;
+    return <TextWrapper
+        title={columnUtils.isShowTitle(column) ? formattedValue?.toString() : undefined}
+    >{renderedCell}</TextWrapper>;
 };

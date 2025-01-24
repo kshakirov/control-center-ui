@@ -26,12 +26,26 @@ import DataGrid, {
 } from '../../../../common/simpleList/DataGrid';
 
 import JsonViewer from '../../../../common/JsonViewer';
+import Uuid from '../../../../common/Uuid';
 
 import dateUtils from '../../../../common/utils/date';
 
+const DEFAULT_CALLBACK = () => {};
+
 const createTableColumns = (
-    onDiffOpen = () => {}
+    onDiffOpen = DEFAULT_CALLBACK
 ) => [
+    {
+        field: 'operationId',
+        headerName: 'Operation ID',
+        minWidth: 200,
+        renderCell: ({
+            formattedValue
+        }) => <Uuid
+            actionLink={`/audit-logs?operationid=${formattedValue}`}
+            actionTitle="Go to audit log"
+        >{formattedValue}</Uuid>
+    },
     {
         field: 'syncOperationName',
         headerName: 'Operation',

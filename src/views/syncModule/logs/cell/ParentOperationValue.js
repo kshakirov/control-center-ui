@@ -18,7 +18,7 @@ export default function ParentOperationValue({
     }
 }) {
     return <Stack spacing={0.5} useFlexGap>
-        {children.parentId && <Uuid maxWidth="100px">{children.parentId}</Uuid>}
+        {children.parentId && <Uuid maxWidth="150px">{children.parentId}</Uuid>}
         {link ? <Link
             to={routeUtils.createPath(link.type, link.parameters)}
         >{children.name}</Link> : <span>{children.name}</span>}

@@ -1,5 +1,7 @@
 import {
     useState,
+    useCallback,
+    forwardRef
 } from 'react';
 
 import copy from 'copy-to-clipboard';
@@ -9,14 +11,19 @@ import {
 } from '@mui/material/styles';
 
 import {
-    Button as MButton,
+    Button,
+    ButtonGroup as MButtonGroup,
     Tooltip,
     Snackbar
 } from '@mui/material';
 
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 
-const Button = styled(MButton)(({
+import {
+    Link
+} from 'react-router-dom';
+
+const ButtonGroup = styled(MButtonGroup)(({
     maxWidth
 }) => (maxWidth ? {
     maxWidth: maxWidth
@@ -31,28 +38,51 @@ const StyledSpan = styled('span')(() => ({
 
 const copyTextToClipboard = text => copy(text);
 
+const linkComponentRenderer = to => forwardRef((props, ref) => <Link ref={ref} to={to} {...props} role={undefined} />);
+
 export default function Uuid({
     size = 'small',
-    useTitle = true,
-    children = '',
-    maxWidth = '100%'
+    maxWidth = '100%',
+    actionLink,
+    onAction,
+    actionTitle,
+    children = ''
 }) {
     const [copied, setCopied] = useState(false);
 
-    const body = <Button
-        size={size}
-        maxWidth={maxWidth}
-        startIcon={<ContentCopyIcon fontSize="inherit" />}
-        onClick={() => {
-            copyTextToClipboard(children);
-            setCopied(true);
-        }}
-    >
-        <StyledSpan>{children}</StyledSpan>
-    </Button>;
+    const copy = useCallback(() => {
+        copyTextToClipboard(children);
+        setCopied(true);
+    }, [children]);
+
+    const action = useCallback(() => {
+        if (onAction) {
+            onAction(children);
+        } else {
+            copy();
+        }
+    }, [onAction, children, copy]);
 
     return <>
-        {useTitle ? <Tooltip title={children}>{body}</Tooltip> : body}
+        <ButtonGroup maxWidth={maxWidth}>
+            <Tooltip title="Copy to clipboard">
+                <Button
+                    size={size}
+                    onClick={copy}
+                >
+                    <ContentCopyIcon fontSize="inherit" />
+                </Button>
+            </Tooltip>
+            <Tooltip title={actionTitle? actionTitle : children}>
+                <Button
+                    size={size}
+                    component={actionLink ? linkComponentRenderer(actionLink) : undefined}
+                    onClick={!actionLink ? action : undefined}
+                >
+                    <StyledSpan>{children}</StyledSpan>
+                </Button>
+            </Tooltip>
+        </ButtonGroup>
         <Snackbar
             message="Copied!"
             open={copied}

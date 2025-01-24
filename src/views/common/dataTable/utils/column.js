@@ -37,6 +37,7 @@ const DEFAULT_SINGLE = {
     width: undefined,
     sortable: true,
     filterable: true,
+    showTitle: true,
     valueGetter: valueGetter,
     valueFormatter: valueFormatter,
     renderCell: renderCell,
@@ -59,6 +60,10 @@ const isSortable = (
 
     return column.sortable !== undefined ? column.sortable : true;
 };
+
+const isShowTitle = (
+    column = DEFAULT_SINGLE
+) => column.showTitle !== undefined ? column.showTitle : true;
 
 const resolveGetOptionValue = (
     column = DEFAULT_SINGLE
@@ -138,6 +143,7 @@ const utils = {
     DEFAULT_SINGLE,
     DEFAULT_ALL,
     isSortable,
+    isShowTitle,
     resolveGetOptionValue,
     resolveGetOptionLabel,
     getRealValue,
