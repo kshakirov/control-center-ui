@@ -23,7 +23,9 @@ import {
     Link
 } from 'react-router-dom';
 
-const ButtonGroup = styled(MButtonGroup)(({
+const ButtonGroup = styled(MButtonGroup, {
+    shouldForwardProp: prop => prop !== 'maxWidth'
+})(({
     maxWidth
 }) => (maxWidth ? {
     maxWidth: maxWidth
@@ -38,7 +40,7 @@ const StyledSpan = styled('span')(() => ({
 
 const copyTextToClipboard = text => copy(text);
 
-const linkComponentRenderer = to => forwardRef((props, ref) => <Link ref={ref} to={to} {...props} role={undefined} />);
+const linkComponentRenderer = to => forwardRef((props, ref) => <Link ref={ref} to={to} target="_blank" {...props} role={undefined} />);
 
 export default function Uuid({
     size = 'small',
