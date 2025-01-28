@@ -1,4 +1,11 @@
 import {
+    forwardRef,
+    useRef,
+    useImperativeHandle,
+    useCallback
+} from 'react';
+
+import {
     Link
 } from "react-router-dom";
 
@@ -29,11 +36,7 @@ const DEFAULT_SLOTS = {
     }
 };
 
-export {
-    dataTableUtils as utils
-};
-
-export default function DataList({
+const DataList = forwardRef(({
     size = 'small',
     title = 'List',
     menu,
@@ -44,7 +47,25 @@ export default function DataList({
     defaultSorts = dataTableUtils.sort.DEFAULT_ALL,
     newUrl,
     slots = DEFAULT_SLOTS
-}) {
+}, ref) => {
+    const dataTableRef = useRef();
+
+    const changeSorts = useCallback((
+        sorts = dataTableUtils.sort.DEFAULT_ALL
+    ) => dataTableRef.current?.changeSorts(sorts), []);
+
+    const clearAllFilters = useCallback(() => dataTableRef.current?.clearAllFilters(), []);
+
+    const changePagination = useCallback((
+        pagination = dataTableUtils.pagination.DEFAULT
+    ) => dataTableRef.current?.changePagination(pagination), []);
+
+    useImperativeHandle(ref, () => ({
+        changeSorts,
+        clearAllFilters,
+        changePagination
+    }), [changeSorts, clearAllFilters, changePagination]);
+
     const dataTableSlots = {
         navigation: [
             <Stack
@@ -81,6 +102,7 @@ export default function DataList({
         <Box>
             <Container maxWidth={false}>
                 <DataTable
+                    ref={dataTableRef}
                     size={size}
                     loading={loading}
                     columns={columns}
@@ -90,4 +112,10 @@ export default function DataList({
             </Container>
         </Box>
     </Stack>;
-}
+});
+
+export default DataList;
+
+export {
+    dataTableUtils as utils
+};

@@ -4,12 +4,22 @@ import {
 
 import Uuid from '../../common/Uuid';
 
-import FailedCount from './FailedCount';
-import Parent from './Parent';
+import OperationInfo from './OperationInfo';
 import Status from './Status';
 import Actions from './Actions';
 
 import dateUtils from '../../common/utils/date';
+
+import {
+    utils as dataTableUtils
+} from '../../common/dataTable/DataTableClient';
+
+const DEFAULT_SORTS = [
+    {
+        field: 'updated',
+        direction: dataTableUtils.sort.DIRECTION.DESC
+    }
+];
 
 const EMPTY_CALLBACK =  () => {};
 
@@ -24,12 +34,8 @@ const create = (
         width: 200,
         showTitle: false,
         renderCell: ({
-            row,
             formattedValue
-        }) => <Uuid
-            actionLink={row.requiredApproval ? `/unapproved-updates/${formattedValue}` : `/audit-logs?operationid=${formattedValue}`}
-            actionTitle={row.requiredApproval ? 'Review unapproved updates' : 'Go to audit log'}
-        >{formattedValue}</Uuid>
+        }) => <Uuid>{formattedValue}</Uuid>
     },
     {
         field: 'name',
@@ -42,59 +48,25 @@ const create = (
         }) => row.operationId > 0 ? <Link to={`/sync-operations/${row.operationId}`}>{formattedValue}</Link> : formattedValue
     },
     {
-        field: 'processed',
-        headerName: 'Processed',
-        width: 150,
-        showTitle: false
-    },
-    {
-        field: 'failed',
-        headerName: 'Failed',
-        width: 140,
+        field: 'lastOperationId',
+        headerName: 'Last operation',
+        width: 200,
         showTitle: false,
         renderCell: ({
             row,
             formattedValue
-        }) => <FailedCount id={row.id}>{formattedValue}</FailedCount>
-    },
-    {
-        field: 'totalSize',
-        headerName: 'Total',
-        width: 140,
-        showTitle: false
-    },
-    {
-        field: 'started',
-        headerName: 'Started',
-        width: 150,
-        valueFormatter: ({
-            value
-        }) => dateUtils.formatDateTime(value)
-    },
-    {
-        field: 'finished',
-        headerName: 'Finished',
-        width: 150,
-        valueFormatter: ({
-            value
-        }) => dateUtils.formatDateTime(value)
-    },
-    {
-        field: 'parentId',
-        headerName: 'List',
-        width: 200,
-        renderCell: ({
-            row,
-            formattedValue
-        }) => <Parent
+        }) => <OperationInfo
             id={formattedValue}
-            operationId={row.parentOperationId}
-        >{row.parentOperationName}</Parent>
+            operationId={row.lastOperationRealId}
+        >{row.lastOperationName}</OperationInfo>
     },
     {
-        field: 'user',
-        headerName: 'User',
-        width: 150
+        field: 'updated',
+        headerName: 'Updated',
+        width: 200,
+        valueFormatter: ({
+            value
+        }) => dateUtils.formatDateTime(value)
     },
     {
         field: 'status',
@@ -117,3 +89,7 @@ const create = (
 ];
 
 export default create;
+
+export {
+    DEFAULT_SORTS
+};

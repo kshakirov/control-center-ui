@@ -14,42 +14,22 @@ import {
     Snackbar
 } from '@mui/material';
 
-import axios from 'axios';
-
 import config from '../../../config/config';
 
 import MENUS from '../../../navigation/menus';
 
-import OnlineLogsView from '../../../views/syncModule/onlineLogs/OnlineLogs';
+import OnlineLogsView, {
+    MODE
+} from '../../../views/syncModule/onlineLogs/OnlineLogs';
 
-const processLogs = (
-    logs = [],
-    newData = undefined
-) => {
-    if (!newData) {
-        return logs;
-    }
-
-    if (Array.isArray(newData)) {
-        const newDataIds = newData.map(newLog => newLog.id);
-
-        return [
-            ...logs.filter(log => !newDataIds.includes(log.id)),
-            ...newData
-        ];
-    }
-
-    return [
-        ...logs.filter(log => log.id !== newData.id),
-        newData
-    ];
-};
+import logsUtils from './utils/logs';
 
 export default function OnlineLogs() {
     const [message, setMessage] = useState(undefined);
     const [error, setError] = useState(undefined);
 
-    const [logs, setLogs] = useState([]);
+    const [mode, setMode] = useState(MODE.OPERATIONS);
+    const [logs, setLogs] = useState(logsUtils.DEFAULT);
     const deferredLogs = useDeferredValue(logs);
 
     const {
@@ -59,22 +39,16 @@ export default function OnlineLogs() {
     
     useEffect(() => {
         if (lastMessage !== null) {
-            setLogs(oldLogs => processLogs(oldLogs, JSON.parse(lastMessage.data)));
+            setLogs(oldLogs => logsUtils.process(oldLogs, JSON.parse(lastMessage.data)));
         }
     }, [lastMessage]);
 
-    const refresh = useCallback(() => setLogs([]), []);
+    const refresh = useCallback(() => setLogs(oldLogs => logsUtils.refresh(mode, oldLogs)), [mode]);
 
-    const process = useCallback((action, log) => {
-        return axios.post(`/operations/${action}`, {
-            pid: log.id,
-            operationId: log.operationId
-        })
-            .then(({
-                data
-            }) => setMessage(data?.message || 'Success'))
-            .catch(e => setError(e.response?.data?.error || e.message));
-    }, []);
+    const process = useCallback((action, log) => logsUtils
+        .processAction(mode, action, log)
+        .then(data => setMessage(data?.message || 'Success'))
+        .catch(e => setError(e.response?.data?.error || e.message)), [mode]);
 
     const resume = useCallback(log => process('resume', log), [process]);
     const pause = useCallback(log => process('pause', log), [process]);
@@ -87,7 +61,9 @@ export default function OnlineLogs() {
         <OnlineLogsView
             menu={MENUS.SYNC}
             loading={readyState === ReadyState.CONNECTING}
-            logs={deferredLogs}
+            mode={mode}
+            onModeChange={setMode}
+            logs={mode === MODE.OPERATIONS ? deferredLogs.operations : deferredLogs.lists}
             onRefresh={refresh}
             onResume={resume}
             onPause={pause}

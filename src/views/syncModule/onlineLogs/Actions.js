@@ -15,12 +15,14 @@ import {
     PauseCircleFilled as PauseCircleFilledIcon
 } from '@mui/icons-material';
 
+const EMPTY_CALLBACK = () => {};
+
 const createActions = (
     status,
     processing = false,
-    onResume = () => {},
-    onPause = () => {},
-    onStop = () => {}
+    onResume = EMPTY_CALLBACK,
+    onPause = EMPTY_CALLBACK,
+    onStop = EMPTY_CALLBACK
 ) => {
     if (status === 'finished' || status === 'stopped') {
         return [];
@@ -62,8 +64,6 @@ const createActions = (
         ]
     }
 };
-
-const EMPTY_CALLBACK =  () => {};
 
 export default function Actions({
     log = {},

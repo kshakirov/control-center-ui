@@ -60,7 +60,19 @@ const DataTableClient = forwardRef(({
         return sortedRows.slice(start, end);
     }, [pagination, sortedRows]);
 
-    const changePagination = useCallback(newPagination => setPagination(pagination => {
+    const changeSorts = useCallback((
+        sorts = sortUtils.DEFAULT_ALL
+    ) => setSorts(sorts), []);
+
+    const changeFilters = useCallback((
+        filters = filterUtils.DEFAULT_ALL
+    ) => setFilters(filters), []);
+
+    const clearAllFilters = useCallback(() => changeFilters(filterUtils.DEFAULT_ALL), [changeFilters]);
+
+    const changePagination = useCallback((
+        newPagination = paginationUtils.DEFAULT
+    ) => setPagination(pagination => {
         const resultPagination = newPagination instanceof Function ? newPagination(pagination) : newPagination;
         
         const maxPage = paginationUtils.calculateMaxPage(resultPagination);
@@ -79,8 +91,11 @@ const DataTableClient = forwardRef(({
     }, [changePagination, filteredRows.length]);
 
     useImperativeHandle(ref, () => ({
+        changeSorts,
+        changeFilters,
+        clearAllFilters,
         changePagination
-    }), [changePagination]);
+    }), [changeSorts, changeFilters, clearAllFilters, changePagination]);
 
     return <DataTable
         size={size}
@@ -90,9 +105,9 @@ const DataTableClient = forwardRef(({
         columns={columns}
         rows={currentPageRows}
         sorts={sorts}
-        onSortsChange={setSorts}
+        onSortsChange={changeSorts}
         filters={filters}
-        onFiltersChange={setFilters}
+        onFiltersChange={changeFilters}
         pagination={pagination}
         onPaginationChange={changePagination}
         slots={slots} />

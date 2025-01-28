@@ -122,7 +122,9 @@ export default function DataTable({
             row={row} />;
     }), [size, getRowId, disabled, columns, rows]);
 
-    const changePagination = useCallback(newPaginationProperties => onPaginationChange && onPaginationChange(oldPaginationProperties => ({
+    const changePagination = useCallback((
+        newPaginationProperties = paginationUtils.DEFAULT
+    ) => onPaginationChange && onPaginationChange(oldPaginationProperties => ({
         ...oldPaginationProperties,
         ...(newPaginationProperties instanceof Function ? newPaginationProperties(oldPaginationProperties) : newPaginationProperties)
     })), [onPaginationChange]);
