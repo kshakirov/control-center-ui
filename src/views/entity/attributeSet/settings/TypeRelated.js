@@ -1,11 +1,6 @@
-
-import SingleSelect from '../../../common/SingleSelect';
 import CheckBox from '../../../common/CheckBox';
 
 import roleUtils from '../utils/role';
-import shareUtils from '../utils/share';
-
-const SHARE_MODES_AS_MENU_ITEMS = Object.values(shareUtils.MODES);
 
 export default function TypeRelated({
     loading = false,
@@ -15,15 +10,13 @@ export default function TypeRelated({
 }) {
     return <>
         {roleUtils.isView(attributeSet.role) && <>
-            <SingleSelect
-                label="Share mode"
+            <CheckBox
+                label="Private"
                 loading={loading}
-                // disabled={disabled}
-                disabled
-                menuItems={SHARE_MODES_AS_MENU_ITEMS}
-                value={attributeSet.shareMode}
-                onChange={shareMode => onChange({
-                    shareMode: shareMode
+                disabled={disabled}
+                defaultValue={attributeSet.isPrivate || false}
+                onChange={isPrivate => onChange({
+                    isPrivate: isPrivate
                 })} />
             <CheckBox
                 label="Default"

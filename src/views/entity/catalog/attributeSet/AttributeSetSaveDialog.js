@@ -12,6 +12,7 @@ import {
 } from '@mui/material';
 
 import FormControlInput from '../../../common/FormControlInput';
+import CheckBox from '../../../common/CheckBox';
 
 const DEFAULT_CALLBACK = () => {};
 
@@ -22,13 +23,15 @@ export default function AttributeSetSaveDialog({
     const [name, setName] = useState('');
     const [nameError, setNameError] = useState(false);
 
+    const [isDefault, setIsDefault] = useState(false);
+
     const save = useCallback(() => {
         const valid = name?.length > 0;
 
         setNameError(!valid);
 
-        valid && onSave(name);
-    }, [onSave, name]);
+        valid && onSave(name, isDefault);
+    }, [onSave, name, isDefault]);
     
     const close = useCallback(() => onClose(), [onClose]);
 
@@ -45,6 +48,10 @@ export default function AttributeSetSaveDialog({
                 helper={nameError ? 'Required' : undefined}
                 value={name}
                 onChange={setName} />
+            <CheckBox
+                label="Default"
+                defaultValue={isDefault}
+                onChange={setIsDefault} />
         </DialogContent>
         <DialogActions>
             <Button

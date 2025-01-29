@@ -54,12 +54,13 @@ export default function AttributeSetAdvancedDialog({
     const startAttributeSetSave = useCallback(() => setAttributeSetSave(true), []);
 
     const saveAttributeSet = useCallback((
-        name = 'Custom'
+        name = 'Custom',
+        isDefault = false
     ) => {
         closeAttributeSetSave();
         setAttributeSetSaving(true);
 
-        const result = onAttributeSetSave(name, JSON.parse(JSON.stringify(attributeChains)));
+        const result = onAttributeSetSave(name, isDefault, JSON.parse(JSON.stringify(attributeChains)));
         if (result instanceof Promise) {
             result
                 .then(attributeSet => apply(attributeSet?.id ? {

@@ -1,5 +1,4 @@
 import roleUtils from './role';
-import shareUtils from './share';
 
 const createUnsavedAttributeSet = (
     attributeSet = {}
@@ -41,10 +40,10 @@ const normalizeProperties = (
     (!attributeSet.order || attributeSet.order < 0) && (attributeSet.order = 0);
 
     if (roleUtils.isView(attributeSet.role)) {
-        !attributeSet.shareMode && (attributeSet.shareMode = shareUtils.MODES.PUBLIC.id);
+        !attributeSet.hasOwnProperty('isPrivate') && (attributeSet.isPrivate = false);
         !attributeSet.hasOwnProperty('isDefault') && (attributeSet.isDefault = false);
     } else {
-        delete attributeSet.shareMode;
+        delete attributeSet.isPrivate;
         delete attributeSet.isDefault;
     }
 

@@ -167,9 +167,10 @@ export default function EntitiesCatalog() {
 
     const saveAttributeSet = useCallback((
         name,
+        isDefault = false,
         attributeChains = []
     ) => catalogUtils
-        .saveAttributeSet(entityTypeId, name, attributeChains)
+        .saveAttributeSet(entityTypeId, name, isDefault, attributeChains)
         .then(attributeSet => {
             setAttributeSets(attributeSets => attributeSets.concat(attributeSet));
             return attributeSet;
