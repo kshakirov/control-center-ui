@@ -63,6 +63,12 @@ const createColumns = entityTypeId => {
             }
         },
         {
+            type: dataListUtils.column.TYPES.BOOLEAN,
+            field: 'isDefault',
+            headerName: 'Default',
+            width: 130
+        },
+        {
             type: dataListUtils.column.TYPES.NUMBER,
             field: 'order',
             headerName: 'Order',
