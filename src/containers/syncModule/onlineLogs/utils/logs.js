@@ -20,7 +20,7 @@ const updateListDataItem = (listDataItem, dataItem, updated) => {
     }
 
     listDataItem.updated = updated;
-    listDataItem.status = dataItem.parentStatus || dataItem.status || 'unknown';
+    listDataItem.status = dataItem.parentStatus || 'processing';
 
     return listDataItem;
 };
