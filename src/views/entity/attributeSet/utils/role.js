@@ -33,9 +33,12 @@ const ROLES_AS_MAP = Object.values(ROLES).reduce((result, role) => {
 
 const findById = id => ROLES_AS_MAP.get(id);
 
+const isView = id => id === ROLES.ENTITY_CATALOG_VIEW.id || id === ROLES.ENTITY_DETAILS_TAB.id || id === ROLES.ENTITY_DETAILS_TABS_COLLECTION.id;
+
 const utils = {
     ROLES,
-    findById
+    findById,
+    isView
 };
 
 export default utils;
