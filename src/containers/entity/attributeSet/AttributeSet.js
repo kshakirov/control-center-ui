@@ -37,6 +37,8 @@ export default function AttributeSet() {
     const [attributes, setAttributes] = useState([]);
     const [tabs, setTabs] = useState([]);
     const [filters, setFilters] = useState([]);
+    const [users, setUsers] = useState([]);
+    const [userRoles, setUserRoles] = useState([]);
 
     const parentUrl = useMemo(
         () => searchParams.has('entityTypeId') ? `/attribute-sets?entityTypeId=${parseInt(searchParams.get('entityTypeId'))}` : '/attribute-sets',
@@ -60,6 +62,8 @@ export default function AttributeSet() {
                 setAttributes(data?.attributes || []);
                 setTabs(data?.tabs || []);
                 setFilters(data?.filters || []);
+                setUsers(data?.users || []);
+                setUserRoles(data?.roles || []);
             })
             .catch(e => setError(e.response?.data?.error || e.message))
             .finally(() => setLoading(false));
@@ -97,6 +101,8 @@ export default function AttributeSet() {
             attributes={attributes}
             tabs={tabs}
             filters={filters}
+            users={users}
+            userRoles={userRoles}
             attributeChainAttributesResolver={attributeChainAttributesResolver}
             onSave={save}
             onClose={close} />

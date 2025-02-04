@@ -23,15 +23,20 @@ import attributeChainUtils from '../../common/utils/attributeChain';
 import roleUtils from './utils/role';
 import attributeSetUtils from './utils/attributeSet';
 
+const DEFAULT_OBJECT = {};
+const DEFAULT_ARRAY = [];
+
 export default function AttributeSet({
     parent,
     title = 'Attribute set',
     menu,
     loading = false,
-    attributeSet = {},
-    attributes = [],
-    tabs = [],
-    filters = [],
+    attributeSet = DEFAULT_OBJECT,
+    attributes = DEFAULT_ARRAY,
+    tabs = DEFAULT_ARRAY,
+    filters = DEFAULT_ARRAY,
+    users = DEFAULT_ARRAY,
+    userRoles = DEFAULT_ARRAY,
     attributeChainAttributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
     onSave,
     onClose
@@ -104,6 +109,8 @@ export default function AttributeSet({
                             loading={localLoading}
                             disabled={saving}
                             attributeSet={unsavedAttributeSet}
+                            users={users}
+                            userRoles={userRoles}
                             validationState={validationState}
                             onChange={changeUnsavedAttributeSet} />
                     </GridItem>

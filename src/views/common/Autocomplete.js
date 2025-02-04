@@ -82,9 +82,11 @@ const createClickableTagRenderer = (
             onDelete,
             ...otherProps
         } = props;
+
+        const option = state.options.get(optionId);
     
         return <Chip
-            color={mergedOptions.color}
+            color={mergedOptions.color instanceof Function ? mergedOptions.color(option) : mergedOptions.color}
             onDelete={event => {
                 event.stopPropagation();
                 event.preventDefault();
@@ -94,7 +96,7 @@ const createClickableTagRenderer = (
             size={size}
             label={state.labels.get(optionId)}
             component={Link}
-            to={linkGenerator(state.options.get(optionId))}
+            to={linkGenerator(option)}
             clickable />;
     };
 };

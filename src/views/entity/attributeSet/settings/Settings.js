@@ -12,11 +12,16 @@ import TypeRelated from './TypeRelated';
 
 const ROLES_AS_MENU_ITEMS = Object.values(roleUtils.ROLES);
 
+const DEFAULT_OBJECT = {};
+const DEFAULT_ARRAY = [];
+
 export default function Settings({
     loading = false,
     disabled = false,
-    attributeSet = {},
-    validationState = {},
+    attributeSet = DEFAULT_OBJECT,
+    users = DEFAULT_ARRAY,
+    userRoles = DEFAULT_ARRAY,
+    validationState = DEFAULT_OBJECT,
     onChange = () => {}
 }) {
     return <Stack spacing={1}>
@@ -72,6 +77,8 @@ export default function Settings({
             loading={loading}
             disabled={disabled}
             attributeSet={attributeSet}
+            users={users}
+            userRoles={userRoles}
             onChange={onChange} />
     </Stack>;
 }

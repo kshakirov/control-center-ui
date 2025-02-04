@@ -42,9 +42,11 @@ const normalizeProperties = (
     if (roleUtils.isView(attributeSet.role)) {
         !attributeSet.hasOwnProperty('isPrivate') && (attributeSet.isPrivate = false);
         !attributeSet.hasOwnProperty('isDefault') && (attributeSet.isDefault = false);
+        !attributeSet.sharedWith && (attributeSet.sharedWith = []);
     } else {
         delete attributeSet.isPrivate;
         delete attributeSet.isDefault;
+        delete attributeSet.sharedWith;
     }
 
     if (attributeSet.role === roleUtils.ROLES.ENTITY_DETAILS_TABS_COLLECTION.id) {
