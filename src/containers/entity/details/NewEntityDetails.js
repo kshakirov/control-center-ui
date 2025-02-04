@@ -66,8 +66,14 @@ export default function NewEntityDetails() {
     const changeCurrentAttributeSetId = useCallback(
         attributeSetId => loadData(entityTypeId, attributeSetId), [loadData, entityTypeId]);
 
+    const loadEntities = useCallback((...args) => catalogUtils.loadData(...args)
+        .catch(error => {
+            setError(error.response?.data?.error || error.message);
+            throw error;
+        }), []);
+
     const save = useCallback(attributes => {
-        return axios.post(`/entity/entity-type/${entityTypeId}/entities`, {
+        return axios.post(`/entity/entity-type/${entityTypeId}/entities/new`, {
             attributes
         })
             .then(({
@@ -100,7 +106,7 @@ export default function NewEntityDetails() {
             attributeSets={attributeSets}
             currentAttributeSetId={currentAttributeSetId}
             onCurrentAttributeSetIdChange={changeCurrentAttributeSetId}
-            onLoadEntities={catalogUtils.loadData}
+            onLoadEntities={loadEntities}
             onSave={save}
             onClose={close} />
         <Snackbar open={success} autoHideDuration={6000} onClose={closeSuccess}>

@@ -83,6 +83,12 @@ export default function EntityDetails() {
             });
     }, [id]);
 
+    const loadEntities = useCallback((...args) => catalogUtils.loadData(...args)
+        .catch(error => {
+            setError(error.response?.data?.error || error.message);
+            throw error;
+        }), []);
+
     const downloadFile = useCallback((
         url = ''
     ) => {
@@ -117,8 +123,7 @@ export default function EntityDetails() {
             attributesToReload: Object.keys(changedAttributes)
         }
 
-        return axios.post(`/entity/entity-type/${entityTypeId}/entities`, {
-            id: parseInt(id),
+        return axios.put(`/entity/entity-type/${entityTypeId}/entities/${id}`, {
             attributes: changedAttributes,
             reloadParameters
         })
@@ -149,7 +154,7 @@ export default function EntityDetails() {
             attributeSets={attributeSets}
             currentAttributeSetId={currentAttributeSetId}
             onCurrentAttributeSetIdChange={changeCurrentAttributeSetId}
-            onLoadEntities={catalogUtils.loadData}
+            onLoadEntities={loadEntities}
             onLoadAudits={loadAudits}
             onDownloadFile={downloadFile}
             onSave={save}

@@ -63,7 +63,7 @@ export default function EntitiesReferenceDialog({
             setLoading(true);
             onLoadData(newData.entityTypeId, newData.attributeSetId, newData.masks, newData.filters, newData.pagination)
                 .then(setData)
-                .catch(e => console.log(e))
+                .catch(() => {}) // Ignore here
                 .finally(() => setLoading(false));
         }
 

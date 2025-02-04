@@ -76,7 +76,7 @@ export default function EntitiesCatalog() {
         setDataLoading(true);
         catalogUtils.loadData(newData.entityTypeId, newData.attributeSetId, newData.masks, newData.filters, newData.pagination)
             .then(setData)
-            .catch(e => console.log(e))
+            .catch(error => setError(error.response?.data?.error || error.message))
             .finally(() => setDataLoading(false));
 
         return newData;
@@ -144,7 +144,7 @@ export default function EntitiesCatalog() {
                     entityTypeId: newEntityTypeId
                 });
             })
-            .catch(e => console.log(e))
+            .catch(error => setError(error.response?.data?.error || error.message))
             .finally(() => setAttributeSetsLoading(false));
         
         return newEntityTypeId;
@@ -251,7 +251,7 @@ export default function EntitiesCatalog() {
                     return entityTypes.length > 0 ? entityTypes[0].id : -1;
                 });
             })
-            .catch(e => console.log(e))
+            .catch(error => setError(error.response?.data?.error || error.message))
             .finally(() => setEntityTypesLoading(false));
     }, [changeEntityTypeId]);
 

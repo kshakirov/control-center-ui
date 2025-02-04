@@ -105,7 +105,7 @@ const loadData = async (
     masks = [],
     filters = {},
     pagination = DEFAULT_PAGINATION
-) => axios.post('/entity/entities', {
+) => axios.post(`/entity/entity-type/${entityTypeId}/entities`, {
     entityTypeId,
     attributeSetId,
     masks,
