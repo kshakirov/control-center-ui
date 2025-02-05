@@ -76,7 +76,7 @@ export default function SyncOperation() {
     }, [id]);
 
     const save = useCallback((data, rawData) => {
-        return axios.post('/operations', data)
+        return axios.put(`/operations/${data.id}`, data)
             .then(({
                 data: responseData
             }) => responseData?.operation && setSyncOperation({
@@ -90,7 +90,7 @@ export default function SyncOperation() {
     }, []);
 
     const run = useCallback(data => {
-        return axios.post('/operations/run', data)
+        return axios.post(`/operations/${data.id}/run`, data)
             .then(({
                 data
             }) => setMessage(data?.message || 'Success'))

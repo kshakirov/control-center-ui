@@ -72,8 +72,7 @@ export default function UnapprovedUpdates() {
     }, [unapprovedUpdates.id]);
 
     const process = useCallback((action, id) => {
-        return axios.post(`/operations/pending_updates/${action}`, {
-            operationId: unapprovedUpdates.id,
+        return axios.post(`/operations/pending_updates/${unapprovedUpdates.id}/${action}`, {
             id: id
         })
             .then(({

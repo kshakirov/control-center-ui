@@ -58,7 +58,7 @@ export default function NewSyncOperation() {
     }, []);
 
     const save = useCallback(data => {
-        return axios.post('/operations', data)
+        return axios.post('/operations/new', data)
             .then(({
                 data
             }) => navigate({

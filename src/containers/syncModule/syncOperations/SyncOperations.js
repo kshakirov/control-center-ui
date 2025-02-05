@@ -1,7 +1,13 @@
 import {
     useState,
-    useEffect
+    useEffect,
+    useCallback
 } from 'react';
+
+import {
+    Alert,
+    Snackbar
+} from '@mui/material';
 
 import axios from 'axios';
 
@@ -11,6 +17,7 @@ import SyncOperationsView from '../../../views/syncModule/syncOperations/SyncOpe
 
 export default function SyncOperations() {
     const [syncOperationsLoading, setSyncOperationsLoading] = useState(true);
+    const [error, setError] = useState(undefined);
     const [syncOperations, setSyncOperations] = useState([]);
     const [pipes, setPipes] = useState([]);
     const [entityTypes, setEntityTypes] = useState([]);
@@ -25,15 +32,22 @@ export default function SyncOperations() {
                 setEntityTypes(res.data?.entityTypes || []);
                 setPipes(res.data?.pipes || []);
             })
-            .catch(e => console.log(e))
+            .catch(error => setError(error.response?.data?.error || error.message))
             .finally(() => setSyncOperationsLoading(false));
     }, []);
 
-    return <SyncOperationsView
-        menu={MENUS.SYNC}
-        loading={syncOperationsLoading}
-        syncOperations={syncOperations}
-        pipes={pipes}
-        entityTypes={entityTypes}
-        directions={directions} />;
+    const closeError = useCallback(() => setError(undefined), []);
+
+    return <>
+        <SyncOperationsView
+            menu={MENUS.SYNC}
+            loading={syncOperationsLoading}
+            syncOperations={syncOperations}
+            pipes={pipes}
+            entityTypes={entityTypes}
+            directions={directions} />
+        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
+            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
+        </Snackbar>
+    </>;
 }
