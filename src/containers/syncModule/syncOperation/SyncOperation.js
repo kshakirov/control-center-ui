@@ -25,6 +25,14 @@ const PARENT = {
     url: '/sync-operations'
 };
 
+const getSaveUrl = (data, rawData) => {
+    if (data.schedule?.scheduled !== rawData.schedule?.scheduled) {
+        return data.schedule.scheduled ? `/operations/${data.id}/schedule` : `/operations/${data.id}/unschedule`;
+    }
+
+    return `/operations/${data.id}`;
+};
+
 export default function SyncOperation() {
     const {
         id
@@ -76,7 +84,7 @@ export default function SyncOperation() {
     }, [id]);
 
     const save = useCallback((data, rawData) => {
-        return axios.put(`/operations/${data.id}`, data)
+        return axios.put(getSaveUrl(data, rawData), data)
             .then(({
                 data: responseData
             }) => responseData?.operation && setSyncOperation({
