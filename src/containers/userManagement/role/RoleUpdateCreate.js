@@ -1,7 +1,14 @@
-import { useEffect } from "react";
-import * as React from 'react';
+import {
+    useState,
+    useEffect,
+    useCallback
+} from "react";
+
 import axios from 'axios';
-import PimsMessage from '../../../views/common/Message';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 const guessMethod = (roleData) => {
     if (roleData.hasOwnProperty("id")) {
@@ -17,31 +24,32 @@ const guessUrl = (roleData) => {
     return "/user-management/roles";
 };
 
-const RoleUpdateCreate = (props) => {
-    const [message, setMessage] = React.useState({
-        errorMessage: false,
-        successMessage: false,
-        infoMessage: false,
-        warningMessage: false
-    });
+const RoleUpdateCreate = ({
+    roleData
+}) => {
+    const [messageState, setMessageState] = useState(undefined);
 
-    const [messageBody, setMessageBody] = React.useState("");
-
-    let roleData = props.roleData;
     useEffect(() => {
         axios[guessMethod(roleData)](guessUrl(roleData), roleData)
-            .then(() => {
-                setMessage({ successMessage: true });
-                setMessageBody(`Role [${roleData.name}] Successfully Saved`);
-            })
+            .then(() => setMessageState({
+                severity: MESSAGE_SEVERITY.SUCCESS,
+                text: `Role [${roleData.name}] Successfully Saved`
+            }))
             .catch(error => {
                 console.error("Error:", error);
-                setMessage({ errorMessage: true });
-                setMessageBody(`Role [${roleData.name}] Failed To Update, error [${error.message}]`);
+                setMessageState({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: `Role [${roleData.name}] Failed To Update, error [${error.message}]`
+                });
             });
     }, [roleData]);
 
-    return <PimsMessage messageState={message} message={messageBody} />;
+    const cloaseMessage = useCallback(() => setMessageState(undefined), []);
+    
+    return <Message
+        severity={messageState?.severity}
+        text={messageState?.text}
+        onClose={cloaseMessage} />;
 };
 
 export default RoleUpdateCreate;

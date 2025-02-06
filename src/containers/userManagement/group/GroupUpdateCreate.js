@@ -1,7 +1,14 @@
-import { useEffect } from "react";
-import * as React from 'react';
+import {
+    useState,
+    useEffect,
+    useCallback
+} from "react";
+
 import axios from 'axios';
-import PimsMessage from '../../../views/common/Message';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 const guessMethod = (groupData) => {
     if (groupData.hasOwnProperty("id")) {
@@ -17,33 +24,32 @@ const guessUrl = (groupData) => {
     return "/user-management/groups";
 };
 
-const GroupUpdateCreate = (props) => {
-    const [message, setMessage] = React.useState({
-        errorMessage: false,
-        successMessage: false,
-        infoMessage: false,
-        warningMessage: false
-    });
+const GroupUpdateCreate = ({
+    groupData
+}) => {
+    const [messageState, setMessageState] = useState(undefined);
 
-    const [messageBody, setMessageBody] = React.useState("");
-
-    let groupData = props.groupData;
     useEffect(() => {
         axios[guessMethod(groupData)](guessUrl(groupData), groupData)
-            .then(response => {
-                setMessage({ successMessage: true });
-                setMessageBody(`Group [${groupData.name}] Successfully Saved`);
-            })
+            .then(() => setMessageState({
+                severity: MESSAGE_SEVERITY.SUCCESS,
+                text: `Group [${groupData.name}] Successfully Saved`
+            }))
             .catch(error => {
                 console.error("Error:", error);
-                setMessage({ errorMessage: true });
-                setMessageBody(`Group [${groupData.name}] Failed To Update, error [${error.message}]`);
+                setMessageState({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: `Group [${groupData.name}] Failed To Update, error [${error.message}]`
+                });
             });
     }, [groupData]);
 
-    return (
-        <PimsMessage messageState={message} message={messageBody} />
-    );
+    const cloaseMessage = useCallback(() => setMessageState(undefined), []);
+                
+    return <Message
+        severity={messageState?.severity}
+        text={messageState?.text}
+        onClose={cloaseMessage} />;
 };
 
 export default GroupUpdateCreate;

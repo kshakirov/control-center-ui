@@ -1,7 +1,14 @@
-import { useEffect } from "react";
-import * as React from 'react';
+import {
+    useState,
+    useEffect,
+    useCallback
+} from "react";
+
 import axios from 'axios';
-import PimsMessage from '../../../views/common/Message';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 const guessMethod = (resourceData) => {
     if (resourceData.hasOwnProperty("id")) {
@@ -33,17 +40,11 @@ const generateParameters = (parameterKeys) => {
     return {};
 };
 
-const GroupUpdateCreate = (props) => {
-    const [message, setMessage] = React.useState({
-        errorMessage: false,
-        successMessage: false,
-        infoMessage: false,
-        warningMessage: false
-    });
+const ResourceUpdateCreate = ({
+    resourceData
+}) => {
+    const [messageState, setMessageState] = useState(undefined);
 
-    const [messageBody, setMessageBody] = React.useState("");
-
-    let resourceData = props.resourceData;
     let parameterKeys = resourceData.parameterKeys;
     console.log(generateParameters(parameterKeys));
     resourceData.template.parameters = generateParameters(parameterKeys);
@@ -51,18 +52,25 @@ const GroupUpdateCreate = (props) => {
 
     useEffect(() => {
         axios[guessMethod(resourceData)](guessUrl(resourceData), resourceData)
-            .then(() => {
-                setMessage({ successMessage: true });
-                setMessageBody(`Reource [${resourceData.name}] Successfully Saved`);
-            })
+            .then(() => setMessageState({
+                severity: MESSAGE_SEVERITY.SUCCESS,
+                text: `Resource [${resourceData.name}] Successfully Saved`
+            }))
             .catch(error => {
                 console.error("Error:", error);
-                setMessage({ errorMessage: true });
-                setMessageBody(`Resource [${resourceData.name}] Failed To Update, error [${error.message}]`);
+                setMessageState({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: `Resource [${resourceData.name}] Failed To Update, error [${error.message}]`
+                });
             });
     }, [resourceData]);
 
-    return <PimsMessage messageState={message} message={messageBody} />;
+    const cloaseMessage = useCallback(() => setMessageState(undefined), []);
+
+    return <Message
+        severity={messageState?.severity}
+        text={messageState?.text}
+        onClose={cloaseMessage} />;
 };
 
-export default GroupUpdateCreate;
+export default ResourceUpdateCreate;

@@ -1,7 +1,14 @@
-import { useEffect } from "react";
-import * as React from 'react';
+import {
+    useState,
+    useEffect,
+    useCallback
+} from "react";
+
 import axios from 'axios';
-import PimsMessage from '../../../views/common/Message';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 const guessMethod = (userData) => {
     if (userData.hasOwnProperty("id")) {
@@ -17,31 +24,32 @@ const guessUrl = (userData) => {
     return "/user-management/users";
 };
 
-const UserUpdate = (props) => {
-    const [message, setMessage] = React.useState({
-        errorMessage: false,
-        successMessage: false,
-        infoMessage: false,
-        warningMessage: false
-    });
+const UserUpdate = ({
+    userData
+}) => {
+    const [messageState, setMessageState] = useState(undefined);
 
-    const [messageBody, setMessageBody] = React.useState("");
-
-    let userData = props.userData;
     useEffect(() => {
         axios[guessMethod(userData)](guessUrl(userData), userData)
-            .then(() => {
-                setMessage({ successMessage: true });
-                setMessageBody(`User [${userData.login}] Successfully Updated`);
-            })
+            .then(() => setMessageState({
+                severity: MESSAGE_SEVERITY.SUCCESS,
+                text: `User [${userData.login}] Successfully Updated`
+            }))
             .catch(error => {
                 console.error("Error:", error);
-                setMessage({ errorMessage: true });
-                setMessageBody(`User [${userData.login}] Failed To Update, error [${error.message}]`);
+                setMessageState({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: `User [${userData.login}] Failed To Update, error [${error.message}]`
+                });
             });
     }, [userData]);
 
-    return <PimsMessage messageState={message} message={messageBody} />;
+    const cloaseMessage = useCallback(() => setMessageState(undefined), []);
+        
+    return <Message
+        severity={messageState?.severity}
+        text={messageState?.text}
+        onClose={cloaseMessage} />;
 };
 
 export default UserUpdate;
