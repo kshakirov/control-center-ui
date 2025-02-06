@@ -72,7 +72,7 @@ export default function UnapprovedUpdates() {
     }, [unapprovedUpdates.id]);
 
     const process = useCallback((action, id) => {
-        return axios.post(`/operations/pending_updates/${unapprovedUpdates.id}/${action}`, {
+        return axios.post(`/operations/${unapprovedUpdates.stats?.operationId}/pending_updates/${unapprovedUpdates.id}/${action}`, {
             id: id
         })
             .then(({
@@ -100,7 +100,7 @@ export default function UnapprovedUpdates() {
                 setMessage(data?.message || 'Success');
             })
             .catch(e => setError(e.response?.data?.error || e.message));
-    }, [unapprovedUpdates.id]);
+    }, [unapprovedUpdates.id, unapprovedUpdates.stats?.operationId]);
 
     const approve = useCallback(id => process('approve', id), [process]);
     const decline = useCallback(id => process('reject', id), [process]);
