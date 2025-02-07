@@ -14,7 +14,9 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../../../navigation/menus';
+import {
+    SYNC as MENU
+} from '../../../navigation/menus';
 
 import ConverterView from '../../../views/syncModule/converter/Converter';
 
@@ -49,7 +51,7 @@ export default function NewConverter() {
         <ConverterView
             parent={PARENT}
             title="New converter"
-            menu={MENUS.SYNC}
+            menu={MENU}
             converter={initialConverter}
             onSave={save}
             onClose={close} />

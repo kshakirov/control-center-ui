@@ -16,7 +16,9 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../../../navigation/menus';
+import {
+    SYNC as MENU
+} from '../../../navigation/menus';
 
 import ExternalSystemView from '../../../views/syncModule/externalSystem/ExternalSystem';
 
@@ -72,7 +74,7 @@ export default function ExternalSystem() {
         <ExternalSystemView
             parent={PARENT}
             title={externalSystem.name || externalSystem.id}
-            menu={MENUS.SYNC}
+            menu={MENU}
             loading={loading}
             externalSystem={externalSystem}
             entityTypes={entityTypes}

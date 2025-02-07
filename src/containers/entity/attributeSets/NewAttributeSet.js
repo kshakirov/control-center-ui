@@ -17,7 +17,9 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../../../navigation/menus';
+import {
+    ENTITY as MENU
+} from '../../../navigation/menus';
 
 import AttributeSetView from '../../../views/entity/attributeSet/AttributeSet';
 
@@ -82,7 +84,7 @@ export default function NewAttributeSet() {
         <AttributeSetView
             parent={parent}
             title="New attribute set"
-            menu={MENUS.ENTITY}
+            menu={MENU}
             loading={loading}
             attributeSet={initialAttributeSet}
             attributes={attributes}

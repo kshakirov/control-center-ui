@@ -5,7 +5,9 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../../../navigation/menus';
+import {
+    SYNC as MENU
+} from '../../../navigation/menus';
 
 import TransformationSchemasView from '../../../views/syncModule/transformationSchemas/TransformationSchemas';
 
@@ -38,7 +40,7 @@ export default function TransformationSchemas() {
     }, []);
 
     return <TransformationSchemasView
-        menu={MENUS.SYNC}
+        menu={MENU}
         favoriteContext={favoriteContext}
         loading={transformationSchemasLoading}
         transformationSchemas={transformationSchemas}

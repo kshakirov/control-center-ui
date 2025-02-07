@@ -14,7 +14,9 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../../../navigation/menus';
+import {
+    ENTITY as MENU
+} from '../../../navigation/menus';
 
 import EntityTypeView from '../../../views/entity/type/EntityType';
 
@@ -49,7 +51,7 @@ export default function NewEntityType() {
         <EntityTypeView
             parent={PARENT}
             title="New entity type"
-            menu={MENUS.ENTITY}
+            menu={MENU}
             entityType={initialEntityType}
             onSave={save}
             onClose={close} />

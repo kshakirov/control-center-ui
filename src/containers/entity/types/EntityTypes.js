@@ -5,7 +5,9 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../../../navigation/menus';
+import {
+    ENTITY as MENU
+} from '../../../navigation/menus';
 
 import EntityTypesView from '../../../views/entity/types/EntityTypes';
 
@@ -32,7 +34,7 @@ export default function EntityTypes() {
     }, []);
 
     return <EntityTypesView
-        menu={MENUS.ENTITY}
+        menu={MENU}
         favoriteContext={favoriteContext}
         loading={entityTypesLoading}
         entityTypes={entityTypes} />;

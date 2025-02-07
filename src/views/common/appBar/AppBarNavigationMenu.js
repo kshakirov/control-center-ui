@@ -13,12 +13,18 @@ import {
 
 import AppBarNavigationMenuList from './AppBarNavigationMenuList';
 
+import UserContext from '../../../context/UserContext';
 import FavoritesContext from '../../../context/FavoritesContext';
 
-import MENUS from "../../../navigation/menus";
+import {
+    createHomeMenu,
+    createMenus
+} from "../../../navigation/menus";
+
 import routeUtils from '../../../router/route';
 
-const MENUS_AS_ARRAY = Object.values(MENUS);
+const HOME_MENU = createHomeMenu(); // Default home menu for url only
+
 const DEFAULT_CALLBACK = () => {};
 
 export default function AppBarNavigationMenu({
@@ -28,6 +34,10 @@ export default function AppBarNavigationMenu({
     onClose = DEFAULT_CALLBACK
 }) {
     const {
+        admin: adminUser
+    } = useContext(UserContext);
+
+    const {
         loadAll: loadAllFavorites
     } = useContext(FavoritesContext);
 
@@ -36,12 +46,14 @@ export default function AppBarNavigationMenu({
     const [favoritesLoading, setFavoritesLoading] = useState(true);
     const [favorites, setFavorites] = useState([]);
 
+    const menusAsArray = useMemo(() => Object.values(createMenus(adminUser)), [adminUser]);
+
     const availableMenus = useMemo(() => [
         {
             id: 'favorites',
             loading: favoritesLoading,
             name: 'Favorites',
-            url: MENUS.HOME.url,
+            url: HOME_MENU.url,
             children: favorites.map(favorite => ({
                 id: favorite.viewId,
                 name: favorite.name,
@@ -49,11 +61,11 @@ export default function AppBarNavigationMenu({
             })).concat({
                 id: 'manage-favorites',
                 name: 'Manage',
-                url: MENUS.HOME.url
+                url: HOME_MENU.url
             })
         },
-        ...MENUS_AS_ARRAY
-    ], [favoritesLoading, favorites]);
+        ...menusAsArray
+    ], [favoritesLoading, favorites, menusAsArray]);
 
     const selectedMenu = useMemo(() => availableMenus.find(menu => menu.id === selectedMenuId), [availableMenus, selectedMenuId]);
 

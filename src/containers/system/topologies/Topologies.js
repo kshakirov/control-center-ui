@@ -5,7 +5,9 @@ import axios from 'axios';
 import TopologiesView from '../../../views/system/topologies/Topologies.js';
 import PimsAppBar from '../../../views/common/appBar/AppBar';
 
-import MENUS from '../../../navigation/menus';
+import {
+    SYSTEM as MENU
+} from '../../../navigation/menus';
 
 const TopologiesContainer = () => {
     const url = "/system/topologies";
@@ -22,7 +24,7 @@ const TopologiesContainer = () => {
 
     return (
         <div>
-            <PimsAppBar menu={MENUS.SYSTEM} />
+            <PimsAppBar menu={MENU} />
             <TopologiesView topologiesData={state} breadcrumbs={["Topologies"]} />
         </div>
     );

@@ -5,7 +5,9 @@ import axios from 'axios';
 import RoleView from '../../../views/userManagement/role/Role.js';
 import PimsAppBar from '../../../views/common/appBar/AppBar';
 
-import MENUS from '../../../navigation/menus';
+import {
+    USER as MENU
+} from '../../../navigation/menus';
 
 const NewRole = () => {
     const url = "/user-management/roles/new";
@@ -19,7 +21,7 @@ const NewRole = () => {
     }, []);
     return (
         <div >
-            <PimsAppBar menu={MENUS.USER} />
+            <PimsAppBar menu={MENU} />
             <RoleView roleData={state} breadcrumbs={["Roles", "New"]} />
         </div>
     );

@@ -16,7 +16,9 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../../../navigation/menus';
+import {
+    SYNC as MENU
+} from '../../../navigation/menus';
 
 import PipeView from '../../../views/syncModule/pipe/Pipe';
 
@@ -76,7 +78,7 @@ export default function Pipe() {
         <PipeView
             parent={PARENT}
             title={pipe.name || pipe.id}
-            menu={MENUS.SYNC}
+            menu={MENU}
             loading={loading}
             pipe={pipe}
             systems={systems}

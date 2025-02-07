@@ -5,7 +5,9 @@ import axios from 'axios';
 import OperationView from '../../../views/userManagement/operation/Operation.js';
 import PimsAppBar from '../../../views/common/appBar/AppBar';
 
-import MENUS from '../../../navigation/menus';
+import {
+    USER as MENU
+} from '../../../navigation/menus';
 
 const NewOperation = () => {
     const url = "/user-management/auth-operations/new";
@@ -19,7 +21,7 @@ const NewOperation = () => {
     }, []);
     return (
         <div >
-            <PimsAppBar menu={MENUS.USER} />
+            <PimsAppBar menu={MENU} />
             <OperationView operationData={state} breadcrumbs={["Operations", "New"]} />
         </div>
     );

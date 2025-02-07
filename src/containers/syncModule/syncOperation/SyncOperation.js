@@ -16,7 +16,9 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../../../navigation/menus';
+import {
+    SYNC as MENU
+} from '../../../navigation/menus';
 
 import SyncOperationView from '../../../views/syncModule/syncOperation/SyncOperation';
 
@@ -98,7 +100,8 @@ export default function SyncOperation() {
     }, []);
 
     const run = useCallback(data => {
-        let url = data.hasOwnProperty('runSince')?  `/operations/${data.id}/run/incremental` : `/operations/${data.id}/run/full`;
+        const url = data.hasOwnProperty('runSince') ? `/operations/${data.id}/run/incremental` : `/operations/${data.id}/run/full`;
+
         return axios.post(url, data)
             .then(({
                 data
@@ -225,7 +228,7 @@ export default function SyncOperation() {
         <SyncOperationView
             parent={PARENT}
             title={syncOperation.name || syncOperation.id}
-            menu={MENUS.SYNC}
+            menu={MENU}
             loading={loading}
             syncOperation={syncOperation}
             pipes={pipes}

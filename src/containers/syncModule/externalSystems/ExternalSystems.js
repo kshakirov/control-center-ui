@@ -5,7 +5,9 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../../../navigation/menus';
+import {
+    SYNC as MENU
+} from '../../../navigation/menus';
 
 import ExternalSystemsView from '../../../views/syncModule/externalSystems/ExternalSystems';
 
@@ -22,7 +24,7 @@ export default function ExternalSystems() {
     }, []);
 
     return <ExternalSystemsView
-        menu={MENUS.SYNC}
+        menu={MENU}
         loading={externalSystemsLoading}
         externalSystems={externalSystems} />;
 }

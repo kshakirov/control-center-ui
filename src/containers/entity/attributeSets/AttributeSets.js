@@ -11,7 +11,9 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../../../navigation/menus';
+import {
+    ENTITY as MENU
+} from '../../../navigation/menus';
 
 import AttributeSetsView, {
     ALL_ENTITY_TYPE
@@ -92,7 +94,7 @@ export default function AttributeSets() {
     }, [entityTypeId]);
 
     return <AttributeSetsView
-        menu={MENUS.ENTITY}
+        menu={MENU}
         favoriteContext={favoriteContext}
         entityTypesLoading={entityTypesLoading}
         attributeSetsLoading={attributeSetsLoading}

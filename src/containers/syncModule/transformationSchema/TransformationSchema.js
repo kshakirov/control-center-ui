@@ -16,7 +16,9 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../../../navigation/menus';
+import {
+    SYNC as MENU
+} from '../../../navigation/menus';
 
 import TransformationSchemaView from '../../../views/syncModule/transformationSchema/TransformationSchema';
 
@@ -92,7 +94,7 @@ export default function TransformationSchema() {
         <TransformationSchemaView
             parent={PARENT}
             title={transformationSchema.name || transformationSchema.id}
-            menu={MENUS.SYNC}
+            menu={MENU}
             loading={loading}
             transformationSchema={transformationSchema}
             entityTypes={entityTypes}

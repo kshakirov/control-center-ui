@@ -5,7 +5,9 @@ import axios from 'axios';
 import UserView from '../../../views/userManagement/user/User.js';
 import PimsAppBar from '../../../views/common/appBar/AppBar';
 
-import MENUS from '../../../navigation/menus';
+import {
+    USER as MENU
+} from '../../../navigation/menus';
 
 const createProperties = (properties) => {
 	if (properties) {
@@ -44,7 +46,7 @@ const User = () => {
 	}, [id]);
 
 	return <div>
-		<PimsAppBar menu={MENUS.USER} />
+		<PimsAppBar menu={MENU} />
 		<UserView viewData={state} breadcrumbs={["Users", id]} />
 	</div>;
 };

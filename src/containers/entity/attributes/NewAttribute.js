@@ -17,7 +17,9 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../../../navigation/menus';
+import {
+    ENTITY as MENU
+} from '../../../navigation/menus';
 
 import AttributeView from '../../../views/entity/attribute/Attribute';
 
@@ -74,7 +76,7 @@ export default function NewAttribute() {
         <AttributeView
             parent={parent}
             title="New attribute"
-            menu={MENUS.ENTITY}
+            menu={MENU}
             loading={loading}
             attribute={initialAttribute}
             validators={validators}

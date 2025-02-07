@@ -19,7 +19,9 @@ import axios from 'axios';
 import AppBar from '../../../../views/common/appBar/AppBar';
 import ProductView from '../../../../views/entity/product/single/Product';
 
-import MENUS from '../../../../navigation/menus';
+import {
+    PRODUCT as MENU
+} from '../../../../navigation/menus';
 
 export default function Product() {
     const {
@@ -74,7 +76,7 @@ export default function Product() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.PRODUCT} />
+        <AppBar menu={MENU} />
         <ProductView
             breadcrumbs={breadcrumbs}
             loading={loading}

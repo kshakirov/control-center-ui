@@ -6,7 +6,9 @@ import {
     useSearchParams
 } from 'react-router-dom';
 
-import MENUS from '../../../navigation/menus';
+import {
+    SYNC as MENU
+} from '../../../navigation/menus';
 
 import LogsView from '../../../views/syncModule/logs/Logs';
 
@@ -19,7 +21,7 @@ export default function ErrorLogs() {
 
     return <LogsView
         title="Error logs"
-        menu={MENUS.SYNC}
+        menu={MENU}
         url="/sync-module/error-logs"
         searchParams={logsSearchParams} />;
 };

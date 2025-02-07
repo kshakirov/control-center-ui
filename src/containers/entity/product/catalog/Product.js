@@ -7,7 +7,9 @@ import PimsAppBar from '../../../../views/common/appBar/AppBar';
 import LinearProgress from '@mui/material/LinearProgress';
 import Box from '@mui/material/Box';
 
-import MENUS from '../../../../navigation/menus';
+import {
+    PRODUCT as MENU
+} from '../../../../navigation/menus';
 
 export default function PimsGroups(props) {
     const url = "/entity/products";
@@ -26,14 +28,14 @@ export default function PimsGroups(props) {
     if (state.hasOwnProperty("rows")) {
         return (
             <div >
-                <PimsAppBar menu={MENUS.PRODUCT} />
+                <PimsAppBar menu={MENU} />
                 <ProductsView table={state} breadcrumbs={[]} />
             </div>
         );
     } else {
         return (
             <div >
-                <PimsAppBar menu={MENUS.PRODUCT} />
+                <PimsAppBar menu={MENU} />
                 <Box sx={{ width: '100%' }}>
                     <LinearProgress />
                 </Box>

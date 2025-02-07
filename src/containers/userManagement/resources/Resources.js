@@ -12,7 +12,9 @@ import axios from 'axios';
 
 import DataListView from '../../../views/container/DataList';
 
-import MENUS from '../../../navigation/menus';
+import {
+    USER as MENU
+} from '../../../navigation/menus';
 
 const columns = [
     {
@@ -54,7 +56,7 @@ export default function Resource({
 
     return <DataListView
         title="Resources"
-        menu={MENUS.USER}
+        menu={MENU}
         loading={resourcesLoading}
         columns={columns}
         rows={resourceRows}

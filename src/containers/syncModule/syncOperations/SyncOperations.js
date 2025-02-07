@@ -11,7 +11,9 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../../../navigation/menus';
+import {
+    SYNC as MENU
+} from '../../../navigation/menus';
 
 import SyncOperationsView from '../../../views/syncModule/syncOperations/SyncOperations';
 
@@ -40,7 +42,7 @@ export default function SyncOperations() {
 
     return <>
         <SyncOperationsView
-            menu={MENUS.SYNC}
+            menu={MENU}
             loading={syncOperationsLoading}
             syncOperations={syncOperations}
             pipes={pipes}

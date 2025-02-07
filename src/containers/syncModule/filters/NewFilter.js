@@ -14,7 +14,9 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../../../navigation/menus';
+import {
+    SYNC as MENU
+} from '../../../navigation/menus';
 
 import FilterView from '../../../views/syncModule/filter/Filter';
 
@@ -49,7 +51,7 @@ export default function NewFilter() {
         <FilterView
             parent={PARENT}
             title="New filter"
-            menu={MENUS.SYNC}
+            menu={MENU}
             filter={initialFilter}
             onSave={save}
             onClose={close} />

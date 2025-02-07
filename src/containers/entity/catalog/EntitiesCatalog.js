@@ -10,7 +10,9 @@ import {
     Snackbar
 } from '@mui/material';
 
-import MENUS from '../../../navigation/menus';
+import {
+    ENTITY as MENU
+} from '../../../navigation/menus';
 
 import EntitiesCatalogView, {
     DATA_DEFAULT_PAGINATION
@@ -305,7 +307,7 @@ export default function EntitiesCatalog() {
 
     return <>
         <EntitiesCatalogView
-            menu={MENUS.ENTITY}
+            menu={MENU}
             favoriteContext={favoriteContext}
             entityTypeContext={entityTypeContext}
             attributeSetContext={attributeSetContext}

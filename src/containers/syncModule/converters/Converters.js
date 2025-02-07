@@ -5,7 +5,9 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../../../navigation/menus';
+import {
+    SYNC as MENU
+} from '../../../navigation/menus';
 
 import ConvertersView from '../../../views/syncModule/converters/Converters.js';
 
@@ -22,7 +24,7 @@ export default function Converters() {
     }, []);
 
     return <ConvertersView
-        menu={MENUS.SYNC}
+        menu={MENU}
         loading={convertersLoading}
         converters={converters} />;
 }

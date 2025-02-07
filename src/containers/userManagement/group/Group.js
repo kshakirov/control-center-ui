@@ -5,7 +5,9 @@ import axios from 'axios';
 import GroupView from '../../../views/userManagement/group/./Group.js';
 import PimsAppBar from '../../../views/common/appBar/AppBar';
 
-import MENUS from '../../../navigation/menus';
+import {
+    USER as MENU
+} from '../../../navigation/menus';
 
 const Group = () => {
     const id = (window.location.pathname.split('/')[2]);
@@ -21,7 +23,7 @@ const Group = () => {
     }, [id]);
 
     return <div >
-        <PimsAppBar menu={MENUS.USER} />
+        <PimsAppBar menu={MENU} />
         <GroupView groupData={state} breadcrumbs={["Groups", id]} />
     </div>;
 };

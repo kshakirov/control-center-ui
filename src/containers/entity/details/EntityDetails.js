@@ -17,7 +17,9 @@ import {
     Snackbar
 } from '@mui/material';
 
-import MENUS from '../../../navigation/menus';
+import {
+    ENTITY as MENU
+} from '../../../navigation/menus';
 
 import EntityDetailsView from '../../../views/entity/details/EntityDetails';
 
@@ -148,7 +150,7 @@ export default function EntityDetails() {
         <EntityDetailsView
             parent={parent}
             title={entity.name || entity.id}
-            menu={MENUS.ENTITY}
+            menu={MENU}
             loading={loading}
             entity={entity}
             attributeSets={attributeSets}

@@ -1,18 +1,30 @@
 import {
     useState,
+    useMemo,
+	useCallback,
     useEffect,
-	useCallback
+    useContext
 } from 'react';
 
 import axios from 'axios';
 
 import HomeView from '../../views/home/Dashboard';
 
-import MENUS from '../../navigation/menus';
+import UserContext from '../../context/UserContext';
+
+import {
+    createHomeMenu
+} from '../../navigation/menus';
 
 export default function Home() {
+    const {
+        admin: adminUser
+    } = useContext(UserContext);
+
 	const [favoritesLoading, setFavoritesLoading] = useState(true);
     const [favorites, setFavorites] = useState([]);
+
+    const menu = useMemo(() => createHomeMenu(adminUser), [adminUser]);
 
 	useEffect(() => {
         setFavoritesLoading(true);
@@ -39,7 +51,8 @@ export default function Home() {
     }).catch(error => console.log('Remove favorite error:', error)), []);
 
 	return <HomeView
-		menu={MENUS.HOME}
+		menu={menu}
+        admin={adminUser}
 		favoritesLoading={favoritesLoading}
 		favorites={favorites}
 		onFavoriteRemove={removeFavorite} />;

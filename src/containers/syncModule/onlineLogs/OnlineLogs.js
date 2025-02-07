@@ -16,7 +16,9 @@ import {
 
 import config from '../../../config/config';
 
-import MENUS from '../../../navigation/menus';
+import {
+    SYNC as MENU
+} from '../../../navigation/menus';
 
 import OnlineLogsView, {
     MODE
@@ -59,7 +61,7 @@ export default function OnlineLogs() {
 
     return <>
         <OnlineLogsView
-            menu={MENUS.SYNC}
+            menu={MENU}
             loading={readyState === ReadyState.CONNECTING}
             mode={mode}
             onModeChange={setMode}

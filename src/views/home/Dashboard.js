@@ -28,28 +28,36 @@ import operationsImage from './operations.png';
 
 import routeUtils from '../../router/route';
 
-const TOP_CARDS = [
+const createTopCards = (
+    admin = false
+) => [
     {
         id: 'entities',
         url: '/entities',
         title: 'Entities',
         image: productImage
-    }, {
-        id: 'users',
-        url: '/users',
-        title: 'User management',
-        image: categoryImage
-    }, {
+    },
+    ...(admin ? [
+        {
+            id: 'users',
+            url: '/users',
+            title: 'User management',
+            image: categoryImage
+        }
+    ] : []),
+    {
         id: 'attributes',
         url: '/attributes',
         title: 'Attributes',
         image: attributeImage
-    }, {
+    },
+    {
         id: 'attribute-sets',
         url: '/attribute-sets',
         title: 'Attribute Sets',
         image: attributesGroupImage
-    }, {
+    },
+    {
         id: 'sync-operations',
         url: '/sync-operations',
         title: 'Operations',
@@ -59,9 +67,12 @@ const TOP_CARDS = [
 
 export default function Dashboard({
     menu,
+    admin = false,
     favorites = [],
     onFavoriteRemove
 }) {
+    const topCards = useMemo(() => createTopCards(admin), [admin]);
+
     const availableFavorites = useMemo(() => favorites.map(favorite => ({
         ...favorite,
         url: routeUtils.createPath(favorite.routeId, favorite.routeParameters, favorite.routeSearchParameters)
@@ -73,10 +84,10 @@ export default function Dashboard({
             <Container maxWidth="lg">
                 <Box>
                     <Grid container spacing={1}>
-                        {TOP_CARDS.map(topCard => <Grid
+                        {topCards.map(topCard => <Grid
                             key={topCard.id}
                             item
-                            xs={12 / TOP_CARDS.length}
+                            xs={12 / topCards.length}
                         >
                             <DashboardCard
                                 url={topCard.url}

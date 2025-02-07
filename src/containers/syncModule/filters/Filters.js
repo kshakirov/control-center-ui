@@ -5,7 +5,9 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../../../navigation/menus';
+import {
+    SYNC as MENU
+} from '../../../navigation/menus';
 
 import FiltersView from '../../../views/syncModule/filters/Filters';
 
@@ -22,7 +24,7 @@ export default function Filters() {
     }, []);
 
     return <FiltersView
-        menu={MENUS.SYNC}
+        menu={MENU}
         loading={filtersLoading}
         filters={filters} />;
 }

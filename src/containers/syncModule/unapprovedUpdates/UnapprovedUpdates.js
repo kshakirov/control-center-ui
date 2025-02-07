@@ -16,7 +16,9 @@ import {
 
 import axios from 'axios';
 
-import MENUS from '../../../navigation/menus';
+import {
+    SYNC as MENU
+} from '../../../navigation/menus';
 
 import AppBar from '../../../views/common/appBar/AppBar';
 import UnapprovedUpdatesView from '../../../views/syncModule/unapprovedUpdates/UnapprovedUpdates';
@@ -109,7 +111,7 @@ export default function UnapprovedUpdates() {
     const closeError = useCallback(() => setError(undefined), []);
 
     return <>
-        <AppBar menu={MENUS.SYNC} />
+        <AppBar menu={MENU} />
         <Container maxWidth={false}>
             <UnapprovedUpdatesView
                 breadcrumbs={BREADCRUMBS}

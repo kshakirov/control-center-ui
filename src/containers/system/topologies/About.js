@@ -4,7 +4,9 @@ import axios from 'axios';
 import AboutView from '../../../views/system/about/./About.js';
 import PimsAppBar from '../../../views/common/appBar/AppBar';
 
-import MENUS from '../../../navigation/menus';
+import {
+    SYSTEM as MENU
+} from '../../../navigation/menus';
 
 const AboutContainer = () => {
     const url = "/system/about";
@@ -22,7 +24,7 @@ const AboutContainer = () => {
 
     return (
         <div>
-            <PimsAppBar menu={MENUS.SYSTEM} />
+            <PimsAppBar menu={MENU} />
             <AboutView aboutData={state.releases} />
         </div>
     );
