@@ -98,7 +98,8 @@ export default function SyncOperation() {
     }, []);
 
     const run = useCallback(data => {
-        return axios.post(`/operations/${data.id}/run`, data)
+        let url = data.hasOwnProperty('runSince')?  `/operations/${data.id}/run/incremental` : `/operations/${data.id}/run/full`;
+        return axios.post(url, data)
             .then(({
                 data
             }) => setMessage(data?.message || 'Success'))
