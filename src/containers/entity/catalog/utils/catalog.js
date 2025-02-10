@@ -162,23 +162,29 @@ const prepareMasks = (
     .filter(mask => mask.length > 0);
 
 const runCSVExport = (
+    entityTypeId = undefined,
     request = {}
-) => axios.post('/operations/csv-export/run', request)
-    .then(({
-        data
-    }) => data?.operationId);
+) => axios.post(`/operations/${entityTypeId}/csv-export/run`, {
+    ...request,
+    entityTypeId
+}).then(({
+    data
+}) => data?.operationId);
 
-const loadCSVExports = entityTypeId => axios.get(`/operations/csv-export/files?entityTypeId=${entityTypeId}`)
+const loadCSVExports = entityTypeId => axios.get(`/operations/${entityTypeId}/csv-export/files?entityTypeId=${entityTypeId}`)
     .then(({
         data
     }) => data?.files || []);
 
-const downloadCSVExport = fileName => {
+const downloadCSVExport = (
+    entityTypeId = undefined,
+    fileName
+) => {
     if (!fileName) {
         return Promise.reject('File name is required');
     }
 
-    return axios.post('/operations/csv-export/files', {
+    return axios.post(`/operations/${entityTypeId}/csv-export/files`, {
         fileName
     }, {
         responseType: 'blob'
@@ -190,12 +196,15 @@ const downloadCSVExport = fileName => {
     }));
 };
 
-const deleteCSVExport = fileName => {
+const deleteCSVExport = (
+    entityTypeId = undefined,
+    fileName
+) => {
     if (!fileName) {
         return Promise.reject('File name is required');
     }
 
-    return axios.delete('/operations/csv-export/files', {
+    return axios.delete(`/operations/${entityTypeId}/csv-export/files`, {
         data: {
             fileName: fileName
         }
@@ -203,14 +212,18 @@ const deleteCSVExport = fileName => {
 };
 
 const runCSVImport = (
+    entityTypeId = undefined,
     file,
     request = {}
 ) => {
     const formData = new FormData();
     formData.append('file', file);
-    formData.append('request', JSON.stringify(request));
+    formData.append('request', JSON.stringify({
+        ...request,
+        entityTypeId
+    }));
 
-    return axios.post('/operations/csv-import/run', formData, {
+    return axios.post(`/operations/${entityTypeId}/csv-import/run`, formData, {
         headers: {
             'Content-Type': 'multipart/form-data',
         }

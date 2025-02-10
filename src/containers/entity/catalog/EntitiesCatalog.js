@@ -193,10 +193,7 @@ export default function EntitiesCatalog() {
 
     const runCSVExport = useCallback((
         request = {}
-    ) => catalogUtils.runCSVExport({
-            ...request,
-            entityTypeId
-        })
+    ) => catalogUtils.runCSVExport(entityTypeId, request)
         .then(operationId => setMessage(`Operation '${operationId}' started`))
         .catch(error => {
             setError(error.response?.data?.error || error.message);
@@ -211,26 +208,23 @@ export default function EntitiesCatalog() {
         }), [entityTypeId]);
 
     const downloadCSVExport = useCallback(exportToDownload => catalogUtils
-        .downloadCSVExport(exportToDownload.fileName)
+        .downloadCSVExport(entityTypeId, exportToDownload.fileName)
         .catch(error => {
             setError(error.response?.data?.error || error.message);
             throw error;
-        }), []);
+        }), [entityTypeId]);
 
     const deleteCSVExport = useCallback(exportToDelete => catalogUtils
-        .deleteCSVExport(exportToDelete.fileName)
+        .deleteCSVExport(entityTypeId, exportToDelete.fileName)
         .catch(error => {
             setError(error.response?.data?.error || error.message);
             throw error;
-        }), []);
+        }), [entityTypeId]);
 
     const runCSVImport = useCallback((
         file,
         request = {}
-    ) => catalogUtils.runCSVImport(file,{
-            ...request,
-            entityTypeId
-        })
+    ) => catalogUtils.runCSVImport(entityTypeId, file, request)
         .then(operationId => setMessage(`Operation '${operationId}' started`))
         .catch(error => {
             setError(error.response?.data?.error || error.message);

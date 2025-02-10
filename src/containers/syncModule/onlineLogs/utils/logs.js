@@ -86,7 +86,7 @@ const processAction = (
     action,
     log
 ) => {
-    const baseUrl = mode === MODE.OPERATIONS ? '/operations' : '/operations/list';
+    const baseUrl = mode === MODE.OPERATIONS ? `/operations/${log.id}` : `/operations/${log.id}/list`;
 
     const data = mode === MODE.OPERATIONS ? {
         pid: log.id,
