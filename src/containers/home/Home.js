@@ -19,7 +19,7 @@ import {
 export default function Home() {
     const {
         admin: adminUser
-    } = useContext(UserContext);
+    } = (useContext(UserContext) || {});
 
 	const [favoritesLoading, setFavoritesLoading] = useState(true);
     const [favorites, setFavorites] = useState([]);

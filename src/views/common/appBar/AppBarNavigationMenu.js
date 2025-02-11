@@ -35,7 +35,7 @@ export default function AppBarNavigationMenu({
 }) {
     const {
         admin: adminUser
-    } = useContext(UserContext);
+    } = (useContext(UserContext) || {});
 
     const {
         loadAll: loadAllFavorites
