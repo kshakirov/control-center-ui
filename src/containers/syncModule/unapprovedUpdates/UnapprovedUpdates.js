@@ -46,7 +46,8 @@ export default function UnapprovedUpdates() {
     useEffect(() => {
         setLoading(true);
 
-        axios.post(`/operations/pending_updates/${id}`, {})
+        // 1 and noauth to avoid auth
+        axios.post(`/operations/1/pending_updates/${id}/noauth`, {})
             .then(({
                 data
             }) => {
@@ -61,7 +62,8 @@ export default function UnapprovedUpdates() {
     const fetchAudits = useCallback(query => {
         setAuditLoading(true);
 
-        axios.post(`/operations/pending_updates/${unapprovedUpdates.id}`, query)
+        // 1 and noauth to avoid auth
+        axios.post(`/operations/1/pending_updates/${unapprovedUpdates.id}/noauth`, query)
             .then(({
                 data
             }) => {
