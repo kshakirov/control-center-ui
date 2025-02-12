@@ -22,23 +22,26 @@ const DEFAULT_CALLBACK = () => {};
 
 export default function AttributeSetAdvancedDialog({
     active = false,
+    attributeSet = undefined,
     attributeChainAttributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
     onDataLoad = DEFAULT_CALLBACK,
     onApply = DEFAULT_CALLBACK,
-    onAttributeSetSave = DEFAULT_CALLBACK,
+    onSave = DEFAULT_CALLBACK,
     onClose = DEFAULT_CALLBACK
 }) {
     const [loading, setLoading] = useState(true);
-    const [attributeSetSave, setAttributeSetSave] = useState(false);
-    const [attributeSetSaving, setAttributeSetSaving] = useState(false);
     const [availableAttributes, setAvailableAttributes] = useState([]);
     const [attributeChains, setAttributeChains] = useState([]);
 
-    const closeAttributeSetSave = useCallback(() => setAttributeSetSave(false), []);
+    const [initialDataForSave, setInitialDataForSave] = useState(undefined);
+    const [saving, setSaving] = useState(false);
+
+    const closeSaveProcess = useCallback(() => setInitialDataForSave(undefined), []);
+
     const close = useCallback(() => {
-        closeAttributeSetSave();
+        closeSaveProcess();
         onClose();
-    }, [closeAttributeSetSave, onClose]);
+    }, [closeSaveProcess, onClose]);
 
     const apply = useCallback((
         dataToChange = {}
@@ -51,30 +54,39 @@ export default function AttributeSetAdvancedDialog({
         attributeChains: []
     }), [apply]);
 
-    const startAttributeSetSave = useCallback(() => setAttributeSetSave(true), []);
+    const startSaveProcess = useCallback(() => setInitialDataForSave(attributeSet ? {
+        new: false,
+        name: attributeSet.name,
+        isDefault: attributeSet.isDefault
+    } : {}), [attributeSet]);
 
-    const saveAttributeSet = useCallback((
+    const startSaveAsProcess = useCallback(() => setInitialDataForSave({
+        new: true
+    }), []);
+
+    const save = useCallback((
+        saveAsNew = true,
         name = 'Custom',
         isDefault = false
     ) => {
-        closeAttributeSetSave();
-        setAttributeSetSaving(true);
+        closeSaveProcess();
+        setSaving(true);
 
-        const result = onAttributeSetSave(name, isDefault, JSON.parse(JSON.stringify(attributeChains)));
+        const result = onSave(saveAsNew, name, isDefault, JSON.parse(JSON.stringify(attributeChains)));
         if (result instanceof Promise) {
             result
                 .then(attributeSet => apply(attributeSet?.id ? {
                     attributeSetId: attributeSet.id
                 } : {}))
                 .catch(() => {}) // Ignore here
-                .finally(() => setAttributeSetSaving(false));
+                .finally(() => setSaving(false));
         } else {
-            setAttributeSetSaving(false);
+            setSaving(false);
             apply(result?.id ? {
                 attributeSetId: result.id
             } : {});
         }
-    }, [closeAttributeSetSave, onAttributeSetSave, attributeChains, apply]);
+    }, [closeSaveProcess, onSave, attributeChains, apply]);
     
     const applyCustom = useCallback(() => apply({
         attributeChains: JSON.parse(JSON.stringify(attributeChains))
@@ -98,13 +110,13 @@ export default function AttributeSetAdvancedDialog({
         <Dialog
             open
             fullWidth
-            onClose={!attributeSetSaving ? close : undefined}
+            onClose={!saving ? close : undefined}
         >
             <DialogTitle>Custom view</DialogTitle>
             <DialogContent dividers>
                 <AttributeChains
                     loading={loading}
-                    disabled={attributeSetSaving}
+                    disabled={saving}
                     attributeChains={attributeChains}
                     availableAttributes={availableAttributes}
                     attributesResolver={attributeChainAttributesResolver}
@@ -115,31 +127,39 @@ export default function AttributeSetAdvancedDialog({
                     size="small"
                     variant="outlined"
                     color="error"
-                    disabled={!active || attributeSetSaving}
+                    disabled={!active || saving}
                     onClick={clear}>Clear</Button>
+                {attributeSet?.isEditable && <Button
+                    size="small"
+                    variant="outlined"
+                    color="secondary"
+                    disabled={loading || attributeChains.length === 0 || saving}
+                    onClick={startSaveProcess}
+                >Save</Button>}
                 <Button
                     size="small"
                     variant="outlined"
                     color="success"
-                    disabled={loading || attributeChains.length === 0 || attributeSetSaving}
-                    onClick={startAttributeSetSave}
-                >Save</Button>
+                    disabled={loading || attributeChains.length === 0 || saving}
+                    onClick={startSaveAsProcess}
+                >Save as</Button>
                 <Button
                     size="small"
                     variant="contained"
-                    disabled={loading || attributeChains.length === 0 || attributeSetSaving}
+                    disabled={loading || attributeChains.length === 0 || saving}
                     onClick={applyCustom}
                 >Apply</Button>
                 <Button
                     size="small"
                     variant="outlined"
-                    disabled={attributeSetSaving}
+                    disabled={saving}
                     onClick={close}
                 >Close</Button>
             </DialogActions>
         </Dialog>
-        {attributeSetSave && <AttributeSetSaveDialog
-            onSave={saveAttributeSet}
-            onClose={closeAttributeSetSave} />}
+        {initialDataForSave && <AttributeSetSaveDialog
+            initialData={initialDataForSave}
+            onSave={save}
+            onClose={closeSaveProcess} />}
     </>;
 }

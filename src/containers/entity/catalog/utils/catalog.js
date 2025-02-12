@@ -132,25 +132,38 @@ const loadMasksData = (
     data
 }) => data);
 
-const saveAttributeSet = (
+const saveAttributeSet = async (
+    attributeSetId = undefined,
     entityTypeId = undefined,
     name = 'Custom',
     isDefault = false,
     attributeChains = []
-) => axios.post('/attributeSets', {
-    role: attributeSetRoleUtils.ROLES.ENTITY_CATALOG_VIEW.id,
-    isPrivate: true,
-    isDefault,
-    order: 0,
-    version: 0,
-    entityTypeIds: entityTypeId ? [
-        entityTypeId
-    ] : [],
-    name,
-    attributeChains: attributeChains.map(attributeChainUtils.cleanup)
-}).then(({
-    data
-}) => data.attributeSet);
+) => {
+    const attributeSet = attributeSetId >= 0 ? await axios
+        .get(`/attributeSets/${attributeSetId}`)
+        .then(({
+            data
+        }) => data.attributeSet) : undefined;
+
+    const savedAttributeSet = await axios.post('/attributeSets', {
+        ...(attributeSet || {
+            role: attributeSetRoleUtils.ROLES.ENTITY_CATALOG_VIEW.id,
+            isPrivate: true,
+            order: 0,
+            version: 0,
+            entityTypeIds: entityTypeId ? [
+                entityTypeId
+            ] : []
+        }),
+        name,
+        isDefault,
+        attributeChains: attributeChains.map(attributeChainUtils.cleanup)
+    }).then(({
+        data
+    }) => data.attributeSet);
+
+    return savedAttributeSet;
+};
 
 const prepareMasks = (
     attributeChains = []

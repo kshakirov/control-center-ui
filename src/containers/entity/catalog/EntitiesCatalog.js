@@ -39,6 +39,8 @@ export default function EntitiesCatalog() {
     const [dataLoading, setDataLoading] = useState(true);
     const [data, setData] = useState(catalogUtils.getInitialData);
 
+    const currentAttributeSet = useMemo(() => attributeSets?.find(attributeSet => attributeSet.id === attributeSetId), [attributeSets, attributeSetId]);
+
     const changeDataParams = useCallback(newDataParams => setData(oldData => {
         const newData = {
             ...oldData,
@@ -168,19 +170,25 @@ export default function EntitiesCatalog() {
     }, [changeMasksImpl, changeAttributeSetId]);
 
     const saveAttributeSet = useCallback((
+        saveAsNew = true,
         name,
         isDefault = false,
         attributeChains = []
     ) => catalogUtils
-        .saveAttributeSet(entityTypeId, name, isDefault, attributeChains)
+        .saveAttributeSet(
+            saveAsNew ? undefined : attributeSetId,
+            entityTypeId,
+            name, isDefault, attributeChains)
         .then(attributeSet => {
-            setAttributeSets(attributeSets => attributeSets.concat(attributeSet));
+            setAttributeSets(attributeSets => saveAsNew ?
+                attributeSets.concat(attributeSet) :
+                attributeSets.map(attributeSetLocal => attributeSetLocal.id === attributeSet.id ? attributeSet : attributeSetLocal));
             return attributeSet;
         })
         .catch(error => {
             setError(error.response?.data?.error || error.message);
             throw error;
-        }), [entityTypeId]);
+        }), [entityTypeId, attributeSetId]);
 
     const attributeChainAttributesResolver = useCallback(entityTypeId => catalogUtils.loadEntityTypeAttributes(entityTypeId), []);
 
@@ -271,11 +279,12 @@ export default function EntitiesCatalog() {
 
     const masksContext = useMemo(() => ({
         active: masks.length > 0,
+        attributeSet: currentAttributeSet,
         attributeChainAttributesResolver: attributeChainAttributesResolver,
         onDataLoad: loadMasksData,
         onApply: applyMasks,
-        onAttributeSetSave: saveAttributeSet
-    }), [masks, attributeChainAttributesResolver, loadMasksData, applyMasks, saveAttributeSet]);
+        onSave: saveAttributeSet
+    }), [masks, currentAttributeSet, attributeChainAttributesResolver, loadMasksData, applyMasks, saveAttributeSet]);
 
     const dataContext = useMemo(() => ({
         loading: dataLoading,

@@ -14,24 +14,29 @@ import {
 import FormControlInput from '../../../common/FormControlInput';
 import CheckBox from '../../../common/CheckBox';
 
+const DEFAULT_INITIAL_DATA = {
+    new: true
+};
+
 const DEFAULT_CALLBACK = () => {};
 
 export default function AttributeSetSaveDialog({
+    initialData = DEFAULT_INITIAL_DATA,
     onSave = DEFAULT_CALLBACK,
     onClose = DEFAULT_CALLBACK
 }) {
-    const [name, setName] = useState('');
+    const [name, setName] = useState(() => initialData.name || '');
     const [nameError, setNameError] = useState(false);
 
-    const [isDefault, setIsDefault] = useState(false);
+    const [isDefault, setIsDefault] = useState(() => initialData.isDefault || false);
 
     const save = useCallback(() => {
         const valid = name?.length > 0;
 
         setNameError(!valid);
 
-        valid && onSave(name, isDefault);
-    }, [onSave, name, isDefault]);
+        valid && onSave(initialData.new, name, isDefault);
+    }, [onSave, initialData.new, name, isDefault]);
     
     const close = useCallback(() => onClose(), [onClose]);
 

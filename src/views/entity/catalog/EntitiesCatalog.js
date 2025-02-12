@@ -61,9 +61,10 @@ const DEFAULT_ATTRIBUTE_SET_CONTEXT = {
 
 const DEFAULT_MASKS_CONTEXT = {
     active: false,
+    attributeSet: undefined,
     attributeChainAttributesResolver: attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
     onDataLoad: DEFAULT_CALLBACK,
-    onAttributeSetSave: DEFAULT_CALLBACK,
+    onSave: DEFAULT_CALLBACK,
     onApply: DEFAULT_CALLBACK
 };
 
@@ -250,10 +251,11 @@ export default function EntitiesCatalog({
         </Stack>
         {attributeSetAdvanced && <AttributeSetAdvancedDialog
             active={masksContext.active || DEFAULT_MASKS_CONTEXT.active}
+            attributeSet={masksContext.attributeSet || DEFAULT_MASKS_CONTEXT.attributeSet}
             attributeChainAttributesResolver={masksContext.attributeChainAttributesResolver || DEFAULT_MASKS_CONTEXT.attributeChainAttributesResolver}
             onDataLoad={masksContext.onDataLoad || DEFAULT_MASKS_CONTEXT.onDataLoad}
             onApply={masksContext.onApply || DEFAULT_MASKS_CONTEXT.onApply}
-            onAttributeSetSave={masksContext.onAttributeSetSave || DEFAULT_MASKS_CONTEXT.onAttributeSetSave}
+            onSave={masksContext.onSave || DEFAULT_MASKS_CONTEXT.onSave}
             onClose={closeAttributeSetAdvanced} />}
         {csvExport && <CSVExportDialog
             columns={dataContext.data?.columns || DEFAULT_DATA_CONTEXT.data.columns}
