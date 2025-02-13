@@ -91,6 +91,14 @@ const create = (
         }) => dateUtils.formatDateTime(value)
     },
     {
+        field: 'modifiedafter',
+        headerName: 'Modified after',
+        width: 150,
+        valueFormatter: ({
+            value
+        }) => dateUtils.formatDateTime(value)
+    },
+    {
         field: 'parentId',
         headerName: 'List',
         width: 200,
