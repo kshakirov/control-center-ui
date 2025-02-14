@@ -53,11 +53,18 @@ const ID_COLUMN = {
 
 const DEFAULT_SELECTED_IDS = new Set();
 
+const LINK_TYPES = {
+    NONE: 'none',
+    ID: 'id'
+};
+
 export {
-    DEFAULT_PAGINATION
+    DEFAULT_PAGINATION,
+    LINK_TYPES
 };
 
 export default function EntitiesCatalog({
+    linkType = LINK_TYPES.ID,
     loading = false,
     entityTypeId = -1,
     selectedIds = DEFAULT_SELECTED_IDS,
@@ -133,7 +140,7 @@ export default function EntitiesCatalog({
                 onChange={event => onSelect(entity, event.target.checked)} />
         </TableCell>}
         <TableCell key={ID_COLUMN.path}>
-            <Link to={`/entities/${entityTypeId}/${entity.id}`}>{entity.id}</Link>
+            {linkType === LINK_TYPES.ID ? <Link to={`/entities/${entityTypeId}/${entity.id}`}>{entity.id}</Link> : entity.id}
         </TableCell>
         {columns.map(column => {
             const value = entity[column.path];
@@ -142,7 +149,7 @@ export default function EntitiesCatalog({
                 <DataValue column={column} value={value} />
             </TableCell>;
         })}
-    </TableRow>), [entityTypeId, selectedIds, columns, entities, onSelect]);
+    </TableRow>), [linkType, entityTypeId, selectedIds, columns, entities, onSelect]);
 
     const changePagination = useCallback(newPaginationProperties => onPaginationChange && onPaginationChange(oldPaginationProperties => ({
         ...oldPaginationProperties,

@@ -15,7 +15,8 @@ import {
 } from '@mui/material';
 
 import EntitiesCatalog, {
-    DEFAULT_PAGINATION
+    DEFAULT_PAGINATION,
+    LINK_TYPES
 } from '../catalog/EntitiesCatalog';
 
 export default function EntitiesReferenceDialog({
@@ -117,6 +118,7 @@ export default function EntitiesReferenceDialog({
         <DialogContent dividers>
             <Paper>
                 <EntitiesCatalog
+                    linkType={LINK_TYPES.NONE}
                     loading={loading}
                     entityTypeId={entityTypeId}
                     selectedIds={selectedIds}
