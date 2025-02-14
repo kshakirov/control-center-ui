@@ -58,7 +58,13 @@ export default function EntityDetails() {
                 });
                 setAttributeSets(data?.attributeSets || []);
             })
-            .catch(e => setError(e.response?.data?.error || e.message))
+            .catch(e => {
+                setError(e.response?.data?.error || e.message);
+                setEntity({
+                    id: id
+                });
+                setAttributeSets([]);
+            })
             .finally(() => setLoading(false));
     }, []);
 
