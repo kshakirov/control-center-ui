@@ -66,7 +66,7 @@ export default function NewAttributeSet() {
         }) => data) : Promise.resolve([]), []);
 
     const save = useCallback(newAttributeSet => {
-        return axios.post('/attributeSets', newAttributeSet)
+        return axios.post('/attributeSets/new', newAttributeSet)
             .then(({
                 data
             }) => navigate({

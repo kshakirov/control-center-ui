@@ -76,13 +76,13 @@ export default function AttributeSet() {
             data
         }) => data) : Promise.resolve([]), []);
 
-    const save = useCallback((newAttributeSet, newRawAttributeSet) => {
-        return axios.post('/attributeSets', newAttributeSet)
+    const save = useCallback((attributeSet, rawAttributeSet) => {
+        return axios.put(`/attributeSets/${attributeSet.id}`, attributeSet)
             .then(({
                 data: responseData
             }) => {
                 responseData?.attributeSet && setAttributeSet({
-                    ...newRawAttributeSet,
+                    ...rawAttributeSet,
                     ...responseData.attributeSet
                 });
             })

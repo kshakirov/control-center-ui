@@ -125,45 +125,56 @@ const loadMasksData = (
     entityTypeId = undefined,
     attributeSetId = undefined,
     masks = []
-) => axios.post(`/entity/entity-type/${entityTypeId}/masks-data`, {
+) => axios.post(`/attributeSets/entity-type/${entityTypeId}/masks-data`, {
     attributeSetId,
     masks
 }).then(({
     data
 }) => data);
 
-const saveAttributeSet = async (
+const createAttributeSet = (
+    entityTypeId = undefined,
+    name = 'Custom',
+    isDefault = false,
+    attributeChains = []
+) => axios.post('/attributeSets/new', {
+    role: attributeSetRoleUtils.ROLES.ENTITY_CATALOG_VIEW.id,
+    isPrivate: true,
+    order: 0,
+    version: 0,
+    entityTypeIds: entityTypeId ? [
+        entityTypeId
+    ] : [],
+    name,
+    isDefault,
+    attributeChains: attributeChains.map(attributeChainUtils.cleanup)
+}).then(({
+    data
+}) => data.attributeSet);
+
+const updateAttributeSet = (
+    attributeSetId = undefined,
+    name = 'Custom',
+    isDefault = false,
+    attributeChains = []
+) => axios.get(`/attributeSets/${attributeSetId}`).then(({
+    data
+}) => axios.put(`/attributeSets/${attributeSetId}`, {
+    ...data.attributeSet,
+    name,
+    isDefault,
+    attributeChains: attributeChains.map(attributeChainUtils.cleanup)
+})).then(({
+    data
+}) => data.attributeSet);
+
+const saveAttributeSet = (
     attributeSetId = undefined,
     entityTypeId = undefined,
     name = 'Custom',
     isDefault = false,
     attributeChains = []
-) => {
-    const attributeSet = attributeSetId >= 0 ? await axios
-        .get(`/attributeSets/${attributeSetId}`)
-        .then(({
-            data
-        }) => data.attributeSet) : undefined;
-
-    const savedAttributeSet = await axios.post('/attributeSets', {
-        ...(attributeSet || {
-            role: attributeSetRoleUtils.ROLES.ENTITY_CATALOG_VIEW.id,
-            isPrivate: true,
-            order: 0,
-            version: 0,
-            entityTypeIds: entityTypeId ? [
-                entityTypeId
-            ] : []
-        }),
-        name,
-        isDefault,
-        attributeChains: attributeChains.map(attributeChainUtils.cleanup)
-    }).then(({
-        data
-    }) => data.attributeSet);
-
-    return savedAttributeSet;
-};
+) => attributeSetId >= 0 ? updateAttributeSet(attributeSetId, name, isDefault, attributeChains) : createAttributeSet(entityTypeId, name, isDefault, attributeChains);
 
 const prepareMasks = (
     attributeChains = []

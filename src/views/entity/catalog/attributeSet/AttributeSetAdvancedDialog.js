@@ -97,13 +97,16 @@ export default function AttributeSetAdvancedDialog({
             setLoading(false);
         }
 
-        onDataLoad().then(({
-            availableAttributes = [],
-            attributeChains = []
-        }) => {
-            setAvailableAttributes(availableAttributes || []);
-            setAttributeChains(attributeChains || []);
-        }).finally(() => setLoading(false));
+        onDataLoad()
+            .then(({
+                availableAttributes = [],
+                attributeChains = []
+            }) => {
+                setAvailableAttributes(availableAttributes || []);
+                setAttributeChains(attributeChains || []);
+            })
+            .catch(() => {}) // Ignore here
+            .finally(() => setLoading(false));
     }, [onDataLoad]);
 
     return <>
