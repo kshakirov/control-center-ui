@@ -48,7 +48,7 @@ export default function NewAttributeSet() {
     useEffect(() => {
         setLoading(true);
 
-        axios.get(`/attributeSets/new/entity-type/${entityTypeId}`)
+        axios.get(`/attributeSets/entity-type/${entityTypeId}/new`)
             .then(({
                 data
             }) => {
