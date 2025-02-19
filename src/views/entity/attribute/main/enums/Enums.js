@@ -1,4 +1,5 @@
 import {
+    useState,
     useCallback,
     useMemo
 } from 'react';
@@ -11,6 +12,8 @@ import {
 
 import AddIcon from '@mui/icons-material/Add';
 
+import DeferredControl from '../../../../common/deferredControl/DeferredControl';
+import FormControlInput from '../../../../common/FormControlInput';
 import DragDropList from '../../../../common/dragDropList/DragDropList';
 
 import UploadFromCSVFile from './UploadFromCSVFile';
@@ -32,6 +35,8 @@ export default function Enums({
     validationState = {},
     onChange = () => {}
 }) {
+    const [searchText, setSearchText] = useState('');
+
     const enumValues = useMemo(() => attribute.enumValues || [], [attribute.enumValues]);
 
     const changeEnumValues = useCallback((
@@ -78,6 +83,23 @@ export default function Enums({
         ]);
     }, [enumValues, changeEnumValues]);
 
+    const enumValuesForRendering = useMemo(() => {
+        if (searchText?.length > 0) {
+            const searchTextPrepared = searchText.toLowerCase();
+            return enumValues.filter(enumValue => enumValue.value?.toLowerCase().includes(searchTextPrepared));
+        }
+
+        return enumValues;
+    }, [enumValues, searchText]);
+
+    const emptyMessage = useMemo(() => {
+        if (searchText?.length > 0) {
+            return `Nothing found for the query '${searchText}'`;
+        }
+
+        return 'The list of enum values is empty. Use the button above to add new value';
+    }, [searchText]);
+
     return <Stack spacing={1}>
         <Stack spacing={1} direction="row">
             <Button
@@ -91,14 +113,25 @@ export default function Enums({
                 searchHeaderName={attribute.name}
                 onUpload={uploadFromCSVFile} />
         </Stack>
+        <DeferredControl
+            value={searchText}
+            onChange={setSearchText}
+        >
+            {(deferredValue, onDeferredValueChange) => <FormControlInput
+                label="Search"
+                loading={loading}
+                disabled={disabled}
+                value={deferredValue}
+                onChange={onDeferredValueChange} />}
+        </DeferredControl>
         {validationState.enumValues && <FormHelperText error>{validationState.enumValues}</FormHelperText>}
         <DragDropList
             droppableId="enums"
-            emptyMessage="The list of enum values is empty. Use the button above to add new value"
+            emptyMessage={emptyMessage}
             virtualize
             loading={loading}
-            disabled={disabled}
-            items={enumValues}
+            disabled={disabled || searchText?.length > 0}
+            items={enumValuesForRendering}
             itemsForLoading={enumValuesForLoading}
             itemRenderer={enumRow => <EnumRow
                 loading={loading}
