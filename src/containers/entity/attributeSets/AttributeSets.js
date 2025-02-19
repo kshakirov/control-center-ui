@@ -9,6 +9,11 @@ import {
     useSearchParams
 } from 'react-router-dom';
 
+import {
+    Alert,
+    Snackbar
+} from '@mui/material';
+
 import axios from 'axios';
 
 import {
@@ -48,6 +53,8 @@ const createFavoriteContextData = (
 export default function AttributeSets() {
     const [searchParams, setSearchParams] = useSearchParams();
 
+    const [error, setError] = useState(undefined);
+
     const [entityTypesLoading, setEntityTypesLoading] = useState(true);
     const [entityTypes, setEntityTypes] = useState([]);
 
@@ -81,7 +88,7 @@ export default function AttributeSets() {
         setEntityTypesLoading(true);
         axios.get('/entity-types/shorten')
             .then(res => setEntityTypes(res.data))
-            .catch(e => console.log(e))
+            .catch(error => setError(error.response?.data?.error || error.message))
             .finally(() => setEntityTypesLoading(false));
     }, []);
 
@@ -89,17 +96,24 @@ export default function AttributeSets() {
         setAttributeSetsLoading(true);
         axios.get(entityTypeId !== ALL_ENTITY_TYPE.id ? `/attributeSets/entity-type/${entityTypeId}` : '/attributeSets')
             .then(res => setAttributeSets(res.data))
-            .catch(e => console.log(e))
+            .catch(error => setError(error.response?.data?.error || error.message))
             .finally(() => setAttributeSetsLoading(false));
     }, [entityTypeId]);
 
-    return <AttributeSetsView
-        menu={MENU}
-        favoriteContext={favoriteContext}
-        entityTypesLoading={entityTypesLoading}
-        attributeSetsLoading={attributeSetsLoading}
-        entityTypes={entityTypes}
-        attributeSets={attributeSets}
-        entityTypeId={entityTypeId}
-        onEntityTypeIdChange={onEntityTypeIdChange} />;
+    const closeError = useCallback(() => setError(undefined), []);
+
+    return <>
+        <AttributeSetsView
+            menu={MENU}
+            favoriteContext={favoriteContext}
+            entityTypesLoading={entityTypesLoading}
+            attributeSetsLoading={attributeSetsLoading}
+            entityTypes={entityTypes}
+            attributeSets={attributeSets}
+            entityTypeId={entityTypeId}
+            onEntityTypeIdChange={onEntityTypeIdChange} />
+        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
+            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
+        </Snackbar>
+    </>;
 }
