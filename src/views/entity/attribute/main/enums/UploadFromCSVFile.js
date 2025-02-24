@@ -14,7 +14,7 @@ import {
 
 import FileUploadButton from '../../../../common/fileUpload/FileUploadButton';
 import CheckBox from '../../../../common/CheckBox';
-import SingleSelect from '../../../../common/SingleSelect';
+import Autocomplete from '../../../../common/Autocomplete';
 
 import fileUtils from '../../../../common/utils/file';
 
@@ -104,10 +104,10 @@ export default function UploadFromCSVFile({
                             ...csvData,
                             hasHeader: hasHeader
                         }))} />
-                    <SingleSelect
+                    <Autocomplete
                         label="Header"
                         disabled={!csvData.hasHeader}
-                        menuItems={csvData.headers}
+                        options={csvData.headers}
                         value={csvData.selectedHeader}
                         onChange={selectedHeader => setCSVData(csvData => ({
                             ...csvData,
