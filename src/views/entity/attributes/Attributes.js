@@ -12,6 +12,10 @@ import DataList, {
     utils as dataListUtils
 } from '../../container/DataList';
 
+import UploadEnumsFromCSVFile from './UploadEnumsFromCSVFile';
+
+import attributeValueTypeUtils from '../attribute/utils/valueType';
+
 const ALL_ENTITY_TYPE = {
     id: -1,
     name: 'All'
@@ -87,6 +91,8 @@ export {
     ALL_ENTITY_TYPE
 };
 
+const DEFAULT_CALLBACK = () => {};
+
 export default function Attributes({
     title = 'Attributes',
     menu,
@@ -96,7 +102,8 @@ export default function Attributes({
     entityTypes = [],
     attributes = [],
     entityTypeId = ALL_ENTITY_TYPE.id,
-    onEntityTypeIdChange = () => {}
+    onEntityTypeIdChange = DEFAULT_CALLBACK,
+    onUpdateAttributeEnums = DEFAULT_CALLBACK
 }) {
     const columns = useMemo(() => createColumns(entityTypeId), [entityTypeId]);
 
@@ -105,8 +112,12 @@ export default function Attributes({
         ...entityTypes
     ], [entityTypes]);
 
+    const enumAttributes = useMemo(() => attributes.filter(attribute => attribute.type === attributeValueTypeUtils.TYPES.ENUM.id), [attributes]);
+
     const updateEntityTypeId = useCallback(
         newEntityTypeId => onEntityTypeIdChange && onEntityTypeIdChange(newEntityTypeId), [onEntityTypeIdChange]);
+
+    const uploadEnumsFromCSVFile = useCallback(onUpdateAttributeEnums, [onUpdateAttributeEnums]);
 
     return <DataList
         title={title}
@@ -127,7 +138,14 @@ export default function Attributes({
                         label="Entity type"
                         value={entityTypeId}
                         options={entityTypeItems}
-                        onChange={entityTypeId => updateEntityTypeId(entityTypeId)} />
+                        onChange={updateEntityTypeId} />
+                ],
+                right: [
+                    <UploadEnumsFromCSVFile
+                        key="upload-enums-from-csv-file"
+                        disabled={attributesLoading || enumAttributes.length === 0}
+                        attributes={enumAttributes}
+                        onApply={uploadEnumsFromCSVFile} />
                 ]
             }
         })} />;

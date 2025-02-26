@@ -9,6 +9,11 @@ import {
     useSearchParams
 } from 'react-router-dom';
 
+import {
+    Alert,
+    Snackbar
+} from '@mui/material';
+
 import axios from 'axios';
 
 import {
@@ -47,6 +52,9 @@ const createFavoriteContextData = (
 
 export default function Attributes() {
     const [searchParams, setSearchParams] = useSearchParams();
+    
+    const [message, setMessage] = useState(undefined);
+    const [error, setError] = useState(undefined);
 
     const [entityTypesLoading, setEntityTypesLoading] = useState(true);
     const [entityTypes, setEntityTypes] = useState([]);
@@ -77,11 +85,24 @@ export default function Attributes() {
         });
     }, [setSearchParams]);
 
+    const updateAttributeEnums = useCallback(attributeEnums => axios
+        .post('/attributes/enums', attributeEnums)
+        .then(({
+            data
+        }) => {
+            setMessage(data?.message);
+            return data;
+        })
+        .catch(error => {
+            setError(error.response?.data?.error || error.message);
+            throw error;
+        }), []);
+
     useEffect(() => {
         setEntityTypesLoading(true);
         axios.get('/entity-types/shorten')
             .then(res => setEntityTypes(res.data))
-            .catch(e => console.log(e))
+            .catch(error => setError(error.response?.data?.error || error.message))
             .finally(() => setEntityTypesLoading(false));
     }, []);
 
@@ -89,17 +110,29 @@ export default function Attributes() {
         setAttributesLoading(true);
         axios.get(entityTypeId !== ALL_ENTITY_TYPE.id ? `/attributes/entity-type/${entityTypeId}` : '/attributes')
             .then(res => setAttributes(res.data))
-            .catch(e => console.log(e))
+            .catch(error => setError(error.response?.data?.error || error.message))
             .finally(() => setAttributesLoading(false));
     }, [entityTypeId]);
 
-    return <AttributesView
-        menu={MENU}
-        favoriteContext={favoriteContext}
-        entityTypesLoading={entityTypesLoading}
-        attributesLoading={attributesLoading}
-        entityTypes={entityTypes}
-        attributes={attributes}
-        entityTypeId={entityTypeId}
-        onEntityTypeIdChange={onEntityTypeIdChange} />;
+    const closeMessage = useCallback(() => setMessage(undefined), []);
+    const closeError = useCallback(() => setError(undefined), []);
+
+    return <>
+        <AttributesView
+            menu={MENU}
+            favoriteContext={favoriteContext}
+            entityTypesLoading={entityTypesLoading}
+            attributesLoading={attributesLoading}
+            entityTypes={entityTypes}
+            attributes={attributes}
+            entityTypeId={entityTypeId}
+            onEntityTypeIdChange={onEntityTypeIdChange}
+            onUpdateAttributeEnums={updateAttributeEnums} />
+        <Snackbar open={!!message} autoHideDuration={6000} onClose={closeMessage}>
+            <Alert severity="info" variant="filled" onClose={closeMessage}>{message}</Alert>
+        </Snackbar>
+        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
+            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
+        </Snackbar>
+    </>;
 }
