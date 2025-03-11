@@ -23,6 +23,10 @@ const ROLES = {
     ENTITY_DETAILS_TABS_COLLECTION: {
         id: 'entity_details_tabs_collection',
         name: 'Entity Details Tabs Collection'
+    },
+    DIFF_ATTRIBUTE: {
+        id: 'diff_attribute',
+        name: 'Pending Diff Attribute Resolver'
     }
 };
 
