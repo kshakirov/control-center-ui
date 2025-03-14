@@ -129,8 +129,8 @@ export default function EntityDetails() {
         const reloadParameters = {
             attributeSetId: currentAttributeSetId,
             attributesToReload: Object.keys(changedAttributes)
-        }
-
+        };
+   
         return axios.put(`/entity/entity-type/${entityTypeId}/entities/${id}`, {
             attributes: changedAttributes,
             reloadParameters
@@ -149,6 +149,19 @@ export default function EntityDetails() {
         search: entityTypeId >= 0 ? `entityTypeId=${entityTypeId}` : ''
     }), [entityTypeId, navigate]);
 
+
+    const del = useCallback(() => {
+        return axios.delete(`/entity/entity-type/${entityTypeId}/entities/${id}`)
+            .then((r) => {
+            console.log(r);
+            navigate({
+                pathname: '/entities',
+                search: entityTypeId >= 0 ? `entityTypeId=${entityTypeId}` : ''
+            })})
+            .catch(e => setError(e.response?.data?.error || e.message));
+    }, [entityTypeId, navigate]);
+
+    
     const closeSuccess = useCallback(() => setSuccess(false), []);
     const closeError = useCallback(() => setError(undefined), []);
 
@@ -166,6 +179,7 @@ export default function EntityDetails() {
             onLoadAudits={loadAudits}
             onDownloadFile={downloadFile}
             onSave={save}
+            onDelete={del}
             onClose={close} />
         <Snackbar open={success} autoHideDuration={6000} onClose={closeSuccess}>
             <Alert severity="success" variant="filled" onClose={closeSuccess}>Entity updated</Alert>

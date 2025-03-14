@@ -48,9 +48,12 @@ export default function SingleElement({
     canSave = true,
     children,
     saveColor = 'primary',
+    deleteColor = 'warning',
     saveText = 'Save',
+    deleteText = 'Delete',
     onSave,
     onClose,
+    onDelete,
     slots = DEFAULT_SLOTS
 }) {
     const hasLeftActions = slots.actions?.left?.length > 0;
@@ -91,9 +94,16 @@ export default function SingleElement({
                 variant="contained"
                 size={size}
                 color={saveColor}
-                disabled={loading || disabled || !canSave}
+                disabled={loading || disabled || !canSave }
                 onClick={onSave}
             >{saveText}</Button>}
+             {onDelete && <Button
+                variant="contained"
+                size={size}
+                color={deleteColor}
+                disabled={false}
+                onClick={onDelete}
+            >{deleteText}</Button>}            
             {hasMiddleActions && renderActions(size, slots.actions?.middle)}
             {onClose && <Button
                 variant="outlined"

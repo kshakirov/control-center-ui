@@ -27,7 +27,8 @@ export default function EntityDetails({
     onLoadAudits,
     onDownloadFile,
     onSave,
-    onClose
+    onClose,
+    onDelete
 }) {
     const [changedProperties, setChangedProperties] = useState({});
     const [processing, setProcessing] = useState(false);
@@ -71,6 +72,7 @@ export default function EntityDetails({
         canSave={canSave}
         onSave={save}
         onClose={onClose}
+        onDelete={onDelete}
     >
         <Stack spacing={1}>
             <Navigation
