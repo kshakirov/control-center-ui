@@ -87,6 +87,19 @@ const ENUM_ANY_OPTIONS = {
     name: 'Any'
 };
 
+
+const ENUM_NO_VALUE_OPTIONS = {
+    id: 'no_value',
+    name: 'No Value'
+};
+
+
+const ENUM_HAS_VALUE_OPTIONS = {
+    id: 'has_value',
+    name: 'Has Value'
+};
+
+
 const TYPES_AS_MAP = Object.values(TYPES).reduce((result, role) => {
     result.set(role.id, role);
     return result;
@@ -135,7 +148,7 @@ const prepareEnumOptions = options => {
         name: option
     })) || [];
 
-    result.unshift(ENUM_ANY_OPTIONS);
+    result.unshift(ENUM_ANY_OPTIONS, ENUM_NO_VALUE_OPTIONS, ENUM_HAS_VALUE_OPTIONS);
 
     return result;
 };
