@@ -11,6 +11,7 @@ import {
     Stack,
     LinearProgress,
     Checkbox,
+    Tooltip,
     TableContainer,
     Table,
     TableHead,
@@ -18,6 +19,8 @@ import {
     TableRow,
     TableCell
 } from '@mui/material';
+
+import ErrorIcon from '@mui/icons-material/Error';
 
 import {
     Link
@@ -140,7 +143,12 @@ export default function EntitiesCatalog({
                 onChange={event => onSelect(entity, event.target.checked)} />
         </TableCell>}
         <TableCell key={ID_COLUMN.path}>
-            {linkType === LINK_TYPES.ID ? <Link to={`/entities/${entityTypeId}/${entity.id}`}>{entity.id}</Link> : entity.id}
+            <Stack direction="row" alignItems="center" useFlexGap spacing={0.5}>
+                {linkType === LINK_TYPES.ID ? <Link to={`/entities/${entityTypeId}/${entity.id}`}>{entity.id}</Link> : entity.id}
+                {entity.errors?.length > 0 && <Tooltip title={entity.errors.map(error => error.message).join(', ')}>
+                    <ErrorIcon fontSize="small" color="error" />
+                </Tooltip>}
+            </Stack>
         </TableCell>
         {columns.map(column => {
             const value = entity[column.path];
