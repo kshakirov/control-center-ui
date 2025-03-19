@@ -23,10 +23,11 @@ export default function EnumValueSelect({
     }, [setEnumValueFunc]);
 
     return <FormControl fullWidth margin="dense">
-        <InputLabel id="enum-value-select-label">Options</InputLabel>
+        <InputLabel id="enum-value-select-label" size="small">Options</InputLabel>
         <Select
             labelId="enum-value-select-label"
             label="Options"
+            size="small"
             value={localEnumValue}
             onChange={handleChange}
         >

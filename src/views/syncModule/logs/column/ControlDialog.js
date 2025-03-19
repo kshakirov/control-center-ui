@@ -49,6 +49,10 @@ export default function ControlDialog({
             return undefined;
         }
 
+        if (columnType.name === 'operation_status') {
+            return undefined;
+        }
+
         return '';
     });
 

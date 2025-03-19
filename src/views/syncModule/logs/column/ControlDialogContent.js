@@ -11,6 +11,7 @@ import OperatorSelect, {
 } from './OperatorSelect';
 import EnumValueSelect from './EnumValueSelect';
 import DateTimeSelect from './DateTimeSelect';
+import OperationStatusSelect from './operationStatus/OperationStatusSelect';
 
 export default function ControlDialogContent({
     columnHeader = {},
@@ -37,6 +38,7 @@ export default function ControlDialogContent({
                     margin="dense"
                     type="text"
                     variant="standard"
+                    size="small"
                     defaultValue={searchValue}
                     onChange={event => handleSearchValueChange(event.target.value)}
                 />
@@ -54,6 +56,7 @@ export default function ControlDialogContent({
                     margin="dense"
                     type="number"
                     variant="standard"
+                    size="small"
                     defaultValue={searchValue}
                     onChange={event => handleSearchValueChange(event.target.value)}
                 />
@@ -68,6 +71,10 @@ export default function ControlDialogContent({
                 defaultRange={searchValue}
                 setOperatorFunc={handleOperatorChange}
                 setSearchValueFunc={handleSearchValueChange} />;
+        case 'operation_status':
+            return <OperationStatusSelect
+                searchValue={searchValue}
+                setSearchValueFunc={handleSearchValueChange} />
         default:
             return <TextField
                 autoFocus
@@ -75,6 +82,7 @@ export default function ControlDialogContent({
                 margin="dense"
                 type="text"
                 variant="standard"
+                size="small"
                 defaultValue={searchValue}
                 onChange={event => handleSearchValueChange(event.target.value)}
             />;

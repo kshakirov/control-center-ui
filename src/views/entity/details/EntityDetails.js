@@ -27,8 +27,8 @@ export default function EntityDetails({
     onLoadAudits,
     onDownloadFile,
     onSave,
-    onClose,
-    onDelete
+    onDelete,
+    onClose
 }) {
     const [changedProperties, setChangedProperties] = useState({});
     const [processing, setProcessing] = useState(false);
@@ -62,6 +62,21 @@ export default function EntityDetails({
         }
     }, [onSave, changedProperties]);
 
+    const del = useCallback(() => {
+        if (!onDelete) {
+            return;
+        }
+
+        setProcessing(true);
+
+        const saveResult = onDelete();
+        if (saveResult instanceof Promise) {
+            saveResult.finally(() => setProcessing(false));
+        } else {
+            setProcessing(false);
+        }
+    }, [onDelete]);
+
     return <SingleElementContainer
         parent={parent}
         title={title}
@@ -70,9 +85,9 @@ export default function EntityDetails({
         loading={loading}
         disabled={processing}
         canSave={canSave}
-        onSave={save}
+        onSave={onSave ? save : undefined}
+        onDelete={onDelete ? del : undefined}
         onClose={onClose}
-        onDelete={onDelete}
     >
         <Stack spacing={1}>
             <Navigation

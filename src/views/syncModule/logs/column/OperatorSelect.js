@@ -87,8 +87,9 @@ export default function OperatorSelect({
     }, [setOperatorFunc]);
 
     return <FormControl fullWidth margin="dense">
-        <InputLabel id="operator-select-label">Operator</InputLabel>
+        <InputLabel id="operator-select-label" size="small">Operator</InputLabel>
         <Select
+            size="small"
             labelId="operator-select-label"
             label="Operator"
             value={localOperator}

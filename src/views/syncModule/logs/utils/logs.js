@@ -5,6 +5,33 @@ const resolveEnumId2Name = (values, id) => values.find(vid => vid.id === id)?.na
 
 const resolveUnixtimeRange2String = value => `${moment(value.from).format('MM/DD/YY')} - ${moment(value.to).format('MM/DD/YY')}`;
 
+const resolveOperationStatusValue = value => {
+    if (!value) {
+        return '-';
+    }
+
+    const parameters = [];
+
+    if (value.completed) {
+        const completedParameters = [];
+        
+        value.finished && (completedParameters.push('finished'));
+        value.stopped && (completedParameters.push('stopped'));
+
+        parameters.push(completedParameters.length > 0 ? `completed (${completedParameters.join(', ')})` : 'completed');
+    }
+
+    value.notCompleted && (parameters.push('not completed'));
+    
+    value.hasErrors && (parameters.push('with errors'));
+    value.hasNoErrors && (parameters.push('without errors'));
+    
+    value.requiredApproval && (parameters.push('require approval'));
+    value.notRequiredApproval && (parameters.push('not require approval'));
+
+    return parameters.join(', ');
+};
+
 const collectSearchCriterias = table => table.columnHeaders
     .filter(columnHeader => columnHeader.hasOwnProperty("search"))
     .map(columnHeader => {
@@ -14,10 +41,18 @@ const collectSearchCriterias = table => table.columnHeaders
                 msg: `${columnHeader.name} ${columnHeader.search.operator} ${resolveEnumId2Name(columnHeader.type.values, columnHeader.search.value)}`, 
             };
         }
+
         if (columnHeader.type.name === 'unixtime') {
             return {
                 id: columnHeader.id,
                 msg: `${columnHeader.name} ${columnHeader.search.operator} ${resolveUnixtimeRange2String(columnHeader.search.value)}`
+            };
+        }
+
+        if (columnHeader.type.name === 'operation_status') {
+            return {
+                id: columnHeader.id,
+                msg: `${columnHeader.name}: ${resolveOperationStatusValue(columnHeader.search.value)}`
             };
         }
 

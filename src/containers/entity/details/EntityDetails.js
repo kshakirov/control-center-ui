@@ -149,18 +149,11 @@ export default function EntityDetails() {
         search: entityTypeId >= 0 ? `entityTypeId=${entityTypeId}` : ''
     }), [entityTypeId, navigate]);
 
-
     const del = useCallback(() => {
         return axios.delete(`/entity/entity-type/${entityTypeId}/entities/${id}`)
-            .then((r) => {
-            console.log(r);
-            navigate({
-                pathname: '/entities',
-                search: entityTypeId >= 0 ? `entityTypeId=${entityTypeId}` : ''
-            })})
+            .then(() => close())
             .catch(e => setError(e.response?.data?.error || e.message));
-    }, [entityTypeId, navigate]);
-
+    }, [entityTypeId, id, close]);
     
     const closeSuccess = useCallback(() => setSuccess(false), []);
     const closeError = useCallback(() => setError(undefined), []);
