@@ -1,4 +1,5 @@
 import Papa from 'papaparse';
+import * as XLSX from 'xlsx';
 
 const BYTES_IN_KB = 1024;
 const BYTES_IN_MB = BYTES_IN_KB * 1024;
@@ -36,6 +37,45 @@ const parseCSVHeaders = (
     const csv = parseCSVData(text);
 
     return csv.data.length > 0 ? csv.data[0] : [];
+};
+
+const parseXLSX = async (
+    file,
+    useHeader = true
+) => {
+    if (!file) {
+        throw new Error('File not found');
+    }
+
+    const fileContent = await file.arrayBuffer();
+    const workbook = XLSX.read(fileContent);
+
+    const sheetName = workbook.SheetNames[0];
+    const worksheet = workbook.Sheets[sheetName];
+    const json = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+
+    if (json.length === 0) {
+        return {};
+    }
+
+    const headers = json[0];
+    const values = json.slice(1);
+
+    let counter = 0;
+
+    return headers.reduce((result, header, index) => {
+        const headerValues = values.map(items => items[index]);
+        if (useHeader) {
+            result[header] = headerValues;
+        } else {
+            result[counter++] = [
+                header,
+                ...headerValues
+            ];
+        }
+
+        return result;
+    }, {});
 };
 
 const parseCSV = (
@@ -104,6 +144,7 @@ const utils = {
     readFile,
     parseCSV,
     parseCSVHeaders,
+    parseXLSX,
     formatSize,
     formatSizeUnit,
     formatSizeWithUnit

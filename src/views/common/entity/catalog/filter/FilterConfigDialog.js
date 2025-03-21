@@ -59,14 +59,16 @@ const createCSVValuesData = (
         return undefined;
     }
 
-    const columns = Object.entries(csv).map(([index, csvRow]) => ({
-        id: parseInt(index),
-        name: csvRow && csvRow.length > 0 ? csvRow[0] : '',
-        values: (csvRow?.splice(1) || [])
-            .filter(value => !!value)
-            .map(value => value.trim())
-            .filter(value => value.length > 0),
-    }));
+    const columns = Object.entries(csv).map(([index, csvRow]) => {
+        return ({
+            id: parseInt(index),
+            name: csvRow && csvRow.length > 0 ? csvRow[0] : '',
+            values: (csvRow?.splice(1) || [])
+                .filter(value => !!value)
+                .map(value => `${value}`.trim())
+                .filter(value => value.length > 0),
+        });
+    });
 
     if (columns.length === 0) {
         return undefined;
@@ -85,6 +87,12 @@ const createCSVValuesData = (
 };
 
 const readAndParseValuesFromFile = file => {
+    if (file?.type === 'application/vnd.ms-excel' || file?.type === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') {
+
+        return fileUtils.parseXLSX(file, false)
+            .then(createCSVValuesData);
+    }
+
     if (file?.type === 'text/csv') {
         return fileUtils
             .readFile(file)
@@ -176,7 +184,7 @@ export default function FilterConfigDialog({
             <Tooltip title="Upload values from file">
                 <FileUploadButton
                     mode="icon"
-                    accept=".csv"
+                    accept=".csv, .xls, .xlsx"
                     onSelect={uploadValuesFromFile} />
             </Tooltip>
         </Box> : undefined
