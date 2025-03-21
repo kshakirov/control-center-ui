@@ -1,4 +1,8 @@
 import {
+    forwardRef,
+    useRef,
+    useImperativeHandle,
+    useCallback,
     useEffect
 } from 'react';
 
@@ -22,19 +26,32 @@ const handleResizeError = error => {
     }
 };
 
-export default function StandartBody({
+const StandartBody = forwardRef(({
     provided,
     separator,
     dragDisabled = false,
     items = [],
     itemRenderer = (item, index) => <span>{index} - {item.id}</span>
-}) {
+}, ref) => {
+    const virtuosoRef = useRef();
+
+    const scrollToIndex = useCallback(index => virtuosoRef.current?.scrollToIndex({
+        index,
+        align: 'center',
+        behavior: 'auto'
+    }), []);
+
+    useImperativeHandle(ref, () => ({
+        scrollToIndex
+    }), [scrollToIndex]);
+
     useEffect(() => {
         window.addEventListener('error', handleResizeError);
         return () => window.removeEventListener('error', handleResizeError)
     }, []);
 
     return <Virtuoso
+        ref={virtuosoRef}
         components={{
             Item: HeightPreservingItem
         }}
@@ -58,8 +75,10 @@ export default function StandartBody({
             </Item>}
         </Draggable>}
     />;
-};
+});
 
 export {
     HEIGHT
 };
+
+export default StandartBody;

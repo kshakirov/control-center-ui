@@ -1,4 +1,7 @@
 import {
+    forwardRef,
+    useRef,
+    useImperativeHandle,
     useCallback,
     useMemo
 } from 'react';
@@ -19,7 +22,7 @@ import VirtualBody, {
     HEIGHT as VirtualBodyHeight
 } from './VirtualBody';
 
-export default function DraggableList({
+const DraggableList = forwardRef(({
     droppableId = 'droppable',
     emptyMessage = 'The item list is empty',
     virtualize = false,
@@ -30,7 +33,9 @@ export default function DraggableList({
     itemsForLoading = [],
     itemRenderer = (item, index) => <span>{index} - {item.id}</span>,
     onChange = () => {}
-}) {
+}, ref) => {
+    const bodyRef = useRef();
+
     const onDragEnd = useCallback(event => {
         if (!event.source || !event.destination || event.source.droppableId !== event.destination.droppableId) {
             return;
@@ -40,6 +45,12 @@ export default function DraggableList({
     }, [onChange]);
 
     const itemsToUse = useMemo(() => loading ? itemsForLoading : items, [loading, itemsForLoading, items]);
+
+    const scrollToIndex = useCallback(index => bodyRef.current?.scrollToIndex(index), []);
+
+    useImperativeHandle(ref, () => ({
+        scrollToIndex
+    }), [scrollToIndex]);
 
     if (!loading && !items.length) {
         return <Typography
@@ -66,6 +77,7 @@ export default function DraggableList({
             {provided => {
                 if (virtualize) {
                     return <VirtualBody
+                        ref={bodyRef}
                         provided={provided}
                         separator={separator}
                         dragDisabled={loading || disabled}
@@ -74,6 +86,7 @@ export default function DraggableList({
                 }
 
                 return <StandartBody
+                    ref={bodyRef}
                     provided={provided}
                     separator={separator}
                     dragDisabled={loading || disabled}
@@ -82,4 +95,6 @@ export default function DraggableList({
             }}
         </Droppable>
     </DragDropContext>;
-}
+});
+
+export default DraggableList;

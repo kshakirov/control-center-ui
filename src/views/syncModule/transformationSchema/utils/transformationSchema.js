@@ -138,9 +138,13 @@ const search = (
 
     const result = {};
 
-    element.schema?.forEach(rule => {
+    element.schema?.forEach((rule, index) => {
         const ruleResult = ruleUtils.search(rule, preparedSearchText, entityTypesAsMapById, convertersAsMapById);
-        Object.keys(ruleResult).length > 0 && (result[rule.id] = ruleResult);
+
+        Object.keys(ruleResult).length > 0 && (result[rule.id] = {
+            ...ruleResult,
+            index
+        });
     });
 
     return result;

@@ -1,6 +1,8 @@
 import {
+    useRef,
     useState,
-    useCallback
+    useCallback,
+    useEffect
 } from 'react';
 
 import {
@@ -39,6 +41,8 @@ export default function Schema({
     onChange = () => {},
     attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
 }) {
+    const ddListRef = useRef();
+
     const [searchState, setSearchState] = useState(DEFAULT_SEARCH_STATE);
 
     const changeSchema = useCallback(changeSchemaFunction => onChange && onChange(transformationSchema => ({
@@ -106,6 +110,12 @@ export default function Schema({
             attributesResolver
         ]);
 
+    useEffect(() => {
+        if (searchState.focus?.currentId && searchState.result) {
+            ddListRef.current?.scrollToIndex(searchState.result[searchState.focus.currentId]?.index || 0);
+        }
+    }, [searchState.focus?.currentId, searchState.result]);
+
     return <Stack spacing={1}>
         <Search
             loading={loading}
@@ -115,6 +125,8 @@ export default function Schema({
             converters={converters}
             onSearchStateChange={setSearchState} />
         <DragDropList
+            virtualize
+            ref={ddListRef}
             droppableId="rules"
             emptyMessage="The list of rules is empty. Use the button below to add new rule"
             loading={loading}

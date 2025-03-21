@@ -1,7 +1,5 @@
 import {
-    useCallback,
-    useEffect,
-    useRef
+    useCallback
 } from 'react';
 
 import {
@@ -63,8 +61,6 @@ export default function Rule({
     onRemove = () => {},
     attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
 }) {
-    const cardRef = useRef(null);
-
     const changeInputs = useCallback(changedInputs => onUpdate && onUpdate({
         id: rule.id,
         inputs: changedInputs
@@ -80,18 +76,8 @@ export default function Rule({
         output: changedOutput
     }), [rule.id, onUpdate]);
 
-    useEffect(() => {
-        if (focus && cardRef.current) {
-            cardRef.current.scrollIntoView({
-                behavior: 'smooth',
-                block: 'center'
-            });
-        }
-    }, [focus]);
-
     return <RuleCard
         variant="outlined"
-        ref={cardRef}
         focus={focus}
     >
         <Stack direction="row" spacing={1}>

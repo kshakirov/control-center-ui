@@ -1,5 +1,8 @@
 import {
-    useMemo
+    forwardRef,
+    useImperativeHandle,
+    useMemo,
+    useCallback
 } from 'react';
 
 import {
@@ -15,13 +18,13 @@ import Item from './Item';
 const ItemsWrapper = styled('div')(() => ({
 }));
 
-export default function StandartBody({
+const StandartBody = forwardRef(({
     provided,
     separator,
     dragDisabled = false,
     items = [],
     itemRenderer = (item, index) => <span>{index} - {item.id}</span>
-}) {
+}, ref) => {
     const renderedItems = useMemo(() => items.map((item, index) => <Draggable
         key={item.id}
         draggableId={item.id?.toString()}
@@ -37,6 +40,14 @@ export default function StandartBody({
         </Item>}
     </Draggable>), [items, separator, dragDisabled, itemRenderer]);
 
+    const scrollToIndex = useCallback(() => {
+        console.error('Not implemented');
+    }, []);
+
+    useImperativeHandle(ref, () => ({
+        scrollToIndex
+    }), [scrollToIndex]);
+
     return <ItemsWrapper
         {...provided.droppableProps}
         ref={provided.innerRef}
@@ -44,4 +55,6 @@ export default function StandartBody({
         {renderedItems}
         {provided.placeholder}
     </ItemsWrapper>;
-};
+});
+
+export default StandartBody;
