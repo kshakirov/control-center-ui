@@ -5,12 +5,16 @@ import {
 } from 'react';
 
 import {
+    Alert,
+    Box,
+    Button,
     Dialog,
     DialogTitle,
     DialogContent,
     DialogActions,
-    Button,
-    Stack
+    Stack,
+    Snackbar,
+    Tooltip
 } from '@mui/material';
 
 import {
@@ -19,7 +23,11 @@ import {
 
 import FormControlInput from '../../../FormControlInput';
 import SingleSelect from '../../../SingleSelect';
+import FileUploadButton from '../../../fileUpload/FileUploadButton';
 
+import FilterConfigSelectValuesDialog from './FilterConfigSelectValuesDialog';
+
+import fileUtils from '../../../utils/file';
 import filterUtils from '../utils/filter';
 
 import 'react-date-range/dist/styles.css'; // main style file
@@ -38,6 +46,53 @@ const prepareValue = (
     }
 
     return value;
+};
+
+const shouldShowTextValueField = (
+    filter = {}
+) => filter.operator === filterUtils.OPERATORS.EQUALS.id || filter.operator === filterUtils.OPERATORS.CONTAINS.id || filter.operator === filterUtils.OPERATORS.IN.id;
+
+const createCSVValuesData = (
+    csv
+) => {
+    if (!csv) {
+        return undefined;
+    }
+
+    const columns = Object.entries(csv).map(([index, csvRow]) => ({
+        id: parseInt(index),
+        name: csvRow && csvRow.length > 0 ? csvRow[0] : '',
+        values: (csvRow?.splice(1) || [])
+            .filter(value => !!value)
+            .map(value => value.trim())
+            .filter(value => value.length > 0),
+    }));
+
+    if (columns.length === 0) {
+        return undefined;
+    }
+
+    return {
+        headers: columns.map(column => ({
+            id: column.id,
+            name: column.name
+        })),
+        values: columns.reduce((result, column) => {
+            result[column.id] = column.values;
+            return result;
+        }, {})
+    };
+};
+
+const readAndParseValuesFromFile = file => {
+    if (file?.type === 'text/csv') {
+        return fileUtils
+            .readFile(file)
+            .then(csvAsText => fileUtils.parseCSV(csvAsText, false))
+            .then(createCSVValuesData);
+    }
+
+    return Promise.resolve();
 };
 
 export default function FilterConfigDialog({
@@ -60,7 +115,11 @@ export default function FilterConfigDialog({
         return newFilter;
     });
 
+    const [valuesDataToSelect, setValuesDataToSelect] = useState(undefined);
+    const [valuesDataError, setValuesDataError] = useState(undefined);
+
     const operators = useMemo(() => filterUtils.prepareOperators(column.type), [column.type]);
+    const hasInOperator = useMemo(() => operators.includes(filterUtils.OPERATORS.IN), [operators])
 
     const dateRanges = useMemo(() => [{
         key: 'selection',
@@ -84,47 +143,93 @@ export default function FilterConfigDialog({
         to: ranges.selection.endDate
     }), [changeValue]);
 
+    const applyValues = useCallback((
+        values = []
+    ) => {
+        setLocalFilter(localFilter => ({
+            ...localFilter,
+            operator: filterUtils.OPERATORS.IN.id,
+            value: prepareValue(column.type, localFilter.operator, values.join('\n'))
+        }));
+
+        setValuesDataToSelect(undefined);
+    }, [column.type]);
+
+    const uploadValuesFromFile = useCallback(file => readAndParseValuesFromFile(file)
+        .then(result => {
+            if (result?.headers?.length > 1) {
+                setValuesDataToSelect(result);
+            } else if (result?.headers?.length === 1) {
+                applyValues(result.values[result.headers[0].id]);
+            } else {
+                setValuesDataError('Unsupported file format');
+            }
+        }).catch(error => setValuesDataError(error.response?.data?.error || error.message || error)), [applyValues]);
+
+    const closeValuesDataError = useCallback(() => setValuesDataError(undefined), []);
+
     const clear = useCallback(() => onChange && onChange(undefined), [onChange]);
     const search = useCallback(() => onChange && onChange(localFilter), [onChange, localFilter]);
 
-    return <Dialog open fullWidth onClose={onClose}>
-        <DialogTitle>Filter: {column.name}</DialogTitle>
-        <DialogContent dividers>
-            <Stack spacing={1}>
-                <SingleSelect
-                    id={`filter-${column.path}-operator`}
+    const valueAdornment = {
+        end: hasInOperator ? <Box alignSelf={localFilter.operator === filterUtils.OPERATORS.IN.id ? 'start' : 'auto'}>
+            <Tooltip title="Upload values from file">
+                <FileUploadButton
+                    mode="icon"
+                    accept=".csv"
+                    onSelect={uploadValuesFromFile} />
+            </Tooltip>
+        </Box> : undefined
+    };
+
+    return <>
+        <Dialog open fullWidth onClose={onClose}>
+            <DialogTitle>Filter: {column.name}</DialogTitle>
+            <DialogContent dividers>
+                <Stack spacing={1}>
+                    <SingleSelect
+                        id={`filter-${column.path}-operator`}
+                        size="small"
+                        label="Operator"
+                        menuItems={operators}
+                        value={localFilter.operator}
+                        onChange={changeOperator} />
+                    {shouldShowTextValueField(localFilter) && <FormControlInput
+                        id={`filter-${column.path}-value`}
+                        size="small"
+                        label="Value"
+                        multiline={localFilter.operator === filterUtils.OPERATORS.IN.id}
+                        value={localFilter.value}
+                        onChange={changeValue}
+                        adornment={valueAdornment} />}
+                    {localFilter.operator === filterUtils.OPERATORS.RANGE.id && <DateRangePicker
+                        ranges={dateRanges}
+                        onChange={changeDateRanges} />}
+                </Stack>
+            </DialogContent>
+            <DialogActions>
+                <Button
                     size="small"
-                    label="Operator"
-                    menuItems={operators}
-                    value={localFilter.operator}
-                    onChange={changeOperator} />
-                {(localFilter.operator === filterUtils.OPERATORS.EQUALS.id || localFilter.operator === filterUtils.OPERATORS.CONTAINS.id || localFilter.operator === filterUtils.OPERATORS.IN.id) && <FormControlInput
-                    id={`filter-${column.path}-value`}
+                    variant="outlined"
+                    color="error"
+                    onClick={clear}>Clear</Button>
+                <Button
                     size="small"
-                    label="Value"
-                    multiline={localFilter.operator === filterUtils.OPERATORS.IN.id}
-                    value={localFilter.value}
-                    onChange={changeValue} />}
-                {localFilter.operator === filterUtils.OPERATORS.RANGE.id && <DateRangePicker
-                    ranges={dateRanges}
-                    onChange={changeDateRanges} />}
-            </Stack>
-        </DialogContent>
-        <DialogActions>
-            <Button
-                size="small"
-                variant="outlined"
-                color="error"
-                onClick={clear}>Clear</Button>
-            <Button
-                size="small"
-                variant="contained"
-                color="primary"
-                onClick={search}>Search</Button>
-            <Button
-                size="small"
-                variant="outlined"
-                onClick={onClose}>Close</Button>
-        </DialogActions>
-    </Dialog>;
+                    variant="contained"
+                    color="primary"
+                    onClick={search}>Search</Button>
+                <Button
+                    size="small"
+                    variant="outlined"
+                    onClick={onClose}>Close</Button>
+            </DialogActions>
+        </Dialog>
+        {valuesDataToSelect && <FilterConfigSelectValuesDialog
+            valuesData={valuesDataToSelect}
+            onSelect={applyValues}
+            onClose={() => setValuesDataToSelect(undefined)} />}
+        <Snackbar open={!!valuesDataError} autoHideDuration={6000} onClose={closeValuesDataError}>
+            <Alert severity="error" variant="filled" onClose={closeValuesDataError}>{valuesDataError}</Alert>
+        </Snackbar>
+    </>;
 }
