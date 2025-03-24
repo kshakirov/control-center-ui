@@ -86,6 +86,14 @@ const createIdColumn = (
 
 const createFieldId = (rootField, subFieldId) => `field-${rootField.id}-${subFieldId}`;
 
+const formatValue = value => {
+    if (value !== undefined && value !== null && typeof value !== 'string') {
+        return JSON.stringify(value);
+    }
+
+    return value;
+};
+
 const createColumn = (
     rootField,
     subFieldId,
@@ -102,7 +110,7 @@ const createColumn = (
         label={subFieldName}
         description={colDef.description}
         columnWidth={colDef.computedWidth} />,
-    valueFormatter: ({ value }) => value && typeof value !== 'string' ? JSON.stringify(value) : value,
+    valueFormatter: ({ value }) => formatValue(value),
     renderCell: ({ id, formattedValue }) => <Stack
         spacing={0.5}
         direction="row"

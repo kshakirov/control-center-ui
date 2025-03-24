@@ -51,6 +51,14 @@ const VIEWER_PROPS = {
     syntaxHighlight: true
 };
 
+const formatValue = value => {
+    if (value !== undefined && value !== null) {
+        return JSON.stringify(value, null, '\t');
+    }
+
+    return value;
+};
+
 export default function AuditDetailsDialog({
     field = {
         id: 'unknown',
@@ -66,9 +74,9 @@ export default function AuditDetailsDialog({
     const [mode, setMode] = useState(MODES.ORIGIN);
 
     const originCell = useMemo(() => ({
-        current: field.settings?.showCurrent && cell.current ? JSON.stringify(cell.current, null, '\t') : '',
-        from: field.settings?.showFrom && cell.from ? JSON.stringify(cell.from, null, '\t') : '',
-        to: field.settings?.showTo && cell.to ? JSON.stringify(cell.to, null, '\t') : ''
+        current: field.settings?.showCurrent ? formatValue(cell.current) : undefined,
+        from: field.settings?.showFrom ? formatValue(cell.from) : undefined,
+        to: field.settings?.showTo ? formatValue(cell.to) : undefined
     }), [field.settings, cell]);
 
     const compareModeEnabled = useMemo(() => field.settings?.showFrom && field.settings?.showTo, [field.settings]);
@@ -78,7 +86,7 @@ export default function AuditDetailsDialog({
             return undefined;
         }
 
-        return DIFFER.diff(cell.from || null, cell.to || null);
+        return DIFFER.diff(cell.from !== undefined ? cell.from : null, cell.to !== undefined ? cell.to : null);
     }, [mode, compareModeEnabled, cell.from, cell.to]);
 
     const changeMode = useCallback(() => setMode(mode => mode === MODES.ORIGIN ? MODES.COMPARE : MODES.ORIGIN), []);
