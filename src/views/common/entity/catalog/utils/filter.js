@@ -317,13 +317,11 @@ const transformEnumValue = (
     if (typeId === TYPES.ENUM.id) {
         if(value === OPERATORS.NO_VALUE.id){
             filter.operator =  OPERATORS.NO_VALUE.id;
-//            delete filter.value;
             return value;
         }
         
         else if(value === OPERATORS.HAS_VALUE.id){
             filter.operator =  OPERATORS.HAS_VALUE.id;
-  //         delete filter.value;
             return value;
         }
         else {
@@ -339,6 +337,7 @@ const extract = (
     filter = {}
 ) => {
     let  extractedValue = extractValue(typeId, filter?.operator, filter?.value);
+//TODO temporal solution to tweak enum special values: has value, no value
     extractedValue = transformEnumValue(typeId,filter,extractedValue);  
     if (isEmptyValue(typeId, extractedValue) && !filter?.operator) {
         return undefined;
