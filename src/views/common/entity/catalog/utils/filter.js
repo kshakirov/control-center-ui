@@ -57,10 +57,10 @@ const OPERATORS = {
         id: 'contains',
         name: 'Contains'
     },
-    IN: {
-        id: 'in',
-        name: 'In'
-    },
+        IN: {
+            id: 'in',
+            name: 'In'
+        },
     RANGE: {
         id: 'range',
         name: 'Range'
@@ -89,13 +89,13 @@ const ENUM_ANY_OPTIONS = {
 
 
 const ENUM_NO_VALUE_OPTIONS = {
-    id: 'no_value',
+    id: 'no-value',
     name: 'No Value'
 };
 
 
 const ENUM_HAS_VALUE_OPTIONS = {
-    id: 'has_value',
+    id: 'has-value',
     name: 'Has Value'
 };
 
@@ -173,7 +173,7 @@ const prepareValue = (
     operator,
     value
 ) => {
-    if (operator === OPERATORS.HAS_VALUE.id || operator === OPERATORS.NO_VALUE.id) {
+    if (typeId != TYPES.ENUM.id && (operator === OPERATORS.HAS_VALUE.id || operator === OPERATORS.NO_VALUE.id)) {
         return undefined;
     }
 
@@ -193,11 +193,11 @@ const prepareValue = (
         if (value === true) {
             return BOOLEAN_VARIANTS.TRUE.id;
         }
-    
+        
         if (value === false) {
             return BOOLEAN_VARIANTS.FALSE.id;
         }
-    
+        
         return BOOLEAN_VARIANTS.ANY.id;
     }
 
@@ -209,7 +209,7 @@ const prepareValue = (
     }
 
     if (typeId === TYPES.ENUM.id) {
-        return dataUtils.convert(dataUtils.CONVERT_TYPES.STRING, value, ENUM_ANY_OPTIONS.id);
+        return dataUtils.convert(dataUtils.CONVERT_TYPES.STRING, value, ENUM_ANY_OPTIONS.id, ENUM_NO_VALUE_OPTIONS.id, ENUM_HAS_VALUE_OPTIONS.id);
     }
 
     return value;
@@ -243,7 +243,7 @@ const extractValue = (
     operator,
     value
 ) => {
-    if (operator === OPERATORS.HAS_VALUE.id || operator === OPERATORS.NO_VALUE.id) {
+    if (typeId != TYPES.ENUM.id && (operator === OPERATORS.HAS_VALUE.id || operator === OPERATORS.NO_VALUE.id)) {
         return undefined;
     }
 
@@ -263,11 +263,11 @@ const extractValue = (
         if (value === BOOLEAN_VARIANTS.TRUE.id) {
             return true;
         }
-    
+        
         if (value === BOOLEAN_VARIANTS.FALSE.id) {
             return false;
         }
-    
+        
         return undefined;
     }
 
@@ -279,7 +279,16 @@ const extractValue = (
     }
 
     if (typeId === TYPES.ENUM.id) {
-        return value === ENUM_ANY_OPTIONS.id ? undefined : value;
+        if(value === ENUM_NO_VALUE_OPTIONS.id ){
+            return  OPERATORS.NO_VALUE.id;
+        }
+        else if(value === ENUM_HAS_VALUE_OPTIONS.id ){
+            return   OPERATORS.HAS_VALUE.id;
+        }
+        else if(value === ENUM_ANY_OPTIONS.id ){
+            return undefined;
+        }
+        return value;
     }
 
     return value;
@@ -296,18 +305,44 @@ const isEmptyValue = (
     return !value;
 };
 
+const transformEnumValue = (
+    typeId = TYPES.STRING.id,
+    filter,
+    value
+) => {
+    if (typeId === TYPES.ENUM.id) {
+        if(value === OPERATORS.NO_VALUE.id){
+            filter.operator =  OPERATORS.NO_VALUE.id;
+//            delete filter.value;
+            return value;
+        }
+        
+        else if(value === OPERATORS.HAS_VALUE.id){
+            filter.operator =  OPERATORS.HAS_VALUE.id;
+  //         delete filter.value;
+            return value;
+        }
+        else {
+            delete filter.operator;
+            return value;
+        }
+    }
+    return value;
+};
+
 const extract = (
     typeId = TYPES.STRING.id,
     filter = {}
 ) => {
-    const extractedValue = extractValue(typeId, filter?.operator, filter?.value);
+    let  extractedValue = extractValue(typeId, filter?.operator, filter?.value);
+    extractedValue = transformEnumValue(typeId,filter,extractedValue);  
     if (isEmptyValue(typeId, extractedValue) && !filter?.operator) {
         return undefined;
     }
 
     return {
         ...filter,
-        value: extractedValue
+        value: extractedValue 
     };
 };
 
