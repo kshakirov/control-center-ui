@@ -81,7 +81,7 @@ const BOOLEAN_VARIANTS = {
         name: 'False'
     }
 };
-
+//TODO I have to add without variants
 const ENUM_ANY_OPTIONS = {
     id: 'any',
     name: 'Any'
@@ -99,6 +99,10 @@ const ENUM_HAS_VALUE_OPTIONS = {
     name: 'Has Value'
 };
 
+const isEnumSpecialLabel = (label) => {
+    return [ENUM_ANY_OPTIONS,  ENUM_NO_VALUE_OPTIONS, ENUM_HAS_VALUE_OPTIONS ]
+        .map(e => e.name).includes(label);
+};
 
 const TYPES_AS_MAP = Object.values(TYPES).reduce((result, role) => {
     result.set(role.id, role);
@@ -354,7 +358,8 @@ const utils = {
     prepareOperators,
     prepareEnumOptions,
     prepare,
-    extract
+    extract,
+    isEnumSpecialLabel
 };
 
 export default utils;
