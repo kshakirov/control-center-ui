@@ -22,6 +22,11 @@ const TYPES = {
         name: 'INTEGER',
         frontendType: frontendTypeUtils.TYPES.NUMBER
     },
+    NUMBER: {
+        id: 'NUMBER',
+        name: 'NUMBER',
+        frontendType: frontendTypeUtils.TYPES.NUMBER
+    },
     BOOLEAN: {
         id: 'BOOLEAN',
         name: 'BOOLEAN',
