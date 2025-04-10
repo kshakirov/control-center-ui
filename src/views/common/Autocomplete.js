@@ -46,18 +46,6 @@ const renderInput = (
 
 const defaultOptionFormatter = option => option.name || option.id?.toString() || 'Unknown';
 
-
-const optionsGroupeBy = (options) =>{
-    return options.map((option) => {
-        return {
-            group: (option.id == 'has_value' || option.id =='no_value' || option.id == 'any')  ? 'System' : 'Other',
-            ...option,
-        };
-      });
-    
-}; 
-
-
 const defaultOptionRenderer = (
     state = {},
     props = {},

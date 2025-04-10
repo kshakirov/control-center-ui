@@ -57,10 +57,10 @@ const OPERATORS = {
         id: 'contains',
         name: 'Contains'
     },
-        IN: {
-            id: 'in',
-            name: 'In'
-        },
+    IN: {
+        id: 'in',
+        name: 'In'
+    },
     RANGE: {
         id: 'range',
         name: 'Range'
@@ -81,28 +81,26 @@ const BOOLEAN_VARIANTS = {
         name: 'False'
     }
 };
-//TODO I have to add without variants
-const ENUM_ANY_OPTIONS = {
-    id: 'any',
-    name: 'Any'
+
+const ENUM_SPECIAL_OPTIONS = {
+    ANY: {
+        id: 'any',
+        name: 'Any'
+    },
+    NO_VALUE: {
+        id: 'no-value',
+        name: 'No Value'
+    },
+    HAS_VALUE: {
+        id: 'has-value',
+        name: 'Has Value'
+    }
 };
 
+const ENUM_SPECIAL_OPTIONS_AS_ARRAY = Array.from(Object.values(ENUM_SPECIAL_OPTIONS));
+const ENUM_SPECIAL_OPTIONS_IDS = ENUM_SPECIAL_OPTIONS_AS_ARRAY.map(option => option.id);
 
-const ENUM_NO_VALUE_OPTIONS = {
-    id: 'no-value',
-    name: 'No Value'
-};
-
-
-const ENUM_HAS_VALUE_OPTIONS = {
-    id: 'has-value',
-    name: 'Has Value'
-};
-
-const isEnumSpecialLabel = (label) => {
-    return [ENUM_ANY_OPTIONS,  ENUM_NO_VALUE_OPTIONS, ENUM_HAS_VALUE_OPTIONS ]
-        .map(e => e.name).includes(label);
-};
+const isEnumSpecialOption = id => ENUM_SPECIAL_OPTIONS_IDS.includes(id);
 
 const TYPES_AS_MAP = Object.values(TYPES).reduce((result, role) => {
     result.set(role.id, role);
@@ -152,7 +150,7 @@ const prepareEnumOptions = options => {
         name: option
     })) || [];
 
-    result.unshift(ENUM_ANY_OPTIONS, ENUM_NO_VALUE_OPTIONS, ENUM_HAS_VALUE_OPTIONS);
+    result.unshift(...ENUM_SPECIAL_OPTIONS_AS_ARRAY);
 
     return result;
 };
@@ -177,7 +175,11 @@ const prepareValue = (
     operator,
     value
 ) => {
-    if (typeId != TYPES.ENUM.id && (operator === OPERATORS.HAS_VALUE.id || operator === OPERATORS.NO_VALUE.id)) {
+    if (typeId === TYPES.ENUM.id) {
+        return dataUtils.convert(dataUtils.CONVERT_TYPES.STRING, value, ENUM_SPECIAL_OPTIONS.ANY.id);
+    }
+
+    if (operator === OPERATORS.HAS_VALUE.id || operator === OPERATORS.NO_VALUE.id) {
         return undefined;
     }
 
@@ -197,11 +199,11 @@ const prepareValue = (
         if (value === true) {
             return BOOLEAN_VARIANTS.TRUE.id;
         }
-        
+
         if (value === false) {
             return BOOLEAN_VARIANTS.FALSE.id;
         }
-        
+
         return BOOLEAN_VARIANTS.ANY.id;
     }
 
@@ -210,10 +212,6 @@ const prepareValue = (
             from: dateUtils.parse(value.from * 1000).toDate(),
             to: dateUtils.parse(value.to * 1000).toDate()
         } : undefined;
-    }
-
-    if (typeId === TYPES.ENUM.id) {
-        return dataUtils.convert(dataUtils.CONVERT_TYPES.STRING, value, ENUM_ANY_OPTIONS.id, ENUM_NO_VALUE_OPTIONS.id, ENUM_HAS_VALUE_OPTIONS.id);
     }
 
     return value;
@@ -247,7 +245,15 @@ const extractValue = (
     operator,
     value
 ) => {
-    if (typeId != TYPES.ENUM.id && (operator === OPERATORS.HAS_VALUE.id || operator === OPERATORS.NO_VALUE.id)) {
+    if (typeId === TYPES.ENUM.id) {
+        if (value === ENUM_SPECIAL_OPTIONS.ANY.id) {
+            return undefined;
+        }
+
+        return value;
+    }
+
+    if (operator === OPERATORS.HAS_VALUE.id || operator === OPERATORS.NO_VALUE.id) {
         return undefined;
     }
 
@@ -267,11 +273,11 @@ const extractValue = (
         if (value === BOOLEAN_VARIANTS.TRUE.id) {
             return true;
         }
-        
+
         if (value === BOOLEAN_VARIANTS.FALSE.id) {
             return false;
         }
-        
+
         return undefined;
     }
 
@@ -280,19 +286,6 @@ const extractValue = (
             from: dateUtils.parse(value.from).startOf('day').unix(),
             to: dateUtils.parse(value.to).endOf('day').unix()
         } : undefined;
-    }
-
-    if (typeId === TYPES.ENUM.id) {
-        if(value === ENUM_NO_VALUE_OPTIONS.id ){
-            return  OPERATORS.NO_VALUE.id;
-        }
-        else if(value === ENUM_HAS_VALUE_OPTIONS.id ){
-            return   OPERATORS.HAS_VALUE.id;
-        }
-        else if(value === ENUM_ANY_OPTIONS.id ){
-            return undefined;
-        }
-        return value;
     }
 
     return value;
@@ -315,20 +308,18 @@ const transformEnumValue = (
     value
 ) => {
     if (typeId === TYPES.ENUM.id) {
-        if(value === OPERATORS.NO_VALUE.id){
-            filter.operator =  OPERATORS.NO_VALUE.id;
+        if (value === ENUM_SPECIAL_OPTIONS.NO_VALUE.id) {
+            filter.operator = OPERATORS.NO_VALUE.id;
             return value;
-        }
-        
-        else if(value === OPERATORS.HAS_VALUE.id){
-            filter.operator =  OPERATORS.HAS_VALUE.id;
+        } else if (value === ENUM_SPECIAL_OPTIONS.HAS_VALUE.id) {
+            filter.operator = OPERATORS.HAS_VALUE.id;
             return value;
-        }
-        else {
+        } else {
             delete filter.operator;
             return value;
         }
     }
+
     return value;
 };
 
@@ -336,9 +327,10 @@ const extract = (
     typeId = TYPES.STRING.id,
     filter = {}
 ) => {
-    let  extractedValue = extractValue(typeId, filter?.operator, filter?.value);
-//TODO temporal solution to tweak enum special values: has value, no value
-    extractedValue = transformEnumValue(typeId,filter,extractedValue);  
+    // TODO: temporal solution to tweak enum special values: has value, no value
+    const extractedValue = transformEnumValue(
+        typeId, filter, extractValue(typeId, filter?.operator, filter?.value));
+
     if (isEmptyValue(typeId, extractedValue) && !filter?.operator) {
         return undefined;
     }
@@ -355,10 +347,10 @@ const utils = {
     BOOLEAN_VARIANTS,
     findById,
     prepareOperators,
+    isEnumSpecialOption,
     prepareEnumOptions,
     prepare,
-    extract,
-    isEnumSpecialLabel
+    extract
 };
 
-export default utils;
+export default utils
