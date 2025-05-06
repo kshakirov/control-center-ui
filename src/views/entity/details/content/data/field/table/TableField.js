@@ -22,6 +22,7 @@ import {
     TableCell
 } from '@mui/material';
 
+import HttpIcon from '@mui/icons-material/Http';
 import AddIcon from '@mui/icons-material/Add';
 import ClearIcon from '@mui/icons-material/Clear';
 import LinkIcon from '@mui/icons-material/Link';
@@ -33,6 +34,7 @@ import EntitiesReferenceDialog from '../../../../../../common/entity/reference/E
 
 import AuditButton from '../common/audit/AuditButton';
 import DataValue from './DataValue';
+import UploadUrlDialog from './UploadUrlDialog';
 
 import useValue from '../hooks/useValue';
 import useIdGenerator from '../hooks/useIdGenerator';
@@ -102,6 +104,7 @@ export default function TableField({
 
     const [value, changeValue] = useValue(item, onChange);
     const [chooseReferences, setChooseReferences] = useState(false);
+    const [chooseUploadUrl, setChooseUploadUrl] = useState(false);
 
     const uploadIdGenerator = useIdGenerator(UPLOAD_ID_KEY);
 
@@ -137,21 +140,10 @@ export default function TableField({
         return newValue;
     }), [item.unlink, changeValue]);
 
-    const upload = useCallback(base64 => changeValue(oldValue => {
+    const upload = useCallback(createEntity => changeValue(oldValue => {
         const newValue = {
             ...(oldValue || {})
         };
-
-        const createEntity = item.uploadFileAttributeIds.reduce((createEntity, uploadFileAttributeId) => {
-            createEntity.data[uploadFileAttributeId] = {
-                base64
-            };
-
-            return createEntity;
-        }, {
-            id: uploadIdGenerator.next(),
-            data: {}
-        });
 
         newValue.rows = (oldValue?.rows || []).concat(Object.assign(item.previewMasks.reduce((newItem, previewMask) => {
             newItem[previewMask] = createEntity.data[previewMask];
@@ -169,18 +161,42 @@ export default function TableField({
         };
 
         return newValue;
-    }), [changeValue, uploadIdGenerator, item.previewMasks, item.uploadFileAttributeIds]);
+    }), [changeValue, item.previewMasks]);
+
+    const uploadBase64 = useCallback(base64 => upload(item.uploadBase64AttributeIds.reduce((createEntity, uploadBase64AttributeId) => {
+        createEntity.data[uploadBase64AttributeId] = {
+            base64
+        };
+
+        return createEntity;
+    }, {
+        id: uploadIdGenerator.next(),
+        data: {}
+    })), [upload, uploadIdGenerator, item.uploadBase64AttributeIds]);
 
     const uploadFile = useCallback(file => {
         const reader = Object.assign(new FileReader(), {
-            onload: () => upload(reader.result),
+            onload: () => uploadBase64(reader.result),
             onerror: () => console.log(reader.error),
         });
 
         reader.readAsDataURL(file);
-    }, [upload]);
+    }, [uploadBase64]);
 
-    const uploadCapture = useCallback(base64 => upload(base64), [upload]);
+    const uploadCapture = useCallback(base64 => uploadBase64(base64), [uploadBase64]);
+
+    const uploadUrl = useCallback(url => {
+        upload(item.uploadUrlAttributeIds.reduce((createEntity, uploadUrlAttributeId) => {
+            createEntity.data[uploadUrlAttributeId] = url;
+    
+            return createEntity;
+        }, {
+            id: uploadIdGenerator.next(),
+            data: {}
+        }));
+
+        setChooseUploadUrl(false);
+    }, [upload, uploadIdGenerator, item.uploadUrlAttributeIds]);
 
     const add = useCallback(entities => {
         changeValue(oldValue => {
@@ -232,7 +248,7 @@ export default function TableField({
             <Stack direction="row" alignItems="center" spacing={0.5} flexWrap="wrap" useFlexGap>
                 <Typography variant="subtitle1">{item.name}</Typography>
                 {canChooseReferences && <>
-                    {item.upload && <Tooltip title="Upload">
+                    {item.uploadBase64 && <Tooltip title="Upload">
                         <FileUploadButton
                             mode="icon"
                             color="success"
@@ -240,7 +256,17 @@ export default function TableField({
                             disabled={loading || disabled}
                             onSelect={uploadFile} />
                     </Tooltip>}
-                    {item.upload && <Tooltip title="Capture">
+                    {item.uploadUrl && <Tooltip title="Upload from URL">
+                        <IconButton
+                            size="small"
+                            color="secondary"
+                            disabled={loading || disabled}
+                            onClick={() => setChooseUploadUrl(true)}
+                        >
+                            <HttpIcon fontSize="small" />
+                        </IconButton>
+                    </Tooltip>}
+                    {item.uploadBase64 && <Tooltip title="Capture">
                         <WebcamCaptureButton
                             mode="icon"
                             color="warning"
@@ -252,7 +278,7 @@ export default function TableField({
                         <IconButton
                             size="small"
                             color="primary"
-                            disabled={disabled}
+                            disabled={loading || disabled}
                             onClick={() => setChooseReferences(true)}
                         >
                             <AddIcon fontSize="small" />
@@ -262,7 +288,7 @@ export default function TableField({
                         <IconButton
                             size="small"
                             color="primary"
-                            disabled={disabled}
+                            disabled={loading || disabled}
                             onClick={() => setChooseReferences(true)}
                         >
                             <LinkIcon fontSize="small" />
@@ -338,5 +364,8 @@ export default function TableField({
             onLoadData={onLoadEntities}
             onClose={() => setChooseReferences(false)}
             onSelect={add} />}
+        {chooseUploadUrl && <UploadUrlDialog
+            onApply={uploadUrl}
+            onClose={() => setChooseUploadUrl(false)} />}
     </>;
 }
