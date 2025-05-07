@@ -26,6 +26,7 @@ export default function EntityDetails({
     onLoadEntities,
     onLoadAudits,
     onDownloadFile,
+    onDownloadFromExternalUrl,
     onSave,
     onDelete,
     onClose
@@ -104,6 +105,7 @@ export default function EntityDetails({
                 onLoadEntities={onLoadEntities}
                 onLoadAudits={onLoadAudits}
                 onDownloadFile={onDownloadFile}
+                onDownloadFromExternalUrl={onDownloadFromExternalUrl}
                 onChange={changeItemValue} />
         </Stack>
     </SingleElementContainer>;

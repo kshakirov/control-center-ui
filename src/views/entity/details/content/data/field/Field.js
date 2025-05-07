@@ -21,6 +21,7 @@ export default function Field({
     onLoadEntities,
     onLoadAudits,
     onDownloadFile,
+    onDownloadFromExternalUrl,
     onChange
 }) {
     switch (item.type) {
@@ -71,6 +72,7 @@ export default function Field({
                 item={item}
                 onLoadEntities={onLoadEntities}
                 onLoadAudits={onLoadAudits}
+                onDownloadFromExternalUrl={onDownloadFromExternalUrl}
                 onChange={onChange} />
         case attributeFrontendTypeUtils.TYPES.FILE.id:
             return <FileField

@@ -98,6 +98,7 @@ export default function TableField({
     item = {},
     onLoadEntities,
     onLoadAudits,
+    onDownloadFromExternalUrl,
     onChange
 }) {
     const canChooseReferences = item.entityTypeId >= 0 && !!onLoadEntities && (item.add || item.link);
@@ -174,29 +175,21 @@ export default function TableField({
         data: {}
     })), [upload, uploadIdGenerator, item.uploadBase64AttributeIds]);
 
-    const uploadFile = useCallback(file => {
+    const uploadFile = useCallback(blob => {
         const reader = Object.assign(new FileReader(), {
             onload: () => uploadBase64(reader.result),
             onerror: () => console.log(reader.error),
         });
 
-        reader.readAsDataURL(file);
+        reader.readAsDataURL(blob);
     }, [uploadBase64]);
 
     const uploadCapture = useCallback(base64 => uploadBase64(base64), [uploadBase64]);
 
-    const uploadUrl = useCallback(url => {
-        upload(item.uploadUrlAttributeIds.reduce((createEntity, uploadUrlAttributeId) => {
-            createEntity.data[uploadUrlAttributeId] = url;
-    
-            return createEntity;
-        }, {
-            id: uploadIdGenerator.next(),
-            data: {}
-        }));
-
+    const uploadUrl = useCallback(blob => {
         setChooseUploadUrl(false);
-    }, [upload, uploadIdGenerator, item.uploadUrlAttributeIds]);
+        uploadFile(blob);
+    }, [uploadFile]);
 
     const add = useCallback(entities => {
         changeValue(oldValue => {
@@ -256,7 +249,7 @@ export default function TableField({
                             disabled={loading || disabled}
                             onSelect={uploadFile} />
                     </Tooltip>}
-                    {item.uploadUrl && <Tooltip title="Upload from URL">
+                    {(onDownloadFromExternalUrl && item.uploadBase64) && <Tooltip title="Upload from URL">
                         <IconButton
                             size="small"
                             color="secondary"
@@ -365,6 +358,7 @@ export default function TableField({
             onClose={() => setChooseReferences(false)}
             onSelect={add} />}
         {chooseUploadUrl && <UploadUrlDialog
+            onDownloadFromExternalUrl={onDownloadFromExternalUrl}
             onApply={uploadUrl}
             onClose={() => setChooseUploadUrl(false)} />}
     </>;

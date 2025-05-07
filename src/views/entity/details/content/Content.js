@@ -34,6 +34,7 @@ export default function Content({
     onLoadEntities,
     onLoadAudits,
     onDownloadFile,
+    onDownloadFromExternalUrl,
     onChange
 }) {
     const [localLoading, setLocalLoading] = useState(loading);
@@ -89,6 +90,7 @@ export default function Content({
             onLoadEntities={onLoadEntities}
             onLoadAudits={onLoadAudits}
             onDownloadFile={onDownloadFile}
+            onDownloadFromExternalUrl={onDownloadFromExternalUrl}
             onChange={onChange} />}
         {currentTab?.id === AUDITS_TAB.id && <Audits
             onLoadAudits={onLoadAudits} />}

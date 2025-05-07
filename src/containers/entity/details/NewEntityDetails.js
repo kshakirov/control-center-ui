@@ -24,6 +24,7 @@ import {
 import EntityDetailsView from '../../../views/entity/details/EntityDetails';
 
 import catalogUtils from '../catalog/utils/catalog';
+import detailsUtils from './utils/details';
 
 export default function NewEntityDetails() {
     const {
@@ -74,6 +75,15 @@ export default function NewEntityDetails() {
             throw error;
         }), []);
 
+    const downloadFromExternalUrl = useCallback((
+        url = ''
+    ) => {
+        return axios.get(`/proxy?stream=true&target=${encodeURIComponent(url)}`, {
+            responseType: 'blob'
+        })
+            .then(detailsUtils.parseDownloadResponse);
+    }, []);
+
     const save = useCallback(attributes => {
         return axios.post(`/entity/entity-type/${entityTypeId}/entities/new`, {
             attributes
@@ -109,6 +119,7 @@ export default function NewEntityDetails() {
             currentAttributeSetId={currentAttributeSetId}
             onCurrentAttributeSetIdChange={changeCurrentAttributeSetId}
             onLoadEntities={loadEntities}
+            onDownloadFromExternalUrl={downloadFromExternalUrl}
             onSave={save}
             onClose={close} />
         <Snackbar open={success} autoHideDuration={6000} onClose={closeSuccess}>

@@ -103,26 +103,20 @@ export default function EntityDetails() {
         return axios.get(url, {
             responseType: 'blob'
         })
-            .then(response => {
-                let fileName = 'download';
-
-                const contentDisposition = response.headers.get('content-disposition');
-                if (contentDisposition && contentDisposition.indexOf('attachment') !== -1) {
-                    const matches = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/.exec(contentDisposition);
-                    if (matches != null && matches[1]) {
-                        fileName = matches[1].replace(/['"]/g, '');
-                    }
-                }
-
-                return {
-                    data: response.data,
-                    fileName: fileName
-                };
-            })
+            .then(detailsUtils.parseDownloadResponse)
             .catch(error => {
                 setError(error.response?.data?.error || error.message);
                 throw error;
             });
+    }, []);
+
+    const downloadFromExternalUrl = useCallback((
+        url = ''
+    ) => {
+        return axios.get(`/proxy?stream=true&target=${encodeURIComponent(url)}`, {
+            responseType: 'blob'
+        })
+            .then(detailsUtils.parseDownloadResponse);
     }, []);
 
     const save = useCallback(changedAttributes => {
@@ -171,6 +165,7 @@ export default function EntityDetails() {
             onLoadEntities={loadEntities}
             onLoadAudits={loadAudits}
             onDownloadFile={downloadFile}
+            onDownloadFromExternalUrl={downloadFromExternalUrl}
             onSave={save}
             onDelete={del}
             onClose={close} />

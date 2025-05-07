@@ -1,5 +1,22 @@
 import attributeFrontendTypeUtils from '../../../../views/entity/attribute/utils/frontendType';
 
+const parseDownloadResponse = response => {
+    let fileName = 'download';
+
+    const contentDisposition = response.headers.get('content-disposition');
+    if (contentDisposition && contentDisposition.indexOf('attachment') !== -1) {
+        const matches = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/.exec(contentDisposition);
+        if (matches != null && matches[1]) {
+            fileName = matches[1].replace(/['"]/g, '');
+        }
+    }
+
+    return {
+        data: response.data,
+        fileName: fileName
+    };
+};
+
 const prepareEntityTabContentItemValueAfterSave = (
     changedAttribute = {}
 ) => {
@@ -60,7 +77,8 @@ const prepareEntityAfterSave = (
 });
 
 const utils = {
-    prepareEntityAfterSave
+    prepareEntityAfterSave,
+    parseDownloadResponse
 };
 
 export default utils;
