@@ -107,7 +107,7 @@ export default function Filter({
     const enumOptions = useMemo(() => filterUtils.prepareEnumOptions(column.options), [column.options]);
     
     return <Wrapper>
-        {(column.type === filterUtils.TYPES.STRING.id || column.type === filterUtils.TYPES.ARRAY.id) && <FormControlInput
+        {(column.type === filterUtils.TYPES.STRING.id || column.type === filterUtils.TYPES.ARRAY.id || column.type === filterUtils.TYPES.CATEGORY.id) && <FormControlInput
             id={`filter-${column.path}`}
             size="small"
             disabled={disabled}

@@ -50,7 +50,10 @@ const prepareValue = (
 
 const shouldShowTextValueField = (
     filter = {}
-) => filter.operator === filterUtils.OPERATORS.EQUALS.id || filter.operator === filterUtils.OPERATORS.CONTAINS.id || filter.operator === filterUtils.OPERATORS.IN.id;
+) => filter.operator === filterUtils.OPERATORS.EQUALS.id ||
+    filter.operator === filterUtils.OPERATORS.CONTAINS.id ||
+    filter.operator === filterUtils.OPERATORS.IN.id ||
+    filter.operator === filterUtils.OPERATORS.DESCENDANTS_OF.id;
 
 const createCSVValuesData = (
     csv

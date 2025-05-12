@@ -37,6 +37,10 @@ const TYPES = {
     FILE: {
         id: 'file',
         name: 'File'
+    },
+    CATEGORY: {
+        id: 'cat',
+        name: 'Category'
     }
 };
 
@@ -64,6 +68,10 @@ const OPERATORS = {
     RANGE: {
         id: 'range',
         name: 'Range'
+    },
+    DESCENDANTS_OF: {
+        id: 'descendants_of',
+        name: 'Descendants of'
     }
 };
 
@@ -136,6 +144,17 @@ const prepareOperators = (typeId = TYPES.STRING.id) => {
         ];
     }
 
+    if (typeId === TYPES.CATEGORY.id) {
+        return [
+            OPERATORS.CONTAINS,
+            OPERATORS.EQUALS,
+            OPERATORS.IN,
+            OPERATORS.HAS_VALUE,
+            OPERATORS.NO_VALUE,
+            OPERATORS.DESCENDANTS_OF
+        ];
+    }
+
     return [
         OPERATORS.EQUALS,
         OPERATORS.IN,
@@ -183,7 +202,7 @@ const prepareValue = (
         return undefined;
     }
 
-    if (typeId === TYPES.STRING.id || typeId === TYPES.ARRAY.id) {
+    if (typeId === TYPES.STRING.id || typeId === TYPES.ARRAY.id || typeId === TYPES.CATEGORY.id) {
         return prepareInValues(operator, value, inValue => dataUtils.convert(dataUtils.CONVERT_TYPES.STRING, inValue));
     }
 
@@ -286,6 +305,17 @@ const extractValue = (
             from: dateUtils.parse(value.from).startOf('day').unix(),
             to: dateUtils.parse(value.to).endOf('day').unix()
         } : undefined;
+    }
+
+    if (typeId === TYPES.CATEGORY.id) {
+        return extractInValues(operator, value, inValue => {
+            const isNumber = !isNaN(Number(value));
+            if (isNumber) {
+                return dataUtils.convert(dataUtils.CONVERT_TYPES.NUMBER, inValue, null);
+            }
+
+            return dataUtils.convert(dataUtils.CONVERT_TYPES.STRING, inValue, null);
+        });
     }
 
     return value;
