@@ -56,7 +56,7 @@ export default function UploadUrlDialog({
                 variant="contained"
                 color="primary"
                 disabled={!url || loading}
-                onClick={apply}>Apply</Button>
+                onClick={apply}>Import</Button>
             <Button
                 size="small"
                 variant="outlined"

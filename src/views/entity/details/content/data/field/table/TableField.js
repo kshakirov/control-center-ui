@@ -146,13 +146,16 @@ export default function TableField({
             ...(oldValue || {})
         };
 
-        newValue.rows = (oldValue?.rows || []).concat(Object.assign(item.previewMasks.reduce((newItem, previewMask) => {
-            newItem[previewMask] = createEntity.data[previewMask];
-            return newItem;
-        }, {}), {
-            id: createEntity.id,
-            newEntity: true
-        }));
+        newValue.rows = [
+            Object.assign(item.previewMasks.reduce((newItem, previewMask) => {
+                newItem[previewMask] = createEntity.data[previewMask];
+                return newItem;
+            }, {}), {
+                id: createEntity.id,
+                newEntity: true
+            }),
+            ...(oldValue?.rows || [])
+        ];
 
         const oldVbrActions = (oldValue?.vbrActions || {});
 
@@ -205,13 +208,16 @@ export default function TableField({
                 ...(oldValue || {})
             };
 
-            newValue.rows = rows.concat(entitiesToAdd
+            newValue.rows = [
+                ...rows,
+                ...entitiesToAdd
                 .map(entity => item.previewMasks.reduce((newItem, previewMask) => {
                     newItem[previewMask] = entity[previewMask];
                     return newItem;
                 }, {
                     id: entity.id
-                })));
+                }))
+            ];
 
             if (item.link) {
                 const oldVbrActions = (oldValue?.vbrActions || {});
