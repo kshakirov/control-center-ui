@@ -32,7 +32,7 @@ export default function NumberField({
         helper={item.error}
         error={!!item.error}
         adornment={{
-            end: <AuditButton
+            end: onLoadAudits && <AuditButton
                 disabled={loading || disabled}
                 item={item}
                 onLoadAudits={onLoadAudits} />

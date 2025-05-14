@@ -288,10 +288,10 @@ export default function TableField({
                         </IconButton>
                     </Tooltip>}
                 </>}
-                <AuditButton
+                {onLoadAudits && <AuditButton
                     disabled={loading || disabled}
                     item={item}
-                    onLoadAudits={onLoadAudits} />
+                    onLoadAudits={onLoadAudits} />}
             </Stack>
             {item.errors && <Stack>
                 {item.errors.map(error => <FormHelperText key={error} error>{error}</FormHelperText>)}

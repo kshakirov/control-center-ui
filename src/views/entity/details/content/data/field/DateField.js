@@ -44,9 +44,9 @@ export default function DateField({
             error={!!item.error}
             value={value}
             onChange={changeValue} />
-        <AuditButton
+        {onLoadAudits && <AuditButton
             disabled={loading || disabled}
             item={item}
-            onLoadAudits={onLoadAudits} />
+            onLoadAudits={onLoadAudits} />}
     </Stack>;
 }

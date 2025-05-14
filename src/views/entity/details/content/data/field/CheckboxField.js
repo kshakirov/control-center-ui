@@ -27,10 +27,10 @@ export default function CheckboxField({
             disabled={item.readOnly || disabled}
             defaultValue={value || false}
             onChange={changeValue} />
-        <AuditButton
+        {onLoadAudits && <AuditButton
             disabled={loading || disabled}
             item={item}
-            onLoadAudits={onLoadAudits} />
+            onLoadAudits={onLoadAudits} />}
         {item.error && <FormHelperText error>{item.error}</FormHelperText>}
     </Stack>
 }

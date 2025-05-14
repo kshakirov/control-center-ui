@@ -37,9 +37,9 @@ export default function SelectField({
             options={item.options || []}
             value={value || null}
             onChange={changeValue} />
-        <AuditButton
+        {onLoadAudits && <AuditButton
             disabled={loading || disabled}
             item={item}
-            onLoadAudits={onLoadAudits} />
+            onLoadAudits={onLoadAudits} />}
     </Stack>
 }

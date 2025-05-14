@@ -14,6 +14,8 @@ import SingleElementContainer from "../../container/SingleElement";
 import Navigation from './navigation/Navigation';
 import Content from './content/Content';
 
+import attributeChainUtils from '../../common/utils/attributeChain';
+
 export default function EntityDetails({
     parent,
     title = 'Entity',
@@ -22,7 +24,11 @@ export default function EntityDetails({
     entity = {},
     attributeSets = [],
     currentAttributeSetId,
+    customMasksActive = false,
+    attributeChainAttributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
     onCurrentAttributeSetIdChange,
+    onCustomMasksDataLoad,
+    onCustomMasksApply,
     onLoadEntities,
     onLoadAudits,
     onDownloadFile,
@@ -95,8 +101,12 @@ export default function EntityDetails({
                 loading={loading}
                 disabled={processing}
                 currentAttributeSetId={currentAttributeSetId}
+                customMasksActive={customMasksActive}
                 attributeSets={attributeSets}
-                onCurrentAttributeSetIdChange={onCurrentAttributeSetIdChange} />
+                attributeChainAttributesResolver={attributeChainAttributesResolver}
+                onCurrentAttributeSetIdChange={onCurrentAttributeSetIdChange}
+                onCustomMasksDataLoad={onCustomMasksDataLoad}
+                onCustomMasksApply={onCustomMasksApply} />
             <Content
                 loading={loading}
                 disabled={processing}

@@ -41,31 +41,35 @@ export default function EntityDetails() {
         id: id
     }));
     const [attributeSets, setAttributeSets] = useState([]);
+    const [customMasks, setCustomMasks] = useState([]);
 
     const currentAttributeSetId = useMemo(
         () => attributeSets.find(attributeSet => attributeSet.selected)?.id, [attributeSets]);
 
-    const loadData = useCallback((entityTypeId, id, attributeSetId) => {
-        const baseUrl = `/entity/entity-type/${entityTypeId}/entities/${id}`;
-
+    const loadData = useCallback((entityTypeId, id, attributeSetId, customMasks = []) => {
         setLoading(true);
-        axios.get(attributeSetId ? `${baseUrl}?attributeSetId=${attributeSetId}` : baseUrl)
-            .then(({
-                data
-            }) => {
-                setEntity(data?.entity || {
-                    id: id
-                });
-                setAttributeSets(data?.attributeSets || []);
-            })
-            .catch(e => {
-                setError(e.response?.data?.error || e.message);
-                setEntity({
-                    id: id
-                });
-                setAttributeSets([]);
-            })
-            .finally(() => setLoading(false));
+
+        axios.post(`/entity/entity-type/${entityTypeId}/entities/${id}/load`, {
+            attributeSetId,
+            customMasks
+        }).then(({
+            data
+        }) => {
+            setEntity(data?.entity || {
+                id: id
+            });
+            setAttributeSets(data?.attributeSets || []);
+            setCustomMasks(data?.customMasks || []);
+        })
+        .catch(e => {
+            setError(e.response?.data?.error || e.message);
+            setEntity({
+                id: id
+            });
+            setAttributeSets([]);
+            setCustomMasks([]);
+        })
+        .finally(() => setLoading(false));
     }, []);
 
     useEffect(() => {
@@ -77,8 +81,20 @@ export default function EntityDetails() {
         url: entityTypeId >= 0 ? `/entities?entityTypeId=${entityTypeId}` : '/entities'
     }), [entityTypeId]);
 
+    const attributeChainAttributesResolver = useCallback(entityTypeId => catalogUtils.loadEntityTypeAttributes(entityTypeId), []);
+
     const changeCurrentAttributeSetId = useCallback(
         attributeSetId => loadData(entityTypeId, id, attributeSetId), [loadData, entityTypeId, id]);
+
+    const loadCustomMasksData = useCallback(() => catalogUtils
+        .loadMasksData(entityTypeId, -1, customMasks)
+        .catch(error => {
+            setError(error.response?.data?.error || error.message);
+            throw error;
+        }), [entityTypeId, customMasks]);
+
+    const applyCustomMasks = useCallback(attributeChains => loadData(
+        entityTypeId, id, currentAttributeSetId, catalogUtils.prepareMasks(attributeChains)), [loadData, entityTypeId, id, currentAttributeSetId]);
 
     const loadAudits = useCallback(request => {
         return axios.post(`/entity/entities/${id}/audits`, request)
@@ -122,6 +138,7 @@ export default function EntityDetails() {
     const save = useCallback(changedAttributes => {
         const reloadParameters = {
             attributeSetId: currentAttributeSetId,
+            customMasks,
             attributesToReload: Object.keys(changedAttributes)
         };
    
@@ -136,7 +153,7 @@ export default function EntityDetails() {
                 setSuccess(true);
             })
             .catch(e => setError(e.response?.data?.error || e.message));
-    }, [entityTypeId, id, currentAttributeSetId]);
+    }, [entityTypeId, id, currentAttributeSetId, customMasks]);
 
     const close = useCallback(() => navigate({
         pathname: '/entities',
@@ -161,7 +178,11 @@ export default function EntityDetails() {
             entity={entity}
             attributeSets={attributeSets}
             currentAttributeSetId={currentAttributeSetId}
+            customMasksActive={customMasks.length > 0}
+            attributeChainAttributesResolver={attributeChainAttributesResolver}
             onCurrentAttributeSetIdChange={changeCurrentAttributeSetId}
+            onCustomMasksDataLoad={loadCustomMasksData}
+            onCustomMasksApply={applyCustomMasks}
             onLoadEntities={loadEntities}
             onLoadAudits={loadAudits}
             onDownloadFile={downloadFile}

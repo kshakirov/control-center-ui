@@ -23,7 +23,7 @@ export default function LongTextField({
         helper={item.error}
         error={!!item.error}
         adornment={{
-            end: <AuditButton
+            end: onLoadAudits && <AuditButton
                 top
                 disabled={loading || disabled}
                 item={item}

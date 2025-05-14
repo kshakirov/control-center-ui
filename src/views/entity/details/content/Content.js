@@ -43,7 +43,7 @@ export default function Content({
     const [currentTab, setCurrentTab] = useState(undefined);
 
     useEffect(() => {
-        const tabs = loading ? TABS_FOR_LOADING : (entity.tabs || []).concat(AUDITS_TAB);
+        const tabs = loading ? TABS_FOR_LOADING : (entity.tabs || []).concat(onLoadAudits ? AUDITS_TAB : []);
         const tabsById = tabs.reduce((result, tab) => {
             result.set(tab.id, tab);
             return result;
@@ -60,7 +60,7 @@ export default function Content({
                 content: (tabsById.get(id) || {}).content || [] // Ignore changedProperties here
             };
         });
-    }, [loading, entity.tabs]);
+    }, [loading, entity.tabs, onLoadAudits]);
 
     const renderedTabs = useMemo(
         () => tabs.map(tab => <Tab key={tab.id} label={tab.name} value={tab.id} />), [tabs]);
@@ -92,7 +92,7 @@ export default function Content({
             onDownloadFile={onDownloadFile}
             onDownloadFromExternalUrl={onDownloadFromExternalUrl}
             onChange={onChange} />}
-        {currentTab?.id === AUDITS_TAB.id && <Audits
+        {onLoadAudits && currentTab?.id === AUDITS_TAB.id && <Audits
             onLoadAudits={onLoadAudits} />}
     </Stack>;
 }

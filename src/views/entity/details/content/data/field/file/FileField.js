@@ -115,10 +115,10 @@ export default function FileField({
                         <SettingsIcon fontSize="small" />
                     </Button>
                 </ButtonGroup>}
-                <AuditButton
+                {onLoadAudits && <AuditButton
                     disabled={loading || disabled}
                     item={item}
-                    onLoadAudits={onLoadAudits} />
+                    onLoadAudits={onLoadAudits} />}
             </Stack>
         </Stack>
         {showAdvancedDownloadDialog && <AdvancedDownloadDialog

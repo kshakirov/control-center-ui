@@ -89,10 +89,10 @@ export default function MultiselectField({
                             <SettingsIcon fontSize="small" />
                         </IconButton>
                     </Tooltip>}
-                    <AuditButton
+                    {onLoadAudits && <AuditButton
                         disabled={loading || disabled}
                         item={item}
-                        onLoadAudits={onLoadAudits} />
+                        onLoadAudits={onLoadAudits} />}
                 </Stack>
             }}
             value={value?.preview || ''} />

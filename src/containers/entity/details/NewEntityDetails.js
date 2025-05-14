@@ -38,23 +38,26 @@ export default function NewEntityDetails() {
     const [error, setError] = useState(undefined);
     const [initialEntity, setInitialEntity] = useState({});
     const [attributeSets, setAttributeSets] = useState([]);
+    const [customMasks, setCustomMasks] = useState([]);
 
     const currentAttributeSetId = useMemo(
         () => attributeSets.find(attributeSet => attributeSet.selected)?.id, [attributeSets]);
 
-    const loadData = useCallback((entityTypeId, attributeSetId) => {
-        const baseUrl = `/entity/entity-type/${entityTypeId}/entities/new`;
-
+    const loadData = useCallback((entityTypeId, attributeSetId, customMasks = []) => {
         setLoading(true);
-        axios.get(attributeSetId ? `${baseUrl}?attributeSetId=${attributeSetId}` : baseUrl)
-            .then(({
-                data
-            }) => {
-                setInitialEntity(data?.entity || {});
-                setAttributeSets(data?.attributeSets || []);
-            })
-            .catch(e => setError(e.response?.data?.error || e.message))
-            .finally(() => setLoading(false));
+
+        axios.post(`/entity/entity-type/${entityTypeId}/entities/new/load`, {
+            attributeSetId,
+            customMasks
+        }).then(({
+            data
+        }) => {
+            setInitialEntity(data?.entity || {});
+            setAttributeSets(data?.attributeSets || []);
+            setCustomMasks(data?.customMasks || []);
+        })
+        .catch(e => setError(e.response?.data?.error || e.message))
+        .finally(() => setLoading(false));
     }, []);
 
     useEffect(() => {
@@ -66,8 +69,20 @@ export default function NewEntityDetails() {
         url: entityTypeId >= 0 ? `/entities?entityTypeId=${entityTypeId}` : '/entities'
     }), [entityTypeId]);
 
+    const attributeChainAttributesResolver = useCallback(entityTypeId => catalogUtils.loadEntityTypeAttributes(entityTypeId), []);
+
     const changeCurrentAttributeSetId = useCallback(
         attributeSetId => loadData(entityTypeId, attributeSetId), [loadData, entityTypeId]);
+
+    const loadCustomMasksData = useCallback(() => catalogUtils
+        .loadMasksData(entityTypeId, -1, customMasks)
+        .catch(error => {
+            setError(error.response?.data?.error || error.message);
+            throw error;
+        }), [entityTypeId, customMasks]);
+
+    const applyCustomMasks = useCallback(attributeChains => loadData(
+        entityTypeId, currentAttributeSetId, catalogUtils.prepareMasks(attributeChains)), [loadData, entityTypeId, currentAttributeSetId]);
 
     const loadEntities = useCallback((...args) => catalogUtils.loadData(...args)
         .catch(error => {
@@ -117,7 +132,11 @@ export default function NewEntityDetails() {
             entity={initialEntity}
             attributeSets={attributeSets}
             currentAttributeSetId={currentAttributeSetId}
+            customMasksActive={customMasks.length > 0}
+            attributeChainAttributesResolver={attributeChainAttributesResolver}
             onCurrentAttributeSetIdChange={changeCurrentAttributeSetId}
+            onCustomMasksDataLoad={loadCustomMasksData}
+            onCustomMasksApply={applyCustomMasks}
             onLoadEntities={loadEntities}
             onDownloadFromExternalUrl={downloadFromExternalUrl}
             onSave={save}
