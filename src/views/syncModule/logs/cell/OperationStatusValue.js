@@ -54,7 +54,7 @@ export default function OperationStatusValue({
 
         setProcessing(true);
 
-        axios.post('/scheduler/operations/run', {
+        axios.post(`/scheduler/operations/${syncOperationId}/run/noauth`, {
             'operationData': {
                 'id': syncOperationId,
                 'replayedOperationId': operationId
