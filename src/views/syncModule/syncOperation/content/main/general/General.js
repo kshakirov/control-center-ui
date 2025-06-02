@@ -1,13 +1,22 @@
 import {
-    Stack
+    useCallback
+} from 'react';
+
+import {
+    Stack,
+    IconButton
 } from '@mui/material';
 
-import typeUtils from '../../../utils/type';
+import RefreshIcon from '@mui/icons-material/Refresh';
 
 import FormControlInput from '../../../../../common/FormControlInput';
 import SingleSelect from '../../../../../common/SingleSelect';
 
 import Operation from './Operation';
+
+import slugifyUtils from '../../../../../common/utils/slugify';
+
+import typeUtils from '../../../utils/type';
 
 const TYPES_AS_MENU_ITEMS = Object.values(typeUtils.TYPES);
 
@@ -21,6 +30,10 @@ export default function General({
     validationState = {},
     onChange = () => {}
 }) {
+    const slugify = useCallback(() => onChange({
+        slug: slugifyUtils.slugify(syncOperation.name)
+    }), [onChange, syncOperation.name]);
+
     return <Stack spacing={1}>
         <SingleSelect
             id="sync-operation-type"
@@ -44,6 +57,28 @@ export default function General({
             value={syncOperation.name}
             onChange={name => onChange({
                 name: name
+            })} />
+        <FormControlInput
+            id="sync-operation-slug"
+            label="Slug"
+            loading={loading}
+            disabled={disabled}
+            error={!!validationState.slug}
+            helper={validationState.slug}
+            adornment={{
+                end: <IconButton
+                    size="small"
+                    title="Regenerate"
+                    disabled={loading || disabled}
+                    onClick={slugify}
+                >
+                    <RefreshIcon fontSize="small" />
+                </IconButton>
+            }}
+            value={syncOperation.slug}
+            onChange={slug => onChange({
+                autofillSlug: false,
+                slug: slug
             })} />
         {syncOperation.type === typeUtils.TYPES.OPERATION.id && <Operation
             loading={loading}

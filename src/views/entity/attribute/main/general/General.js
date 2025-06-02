@@ -1,6 +1,13 @@
 import {
-    Stack
+    useCallback
+} from 'react';
+
+import {
+    Stack,
+    IconButton
 } from '@mui/material';
+
+import RefreshIcon from '@mui/icons-material/Refresh';
 
 import valueTypeUtils from '../../utils/valueType';
 import frontendTypeUtils from '../../utils/frontendType';
@@ -9,6 +16,8 @@ import FormControInput from '../../../../common/FormControlInput';
 import SingleSelect from '../../../../common/SingleSelect';
 
 import TypeRelated from './TypeRelated';
+
+import attributeUtils from '../../utils/attribute';
 
 const VALUE_TYPES_AS_MENU_ITEMS = Object.values(valueTypeUtils.TYPES);
 const FRONTEND_TYPES_AS_MENU_ITEMS = Object.values(frontendTypeUtils.TYPES);
@@ -23,6 +32,13 @@ export default function General({
     onChange = () => {},
     onTabChange = () => {}
 }) {
+    const slugify = useCallback(() => onChange({
+        slug: attributeUtils.slugify(
+            attribute.type,
+            attribute.entityTypeIds?.length > 0 ? entityTypes.find(entityType => attribute.entityTypeIds.includes(entityType.id)) : undefined,
+            attribute.name)
+    }), [onChange, attribute.type, attribute.entityTypeIds, attribute.name, entityTypes]);
+
     return <Stack spacing={1}>
         <FormControInput
             id="attribute-name"
@@ -34,6 +50,28 @@ export default function General({
             value={attribute.name}
             onChange={name => onChange({
                 name: name
+            })} />
+        <FormControInput
+            id="attribute-slug"
+            label="Slug"
+            loading={loading}
+            disabled={disabled}
+            error={!!validationState.slug}
+            helper={validationState.slug}
+            adornment={{
+                end: <IconButton
+                    size="small"
+                    title="Regenerate"
+                    disabled={loading || disabled}
+                    onClick={slugify}
+                >
+                    <RefreshIcon fontSize="small" />
+                </IconButton>
+            }}
+            value={attribute.slug}
+            onChange={slug => onChange({
+                autofillSlug: false,
+                slug: slug
             })} />
         <SingleSelect
             id="attribute-value-type"

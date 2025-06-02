@@ -80,6 +80,7 @@ export default function NewTransformationSchema() {
             title="New transformation schema"
             menu={MENU}
             loading={loading}
+            autofillSlug
             transformationSchema={initialTransformationSchema}
             entityTypes={entityTypes}
             entityTypeAttributes={entityTypeAttributes}

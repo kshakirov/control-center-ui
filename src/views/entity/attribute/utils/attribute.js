@@ -1,3 +1,5 @@
+import slugifyUtils from '../../../common/utils/slugify';
+
 import valueTypeUtils from './valueType';
 import arrayDataTypeUtils from './arrayDataType';
 import frontendTypeUtils from './frontendType';
@@ -6,9 +8,12 @@ import propertyUtils from './property';
 import vbrUtils from './vbr';
 
 const createUnsavedAttribute = (
-    attribute
+    attribute,
+    autofillSlug = false
 ) => {
     const unsavedAttribute = JSON.parse(JSON.stringify(attribute));
+
+    unsavedAttribute.autofillSlug = autofillSlug;
 
     unsavedAttribute.enumValues && (unsavedAttribute.enumValues = unsavedAttribute.enumValues.map(enumValue => ({
         id: enumValueUtils.createIndex(),
@@ -29,6 +34,8 @@ const createAttribute = (
 ) => {
     const attribute = JSON.parse(JSON.stringify(unsavedAttribute));
 
+    delete attribute.autofillSlug;
+
     attribute.enumValues && (attribute.enumValues = attribute.enumValues.map(enumValue => enumValue.value));
 
     attribute.customProperties && (attribute.customProperties = attribute.customProperties.reduce((result, property) => {
@@ -39,6 +46,14 @@ const createAttribute = (
     return attribute;
 };
 
+const slugify = (
+    type = valueTypeUtils.TYPES.STRING.id,
+    firstEntityType = undefined,
+    name = ''
+) => slugifyUtils.slugify([type, firstEntityType?.slug, name]
+    .filter(slugifyDataItem => !!slugifyDataItem)
+    .join(slugifyUtils.SEPARATOR));
+
 const normalizeProperties = (
     attribute = {},
     entityTypes = [],
@@ -46,6 +61,7 @@ const normalizeProperties = (
     metadata = {}
 ) => {
     !attribute.name && (attribute.name = '');
+    !attribute.slug && (attribute.slug = '');
     !attribute.description && (attribute.description = '');
     !attribute.type && (attribute.type = valueTypeUtils.TYPES.STRING.id);
 
@@ -117,6 +133,13 @@ const normalizeProperties = (
         delete attribute.customProperties;
     }
 
+    if (attribute.autofillSlug && (metadata.nameChanged || metadata.typeChanged || metadata.entityTypeIdsChanged)) {
+        attribute.slug = slugify(
+            attribute.type,
+            attribute.entityTypeIds?.length > 0 ? entityTypes.find(entityType => attribute.entityTypeIds.includes(entityType.id)) : undefined,
+            attribute.name);
+    }
+
     return attribute;
 };
 
@@ -126,6 +149,7 @@ const validate = (
     const result = {};
 
     !attribute.name && (result.name = 'Name is required');
+    !attribute.slug && (result.slug = 'Slug is required');
     !attribute.type && (result.type = 'Type is required');
     !attribute.frontend && (result.frontend = 'Frontend is required');
 
@@ -175,6 +199,7 @@ const validate = (
 const utils = {
     createUnsavedAttribute,
     createAttribute,
+    slugify,
     normalizeProperties,
     validate
 };

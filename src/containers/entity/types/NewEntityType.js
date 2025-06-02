@@ -52,6 +52,7 @@ export default function NewEntityType() {
             parent={PARENT}
             title="New entity type"
             menu={MENU}
+            autofillSlug
             entityType={initialEntityType}
             onSave={save}
             onClose={close} />

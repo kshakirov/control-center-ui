@@ -52,6 +52,7 @@ export default function NewFilter() {
             parent={PARENT}
             title="New filter"
             menu={MENU}
+            autofillSlug
             filter={initialFilter}
             onSave={save}
             onClose={close} />

@@ -60,7 +60,7 @@ export default function ExternalSystem() {
         return axios.post('/sync-module/external-systems', data)
             .then(({
                 data
-            }) => data?.pipe && setExternalSystem(data.externalSystem))
+            }) => data?.externalSystem && setExternalSystem(data.externalSystem))
             .catch(e => setError(e.response?.data?.error || e.message));
     }, []);
 

@@ -34,6 +34,7 @@ export default function NewAttributeSet() {
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(undefined);
+    const [entityType, setEntityType] = useState(undefined);
     const [attributes, setAttributes] = useState([]);
     const [tabs, setTabs] = useState([]);
     const [filters, setFilters] = useState([]);
@@ -52,6 +53,7 @@ export default function NewAttributeSet() {
             .then(({
                 data
             }) => {
+                setEntityType(data?.entityType);
                 setAttributes(data?.attributes || []);
                 setTabs(data?.tabs || []);
                 setFilters(data?.filters || []);
@@ -86,7 +88,9 @@ export default function NewAttributeSet() {
             title="New attribute set"
             menu={MENU}
             loading={loading}
+            autofillSlug
             attributeSet={initialAttributeSet}
+            entityType={entityType}
             attributes={attributes}
             tabs={tabs}
             filters={filters}

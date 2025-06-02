@@ -1,4 +1,5 @@
 import dataUtils from '../../../common/utils/data';
+import slugifyUtils from '../../../common/utils/slugify';
 
 import argumentUtils from './argument';
 import pipeUtils from './pipe';
@@ -7,9 +8,12 @@ import sinceUtils from './since';
 import typeUtils from './type';
 
 const createUnsaved = (
-    original
+    original,
+    autofillSlug = false
 ) => {
     const unsaved = JSON.parse(JSON.stringify(original));
+
+    unsaved.autofillSlug = autofillSlug;
 
     unsaved.customArgs && (unsaved.customArgs = Object.entries(unsaved.customArgs).map(([name, value]) => ({
         id: argumentUtils.createIndex(),
@@ -27,6 +31,8 @@ const create = (
     unsaved
 ) => {
     const forCreate = JSON.parse(JSON.stringify(unsaved));
+
+    delete forCreate.autofillSlug;
 
     forCreate.customArgs && (forCreate.customArgs = forCreate.customArgs.reduce((result, argument) => {
         result[argument.name] = argumentUtils.convertValueToType(
@@ -48,10 +54,16 @@ const normalizeProperties = (
     entityTypes = [],
     schemas = [],
     filters = [],
-    fileValidators = []
+    fileValidators = [],
+    metadata = {}
 ) => {
     !element.type && (element.type = typeUtils.TYPES.OPERATION.id);
     !element.name && (element.name = '');
+    !element.slug && (element.slug = '');
+
+    if (element.autofillSlug && metadata.nameChanged) {
+        element.slug = slugifyUtils.slugify(element.name);
+    }
     
     // Operation
     if (element.type === typeUtils.TYPES.OPERATION.id) {
@@ -173,6 +185,7 @@ const validate = (
 
     !element.type && (result.type = 'Type is required');
     !element.name && (result.name = 'Name is required');
+    !element.slug && (result.slug = 'Slug is required');
 
     // Operation
     if (element.type === typeUtils.TYPES.OPERATION.id) {

@@ -1,13 +1,17 @@
 import dataUtils from '../../../common/utils/data';
+import slugifyUtils from '../../../common/utils/slugify';
 
 import languageUtils from './language';
 import typeUtils from './type';
 import testUtils from './test';
 
 const createUnsavedConverter = (
-    converter = {}
+    converter = {},
+    autofillSlug = false
 ) => {
     const unsavedConverter = JSON.parse(JSON.stringify(converter));
+
+    unsavedConverter.autofillSlug = autofillSlug;
 
     unsavedConverter.testArgs && (unsavedConverter.testArgs = unsavedConverter.testArgs.map(testArg => ({
         ...testArg,
@@ -22,6 +26,8 @@ const createConverter = (
 ) => {
     const converter = JSON.parse(JSON.stringify(unsavedConverter));
 
+    delete converter.autofillSlug;
+
     converter.testArgs && (converter.testArgs = converter.testArgs.map(testArg => {
         delete testArg.id;
         return testArg;
@@ -34,9 +40,16 @@ const createConverter = (
 };
 
 const normalizeProperties = (
-    converter = {}
+    converter = {},
+    metadata = {}
 ) => {
     !converter.name && (converter.name = '');
+    !converter.slug && (converter.slug = '');
+
+    if (converter.autofillSlug && metadata.nameChanged) {
+        converter.slug = slugifyUtils.slugify(converter.name);
+    }
+
     !converter.language && (converter.language = languageUtils.LANGUAGES.JAVASCRIPT.id);
     !converter.type && (converter.type = typeUtils.TYPES.CONVERTER.id);
     
@@ -71,6 +84,7 @@ const validate = (
     const result = {};
 
     !converter.name && (result.name = 'Name is required');
+    !converter.slug && (result.slug = 'Slug is required');
     !converter.language && (result.language = 'Language is required');
     !converter.type && (result.type = 'Type is required');
     !converter.code && (result.code = 'Code is required');

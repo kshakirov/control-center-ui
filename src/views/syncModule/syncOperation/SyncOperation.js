@@ -48,6 +48,7 @@ export default function SyncOperation({
     title = 'Operation',
     menu,
     loading = false,
+    autofillSlug = false,
     syncOperation = DEFAULT_OBJECT,
     pipes = DEFAULT_ARRAY,
     entityTypes = DEFAULT_ARRAY,
@@ -68,7 +69,7 @@ export default function SyncOperation({
 }) {
     const [localLoading, setLocalLoading] = useState(loading);
     const [unsavedSyncOperation, setUnsavedSyncOperation] = useState(() => syncOperationUtils.normalizeProperties(
-        syncOperationUtils.createUnsaved(syncOperation), pipes, entityTypes, schemas, filters, fileValidators));
+        syncOperationUtils.createUnsaved(syncOperation, autofillSlug), pipes, entityTypes, schemas, filters, fileValidators));
     const [validationState, setValidationState] = useState({});
     const [validationStateDialogIsOpen, setValidationStateDialogIsOpen] = useState(false);
     const [processing, setProcessing] = useState(false);
@@ -87,7 +88,9 @@ export default function SyncOperation({
                 ...(changedProperties instanceof Function ? changedProperties(unsavedSyncOperation) : changedProperties)
             };
 
-            return syncOperationUtils.normalizeProperties(newSyncOperation, pipes, entityTypes, schemas, filters, fileValidators);
+            return syncOperationUtils.normalizeProperties(newSyncOperation, pipes, entityTypes, schemas, filters, fileValidators, {
+                nameChanged: unsavedSyncOperation.name !== newSyncOperation.name
+            });
         });
     }, [entityTypes, pipes, schemas, filters, fileValidators, setUnsavedSyncOperation]);
 
@@ -155,8 +158,8 @@ export default function SyncOperation({
     }, [process, unsavedSyncOperation, onRun]);
 
     useEffect(() => {
-        setUnsavedSyncOperation(syncOperationUtils.normalizeProperties(
-            syncOperationUtils.createUnsaved(syncOperation), pipes, entityTypes, schemas, filters, fileValidators));
+        setUnsavedSyncOperation(unsavedSyncOperation => syncOperationUtils.normalizeProperties(
+            syncOperationUtils.createUnsaved(syncOperation, unsavedSyncOperation.autofillSlug), pipes, entityTypes, schemas, filters, fileValidators));
     }, [syncOperation, pipes, entityTypes, schemas, filters, fileValidators]);
 
     useEffect(() => {

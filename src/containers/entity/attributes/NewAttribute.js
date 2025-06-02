@@ -78,6 +78,7 @@ export default function NewAttribute() {
             title="New attribute"
             menu={MENU}
             loading={loading}
+            autofillSlug
             attribute={initialAttribute}
             validators={validators}
             entityTypes={entityTypes}

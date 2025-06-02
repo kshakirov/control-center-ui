@@ -1,15 +1,24 @@
 import {
-    Stack
+    useCallback
+} from 'react';
+
+import {
+    Stack,
+    IconButton
 } from '@mui/material';
 
-import languageUtils from '../../utils/language';
-import typeUtils from '../../utils/type';
+import RefreshIcon from '@mui/icons-material/Refresh';
 
 import FormControInput from '../../../../common/FormControlInput';
 import SingleSelect from '../../../../common/SingleSelect';
 import CodeEditor from '../../../../common/CodeEditor';
 
 import TypeRelated from './TypeRelated';
+
+import slugifyUtils from '../../../../common/utils/slugify';
+
+import languageUtils from '../../utils/language';
+import typeUtils from '../../utils/type';
 
 const LANGUAGES_AS_MENU_ITEMS = Object.values(languageUtils.LANGUAGES);
 const TYPES_AS_MENU_ITEMS = Object.values(typeUtils.TYPES);
@@ -21,6 +30,10 @@ export default function Settings({
     validationState = {},
     onChange = () => {}
 }) {
+    const slugify = useCallback(() => onChange({
+        slug: slugifyUtils.slugify(converter.name)
+    }), [onChange, converter.name]);
+
     return <Stack spacing={1}>
         <FormControInput
             id="converter-name"
@@ -32,6 +45,28 @@ export default function Settings({
             value={converter.name}
             onChange={name => onChange({
                 name: name
+            })} />
+        <FormControInput
+            id="converter-slug"
+            label="Slug"
+            loading={loading}
+            disabled={disabled}
+            error={!!validationState.slug}
+            helper={validationState.slug}
+            adornment={{
+                end: <IconButton
+                    size="small"
+                    title="Regenerate"
+                    disabled={loading || disabled}
+                    onClick={slugify}
+                >
+                    <RefreshIcon fontSize="small" />
+                </IconButton>
+            }}
+            value={converter.slug}
+            onChange={slug => onChange({
+                autofillSlug: false,
+                slug: slug
             })} />
         <SingleSelect
             id="converter-language"

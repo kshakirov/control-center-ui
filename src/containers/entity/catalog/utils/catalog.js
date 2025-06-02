@@ -89,7 +89,7 @@ const getInitialData = () => {
     };
 };
 
-const loadEntityTypes = () => axios.get('/entity-types/shorten')
+const loadEntityTypes = () => axios.get('/entity-types')
     .then(({
         data
     }) => data || []);
@@ -135,6 +135,7 @@ const loadMasksData = (
 const createAttributeSet = (
     entityTypeId = undefined,
     name = 'Custom',
+    slug = 'custom',
     isDefault = false,
     attributeChains = []
 ) => axios.post('/attributeSets/new', {
@@ -146,6 +147,7 @@ const createAttributeSet = (
         entityTypeId
     ] : [],
     name,
+    slug,
     isDefault,
     attributeChains: attributeChains.map(attributeChainUtils.cleanup)
 }).then(({
@@ -155,6 +157,7 @@ const createAttributeSet = (
 const updateAttributeSet = (
     attributeSetId = undefined,
     name = 'Custom',
+    slug = 'custom',
     isDefault = false,
     attributeChains = []
 ) => axios.get(`/attributeSets/${attributeSetId}`).then(({
@@ -162,6 +165,7 @@ const updateAttributeSet = (
 }) => axios.put(`/attributeSets/${attributeSetId}`, {
     ...data.attributeSet,
     name,
+    slug,
     isDefault,
     attributeChains: attributeChains.map(attributeChainUtils.cleanup)
 })).then(({
@@ -172,9 +176,12 @@ const saveAttributeSet = (
     attributeSetId = undefined,
     entityTypeId = undefined,
     name = 'Custom',
+    slug = 'custom',
     isDefault = false,
     attributeChains = []
-) => attributeSetId >= 0 ? updateAttributeSet(attributeSetId, name, isDefault, attributeChains) : createAttributeSet(entityTypeId, name, isDefault, attributeChains);
+) => attributeSetId >= 0 ?
+    updateAttributeSet(attributeSetId, name, slug, isDefault, attributeChains) :
+    createAttributeSet(entityTypeId, name, slug, isDefault, attributeChains);
 
 const prepareMasks = (
     attributeChains = []

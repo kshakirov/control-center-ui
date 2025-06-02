@@ -22,6 +22,7 @@ const DEFAULT_CALLBACK = () => {};
 
 export default function AttributeSetAdvancedDialog({
     active = false,
+    entityType = undefined,
     attributeSet = undefined,
     attributeChainAttributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
     onDataLoad = DEFAULT_CALLBACK,
@@ -55,24 +56,28 @@ export default function AttributeSetAdvancedDialog({
     }), [apply]);
 
     const startSaveProcess = useCallback(() => setInitialDataForSave(attributeSet ? {
+        entityType,
         new: false,
         name: attributeSet.name,
+        slug: attributeSet.slug,
         isDefault: attributeSet.isDefault
-    } : {}), [attributeSet]);
+    } : {}), [entityType, attributeSet]);
 
     const startSaveAsProcess = useCallback(() => setInitialDataForSave({
+        entityType,
         new: true
-    }), []);
+    }), [entityType]);
 
     const save = useCallback((
         saveAsNew = true,
         name = 'Custom',
+        slug = 'custom',
         isDefault = false
     ) => {
         closeSaveProcess();
         setSaving(true);
 
-        const result = onSave(saveAsNew, name, isDefault, JSON.parse(JSON.stringify(attributeChains)));
+        const result = onSave(saveAsNew, name, slug, isDefault, JSON.parse(JSON.stringify(attributeChains)));
         if (result instanceof Promise) {
             result
                 .then(attributeSet => apply(attributeSet?.id ? {

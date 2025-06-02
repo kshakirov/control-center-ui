@@ -1,15 +1,24 @@
+import slugifyUtils from '../../../common/utils/slugify';
+
 import roleUtils from './role';
 
 const createUnsavedAttributeSet = (
-    attributeSet = {}
+    attributeSet = {},
+    autofillSlug = false
 ) => {
-    return JSON.parse(JSON.stringify(attributeSet));
+    const unsavedAttributeSet = JSON.parse(JSON.stringify(attributeSet));
+
+    unsavedAttributeSet.autofillSlug = autofillSlug;
+
+    return unsavedAttributeSet;
 };
 
 const createAttributeSet = (
     unsavedAttributeSet = {}
 ) => {
     const attributeSet = JSON.parse(JSON.stringify(unsavedAttributeSet));
+
+    delete attributeSet.autofillSlug;
 
     if (attributeSet.role === roleUtils.ROLES.INDEX.id) {
         attributeSet.constraints = {
@@ -30,11 +39,21 @@ const createAttributeSet = (
     return attributeSet;
 };
 
+const slugify = (
+    role = roleUtils.ROLES.BASE_SEARCH.id,
+    entityType = undefined,
+    name = ''
+) => slugifyUtils.slugify([role, entityType?.slug, name]
+    .filter(slugifyDataItem => !!slugifyDataItem)
+    .join(slugifyUtils.SEPARATOR));
+
 const normalizeProperties = (
     attributeSet = {},
-    // metadata = {}
+    entityType = undefined,
+    metadata = {}
 ) => {
     !attributeSet.name && (attributeSet.name = '');
+    !attributeSet.slug && (attributeSet.slug = '');
     (!attributeSet.version || attributeSet.version < 0) && (attributeSet.version = 0);
     !attributeSet.role && (attributeSet.role = roleUtils.ROLES.BASE_SEARCH.id);
     (!attributeSet.order || attributeSet.order < 0) && (attributeSet.order = 0);
@@ -56,6 +75,13 @@ const normalizeProperties = (
         delete attributeSet.tabIds;
         delete attributeSet.filterIds;
     }
+
+    if (attributeSet.autofillSlug && (metadata.nameChanged || metadata.roleChanged)) {
+        attributeSet.slug = slugify(
+            attributeSet.role,
+            entityType,
+            attributeSet.name);
+    }
     
     return attributeSet;
 };
@@ -66,6 +92,7 @@ const validate = (
     const result = {};
 
     !attributeSet.name && (result.name = 'Name is required');
+    !attributeSet.slug && (result.slug = 'Slug is required');
     !attributeSet.version && attributeSet.version < 0 && (result.version = 'Version is invalid. Must be equal to or greater than 0');
     !attributeSet.role && (result.role = 'Role is required');
     !attributeSet.order && attributeSet.order < 0 && (result.order = 'Order is invalid. Must be equal to or greater than 0');
@@ -76,6 +103,7 @@ const validate = (
 const utils = {
     createUnsavedAttributeSet,
     createAttributeSet,
+    slugify,
     normalizeProperties,
     validate
 };

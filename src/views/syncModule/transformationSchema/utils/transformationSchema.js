@@ -1,4 +1,5 @@
 import dataUtils from '../../../common/utils/data';
+import slugifyUtils from '../../../common/utils/slugify';
 
 import directionUtils from './direction';
 import pointUtils from './point';
@@ -8,9 +9,12 @@ import outputUtils from './output';
 import ruleUtils from './rule';
 
 const createUnsaved = (
-    original
+    original,
+    autofillSlug = false
 ) => {
     const unsaved = JSON.parse(JSON.stringify(original));
+
+    unsaved.autofillSlug = autofillSlug;
 
     unsaved.schema && (unsaved.schema = unsaved.schema.map(rule => ruleUtils.init(rule)))
 
@@ -22,6 +26,8 @@ const create = (
 ) => {
     const forCreate = JSON.parse(JSON.stringify(unsaved));
 
+    delete forCreate.autofillSlug;
+
     forCreate.schema?.forEach(rule => ruleUtils.cleanup(rule));
 
     return forCreate;
@@ -30,9 +36,16 @@ const create = (
 const normalizeProperties = (
     element = {},
     entityTypes = [],
-    converters = []
+    converters = [],
+    metadata = {}
 ) => {
     !element.name && (element.name = '');
+    !element.slug && (element.slug = '');
+
+    if (element.autofillSlug && metadata.nameChanged) {
+        element.slug = slugifyUtils.slugify(element.name);
+    }
+
     !element.direction && (element.direction = directionUtils.TYPES.IMPORT.id);
 
     if (element.entityTypeId) {
@@ -103,6 +116,7 @@ const validate = (
     const result = {};
 
     !element.name && (result.name = 'Name is required');
+    !element.slug && (result.slug = 'Slug is required');
     !element.direction && (result.direction = 'Direction is required');
 
     !element.entityTypeId && (result.entityTypeId = 'Entity type is required');

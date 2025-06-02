@@ -1,9 +1,14 @@
+import slugifyUtils from '../../../common/utils/slugify';
+
 import propertyUtils from './property';
 
 const createUnsaved = (
-    element
+    element,
+    autofillSlug = false
 ) => {
     const unsavedElement = JSON.parse(JSON.stringify(element));
+    
+    unsavedElement.autofillSlug = autofillSlug;
 
     unsavedElement.customProperties && (unsavedElement.customProperties = Object.entries(unsavedElement.customProperties).map(([name, value]) => ({
         id: propertyUtils.createIndex(),
@@ -19,6 +24,8 @@ const create = (
 ) => {
     const element = JSON.parse(JSON.stringify(unsavedElement));
 
+    delete element.autofillSlug;
+
     element.customProperties && (element.customProperties = element.customProperties.reduce((result, property) => {
         result[property.name] = propertyUtils.convertValueToType(property.value);
         return result;
@@ -28,9 +35,15 @@ const create = (
 };
 
 const normalizeProperties = (
-    element = {}
+    element = {},
+    metadata = {}
 ) => {
     !element.name && (element.name = '');
+    !element.slug && (element.slug = '');
+
+    if (element.autofillSlug && metadata.nameChanged) {
+        element.slug = slugifyUtils.slugify(element.name);
+    }
 
     if (element.customProperties && !element.customProperties.length) {
         delete element.customProperties;
@@ -45,6 +58,7 @@ const validate = (
     const result = {};
 
     !element.name && (result.name = 'Name is required');
+    !element.slug && (result.slug = 'Slug is required');
 
     return result;
 };

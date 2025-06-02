@@ -27,6 +27,7 @@ export default function ExternalSystem({
     title = 'External system',
     menu,
     loading = false,
+    autofillSlug = false,
     externalSystem = {},
     entityTypes = [],
     onSave,
@@ -35,15 +36,15 @@ export default function ExternalSystem({
     const [tabIndex, setTabIndex] = useState(0);
     const [localLoading, setLocalLoading] = useState(loading);
     const [unsavedExternalSystem, setUnsavedExternalSystem] = useState(
-        () => externalSystemUtils.normalizeProperties(externalSystemUtils.createUnsaved(externalSystem)));
+        () => externalSystemUtils.normalizeProperties(externalSystemUtils.createUnsaved(externalSystem, autofillSlug)));
     const [validationState, setValidationState] = useState({});
     const [saving, setSaving] = useState(false);
 
     const hasRestTemplates = useMemo(() => systemTypeUtils.hasRestTemplates(unsavedExternalSystem.type), [unsavedExternalSystem.type]);
 
     useEffect(() => {
-        setUnsavedExternalSystem(
-            externalSystemUtils.normalizeProperties(externalSystemUtils.createUnsaved(externalSystem)));
+        setUnsavedExternalSystem(unsavedExternalSystem => externalSystemUtils.normalizeProperties(
+            externalSystemUtils.createUnsaved(externalSystem, unsavedExternalSystem.autofillSlug)));
     }, [externalSystem]);
 
     useEffect(() => {
@@ -57,7 +58,9 @@ export default function ExternalSystem({
                 ...(changedProperties instanceof Function ? changedProperties(unsavedExternalSystem) : changedProperties)
             };
             
-            return externalSystemUtils.normalizeProperties(newExternalSystem);
+            return externalSystemUtils.normalizeProperties(newExternalSystem, {
+                nameChanged: unsavedExternalSystem.name !== newExternalSystem.name
+            });
         });
     }, [setUnsavedExternalSystem]);
 

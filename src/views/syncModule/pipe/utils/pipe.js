@@ -1,7 +1,12 @@
+import slugifyUtils from '../../../common/utils/slugify';
+
 const createUnsaved = (
-    original
+    original,
+    autofillSlug = false
 ) => {
     const unsaved = JSON.parse(JSON.stringify(original));
+
+    unsaved.autofillSlug = autofillSlug;
 
     return unsaved;
 };
@@ -11,6 +16,8 @@ const create = (
 ) => {
     const forCreate = JSON.parse(JSON.stringify(unsaved));
 
+    delete forCreate.autofillSlug;
+
     return forCreate;
 };
 
@@ -18,9 +25,15 @@ const normalizeProperties = (
     element = {},
     systems = [],
     directions = [],
-    topologies = []
+    topologies = [],
+    metadata = {}
 ) => {
     !element.name && (element.name = '');
+    !element.slug && (element.slug = '');
+
+    if (element.autofillSlug && metadata.nameChanged) {
+        element.slug = slugifyUtils.slugify(element.name);
+    }
 
     if (element.sourceSystemId) {
         const system = systems.find(system => system.id === element.sourceSystemId);
@@ -59,6 +72,7 @@ const validate = (
     const result = {};
 
     !element.name && (result.name = 'Name is required');
+    !element.slug && (result.slug = 'Slug is required');
     !element.sourceSystemId && (result.sourceSystemId = 'Source system is required');
     !element.targetSystemId && (result.targetSystemId = 'Target system is required');
     !element.direction && (result.direction = 'Direction is required');

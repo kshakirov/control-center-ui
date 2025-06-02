@@ -31,7 +31,9 @@ export default function AttributeSet({
     title = 'Attribute set',
     menu,
     loading = false,
+    autofillSlug = false,
     attributeSet = DEFAULT_OBJECT,
+    entityType = undefined,
     attributes = DEFAULT_ARRAY,
     tabs = DEFAULT_ARRAY,
     filters = DEFAULT_ARRAY,
@@ -42,15 +44,15 @@ export default function AttributeSet({
     onClose
 }) {
     const [localLoading, setLocalLoading] = useState(loading);
-    const [unsavedAttributeSet, setUnsavedAttributeSet] = useState(
-        () => attributeSetUtils.normalizeProperties(attributeSetUtils.createUnsavedAttributeSet(attributeSet)));
+    const [unsavedAttributeSet, setUnsavedAttributeSet] = useState(() => attributeSetUtils.normalizeProperties(
+        attributeSetUtils.createUnsavedAttributeSet(attributeSet, autofillSlug), entityType));
     const [validationState, setValidationState] = useState({});
     const [saving, setSaving] = useState(false);
 
     useEffect(() => {
-        setUnsavedAttributeSet(
-            attributeSetUtils.normalizeProperties(attributeSetUtils.createUnsavedAttributeSet(attributeSet)));
-    }, [attributeSet]);
+        setUnsavedAttributeSet(unsavedAttributeSet => attributeSetUtils.normalizeProperties(
+            attributeSetUtils.createUnsavedAttributeSet(attributeSet, unsavedAttributeSet.autofillSlug), entityType));
+    }, [attributeSet, entityType]);
 
     useEffect(() => {
         setLocalLoading(loading);
@@ -63,11 +65,12 @@ export default function AttributeSet({
                 ...(changedProperties instanceof Function ? changedProperties(unsavedAttributeSet) : changedProperties)
             };
             
-            return attributeSetUtils.normalizeProperties(newAttributeSet, {
-                roleChanged: newAttributeSet.role !== unsavedAttributeSet.role
+            return attributeSetUtils.normalizeProperties(newAttributeSet, entityType, {
+                nameChanged: unsavedAttributeSet.name !== newAttributeSet.name,
+                roleChanged: unsavedAttributeSet.role !== newAttributeSet.role
             });
         });
-    }, [setUnsavedAttributeSet]);
+    }, [setUnsavedAttributeSet, entityType]);
 
     const save = useCallback(() => {
         if (!onSave) {
@@ -109,6 +112,7 @@ export default function AttributeSet({
                             loading={localLoading}
                             disabled={saving}
                             attributeSet={unsavedAttributeSet}
+                            entityType={entityType}
                             users={users}
                             userRoles={userRoles}
                             validationState={validationState}

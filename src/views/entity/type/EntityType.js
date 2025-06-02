@@ -15,18 +15,20 @@ export default function EntityType({
     title = 'Entity type',
     menu,
     loading = false,
+    autofillSlug = false,
     entityType = {},
     onSave,
     onClose
 }) {
     const [localLoading, setLocalLoading] = useState(loading);
     const [unsavedEntityType, setUnsavedEntityType] = useState(
-        () => entityTypeUtils.normalizeProperties(entityTypeUtils.createUnsaved(entityType)));
+        () => entityTypeUtils.normalizeProperties(entityTypeUtils.createUnsaved(entityType, autofillSlug)));
     const [validationState, setValidationState] = useState({});
     const [saving, setSaving] = useState(false);
 
     useEffect(() => {
-        setUnsavedEntityType(entityTypeUtils.normalizeProperties(entityTypeUtils.createUnsaved(entityType)));
+        setUnsavedEntityType(unsavedEntityType => entityTypeUtils.normalizeProperties(
+            entityTypeUtils.createUnsaved(entityType, unsavedEntityType.autofillSlug)));
     }, [entityType]);
 
     useEffect(() => {
@@ -40,7 +42,9 @@ export default function EntityType({
                 ...(changedProperties instanceof Function ? changedProperties(unsavedEntityType) : changedProperties)
             };
             
-            return entityTypeUtils.normalizeProperties(newEntityType);
+            return entityTypeUtils.normalizeProperties(newEntityType, {
+                nameChanged: unsavedEntityType.name !== newEntityType.name
+            });
         });
     }, []);
 

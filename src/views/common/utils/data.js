@@ -54,9 +54,21 @@ const convert = (
     return value;
 };
 
+const arePrimitiveArraysEqual = (
+    arr1 = [],
+    arr2 = []
+) => {
+    if (arr1.length !== arr2.length) {
+        return false;
+    }
+    
+    return arr1.every((val, i) => val === arr2[i]);
+};
+
 const utils = {
     CONVERT_TYPES,
-    convert
+    convert,
+    arePrimitiveArraysEqual
 };
 
 export default utils;

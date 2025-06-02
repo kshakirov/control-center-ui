@@ -61,6 +61,7 @@ const DEFAULT_ATTRIBUTE_SET_CONTEXT = {
 
 const DEFAULT_MASKS_CONTEXT = {
     active: false,
+    entityType: undefined,
     attributeSet: undefined,
     attributeChainAttributesResolver: attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
     onDataLoad: DEFAULT_CALLBACK,
@@ -251,6 +252,7 @@ export default function EntitiesCatalog({
         </Stack>
         {attributeSetAdvanced && <AttributeSetAdvancedDialog
             active={masksContext.active || DEFAULT_MASKS_CONTEXT.active}
+            entityType={masksContext.entityType || DEFAULT_MASKS_CONTEXT.entityType}
             attributeSet={masksContext.attributeSet || DEFAULT_MASKS_CONTEXT.attributeSet}
             attributeChainAttributesResolver={masksContext.attributeChainAttributesResolver || DEFAULT_MASKS_CONTEXT.attributeChainAttributesResolver}
             onDataLoad={masksContext.onDataLoad || DEFAULT_MASKS_CONTEXT.onDataLoad}

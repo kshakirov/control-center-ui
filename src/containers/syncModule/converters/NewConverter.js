@@ -52,6 +52,7 @@ export default function NewConverter() {
             parent={PARENT}
             title="New converter"
             menu={MENU}
+            autofillSlug
             converter={initialConverter}
             onSave={save}
             onClose={close} />

@@ -73,6 +73,7 @@ export default function NewPipe() {
             title="New pipe"
             menu={MENU}
             loading={loading}
+            autofillSlug
             pipe={initialPipe}
             systems={systems}
             directions={directions}

@@ -6,12 +6,17 @@ import {
 } from 'react';
 
 import {
-    Stack
+    Stack,
+    IconButton
 } from '@mui/material';
+
+import RefreshIcon from '@mui/icons-material/Refresh';
 
 import SingleElementContainer from "../../container/SingleElement";
 import FormControInput from '../../common/FormControlInput';
 import SingleSelect from '../../common/SingleSelect';
+
+import slugifyUtils from '../../common/utils/slugify';
 
 import pipeUtils from './utils/pipe';
 
@@ -20,6 +25,7 @@ export default function Pipe({
     title = 'Pipe',
     menu,
     loading = false,
+    autofillSlug = false,
     pipe = {},
     systems = [],
     directions = [],
@@ -29,7 +35,7 @@ export default function Pipe({
 }) {
     const [localLoading, setLocalLoading] = useState(loading);
     const [unsavedPipe, setUnsavedPipe] = useState(
-        () => pipeUtils.normalizeProperties(pipeUtils.createUnsaved(pipe), systems, directions, topologies));
+        () => pipeUtils.normalizeProperties(pipeUtils.createUnsaved(pipe, autofillSlug), systems, directions, topologies));
     const [validationState, setValidationState] = useState({});
     const [saving, setSaving] = useState(false);
 
@@ -39,7 +45,8 @@ export default function Pipe({
     })), [directions]);
 
     useEffect(() => {
-        setUnsavedPipe(pipeUtils.normalizeProperties(pipeUtils.createUnsaved(pipe), systems, directions, topologies));
+        setUnsavedPipe(unsavedPipe => pipeUtils.normalizeProperties(
+            pipeUtils.createUnsaved(pipe, unsavedPipe.autofillSlug), systems, directions, topologies));
     }, [pipe, systems, directions, topologies]);
 
     useEffect(() => {
@@ -53,9 +60,15 @@ export default function Pipe({
                 ...(changedProperties instanceof Function ? changedProperties(unsavedPipe) : changedProperties)
             };
             
-            return pipeUtils.normalizeProperties(newPipe, systems, directions, topologies);
+            return pipeUtils.normalizeProperties(newPipe, systems, directions, topologies, {
+                nameChanged: unsavedPipe.name !== newPipe.name
+            });
         });
     }, [setUnsavedPipe, systems, directions, topologies]);
+
+    const slugify = useCallback(() => changeUnsavedPipe({
+        slug: slugifyUtils.slugify(unsavedPipe.name)
+    }), [changeUnsavedPipe, unsavedPipe.name]);
 
     const save = useCallback(() => {
         if (!onSave) {
@@ -100,6 +113,28 @@ export default function Pipe({
                 value={unsavedPipe.name}
                 onChange={name => changeUnsavedPipe({
                     name: name
+                })} />
+            <FormControInput
+                id="pipe-slug"
+                label="Slug"
+                loading={localLoading}
+                disabled={saving}
+                error={!!validationState.slug}
+                helper={validationState.slug}
+                adornment={{
+                    end: <IconButton
+                        size="small"
+                        title="Regenerate"
+                        disabled={localLoading || saving}
+                        onClick={slugify}
+                    >
+                        <RefreshIcon fontSize="small" />
+                    </IconButton>
+                }}
+                value={unsavedPipe.slug}
+                onChange={slug => changeUnsavedPipe({
+                    autofillSlug: false,
+                    slug: slug
                 })} />
             <SingleSelect
                 id="pipe-source-system"

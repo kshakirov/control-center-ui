@@ -22,6 +22,7 @@ export default function Converter({
     title = 'Converter',
     menu,
     loading = false,
+    autofillSlug = false,
     converter = {},
     onSave,
     onClose,
@@ -34,13 +35,13 @@ export default function Converter({
     const [tabIndex, setTabIndex] = useState(0);
     const [localLoading, setLocalLoading] = useState(loading);
     const [unsavedConverter, setUnsavedConverter] = useState(
-        () => converterUtils.normalizeProperties(converterUtils.createUnsavedConverter(converter)));
+        () => converterUtils.normalizeProperties(converterUtils.createUnsavedConverter(converter, autofillSlug)));
     const [validationState, setValidationState] = useState({});
     const [saving, setSaving] = useState(false);
 
     useEffect(() => {
-        setUnsavedConverter(
-            converterUtils.normalizeProperties(converterUtils.createUnsavedConverter(converter)));
+        setUnsavedConverter(unsavedConverter => converterUtils.normalizeProperties(
+            converterUtils.createUnsavedConverter(converter, unsavedConverter.autofillSlug)));
     }, [converter]);
 
     useEffect(() => {
@@ -54,7 +55,9 @@ export default function Converter({
                 ...(changedProperties instanceof Function ? changedProperties(unsavedConverter) : changedProperties)
             };
             
-            return converterUtils.normalizeProperties(newConverter);
+            return converterUtils.normalizeProperties(newConverter, {
+                nameChanged: unsavedConverter.name !== newConverter.name
+            });
         });
     }, [setUnsavedConverter]);
 

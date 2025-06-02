@@ -1,12 +1,16 @@
 import dataUtils from '../../../common/utils/data';
+import slugifyUtils from '../../../common/utils/slugify';
 
 import systemTypeUtils from './systemType';
 import propertyUtils from './property';
 
 const createUnsaved = (
-    original
+    original,
+    autofillSlug = false
 ) => {
     const unsaved = JSON.parse(JSON.stringify(original));
+
+    unsaved.autofillSlug = autofillSlug;
 
     unsaved.properties && (unsaved.properties = unsaved.properties.map(property => ({
         ...property,
@@ -21,15 +25,24 @@ const create = (
 ) => {
     const forCreate = JSON.parse(JSON.stringify(unsaved));
 
+    delete forCreate.autofillSlug;
+
     forCreate.properties?.forEach(property => delete property.id);
 
     return forCreate;
 };
 
 const normalizeProperties = (
-    element = {}
+    element = {},
+    metadata = {}
 ) => {
     !element.name && (element.name = '');
+    !element.slug && (element.slug = '');
+
+    if (element.autofillSlug && metadata.nameChanged) {
+        element.slug = slugifyUtils.slugify(element.name);
+    }
+
     !element.type && (element.type = systemTypeUtils.TYPES.GOLDEN_SOURCE.id);
 
     if (element.type !== systemTypeUtils.TYPES.AMAZON.id) {
@@ -111,6 +124,7 @@ const validate = (
     const result = {};
 
     !element.name && (result.name = 'Name is required');
+    !element.slug && (result.slug = 'Slug is required');
     !element.type && (result.type = 'System type is required');
 
     if (element.type !== systemTypeUtils.TYPES.AMAZON.id) {

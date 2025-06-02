@@ -67,6 +67,7 @@ export default function NewExternalSystemjs() {
             title="New external system"
             menu={MENU}
             loading={loading}
+            autofillSlug
             externalSystem={initialExternalSystem}
             entityTypes={entityTypes}
             onSave={save}

@@ -81,6 +81,7 @@ export default function NewSyncOperation() {
             title="New operation"
             menu={MENU}
             loading={loading}
+            autofillSlug
             syncOperation={initialSyncOperation}
             pipes={pipes}
             entityTypes={entityTypes}

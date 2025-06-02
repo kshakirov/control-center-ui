@@ -1,10 +1,19 @@
 import {
-    Stack
+    useCallback
+} from 'react';
+
+import {
+    Stack,
+    IconButton
 } from '@mui/material';
+
+import RefreshIcon from '@mui/icons-material/Refresh';
 
 import FormControlInput from '../../../../common/FormControlInput';
 import SingleSelect from '../../../../common/SingleSelect';
 import Autocomplete from '../../../../common/Autocomplete';
+
+import slugifyUtils from '../../../../common/utils/slugify';
 
 import directionUtils from '../../utils/direction';
 
@@ -18,6 +27,10 @@ export default function Settings({
     validationState = {},
     onChange = () => {}
 }) {
+    const slugify = useCallback(() => onChange({
+        slug: slugifyUtils.slugify(transformationSchema.name)
+    }), [onChange, transformationSchema.name]);
+
     return <Stack spacing={1}>
         <FormControlInput
             id="transformation-schema-name"
@@ -29,6 +42,28 @@ export default function Settings({
             value={transformationSchema.name}
             onChange={name => onChange({
                 name: name
+            })} />
+        <FormControlInput
+            id="transformation-schema-slug"
+            label="Slug"
+            loading={loading}
+            disabled={disabled}
+            error={!!validationState.slug}
+            helper={validationState.slug}
+            adornment={{
+                end: <IconButton
+                    size="small"
+                    title="Regenerate"
+                    disabled={loading || disabled}
+                    onClick={slugify}
+                >
+                    <RefreshIcon fontSize="small" />
+                </IconButton>
+            }}
+            value={transformationSchema.slug}
+            onChange={slug => onChange({
+                autofillSlug: false,
+                slug: slug
             })} />
         <SingleSelect
             id="transformation-schema-direction"

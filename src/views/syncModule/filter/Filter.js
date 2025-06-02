@@ -5,13 +5,18 @@ import {
 } from 'react';
 
 import {
-    Stack
+    Stack,
+    IconButton
 } from '@mui/material';
+
+import RefreshIcon from '@mui/icons-material/Refresh';
 
 import SingleElementContainer from "../../container/SingleElement";
 import FormControInput from '../../common/FormControlInput';
 import SingleSelect from '../../common/SingleSelect';
 import CodeEditor from '../../common/CodeEditor';
+
+import slugifyUtils from '../../common/utils/slugify';
 
 import typeUtils from './utils/type';
 import filterUtils from './utils/filter';
@@ -23,19 +28,20 @@ export default function Filter({
     title = 'Filter',
     menu,
     loading = false,
+    autofillSlug = false,
     filter = {},
     onSave,
     onClose
 }) {
     const [localLoading, setLocalLoading] = useState(loading);
     const [unsavedFilter, setUnsavedFilter] = useState(
-        () => filterUtils.normalizeProperties(filterUtils.createUnsavedFilter(filter)));
+        () => filterUtils.normalizeProperties(filterUtils.createUnsavedFilter(filter, autofillSlug)));
     const [validationState, setValidationState] = useState({});
     const [saving, setSaving] = useState(false);
 
     useEffect(() => {
-        setUnsavedFilter(
-            filterUtils.normalizeProperties(filterUtils.createUnsavedFilter(filter)));
+        setUnsavedFilter(unsavedFilter => filterUtils.normalizeProperties(
+            filterUtils.createUnsavedFilter(filter, unsavedFilter.autofillSlug)));
     }, [filter]);
 
     useEffect(() => {
@@ -49,9 +55,15 @@ export default function Filter({
                 ...(changedProperties instanceof Function ? changedProperties(unsavedFilter) : changedProperties)
             };
             
-            return filterUtils.normalizeProperties(newFilter);
+            return filterUtils.normalizeProperties(newFilter, {
+                nameChanged: unsavedFilter.name !== newFilter.name
+            });
         });
     }, [setUnsavedFilter]);
+
+    const slugify = useCallback(() => changeUnsavedFilter({
+        slug: slugifyUtils.slugify(unsavedFilter.name)
+    }), [changeUnsavedFilter, unsavedFilter.name]);
 
     const save = useCallback(() => {
         if (!onSave) {
@@ -96,6 +108,28 @@ export default function Filter({
                 value={unsavedFilter.name}
                 onChange={name => changeUnsavedFilter({
                     name: name
+                })} />
+            <FormControInput
+                id="filter-slug"
+                label="Slug"
+                loading={localLoading}
+                disabled={saving}
+                error={!!validationState.slug}
+                helper={validationState.slug}
+                adornment={{
+                    end: <IconButton
+                        size="small"
+                        title="Regenerate"
+                        disabled={localLoading || saving}
+                        onClick={slugify}
+                    >
+                        <RefreshIcon fontSize="small" />
+                    </IconButton>
+                }}
+                value={unsavedFilter.slug}
+                onChange={slug => changeUnsavedFilter({
+                    autofillSlug: false,
+                    slug: slug
                 })} />
             <SingleSelect
                 id="filter-type"

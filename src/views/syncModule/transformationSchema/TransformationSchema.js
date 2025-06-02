@@ -28,6 +28,7 @@ export default function TransformationSchema({
     title = 'Transformation schema',
     menu,
     loading = false,
+    autofillSlug = false,
     transformationSchema = {},
     entityTypes = [],
     entityTypeAttributes = [],
@@ -39,8 +40,8 @@ export default function TransformationSchema({
 }) {
     const [tabIndex, setTabIndex] = useState(0);
 
-    const [unsavedTransformationSchema, setUnsavedTransformationSchema] = useState(
-        () => transformationSchemaUtils.normalizeProperties(transformationSchemaUtils.createUnsaved(transformationSchema), entityTypes, converters));
+    const [unsavedTransformationSchema, setUnsavedTransformationSchema] = useState(() => transformationSchemaUtils.normalizeProperties(
+        transformationSchemaUtils.createUnsaved(transformationSchema, autofillSlug), entityTypes, converters));
 
     const [localLoading, setLocalLoading] = useState(loading);
     const [saving, setSaving] = useState(false);
@@ -64,8 +65,8 @@ export default function TransformationSchema({
     }, [loading]);
 
     useEffect(() => {
-        setUnsavedTransformationSchema(
-            transformationSchemaUtils.normalizeProperties(transformationSchemaUtils.createUnsaved(transformationSchema), entityTypes, converters));
+        setUnsavedTransformationSchema(unsavedTransformationSchema => transformationSchemaUtils.normalizeProperties(
+            transformationSchemaUtils.createUnsaved(transformationSchema, unsavedTransformationSchema.autofillSlug), entityTypes, converters));
     }, [transformationSchema, entityTypes, converters]);
 
     // Entity type attributes
@@ -101,25 +102,29 @@ export default function TransformationSchema({
     }, [dataForLoading.targetEntityTypeId, entityTypeAttributesResolver]);
 
     const changeUnsavedTransformationSchema = useCallback(changedProperties => setUnsavedTransformationSchema(unsavedTransformationSchema => {
-        const newTransformationSchema = transformationSchemaUtils.normalizeProperties({
+        const newTransformationSchema = {
             ...unsavedTransformationSchema,
             ...(changedProperties instanceof Function ? changedProperties(unsavedTransformationSchema) : changedProperties)
-        }, entityTypes, converters);
+        };
 
-        const directionChanged = newTransformationSchema.direction !== unsavedTransformationSchema.direction;
-        const entityTypeIdChanged = newTransformationSchema.entityTypeId !== unsavedTransformationSchema.entityTypeId;
-        const targetEntityTypeIdChanged = newTransformationSchema.targetEntityTypeId !== unsavedTransformationSchema.targetEntityTypeId;
+        const newNormalizedTransformationSchema = transformationSchemaUtils.normalizeProperties(newTransformationSchema, entityTypes, converters, {
+            nameChanged: unsavedTransformationSchema.name !== newTransformationSchema.name
+        });
+
+        const directionChanged = newNormalizedTransformationSchema.direction !== unsavedTransformationSchema.direction;
+        const entityTypeIdChanged = newNormalizedTransformationSchema.entityTypeId !== unsavedTransformationSchema.entityTypeId;
+        const targetEntityTypeIdChanged = newNormalizedTransformationSchema.targetEntityTypeId !== unsavedTransformationSchema.targetEntityTypeId;
 
         if (entityTypeIdChanged || targetEntityTypeIdChanged) {
             setDataForLoading({
-                entityTypeId: newTransformationSchema.entityTypeId,
-                targetEntityTypeId: newTransformationSchema.targetEntityTypeId
+                entityTypeId: newNormalizedTransformationSchema.entityTypeId,
+                targetEntityTypeId: newNormalizedTransformationSchema.targetEntityTypeId
             });
         }
 
         setReviseSchema(directionChanged || entityTypeIdChanged || targetEntityTypeIdChanged);
 
-        return newTransformationSchema;
+        return newNormalizedTransformationSchema;
     }), [entityTypes, converters]);
 
     const save = useCallback(() => {

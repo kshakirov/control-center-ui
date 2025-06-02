@@ -15,6 +15,8 @@ import SingleElementContainer from "../../container/SingleElement";
 import Main from "./main/Main";
 import EntityTypes from "./entityTypes/EntityTypes";
 
+import dataUtils from '../../common/utils/data';
+
 import attributeUtils from './utils/attribute';
 
 export default function Attribute({
@@ -22,6 +24,7 @@ export default function Attribute({
     title = 'Attribute',
     menu,
     loading = false,
+    autofillSlug = false,
     attribute = {},
     validators = [],
     entityTypes = [],
@@ -31,13 +34,14 @@ export default function Attribute({
 }) {
     const [tabIndex, setTabIndex] = useState(0);
     const [localLoading, setLocalLoading] = useState(loading);
-    const [unsavedAttribute, setUnsavedAttribute] = useState(
-        () => attributeUtils.normalizeProperties(attributeUtils.createUnsavedAttribute(attribute), entityTypes, vbrEntityTypes));
+    const [unsavedAttribute, setUnsavedAttribute] = useState(() => attributeUtils.normalizeProperties(
+        attributeUtils.createUnsavedAttribute(attribute, autofillSlug), entityTypes, vbrEntityTypes));
     const [validationState, setValidationState] = useState({});
     const [saving, setSaving] = useState(false);
 
     useEffect(() => {
-        setUnsavedAttribute(attributeUtils.normalizeProperties(attributeUtils.createUnsavedAttribute(attribute), entityTypes, vbrEntityTypes));
+        setUnsavedAttribute(unsavedAttribute => attributeUtils.normalizeProperties(
+            attributeUtils.createUnsavedAttribute(attribute, unsavedAttribute.autofillSlug), entityTypes, vbrEntityTypes));
     }, [attribute, entityTypes, vbrEntityTypes]);
 
     useEffect(() => {
@@ -52,7 +56,9 @@ export default function Attribute({
             };
             
             return attributeUtils.normalizeProperties(newAttribute, entityTypes, vbrEntityTypes, {
-                typeChanged: newAttribute.type !== unsavedAttribute.type
+                nameChanged: unsavedAttribute.name !== newAttribute.name,
+                typeChanged: unsavedAttribute.type !== newAttribute.type,
+                entityTypeIdsChanged: !dataUtils.arePrimitiveArraysEqual(unsavedAttribute.entityTypeIds, newAttribute.entityTypeIds)
             });
         });
     }, [entityTypes, vbrEntityTypes, setUnsavedAttribute]);

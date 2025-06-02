@@ -36,6 +36,7 @@ export default function AttributeSet() {
     const [attributeSet, setAttributeSet] = useState(() => ({
         id: id
     }));
+    const [entityType, setEntityType] = useState(undefined);
     const [attributes, setAttributes] = useState([]);
     const [tabs, setTabs] = useState([]);
     const [filters, setFilters] = useState([]);
@@ -61,6 +62,7 @@ export default function AttributeSet() {
                 setAttributeSet(data?.attributeSet || {
                     id: id
                 });
+                setEntityType(data?.entityType);
                 setAttributes(data?.attributes || []);
                 setTabs(data?.tabs || []);
                 setFilters(data?.filters || []);
@@ -100,6 +102,7 @@ export default function AttributeSet() {
             menu={MENU}
             loading={loading}
             attributeSet={attributeSet}
+            entityType={entityType}
             attributes={attributes}
             tabs={tabs}
             filters={filters}
