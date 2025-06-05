@@ -17,6 +17,8 @@ import {
 
 import SyncOperationsView from '../../../views/syncModule/syncOperations/SyncOperations';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 export default function SyncOperations() {
     const [syncOperationsLoading, setSyncOperationsLoading] = useState(true);
     const [error, setError] = useState(undefined);
@@ -39,6 +41,8 @@ export default function SyncOperations() {
     }, []);
 
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle('Sync operations');
 
     return <>
         <SyncOperationsView

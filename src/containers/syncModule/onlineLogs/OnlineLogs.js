@@ -24,6 +24,8 @@ import OnlineLogsView, {
     MODE
 } from '../../../views/syncModule/onlineLogs/OnlineLogs';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 import logsUtils from './utils/logs';
 
 export default function OnlineLogs() {
@@ -58,6 +60,8 @@ export default function OnlineLogs() {
 
     const closeMessage = useCallback(() => setMessage(undefined), []);
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle('Online logs');
 
     return <>
         <OnlineLogsView

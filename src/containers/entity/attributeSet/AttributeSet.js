@@ -24,6 +24,8 @@ import {
 
 import AttributeSetView from '../../../views/entity/attributeSet/AttributeSet';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 export default function AttributeSet() {
     const {
         id
@@ -94,6 +96,8 @@ export default function AttributeSet() {
     const close = useCallback(() => navigate(parentUrl), [navigate, parentUrl]);
 
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle(() => `AS - ${attributeSet.name || attributeSet.id}`, [attributeSet.name, attributeSet.id]);
 
     return <>
         <AttributeSetView

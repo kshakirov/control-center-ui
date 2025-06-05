@@ -23,6 +23,8 @@ import {
 
 import AttributeView from '../../../views/entity/attribute/Attribute';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 export default function NewAttribute() {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
@@ -71,6 +73,8 @@ export default function NewAttribute() {
     const close = useCallback(() => navigate(parentUrl), [navigate, parentUrl]);
 
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle('New attribute');
 
     return <>
         <AttributeView

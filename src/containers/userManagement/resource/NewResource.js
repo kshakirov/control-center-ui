@@ -5,6 +5,8 @@ import axios from 'axios';
 import ResourceView from '../../../views/userManagement/resource/./Resource.js';
 import PimsAppBar from '../../../views/common/appBar/AppBar';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 import {
     USER as MENU
 } from '../../../navigation/menus';
@@ -21,6 +23,7 @@ const addOperations = () => { return []; };
 const NewResource = () => {
     const url = "/user-management/resources/new";
     const [state, setState] = useState([[], []]);
+
     useEffect(() => {
         axios.get(url)
             .then(res => {
@@ -30,6 +33,9 @@ const NewResource = () => {
                 setState(viewData);
             }).catch(e => console.log(e));
     }, []);
+
+    useDocumentTitle('New resource');
+
     return (
         <div >
             <PimsAppBar menu={MENU} />

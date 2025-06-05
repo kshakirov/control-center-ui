@@ -11,6 +11,7 @@ import {
 
 import TransformationSchemasView from '../../../views/syncModule/transformationSchemas/TransformationSchemas';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
 import useFavoriteContext from '../../hooks/useFavoriteContext';
 
 const FAVORITE_DATA = {
@@ -38,6 +39,8 @@ export default function TransformationSchemas() {
             .catch(e => console.log(e))
             .finally(() => setTransformationSchemasLoading(false));
     }, []);
+
+    useDocumentTitle('Transformation schemas');
 
     return <TransformationSchemasView
         menu={MENU}

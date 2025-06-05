@@ -19,6 +19,8 @@ import axios from 'axios';
 import AppBar from '../../../../views/common/appBar/AppBar';
 import ProductView from '../../../../views/entity/product/single/Product';
 
+import useDocumentTitle from '../../../hooks/useDocumentTitle';
+
 import {
     PRODUCT as MENU
 } from '../../../../navigation/menus';
@@ -74,6 +76,8 @@ export default function Product() {
         attributeSetId => loadData(id, attributeSetId), [id, loadData]);
 
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle(() => `Product #${id}`, [id]);
 
     return <>
         <AppBar menu={MENU} />

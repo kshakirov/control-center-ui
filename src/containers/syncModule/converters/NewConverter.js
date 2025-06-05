@@ -20,6 +20,8 @@ import {
 
 import ConverterView from '../../../views/syncModule/converter/Converter';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 const PARENT = {
     title: 'Converters',
     url: '/converters'
@@ -46,6 +48,8 @@ export default function NewConverter() {
     }), [navigate]);
 
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle('New converter');
 
     return <>
         <ConverterView

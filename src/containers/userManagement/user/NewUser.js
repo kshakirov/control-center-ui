@@ -5,6 +5,8 @@ import axios from 'axios';
 import UserView from '../../../views/userManagement/user/User.js';
 import PimsAppBar from '../../../views/common/appBar/AppBar';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 import {
     USER as MENU
 } from '../../../navigation/menus';
@@ -13,6 +15,7 @@ const NewUser = () => {
     let id = (window.location.pathname.split('/')[2]);
     const url = "/user-management/users/new";
     const [state, setState] = useState([[], []]);
+
     useEffect(() => {
         axios.get(url)
             .then(res => {
@@ -20,6 +23,9 @@ const NewUser = () => {
                 setState(viewData);
             }).catch(e => console.log(e));
     }, []);
+
+    useDocumentTitle('New user');
+
     return (
         <div >
             <PimsAppBar menu={MENU} />

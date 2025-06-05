@@ -24,6 +24,8 @@ import {
 
 import AttributeView from '../../../views/entity/attribute/Attribute';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 export default function Attribute() {
     const {
         id
@@ -77,6 +79,8 @@ export default function Attribute() {
     const close = useCallback(() => navigate(parentUrl), [navigate, parentUrl]);
 
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle(() => `AT - ${attribute.name || attribute.id}`, [attribute.name, attribute.id]);
 
     return <>
         <AttributeView

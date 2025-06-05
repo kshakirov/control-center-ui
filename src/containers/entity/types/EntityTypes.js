@@ -11,6 +11,7 @@ import {
 
 import EntityTypesView from '../../../views/entity/types/EntityTypes';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
 import useFavoriteContext from '../../hooks/useFavoriteContext';
 
 const FAVORITE_DATA = {
@@ -32,6 +33,8 @@ export default function EntityTypes() {
             .catch(e => console.log(e))
             .finally(() => setEntityTypesLoading(false));
     }, []);
+
+    useDocumentTitle('Entity types');
 
     return <EntityTypesView
         menu={MENU}

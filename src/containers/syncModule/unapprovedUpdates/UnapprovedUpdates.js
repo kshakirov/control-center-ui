@@ -23,6 +23,8 @@ import {
 import AppBar from '../../../views/common/appBar/AppBar';
 import UnapprovedUpdatesView from '../../../views/syncModule/unapprovedUpdates/UnapprovedUpdates';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 const BREADCRUMBS = [{
     key: 'unapprovedUpdates',
     title: 'Unapproved updates'
@@ -111,6 +113,9 @@ export default function UnapprovedUpdates() {
 
     const closeMessage = useCallback(() => setMessage(undefined), []);
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle(
+        () => `UU - ${unapprovedUpdates.stats?.operationName || unapprovedUpdates.id}`, [unapprovedUpdates.stats?.operationName, unapprovedUpdates.id]);
 
     return <>
         <AppBar menu={MENU} />

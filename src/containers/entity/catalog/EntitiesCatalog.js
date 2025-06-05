@@ -18,6 +18,7 @@ import EntitiesCatalogView, {
     DATA_DEFAULT_PAGINATION
 } from '../../../views/entity/catalog/EntitiesCatalog';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
 import useFavoriteContext from '../../hooks/useFavoriteContext';
 
 import catalogUtils from './utils/catalog';
@@ -310,6 +311,8 @@ export default function EntitiesCatalog() {
 
     const closeMessage = useCallback(() => setMessage(undefined), []);
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle(() => currentEntityType ? `${currentEntityType.name || currentEntityType.id} entities` : 'Entities', [currentEntityType]);
 
     return <>
         <EntitiesCatalogView

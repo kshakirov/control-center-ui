@@ -4,6 +4,8 @@ import axios from 'axios';
 import AboutView from '../../../views/system/about/./About.js';
 import PimsAppBar from '../../../views/common/appBar/AppBar';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 import {
     SYSTEM as MENU
 } from '../../../navigation/menus';
@@ -21,6 +23,8 @@ const AboutContainer = () => {
                 setState(aboutData);
             }).catch(e => console.log(e));
     }, []);
+
+    useDocumentTitle('About');
 
     return (
         <div>

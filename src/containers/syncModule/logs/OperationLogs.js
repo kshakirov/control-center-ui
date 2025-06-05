@@ -12,12 +12,16 @@ import {
 
 import LogsView from '../../../views/syncModule/logs/Logs';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 export default function OperationLogs() {
     const [searchParams] = useSearchParams();
     const [logsSearchParams] = useState(() => Array.from(searchParams.entries()).map(([key, value]) => ({
         key,
         value
     })));
+
+    useDocumentTitle('Operation logs');
 
     return <LogsView
         title="Operation logs"

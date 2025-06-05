@@ -5,6 +5,8 @@ import axios from 'axios';
 import OperationView from '../../../views/userManagement/operation/Operation.js';
 import PimsAppBar from '../../../views/common/appBar/AppBar';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 import {
     USER as MENU
 } from '../../../navigation/menus';
@@ -21,6 +23,8 @@ const Operation = () => {
                 setState(viewData);
             }).catch(e => console.log(e));
     }, [id]);
+
+    useDocumentTitle(() => `OP - ${state.operation?.name || id}`, [state.operation?.name, id]);
 
     return (
         <div >

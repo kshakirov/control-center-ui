@@ -11,6 +11,8 @@ import {
 
 import ConvertersView from '../../../views/syncModule/converters/Converters.js';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 export default function Converters() {
     const [convertersLoading, setConvertersLoading] = useState(true);
     const [converters, setConverters] = useState([]);
@@ -22,6 +24,8 @@ export default function Converters() {
             .catch(e => console.log(e))
             .finally(() => setConvertersLoading(false));
     }, []);
+
+    useDocumentTitle('Converters');
 
     return <ConvertersView
         menu={MENU}

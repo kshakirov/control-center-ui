@@ -23,6 +23,8 @@ import {
 
 import AttributeSetView from '../../../views/entity/attributeSet/AttributeSet';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 export default function NewAttributeSet() {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
@@ -81,6 +83,8 @@ export default function NewAttributeSet() {
     const close = useCallback(() => navigate(parentUrl), [navigate, parentUrl]);
 
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle('New attribute set');
 
     return <>
         <AttributeSetView

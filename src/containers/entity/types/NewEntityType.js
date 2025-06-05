@@ -20,6 +20,8 @@ import {
 
 import EntityTypeView from '../../../views/entity/type/EntityType';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 const PARENT = {
     title: 'Entity types',
     url: '/entity-types'
@@ -46,6 +48,8 @@ export default function NewEntityType() {
     }), [navigate]);
 
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle('New entity type');
 
     return <>
         <EntityTypeView

@@ -5,6 +5,8 @@ import axios from 'axios';
 import ResourceView from '../../../views/userManagement/resource/./Resource.js';
 import PimsAppBar from '../../../views/common/appBar/AppBar';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 import {
     USER as MENU
 } from '../../../navigation/menus';
@@ -21,6 +23,8 @@ const Resource = () => {
                 setState(resourceData);
             }).catch(e => console.log(e));
     }, [id]);
+
+    useDocumentTitle(() => `RS - ${state.resource?.name || id}`, [state.resource?.name, id]);
 
     return <div>
         <PimsAppBar menu={MENU} />

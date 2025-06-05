@@ -20,6 +20,8 @@ import {
 
 import FilterView from '../../../views/syncModule/filter/Filter';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 const PARENT = {
     title: 'Filters',
     url: '/filters'
@@ -46,6 +48,8 @@ export default function NewFilter() {
     }), [navigate]);
 
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle('New filter');
 
     return <>
         <FilterView

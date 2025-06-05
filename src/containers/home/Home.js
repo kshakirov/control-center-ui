@@ -12,6 +12,8 @@ import HomeView from '../../views/home/Dashboard';
 
 import UserContext from '../../context/UserContext';
 
+import useDocumentTitle from '../hooks/useDocumentTitle';
+
 import {
     createHomeMenu
 } from '../../navigation/menus';
@@ -49,6 +51,8 @@ export default function Home() {
 
         return data;
     }).catch(error => console.log('Remove favorite error:', error)), []);
+
+    useDocumentTitle('Home');
 
 	return <HomeView
 		menu={menu}

@@ -12,12 +12,16 @@ import {
 
 import LogsView from '../../../views/syncModule/logs/Logs';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 export default function ErrorLogs() {
     const [searchParams] = useSearchParams();
     const [logsSearchParams] = useState(() => Array.from(searchParams.entries()).map(([key, value]) => ({
         key,
         value
     })));
+
+    useDocumentTitle('Error logs');
 
     return <LogsView
         title="Error logs"

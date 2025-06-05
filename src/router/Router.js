@@ -12,7 +12,10 @@ import {
 
 import axios from "axios";
 
+import DocumentContext from '../context/DocumentContext';
 import UserContext from '../context/UserContext';
+
+import createDocumentContext from '../context/impl/createDocumentContext';
 import createUserContext from '../context/impl/createUserContext';
 
 import {
@@ -34,6 +37,7 @@ export default function Router() {
 
     const [authCheckInProgress, setAuthCheckInProgress] = useState(!isLoginPage);
     const [authenticated, setAuthenticated] = useState(isLoginPage || false);
+    const [documentContext, setDocumentContext] = useState(undefined);
     const [userContext, setUserContext] = useState(undefined);
 
     useEffect(() => {
@@ -45,6 +49,7 @@ export default function Router() {
             .then(({
                 data
             }) => {
+                setDocumentContext(createDocumentContext(data.env));
                 setUserContext(createUserContext(data.user));
                 setAuthenticated(true);
             })
@@ -63,7 +68,9 @@ export default function Router() {
         return <div>Redirecting to login page...</div>;
     }
 
-    return <UserContext.Provider value={userContext}>
-        <Routes>{renderedRoutes}</Routes>
-    </UserContext.Provider>
+    return <DocumentContext.Provider value={documentContext}>
+        <UserContext.Provider value={userContext}>
+            <Routes>{renderedRoutes}</Routes>
+        </UserContext.Provider>
+    </DocumentContext.Provider>;
 };

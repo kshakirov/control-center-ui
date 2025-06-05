@@ -22,6 +22,8 @@ import {
 
 import ExternalSystemView from '../../../views/syncModule/externalSystem/ExternalSystem';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 const PARENT = {
     title: 'External systems',
     url: '/external-systems'
@@ -69,6 +71,8 @@ export default function ExternalSystem() {
     }), [navigate]);
 
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle(() => `ES - ${externalSystem.name || externalSystem.id}`, [externalSystem.name, externalSystem.id]);
 
     return <>
         <ExternalSystemView

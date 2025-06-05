@@ -12,6 +12,8 @@ import axios from 'axios';
 
 import DataListView from '../../../views/container/DataList';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 import {
     USER as MENU
 } from '../../../navigation/menus';
@@ -63,6 +65,8 @@ export default function Rules({
             .catch(e => console.log(e))
             .finally(() => setRulesLoading(false));
     }, []);
+
+    useDocumentTitle('Rules');
 
     return <DataListView
         title="Rules"

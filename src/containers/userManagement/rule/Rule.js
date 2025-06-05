@@ -5,6 +5,8 @@ import axios from 'axios';
 import RuleView from '../../../views/userManagement/rule/Rule.js';
 import PimsAppBar from '../../../views/common/appBar/AppBar';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 import {
     USER as MENU
 } from '../../../navigation/menus';
@@ -44,6 +46,8 @@ const Rule = () => {
 				} */
 			}).catch(e => console.log(e));
 	}, [id]);
+
+    useDocumentTitle(() => `Rule - ${state.rule?.name || id}`, [state.rule?.name, id]);
 
 	return (
 		<div >

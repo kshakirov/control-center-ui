@@ -21,6 +21,8 @@ import {
 
 import SyncOperationView from '../../../views/syncModule/syncOperation/SyncOperation';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 const PARENT = {
     title: 'Sync operations',
     url: '/sync-operations'
@@ -75,10 +77,12 @@ export default function NewSyncOperation() {
 
     const closeError = useCallback(() => setError(undefined), []);
 
+    useDocumentTitle('New sync operation');
+
     return <>
         <SyncOperationView
             parent={PARENT}
-            title="New operation"
+            title="New sync operation"
             menu={MENU}
             loading={loading}
             autofillSlug

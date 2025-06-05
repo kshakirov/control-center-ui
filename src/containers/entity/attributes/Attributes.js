@@ -24,6 +24,7 @@ import AttributesView, {
     ALL_ENTITY_TYPE
 }  from '../../../views/entity/attributes/Attributes';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
 import useFavoriteContext from '../../hooks/useFavoriteContext';
 
 const createFavoriteContextData = (
@@ -116,6 +117,16 @@ export default function Attributes() {
 
     const closeMessage = useCallback(() => setMessage(undefined), []);
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle(() => {
+        if (entityTypeId === ALL_ENTITY_TYPE.id) {
+            return 'All attributes';
+        }
+
+        const entityType = entityTypes.find(entityType => entityType.id === entityTypeId);
+
+        return `${entityType?.name || entityType?.id || entityTypeId} attributes`;
+    }, [entityTypes, entityTypeId]);
 
     return <>
         <AttributesView

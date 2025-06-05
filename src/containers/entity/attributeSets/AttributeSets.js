@@ -24,6 +24,7 @@ import AttributeSetsView, {
     ALL_ENTITY_TYPE
 }  from '../../../views/entity/attributeSets/AttributeSets.js';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
 import useFavoriteContext from '../../hooks/useFavoriteContext';
 
 const createFavoriteContextData = (
@@ -101,6 +102,16 @@ export default function AttributeSets() {
     }, [entityTypeId]);
 
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle(() => {
+        if (entityTypeId === ALL_ENTITY_TYPE.id) {
+            return 'All attribute sets';
+        }
+
+        const entityType = entityTypes.find(entityType => entityType.id === entityTypeId);
+
+        return `${entityType?.name || entityType?.id || entityTypeId} attribute sets`;
+    }, [entityTypes, entityTypeId]);
 
     return <>
         <AttributeSetsView

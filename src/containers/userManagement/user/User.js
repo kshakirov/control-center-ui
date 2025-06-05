@@ -5,6 +5,8 @@ import axios from 'axios';
 import UserView from '../../../views/userManagement/user/User.js';
 import PimsAppBar from '../../../views/common/appBar/AppBar';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 import {
     USER as MENU
 } from '../../../navigation/menus';
@@ -44,6 +46,8 @@ const User = () => {
 				setState(viewData);
 			}).catch(e => console.log(e));
 	}, [id]);
+
+    useDocumentTitle(() => `User - ${state.user?.login || id}`, [state.user?.login, id]);
 
 	return <div>
 		<PimsAppBar menu={MENU} />

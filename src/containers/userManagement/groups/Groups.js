@@ -11,6 +11,8 @@ import axios from 'axios';
 
 import DataListView from '../../../views/container/DataList';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 import {
     USER as MENU
 } from '../../../navigation/menus';
@@ -50,6 +52,8 @@ export default function Groups({
             .catch(e => console.log(e))
             .finally(() => setGroupsLoading(false));
     }, []);
+
+    useDocumentTitle('Groups');
 
     return <DataListView
         title="Groups"

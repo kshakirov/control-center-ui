@@ -23,6 +23,8 @@ import {
 
 import EntityDetailsView from '../../../views/entity/details/EntityDetails';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 import catalogUtils from '../catalog/utils/catalog';
 import detailsUtils from './utils/details';
 
@@ -168,6 +170,8 @@ export default function EntityDetails() {
     
     const closeSuccess = useCallback(() => setSuccess(false), []);
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle(() => `Entity #${id}`, [id]);
 
     return <>
         <EntityDetailsView

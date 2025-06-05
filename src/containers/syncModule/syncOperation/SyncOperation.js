@@ -22,6 +22,8 @@ import {
 
 import SyncOperationView from '../../../views/syncModule/syncOperation/SyncOperation';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 const PARENT = {
     title: 'Sync operations',
     url: '/sync-operations'
@@ -223,6 +225,8 @@ export default function SyncOperation() {
 
     const closeMessage = useCallback(() => setMessage(undefined), []);
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle(() => `OP - ${syncOperation.name || syncOperation.id}`, [syncOperation.name, syncOperation.id]);
 
     return <>
         <SyncOperationView

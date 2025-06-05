@@ -5,6 +5,8 @@ import axios from 'axios';
 import OperationView from '../../../views/userManagement/operation/Operation.js';
 import PimsAppBar from '../../../views/common/appBar/AppBar';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 import {
     USER as MENU
 } from '../../../navigation/menus';
@@ -12,6 +14,7 @@ import {
 const NewOperation = () => {
     const url = "/user-management/auth-operations/new";
     const [state, setState] = useState([[], []]);
+
     useEffect(() => {
         axios.get(url)
             .then(res => {
@@ -19,6 +22,9 @@ const NewOperation = () => {
                 setState(viewData);
             }).catch(e => console.log(e));
     }, []);
+
+    useDocumentTitle('New operation');
+
     return (
         <div >
             <PimsAppBar menu={MENU} />

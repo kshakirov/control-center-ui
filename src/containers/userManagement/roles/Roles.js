@@ -12,6 +12,8 @@ import axios from 'axios';
 
 import DataListView from '../../../views/container/DataList';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 import {
     USER as MENU
 } from '../../../navigation/menus';
@@ -53,6 +55,8 @@ export default function Roles({
             .catch(e => console.log(e))
             .finally(() => setRolesLoading(false));
     }, []);
+
+    useDocumentTitle('Roles');
 
     return <DataListView
         title="Roles"

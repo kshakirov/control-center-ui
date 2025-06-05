@@ -11,6 +11,8 @@ import {
 
 import PipesView from '../../../views/syncModule/pipes/Pipes';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 export default function Pipes() {
     const [pipesLoading, setPipesLoading] = useState(true);
     const [pipes, setPipes] = useState([]);
@@ -30,6 +32,8 @@ export default function Pipes() {
             .catch(e => console.log(e))
             .finally(() => setPipesLoading(false));
     }, []);
+
+    useDocumentTitle('Pipes');
 
     return <PipesView
         menu={MENU}

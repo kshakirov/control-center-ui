@@ -5,6 +5,8 @@ import axios from 'axios';
 import GroupView from '../../../views/userManagement/group/./Group.js';
 import PimsAppBar from '../../../views/common/appBar/AppBar';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 import {
     USER as MENU
 } from '../../../navigation/menus';
@@ -21,6 +23,8 @@ const Group = () => {
                 setState(groupData);
             }).catch(e => console.log(e));
     }, [id]);
+
+    useDocumentTitle(() => `Group - ${id}`, [id]);
 
     return <div >
         <PimsAppBar menu={MENU} />

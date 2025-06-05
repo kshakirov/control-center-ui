@@ -7,6 +7,8 @@ import PimsAppBar from '../../../../views/common/appBar/AppBar';
 import LinearProgress from '@mui/material/LinearProgress';
 import Box from '@mui/material/Box';
 
+import useDocumentTitle from '../../../hooks/useDocumentTitle';
+
 import {
     PRODUCT as MENU
 } from '../../../../navigation/menus';
@@ -24,6 +26,8 @@ export default function PimsGroups(props) {
                 setState(t);
             }).catch(e => console.log(e));
     }, []);
+
+    useDocumentTitle('Products');
 
     if (state.hasOwnProperty("rows")) {
         return (

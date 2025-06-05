@@ -11,6 +11,8 @@ import {
 
 import FiltersView from '../../../views/syncModule/filters/Filters';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 export default function Filters() {
     const [filtersLoading, setFiltersLoading] = useState(true);
     const [filters, setFilters] = useState([]);
@@ -22,6 +24,8 @@ export default function Filters() {
             .catch(e => console.log(e))
             .finally(() => setFiltersLoading(false));
     }, []);
+
+    useDocumentTitle('Filters');
 
     return <FiltersView
         menu={MENU}

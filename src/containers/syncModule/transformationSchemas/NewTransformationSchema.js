@@ -21,6 +21,8 @@ import {
 
 import TransformationSchemaView from '../../../views/syncModule/transformationSchema/TransformationSchema';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 const PARENT = {
     title: 'Transformation schemas',
     url: '/transformation-schemas'
@@ -73,6 +75,8 @@ export default function NewTransformationSchema() {
         }) => data) : Promise.resolve([]),[]);
 
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle('New transformation schema');
 
     return <>
         <TransformationSchemaView

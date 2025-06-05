@@ -21,6 +21,8 @@ import {
 
 import PipeView from '../../../views/syncModule/pipe/Pipe';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 const PARENT = {
     title: 'Pipes',
     url: '/pipes'
@@ -66,6 +68,8 @@ export default function NewPipe() {
     }), [navigate]);
 
     const closeError = useCallback(() => setError(undefined), []);
+
+    useDocumentTitle('New pipe');
 
     return <>
         <PipeView

@@ -5,6 +5,8 @@ import axios from 'axios';
 import TopologiesView from '../../../views/system/topologies/Topologies.js';
 import PimsAppBar from '../../../views/common/appBar/AppBar';
 
+import useDocumentTitle from '../../hooks/useDocumentTitle';
+
 import {
     SYSTEM as MENU
 } from '../../../navigation/menus';
@@ -21,6 +23,8 @@ const TopologiesContainer = () => {
                 setState(topologiesData);
             }).catch(e => console.log(e));
     }, []);
+
+    useDocumentTitle('Topologies');
 
     return (
         <div>
