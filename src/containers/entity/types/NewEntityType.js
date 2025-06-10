@@ -7,16 +7,15 @@ import {
     useNavigate
 } from 'react-router-dom';
 
-import {
-    Alert,
-    Snackbar
-} from '@mui/material';
-
 import axios from 'axios';
 
 import {
     ENTITY as MENU
 } from '../../../navigation/menus';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 import EntityTypeView from '../../../views/entity/type/EntityType';
 
@@ -30,7 +29,7 @@ const PARENT = {
 export default function NewEntityType() {
     const navigate = useNavigate();
 
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
     const [initialEntityType] = useState({});
 
     const save = useCallback(data => {
@@ -40,14 +39,17 @@ export default function NewEntityType() {
             }) => navigate({
                 pathname: `/entity-types/${data?.id || ''}`
             }))
-            .catch(e => setError(e.response?.data?.error || e.message));
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }));
     }, [navigate]);
 
     const close = useCallback(() => navigate({
         pathname: '/entity-types'
     }), [navigate]);
 
-    const closeError = useCallback(() => setError(undefined), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle('New entity type');
 
@@ -60,8 +62,9 @@ export default function NewEntityType() {
             entityType={initialEntityType}
             onSave={save}
             onClose={close} />
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 };

@@ -9,16 +9,15 @@ import {
     useSearchParams
 } from 'react-router-dom';
 
-import {
-    Alert,
-    Snackbar
-} from '@mui/material';
-
 import axios from 'axios';
 
 import {
     ENTITY as MENU
 } from '../../../navigation/menus';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 import AttributesView, {
     ALL_ENTITY_TYPE
@@ -53,9 +52,8 @@ const createFavoriteContextData = (
 
 export default function Attributes() {
     const [searchParams, setSearchParams] = useSearchParams();
-    
-    const [message, setMessage] = useState(undefined);
-    const [error, setError] = useState(undefined);
+
+    const [messageData, setMessageData] = useState(undefined);
 
     const [entityTypesLoading, setEntityTypesLoading] = useState(true);
     const [entityTypes, setEntityTypes] = useState([]);
@@ -91,11 +89,17 @@ export default function Attributes() {
         .then(({
             data
         }) => {
-            setMessage(data?.message);
+            setMessageData({
+                severity: MESSAGE_SEVERITY.INFO,
+                text: data?.message
+            });
             return data;
         })
         .catch(error => {
-            setError(error.response?.data?.error || error.message);
+            setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            });
             throw error;
         }), []);
 
@@ -103,7 +107,10 @@ export default function Attributes() {
         setEntityTypesLoading(true);
         axios.get('/entity-types/shorten')
             .then(res => setEntityTypes(res.data))
-            .catch(error => setError(error.response?.data?.error || error.message))
+            .catch(error => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            }))
             .finally(() => setEntityTypesLoading(false));
     }, []);
 
@@ -111,12 +118,14 @@ export default function Attributes() {
         setAttributesLoading(true);
         axios.get(entityTypeId !== ALL_ENTITY_TYPE.id ? `/attributes/entity-type/${entityTypeId}` : '/attributes')
             .then(res => setAttributes(res.data))
-            .catch(error => setError(error.response?.data?.error || error.message))
+            .catch(error => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            }))
             .finally(() => setAttributesLoading(false));
     }, [entityTypeId]);
 
-    const closeMessage = useCallback(() => setMessage(undefined), []);
-    const closeError = useCallback(() => setError(undefined), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle(() => {
         if (entityTypeId === ALL_ENTITY_TYPE.id) {
@@ -139,11 +148,9 @@ export default function Attributes() {
             entityTypeId={entityTypeId}
             onEntityTypeIdChange={onEntityTypeIdChange}
             onUpdateAttributeEnums={updateAttributeEnums} />
-        <Snackbar open={!!message} autoHideDuration={6000} onClose={closeMessage}>
-            <Alert severity="info" variant="filled" onClose={closeMessage}>{message}</Alert>
-        </Snackbar>
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 }

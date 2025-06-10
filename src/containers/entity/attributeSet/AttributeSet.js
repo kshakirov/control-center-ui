@@ -11,16 +11,15 @@ import {
     useNavigate
 } from 'react-router-dom';
 
-import {
-    Alert,
-    Snackbar
-} from '@mui/material';
-
 import axios from 'axios';
 
 import {
     ENTITY as MENU
 } from '../../../navigation/menus';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 import AttributeSetView from '../../../views/entity/attributeSet/AttributeSet';
 
@@ -34,7 +33,7 @@ export default function AttributeSet() {
     const navigate = useNavigate();
 
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
     const [attributeSet, setAttributeSet] = useState(() => ({
         id: id
     }));
@@ -71,7 +70,10 @@ export default function AttributeSet() {
                 setUsers(data?.users || []);
                 setUserRoles(data?.roles || []);
             })
-            .catch(e => setError(e.response?.data?.error || e.message))
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }))
             .finally(() => setLoading(false));
     }, [id]);
 
@@ -89,13 +91,20 @@ export default function AttributeSet() {
                     ...rawAttributeSet,
                     ...responseData.attributeSet
                 });
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.SUCCESS,
+                    text: 'Successfully saved'
+                });
             })
-            .catch(e => setError(e.response?.data?.error || e.message));
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }));
     }, []);
 
     const close = useCallback(() => navigate(parentUrl), [navigate, parentUrl]);
 
-    const closeError = useCallback(() => setError(undefined), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle(() => `AS - ${attributeSet.name || attributeSet.id}`, [attributeSet.name, attributeSet.id]);
 
@@ -115,8 +124,9 @@ export default function AttributeSet() {
             attributeChainAttributesResolver={attributeChainAttributesResolver}
             onSave={save}
             onClose={close} />
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 };

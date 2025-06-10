@@ -9,16 +9,15 @@ import {
     useNavigate
 } from 'react-router-dom';
 
-import {
-    Alert,
-    Snackbar
-} from '@mui/material';
-
 import axios from 'axios';
 
 import {
     SYNC as MENU
 } from '../../../navigation/menus';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 import TransformationSchemaView from '../../../views/syncModule/transformationSchema/TransformationSchema';
 
@@ -36,8 +35,7 @@ export default function TransformationSchema() {
     const navigate = useNavigate();
 
     const [loading, setLoading] = useState(true);
-    const [message, setMessage] = useState(undefined);
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
     const [transformationSchema, setTransformationSchema] = useState(() => ({
         id: id
     }));
@@ -61,7 +59,10 @@ export default function TransformationSchema() {
                 setTargetEntityTypeAttributes(data?.targetEntityTypeAttributes || []);
                 setConverters(data?.converters || []);
             })
-            .catch(e => setError(e.response?.data?.error || e.message))
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }))
             .finally(() => setLoading(false));
     }, [id]);
 
@@ -69,11 +70,20 @@ export default function TransformationSchema() {
         return axios.post('/sync-module/transformation-schemas', data)
             .then(({
                 data: responseData
-            }) => responseData?.transformationSchema && setTransformationSchema({
-                ...(rawData || {}),
-                ...responseData.transformationSchema
-            }))
-            .catch(error => setError(error.response?.data?.error || error.message));
+            }) => {
+                responseData?.transformationSchema && setTransformationSchema({
+                    ...(rawData || {}),
+                    ...responseData.transformationSchema
+                });
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.SUCCESS,
+                    text: 'Successfully saved'
+                });
+            })
+            .catch(error => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            }));
     }, []);
 
     const copy = useCallback(() => {
@@ -89,8 +99,7 @@ export default function TransformationSchema() {
             data
         }) => data) : Promise.resolve([]), []);
 
-    const closeMessage = useCallback(() => setMessage(undefined), []);
-    const closeError = useCallback(() => setError(undefined), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle(() => `TS - ${transformationSchema.name || transformationSchema.id}`, [transformationSchema.name, transformationSchema.id]);
 
@@ -109,11 +118,9 @@ export default function TransformationSchema() {
             onCopy={copy}
             onClose={close}
             entityTypeAttributesResolver={entityTypeAttributesResolver} />
-        <Snackbar open={!!message} autoHideDuration={6000} onClose={closeMessage}>
-            <Alert severity="info" variant="filled" onClose={closeMessage}>{message}</Alert>
-        </Snackbar>
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 };

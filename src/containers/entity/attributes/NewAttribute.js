@@ -10,16 +10,15 @@ import {
     useNavigate
 } from 'react-router-dom';
 
-import {
-    Alert,
-    Snackbar
-} from '@mui/material';
-
 import axios from 'axios';
 
 import {
     ENTITY as MENU
 } from '../../../navigation/menus';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 import AttributeView from '../../../views/entity/attribute/Attribute';
 
@@ -35,7 +34,7 @@ export default function NewAttribute() {
     } : {});
 
     const [loading, setLoading] = useState(true)
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
     const [validators, setValidators] = useState([]);
     const [entityTypes, setEntityTypes] = useState([]);
     const [vbrEntityTypes, setVBREntityTypes] = useState({});
@@ -55,7 +54,10 @@ export default function NewAttribute() {
                 setEntityTypes(res.data?.entityTypes || []);
                 setVBREntityTypes(res.data?.vbrEntityTypes || {});
             })
-            .catch(e => setError(e.response?.data?.error || e.message))
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }))
             .finally(() => setLoading(false));
     }, []);
 
@@ -67,12 +69,15 @@ export default function NewAttribute() {
                 pathname: `/attributes/${data?.attribute?.id || ''}`,
                 search: entityTypeId ? `entityTypeId=${entityTypeId}` : ''
             }))
-            .catch(e => setError(e.response?.data?.error || e.message));
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }));
     }, [navigate, entityTypeId]);
 
     const close = useCallback(() => navigate(parentUrl), [navigate, parentUrl]);
 
-    const closeError = useCallback(() => setError(undefined), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle('New attribute');
 
@@ -89,8 +94,9 @@ export default function NewAttribute() {
             vbrEntityTypes={vbrEntityTypes}
             onSave={save}
             onClose={close} />
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 };

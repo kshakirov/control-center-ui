@@ -10,14 +10,16 @@ import {
 
 import {
     Stack,
-    IconButton,
-    Snackbar,
-    Alert
+    IconButton
 } from '@mui/material';
 
 import {
     Refresh as RefreshIcon
 } from '@mui/icons-material';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../../../common/Message';
 
 import attributeValueTypeUtils from '../../../../../entity/attribute/utils/valueType';
 
@@ -53,8 +55,8 @@ export default function RunSince({
     onChange = () => {},
     onRefreshLastRun
 }) {
+    const [messageData, setMessageData] = useState(undefined);
     const [refreshingLastRun, setRefreshingLastRun] = useState(false);
-    const [refreshedLastRun, setRefreshedLastRun] = useState(null);
     const [useCustomLastRunField, setUseCustomLastRunField] = useState(false);
     const [attributesForCustomLastRunField, setAttributesForCustomLastRunField] = useState([]);
     const [customLastRunAttributeId, setCustomLastRunAttributeId] = useState(``);
@@ -110,7 +112,10 @@ export default function RunSince({
             runSince: sinceUtils.create(checkedLastRun, syncOperation.runSince)
         });
 
-        setRefreshedLastRun(dateUtils.formatDateTime(checkedLastRun));
+        setMessageData({
+            severity: MESSAGE_SEVERITY.INFO,
+            text: `Last run was updated to ${dateUtils.formatDateTime(checkedLastRun)}`
+        });
     }, [syncOperation.runSince, onChange]);
 
     const refreshLastRun = useCallback(() => {
@@ -132,7 +137,7 @@ export default function RunSince({
         }
     }, [onRefreshLastRun, updateOperationLastRun]);
 
-    const clearRefreshedLastRun = useCallback(() => setRefreshedLastRun(null), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     return <Stack spacing={1}>
         <Stack spacing={1} direction="row">
@@ -193,10 +198,9 @@ export default function RunSince({
                 onChange={setCustomLastRunAttributeId}
             />
         </Stack>
-        <Snackbar open={!!refreshedLastRun} autoHideDuration={3000} onClose={clearRefreshedLastRun}>
-            <Alert severity="info" variant="filled" onClose={clearRefreshedLastRun}>
-                Last run was updated to {refreshedLastRun}
-            </Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </Stack>;
 }

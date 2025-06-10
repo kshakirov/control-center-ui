@@ -4,16 +4,15 @@ import {
     useCallback
 } from 'react';
 
-import {
-    Alert,
-    Snackbar
-} from '@mui/material';
-
 import axios from 'axios';
 
 import {
     SYNC as MENU
 } from '../../../navigation/menus';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 import SyncOperationsView from '../../../views/syncModule/syncOperations/SyncOperations';
 
@@ -21,7 +20,7 @@ import useDocumentTitle from '../../hooks/useDocumentTitle';
 
 export default function SyncOperations() {
     const [syncOperationsLoading, setSyncOperationsLoading] = useState(true);
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
     const [syncOperations, setSyncOperations] = useState([]);
     const [pipes, setPipes] = useState([]);
     const [entityTypes, setEntityTypes] = useState([]);
@@ -36,11 +35,14 @@ export default function SyncOperations() {
                 setEntityTypes(res.data?.entityTypes || []);
                 setPipes(res.data?.pipes || []);
             })
-            .catch(error => setError(error.response?.data?.error || error.message))
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }))
             .finally(() => setSyncOperationsLoading(false));
     }, []);
 
-    const closeError = useCallback(() => setError(undefined), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle('Sync operations');
 
@@ -52,8 +54,9 @@ export default function SyncOperations() {
             pipes={pipes}
             entityTypes={entityTypes}
             directions={directions} />
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 }

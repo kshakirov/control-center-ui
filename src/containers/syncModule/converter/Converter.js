@@ -9,16 +9,15 @@ import {
     useNavigate
 } from 'react-router-dom';
 
-import {
-    Alert,
-    Snackbar
-} from '@mui/material';
-
 import axios from 'axios';
 
 import {
     SYNC as MENU
 } from '../../../navigation/menus';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 import ConverterView from '../../../views/syncModule/converter/Converter';
 
@@ -36,7 +35,7 @@ export default function Converter() {
     const navigate = useNavigate();
 
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
     const [converter, setConverter] = useState(() => ({
         id: id
     }));
@@ -57,7 +56,10 @@ export default function Converter() {
                     id: id
                 });
             })
-            .catch(e => setError(e.response?.data?.error || e.message))
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }))
             .finally(() => setLoading(false));
     }, [id]);
 
@@ -65,11 +67,20 @@ export default function Converter() {
         return axios.post('/sync-module/converters', data)
             .then(({
                 data: responseData
-            }) => responseData?.converter && setConverter({
-                ...(rawData || {}),
-                ...responseData.converter
-            }))
-            .catch(e => setError(e.response?.data?.error || e.message));
+            }) => {
+                responseData?.converter && setConverter({
+                    ...(rawData || {}),
+                    ...responseData.converter
+                });
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.SUCCESS,
+                    text: 'Successfully saved'
+                });
+            })
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }));
     }, []);
 
     const close = useCallback(() => navigate({
@@ -92,7 +103,10 @@ export default function Converter() {
             }) => data?.fileName)
             .catch(error => {
                 if (error.response?.status !== 409) {
-                    setError(error.response?.data?.error || error.message);
+                    setMessageData({
+                        severity: MESSAGE_SEVERITY.ERROR,
+                        text: error.response?.data?.error || error.message
+                    });
                 }
 
                 throw error;
@@ -109,7 +123,10 @@ export default function Converter() {
                 data
             }) => data)
             .catch(error => {
-                setError(error.response?.data?.error || error.message);
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: error.response?.data?.error || error.message
+                });
                 throw error;
             });
     }, [converter.id]);
@@ -120,7 +137,10 @@ export default function Converter() {
                 data
             }) => data?.files || [])
             .catch(error => {
-                setError(error.response?.data?.error || error.message);
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: error.response?.data?.error || error.message
+                });
                 throw error;
             });
     }, [converter.id]);
@@ -143,7 +163,10 @@ export default function Converter() {
                 fileName: fileName
             }))
             .catch(error => {
-                setError(error.response?.data?.error || error.message);
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: error.response?.data?.error || error.message
+                });
                 throw error;
             });
     }, [converter.id]);
@@ -156,12 +179,15 @@ export default function Converter() {
             }
         })
             .catch(error => {
-                setError(error.response?.data?.error || error.message);
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: error.response?.data?.error || error.message
+                });
                 throw error;
             });
     }, [converter.id]);
 
-    const closeError = useCallback(() => setError(undefined), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle(() => `CN - ${converter.name || converter.id}`, [converter.name, converter.id]);
 
@@ -179,8 +205,9 @@ export default function Converter() {
             onRefreshFiles={refreshFiles}
             onDownloadFile={downloadFile}
             onDeleteFile={deleteFile} />
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 };

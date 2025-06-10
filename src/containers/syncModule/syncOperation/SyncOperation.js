@@ -9,16 +9,15 @@ import {
     useNavigate
 } from 'react-router-dom';
 
-import {
-    Alert,
-    Snackbar
-} from '@mui/material';
-
 import axios from 'axios';
 
 import {
     SYNC as MENU
 } from '../../../navigation/menus';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 import SyncOperationView from '../../../views/syncModule/syncOperation/SyncOperation';
 
@@ -44,8 +43,7 @@ export default function SyncOperation() {
     const navigate = useNavigate();
 
     const [loading, setLoading] = useState(true);
-    const [message, setMessage] = useState(undefined);
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
     const [syncOperation, setSyncOperation] = useState(() => ({
         id: id
     }));
@@ -83,7 +81,10 @@ export default function SyncOperation() {
                 setOperations(data?.operations || []);
                 setFileValidators(data?.fileValidators || []);
             })
-            .catch(e => setError(e.response?.data?.error || e.message))
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }))
             .finally(() => setLoading(false));
     }, [id]);
 
@@ -91,12 +92,21 @@ export default function SyncOperation() {
         return axios.put(getSaveUrl(data, rawData), data)
             .then(({
                 data: responseData
-            }) => responseData?.operation && setSyncOperation({
-                ...(rawData || {}),
-                ...responseData.operation
-            }))
+            }) => {
+                responseData?.operation && setSyncOperation({
+                    ...(rawData || {}),
+                    ...responseData.operation
+                });
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.SUCCESS,
+                    text: 'Successfully saved'
+                });
+            })
             .catch(error => {
-                setError(error.response?.data?.error || error.message);
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: error.response?.data?.error || error.message
+                });
                 throw error;
             });
     }, []);
@@ -107,9 +117,15 @@ export default function SyncOperation() {
         return axios.post(url, data)
             .then(({
                 data
-            }) => setMessage(data?.message || 'Success'))
+            }) => setMessageData({
+                severity: MESSAGE_SEVERITY.INFO,
+                text: data?.message || 'Success'
+            }))
             .catch(error => {
-                setError(error.response?.data?.error || error.message);
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: error.response?.data?.error || error.message
+                });
                 throw error;
             });
     }, []);
@@ -120,7 +136,10 @@ export default function SyncOperation() {
                 data
             }) => data || 0)
             .catch(error => {
-                setError(error.response?.data?.error || error.message);
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: error.response?.data?.error || error.message
+                });
                 throw error;
             });
     }, [syncOperation.id]);
@@ -145,7 +164,10 @@ export default function SyncOperation() {
             }) => data?.fileName)
             .catch(error => {
                 if (error.response?.status !== 409) {
-                    setError(error.response?.data?.error || error.message);
+                    setMessageData({
+                        severity: MESSAGE_SEVERITY.ERROR,
+                        text: error.response?.data?.error || error.message
+                    });
                 }
 
                 throw error;
@@ -165,7 +187,10 @@ export default function SyncOperation() {
                 data
             }) => data)
             .catch(error => {
-                setError(error.response?.data?.error || error.message);
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: error.response?.data?.error || error.message
+                });
                 throw error;
             });
     }, [syncOperation.id]);
@@ -178,7 +203,10 @@ export default function SyncOperation() {
                 data
             }) => data?.files || [])
             .catch(error => {
-                setError(error.response?.data?.error || error.message);
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: error.response?.data?.error || error.message
+                });
                 throw error;
             });
     }, [syncOperation.id]);
@@ -202,7 +230,10 @@ export default function SyncOperation() {
                 fileName: fileName
             }))
             .catch(error => {
-                setError(error.response?.data?.error || error.message);
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: error.response?.data?.error || error.message
+                });
                 throw error;
             });
     }, [syncOperation.id]);
@@ -218,13 +249,15 @@ export default function SyncOperation() {
             }
         })
             .catch(error => {
-                setError(error.response?.data?.error || error.message);
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: error.response?.data?.error || error.message
+                });
                 throw error;
             });
     }, [syncOperation.id]);
 
-    const closeMessage = useCallback(() => setMessage(undefined), []);
-    const closeError = useCallback(() => setError(undefined), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle(() => `OP - ${syncOperation.name || syncOperation.id}`, [syncOperation.name, syncOperation.id]);
 
@@ -251,11 +284,9 @@ export default function SyncOperation() {
             onRefreshFiles={refreshFiles}
             onDownloadFile={downloadFile}
             onDeleteFile={deleteFile} />
-        <Snackbar open={!!message} autoHideDuration={6000} onClose={closeMessage}>
-            <Alert severity="info" variant="filled" onClose={closeMessage}>{message}</Alert>
-        </Snackbar>
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 };

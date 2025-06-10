@@ -5,9 +5,7 @@ import {
 } from "react";
 
 import {
-    Alert,
     Stack,
-    Snackbar,
     IconButton,
     Tooltip
 } from '@mui/material';
@@ -26,6 +24,10 @@ import {
     PlayCircleFilledWhite as PlayCircleFilledWhiteIcon
 } from '@mui/icons-material';
 
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../common/Message';
+
 import axios from 'axios';
 
 const linkComponentRenderer = to => forwardRef((props, ref) => <Link ref={ref} to={to} {...props} role={undefined} />);
@@ -43,12 +45,14 @@ export default function OperationStatusValue({
     const syncOperationId = children?.syncOperationId;
 
     const [processing, setProcessing] = useState(false);
-    const [message, setMessage] = useState(undefined);
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
 
     const replay = useCallback(() => {
         if (!operationId || !syncOperationId || syncOperationId <= 0) {
-            setMessage(`Replay is not allowed. Operation id - ${operationId}, Sync operation id - ${syncOperationId}`);
+            setMessageData({
+                severity: MESSAGE_SEVERITY.INFO,
+                text: `Replay is not allowed. Operation id - ${operationId}, Sync operation id - ${syncOperationId}`
+            });
             return;
         }
 
@@ -61,13 +65,18 @@ export default function OperationStatusValue({
             }
         }).then(({
             data
-        }) => setMessage(data?.message || 'Success'))
-        .catch(error => setError(error.response?.data?.error || error.message))
+        }) => setMessageData({
+            severity: MESSAGE_SEVERITY.INFO,
+            text: data?.message || 'Success'
+        }))
+        .catch(error => setMessageData({
+            severity: MESSAGE_SEVERITY.ERROR,
+            text: error.response?.data?.error || error.message
+        }))
         .finally(() => setProcessing(false));
     }, [operationId, syncOperationId]);
-
-    const closeMessage = useCallback(() => setMessage(undefined), []);
-    const closeError = useCallback(() => setError(undefined), []);
+        
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     return <>
         <Stack direction="row">
@@ -99,12 +108,9 @@ export default function OperationStatusValue({
                 </IconButton>
             </Tooltip>}
         </Stack>
-        
-        <Snackbar open={!!message} autoHideDuration={6000} onClose={closeMessage}>
-            <Alert severity="info" variant="filled" onClose={closeMessage}>{message}</Alert>
-        </Snackbar>
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 }

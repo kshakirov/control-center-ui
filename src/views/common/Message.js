@@ -3,7 +3,8 @@ import {
 } from 'react';
 
 import {
-    Alert
+    Alert,
+    Snackbar
 } from '@mui/material';
 
 const SEVERITY = {
@@ -25,5 +26,11 @@ export default function Message({
 }) {
     const closeMessage = useCallback(() => onClose && onClose(), [onClose]);
 
-    return severity !== SEVERITY.NONE ? <Alert severity={severity} onClose={closeMessage}>{text}</Alert> : <></>;
-}
+    if (severity === SEVERITY.NONE) {
+        return <></>;
+    }
+
+    return <Snackbar open autoHideDuration={6000} onClose={closeMessage}>
+        <Alert severity={severity} variant="filled" onClose={closeMessage}>{text}</Alert>
+    </Snackbar>;
+};

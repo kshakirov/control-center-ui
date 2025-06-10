@@ -10,16 +10,15 @@ import {
     useNavigate
 } from 'react-router-dom';
 
-import {
-    Alert,
-    Snackbar
-} from '@mui/material';
-
 import axios from 'axios';
 
 import {
     ENTITY as MENU
 } from '../../../navigation/menus';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 import AttributeSetView from '../../../views/entity/attributeSet/AttributeSet';
 
@@ -35,7 +34,7 @@ export default function NewAttributeSet() {
     } : {});
 
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
     const [entityType, setEntityType] = useState(undefined);
     const [attributes, setAttributes] = useState([]);
     const [tabs, setTabs] = useState([]);
@@ -60,7 +59,10 @@ export default function NewAttributeSet() {
                 setTabs(data?.tabs || []);
                 setFilters(data?.filters || []);
             })
-            .catch(e => setError(e.response?.data?.error || e.message))
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }))
             .finally(() => setLoading(false));
     }, [entityTypeId]);
 
@@ -77,12 +79,15 @@ export default function NewAttributeSet() {
                 pathname: `/attribute-sets/${data?.attributeSet?.id || ''}`,
                 search: entityTypeId ? `entityTypeId=${entityTypeId}` : ''
             }))
-            .catch(e => setError(e.response?.data?.error || e.message));
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }));
     }, [navigate, entityTypeId]);
 
     const close = useCallback(() => navigate(parentUrl), [navigate, parentUrl]);
 
-    const closeError = useCallback(() => setError(undefined), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle('New attribute set');
 
@@ -101,8 +106,9 @@ export default function NewAttributeSet() {
             attributeChainAttributesResolver={attributeChainAttributesResolver}
             onSave={save}
             onClose={close} />
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 };

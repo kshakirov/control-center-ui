@@ -11,16 +11,15 @@ import {
     useNavigate
 } from 'react-router-dom';
 
-import {
-    Alert,
-    Snackbar
-} from '@mui/material';
-
 import axios from 'axios';
 
 import {
     ENTITY as MENU
 } from '../../../navigation/menus';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 import AttributeView from '../../../views/entity/attribute/Attribute';
 
@@ -34,7 +33,7 @@ export default function Attribute() {
     const navigate = useNavigate();
 
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
     const [attribute, setAttribute] = useState(() => ({
         id: id
     }));
@@ -64,7 +63,10 @@ export default function Attribute() {
                 setEntityTypes(data?.entityTypes || []);
                 setVBREntityTypes(data?.vbrEntityTypes || {});
             })
-            .catch(e => setError(e.response?.data?.error || e.message))
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }))
             .finally(() => setLoading(false));
     }, [id]);
 
@@ -72,13 +74,22 @@ export default function Attribute() {
         return axios.post('/attributes', data)
             .then(({
                 data
-            }) => data?.attribute && setAttribute(data.attribute))
-            .catch(e => setError(e.response?.data?.error || e.message));
+            }) => {
+                data?.attribute && setAttribute(data.attribute);
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.SUCCESS,
+                    text: 'Successfully saved'
+                });
+            })
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }));
     }, []);
 
     const close = useCallback(() => navigate(parentUrl), [navigate, parentUrl]);
 
-    const closeError = useCallback(() => setError(undefined), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle(() => `AT - ${attribute.name || attribute.id}`, [attribute.name, attribute.id]);
 
@@ -94,8 +105,9 @@ export default function Attribute() {
             vbrEntityTypes={vbrEntityTypes}
             onSave={save}
             onClose={close} />
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 };

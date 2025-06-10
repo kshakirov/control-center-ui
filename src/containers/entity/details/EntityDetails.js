@@ -13,13 +13,12 @@ import {
 import axios from 'axios';
 
 import {
-    Alert,
-    Snackbar
-} from '@mui/material';
-
-import {
     ENTITY as MENU
 } from '../../../navigation/menus';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 import EntityDetailsView from '../../../views/entity/details/EntityDetails';
 
@@ -37,8 +36,7 @@ export default function EntityDetails() {
     const navigate = useNavigate();
 
     const [loading, setLoading] = useState(true);
-    const [success, setSuccess] = useState(false);
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
     const [entity, setEntity] = useState(() => ({
         id: id
     }));
@@ -64,7 +62,10 @@ export default function EntityDetails() {
             setCustomMasks(data?.customMasks || []);
         })
         .catch(e => {
-            setError(e.response?.data?.error || e.message);
+            setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            });
             setEntity({
                 id: id
             });
@@ -91,7 +92,10 @@ export default function EntityDetails() {
     const loadCustomMasksData = useCallback(() => catalogUtils
         .loadMasksData(entityTypeId, -1, customMasks)
         .catch(error => {
-            setError(error.response?.data?.error || error.message);
+            setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            });
             throw error;
         }), [entityTypeId, customMasks]);
 
@@ -104,14 +108,20 @@ export default function EntityDetails() {
                 data
             }) => data)
             .catch(error => {
-                setError(error.response?.data?.error || error.message);
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: error.response?.data?.error || error.message
+                });
                 throw error;
             });
     }, [id]);
 
     const loadEntities = useCallback((...args) => catalogUtils.loadData(...args)
         .catch(error => {
-            setError(error.response?.data?.error || error.message);
+            setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            });
             throw error;
         }), []);
 
@@ -123,7 +133,10 @@ export default function EntityDetails() {
         })
             .then(detailsUtils.parseDownloadResponse)
             .catch(error => {
-                setError(error.response?.data?.error || error.message);
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: error.response?.data?.error || error.message
+                });
                 throw error;
             });
     }, []);
@@ -152,9 +165,15 @@ export default function EntityDetails() {
                 data: responseData
             }) => {
                 setEntity(entity => detailsUtils.prepareEntityAfterSave(entity, changedAttributes, responseData.dataToReload || {}));
-                setSuccess(true);
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.SUCCESS,
+                    text: 'Entity updated'
+                });
             })
-            .catch(e => setError(e.response?.data?.error || e.message));
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }));
     }, [entityTypeId, id, currentAttributeSetId, customMasks]);
 
     const close = useCallback(() => navigate({
@@ -165,11 +184,13 @@ export default function EntityDetails() {
     const del = useCallback(() => {
         return axios.delete(`/entity/entity-type/${entityTypeId}/entities/${id}`)
             .then(() => close())
-            .catch(e => setError(e.response?.data?.error || e.message));
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }));
     }, [entityTypeId, id, close]);
     
-    const closeSuccess = useCallback(() => setSuccess(false), []);
-    const closeError = useCallback(() => setError(undefined), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle(() => `Entity #${id}`, [id]);
 
@@ -194,11 +215,9 @@ export default function EntityDetails() {
             onSave={save}
             onDelete={del}
             onClose={close} />
-        <Snackbar open={success} autoHideDuration={6000} onClose={closeSuccess}>
-            <Alert severity="success" variant="filled" onClose={closeSuccess}>Entity updated</Alert>
-        </Snackbar>
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 }

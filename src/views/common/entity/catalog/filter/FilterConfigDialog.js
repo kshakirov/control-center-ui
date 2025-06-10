@@ -5,7 +5,6 @@ import {
 } from 'react';
 
 import {
-    Alert,
     Box,
     Button,
     Dialog,
@@ -13,13 +12,16 @@ import {
     DialogContent,
     DialogActions,
     Stack,
-    Snackbar,
     Tooltip
 } from '@mui/material';
 
 import {
     DateRangePicker
 } from 'react-date-range';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../Message';
 
 import FormControlInput from '../../../FormControlInput';
 import SingleSelect from '../../../SingleSelect';
@@ -127,7 +129,7 @@ export default function FilterConfigDialog({
     });
 
     const [valuesDataToSelect, setValuesDataToSelect] = useState(undefined);
-    const [valuesDataError, setValuesDataError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
 
     const operators = useMemo(() => filterUtils.prepareOperators(column.type), [column.type]);
     const hasInOperator = useMemo(() => operators.includes(filterUtils.OPERATORS.IN), [operators])
@@ -173,11 +175,17 @@ export default function FilterConfigDialog({
             } else if (result?.headers?.length === 1) {
                 applyValues(result.values[result.headers[0].id]);
             } else {
-                setValuesDataError('Unsupported file format');
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: 'Unsupported file format'
+                });
             }
-        }).catch(error => setValuesDataError(error.response?.data?.error || error.message || error)), [applyValues]);
+        }).catch(error => setMessageData({
+            severity: MESSAGE_SEVERITY.ERROR,
+            text: error.response?.data?.error || error.message || error
+        })), [applyValues]);
 
-    const closeValuesDataError = useCallback(() => setValuesDataError(undefined), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     const clear = useCallback(() => onChange && onChange(undefined), [onChange]);
     const search = useCallback(() => onChange && onChange(localFilter), [onChange, localFilter]);
@@ -239,8 +247,9 @@ export default function FilterConfigDialog({
             valuesData={valuesDataToSelect}
             onSelect={applyValues}
             onClose={() => setValuesDataToSelect(undefined)} />}
-        <Snackbar open={!!valuesDataError} autoHideDuration={6000} onClose={closeValuesDataError}>
-            <Alert severity="error" variant="filled" onClose={closeValuesDataError}>{valuesDataError}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 }

@@ -9,9 +9,7 @@ import {
 } from 'react-router-dom';
 
 import {
-    Container,
-    Alert,
-    Snackbar
+    Container
 } from '@mui/material';
 
 import axios from 'axios';
@@ -19,6 +17,10 @@ import axios from 'axios';
 import {
     SYNC as MENU
 } from '../../../navigation/menus';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 import AppBar from '../../../views/common/appBar/AppBar';
 import UnapprovedUpdatesView from '../../../views/syncModule/unapprovedUpdates/UnapprovedUpdates';
@@ -37,9 +39,8 @@ export default function UnapprovedUpdates() {
 
     const [loading, setLoading] = useState(true);
     const [auditLoading, setAuditLoading] = useState(false);
-    
-    const [message, setMessage] = useState(undefined);
-    const [error, setError] = useState(undefined);
+
+    const [messageData, setMessageData] = useState(undefined);
 
     const [unapprovedUpdates, setUnapprovedUpdates] = useState(() => ({
         id: id
@@ -57,7 +58,10 @@ export default function UnapprovedUpdates() {
                     id: id
                 });
             })
-            .catch(e => setError(e.response?.data?.error || e.message))
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }))
             .finally(() => setLoading(false));
     }, [id]);
 
@@ -73,7 +77,10 @@ export default function UnapprovedUpdates() {
                     id: unapprovedUpdates.id
                 });
             })
-            .catch(e => setError(e.response?.data?.error || e.message))
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }))
             .finally(() => setAuditLoading(false));
     }, [unapprovedUpdates.id]);
 
@@ -103,16 +110,21 @@ export default function UnapprovedUpdates() {
                     }));
                 }
 
-                setMessage(data?.message || 'Success');
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.INFO,
+                    text: data?.message || 'Success'
+                });
             })
-            .catch(e => setError(e.response?.data?.error || e.message));
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }));
     }, [unapprovedUpdates.id, unapprovedUpdates.stats?.operationId]);
 
     const approve = useCallback(id => process('approve', id), [process]);
     const decline = useCallback(id => process('reject', id), [process]);
 
-    const closeMessage = useCallback(() => setMessage(undefined), []);
-    const closeError = useCallback(() => setError(undefined), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle(
         () => `UU - ${unapprovedUpdates.stats?.operationName || unapprovedUpdates.id}`, [unapprovedUpdates.stats?.operationName, unapprovedUpdates.id]);
@@ -129,11 +141,9 @@ export default function UnapprovedUpdates() {
                 onApprove={approve}
                 onDecline={decline} />
         </Container>
-        <Snackbar open={!!message} autoHideDuration={6000} onClose={closeMessage}>
-            <Alert severity="info" variant="filled" onClose={closeMessage}>{message}</Alert>
-        </Snackbar>
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 };

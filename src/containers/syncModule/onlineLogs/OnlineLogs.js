@@ -9,16 +9,15 @@ import useWebSocket, {
     ReadyState
 } from 'react-use-websocket';
 
-import {
-    Alert,
-    Snackbar
-} from '@mui/material';
-
 import config from '../../../config/config';
 
 import {
     SYNC as MENU
 } from '../../../navigation/menus';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 import OnlineLogsView, {
     MODE
@@ -29,8 +28,7 @@ import useDocumentTitle from '../../hooks/useDocumentTitle';
 import logsUtils from './utils/logs';
 
 export default function OnlineLogs() {
-    const [message, setMessage] = useState(undefined);
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
 
     const [mode, setMode] = useState(MODE.OPERATIONS);
     const [logs, setLogs] = useState(logsUtils.DEFAULT);
@@ -51,15 +49,20 @@ export default function OnlineLogs() {
 
     const process = useCallback((action, log) => logsUtils
         .processAction(mode, action, log)
-        .then(data => setMessage(data?.message || 'Success'))
-        .catch(e => setError(e.response?.data?.error || e.message)), [mode]);
+        .then(data => setMessageData({
+            severity: MESSAGE_SEVERITY.INFO,
+            text: data?.message || 'Success'
+        }))
+        .catch(e => setMessageData({
+            severity: MESSAGE_SEVERITY.ERROR,
+            text: e.response?.data?.error || e.message
+        })), [mode]);
 
     const resume = useCallback(log => process('resume', log), [process]);
     const pause = useCallback(log => process('pause', log), [process]);
     const stop = useCallback(log => process('stop', log), [process]);
 
-    const closeMessage = useCallback(() => setMessage(undefined), []);
-    const closeError = useCallback(() => setError(undefined), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle('Online logs');
 
@@ -74,11 +77,9 @@ export default function OnlineLogs() {
             onResume={resume}
             onPause={pause}
             onStop={stop} />
-        <Snackbar open={!!message} autoHideDuration={6000} onClose={closeMessage}>
-            <Alert severity="info" variant="filled" onClose={closeMessage}>{message}</Alert>
-        </Snackbar>
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 };

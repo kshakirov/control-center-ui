@@ -11,12 +11,14 @@ import {
 
 import {
     Button,
-    Tooltip,
-    Snackbar,
-    Alert
+    Tooltip
 } from '@mui/material';
 
 import DownloadIcon from '@mui/icons-material/Download';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../common/Message';
 
 import axios from 'axios';
 
@@ -37,7 +39,7 @@ export default function Download({
     children = DEFAULT
 }) {
     const [downloading, setDownloading] = useState(false);
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
 
     const download = useCallback(() => {
         setDownloading(true);
@@ -53,11 +55,14 @@ export default function Download({
             url: window.URL.createObjectURL(data),
             filename: children.name
         }))
-        .catch(error => setError(error.response?.data?.error || error.message))
+        .catch(error => setMessageData({
+            severity: MESSAGE_SEVERITY.ERROR,
+            text: error.response?.data?.error || error.message
+        }))
         .finally(() => setDownloading(false));
     }, [children.name, children.url, children.method, children.body]);
-
-    const closeError = useCallback(() => setError(undefined), []);
+        
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     return <span>
         <Tooltip title="Download">
@@ -68,8 +73,9 @@ export default function Download({
                 endIcon={<DownloadIcon fontSize="inherit" />}
             >{children.name || DEFAULT.name}</ButtonText>
         </Tooltip>
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </span>;
 }

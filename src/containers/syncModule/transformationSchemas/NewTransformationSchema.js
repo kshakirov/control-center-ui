@@ -8,16 +8,15 @@ import {
     useNavigate
 } from 'react-router-dom';
 
-import {
-    Alert,
-    Snackbar
-} from '@mui/material';
-
 import axios from 'axios';
 
 import {
     SYNC as MENU
 } from '../../../navigation/menus';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 import TransformationSchemaView from '../../../views/syncModule/transformationSchema/TransformationSchema';
 
@@ -32,7 +31,7 @@ export default function NewTransformationSchema() {
     const navigate = useNavigate();
 
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
     const [initialTransformationSchema] = useState({});
     const [entityTypes, setEntityTypes] = useState([]);
     const [entityTypeAttributes, setEntityTypeAttributes] = useState([]);
@@ -51,7 +50,10 @@ export default function NewTransformationSchema() {
                 setTargetEntityTypeAttributes(data?.targetEntityTypeAttributes || []);
                 setConverters(data?.converters || []);
             })
-            .catch(e => setError(e.response?.data?.error || e.message))
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }))
             .finally(() => setLoading(false));
     }, []);
 
@@ -62,7 +64,10 @@ export default function NewTransformationSchema() {
             }) => navigate({
                 pathname: `/transformation-schemas/${data?.transformationSchema?.id || ''}`
             }))
-            .catch(e => setError(e.response?.data?.error || e.message));
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }));
     }, [navigate]);
 
     const close = useCallback(() => navigate({
@@ -74,7 +79,7 @@ export default function NewTransformationSchema() {
             data
         }) => data) : Promise.resolve([]),[]);
 
-    const closeError = useCallback(() => setError(undefined), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle('New transformation schema');
 
@@ -93,8 +98,9 @@ export default function NewTransformationSchema() {
             onSave={save}
             onClose={close}
             entityTypeAttributesResolver={entityTypeAttributesResolver} />
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 };

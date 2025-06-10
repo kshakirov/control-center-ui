@@ -6,13 +6,12 @@ import {
 } from 'react';
 
 import {
-    Alert,
-    Snackbar
-} from '@mui/material';
-
-import {
     ENTITY as MENU
 } from '../../../navigation/menus';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 import EntitiesCatalogView, {
     DATA_DEFAULT_PAGINATION
@@ -24,8 +23,7 @@ import useFavoriteContext from '../../hooks/useFavoriteContext';
 import catalogUtils from './utils/catalog';
 
 export default function EntitiesCatalog() {
-    const [message, setMessage] = useState(undefined);
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
 
     const [entityTypesLoading, setEntityTypesLoading] = useState(true);
     const [entityTypes, setEntityTypes] = useState([]);
@@ -82,7 +80,10 @@ export default function EntitiesCatalog() {
         setDataLoading(true);
         catalogUtils.loadData(newData.entityTypeId, newData.attributeSetId, newData.masks, newData.filters, newData.pagination)
             .then(setData)
-            .catch(error => setError(error.response?.data?.error || error.message))
+            .catch(error => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            }))
             .finally(() => setDataLoading(false));
 
         return newData;
@@ -150,7 +151,10 @@ export default function EntitiesCatalog() {
                     entityTypeId: newEntityTypeId
                 });
             })
-            .catch(error => setError(error.response?.data?.error || error.message))
+            .catch(error => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            }))
             .finally(() => setAttributeSetsLoading(false));
         
         return newEntityTypeId;
@@ -159,7 +163,10 @@ export default function EntitiesCatalog() {
     const loadMasksData = useCallback(() => catalogUtils
         .loadMasksData(entityTypeId, attributeSetId, masks)
         .catch(error => {
-            setError(error.response?.data?.error || error.message);
+            setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            });
             throw error;
         }), [entityTypeId, attributeSetId, masks]);
 
@@ -189,7 +196,10 @@ export default function EntitiesCatalog() {
             return attributeSet;
         })
         .catch(error => {
-            setError(error.response?.data?.error || error.message);
+            setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            });
             throw error;
         }), [entityTypeId, attributeSetId]);
 
@@ -198,37 +208,55 @@ export default function EntitiesCatalog() {
     const loadCurrentEntityTypeAttributes = useCallback(() => catalogUtils
         .loadEntityTypeAttributes(entityTypeId)
         .catch(error => {
-            setError(error.response?.data?.error || error.message);
+            setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            });
             throw error;
         }), [entityTypeId]);
 
     const runCSVExport = useCallback((
         request = {}
     ) => catalogUtils.runCSVExport(entityTypeId, request)
-        .then(operationId => setMessage(`Operation '${operationId}' started`))
+        .then(operationId => setMessageData({
+            severity: MESSAGE_SEVERITY.INFO,
+            text: `Operation '${operationId}' started`
+        }))
         .catch(error => {
-            setError(error.response?.data?.error || error.message);
+            setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            });
             throw error;
         }), [entityTypeId]);
 
     const loadCSVExports = useCallback(() => catalogUtils
         .loadCSVExports(entityTypeId)
         .catch(error => {
-            setError(error.response?.data?.error || error.message);
+            setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            });
             throw error;
         }), [entityTypeId]);
 
     const downloadCSVExport = useCallback(exportToDownload => catalogUtils
         .downloadCSVExport(entityTypeId, exportToDownload.fileName)
         .catch(error => {
-            setError(error.response?.data?.error || error.message);
+            setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            });
             throw error;
         }), [entityTypeId]);
 
     const deleteCSVExport = useCallback(exportToDelete => catalogUtils
         .deleteCSVExport(entityTypeId, exportToDelete.fileName)
         .catch(error => {
-            setError(error.response?.data?.error || error.message);
+            setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            });
             throw error;
         }), [entityTypeId]);
 
@@ -236,9 +264,15 @@ export default function EntitiesCatalog() {
         file,
         request = {}
     ) => catalogUtils.runCSVImport(entityTypeId, file, request)
-        .then(operationId => setMessage(`Operation '${operationId}' started`))
+        .then(operationId => setMessageData({
+            severity: MESSAGE_SEVERITY.INFO,
+            text: `Operation '${operationId}' started`
+        }))
         .catch(error => {
-            setError(error.response?.data?.error || error.message);
+            setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            });
             throw error;
         }), [entityTypeId]);
 
@@ -258,7 +292,10 @@ export default function EntitiesCatalog() {
                     return entityTypes.length > 0 ? entityTypes[0].id : -1;
                 });
             })
-            .catch(error => setError(error.response?.data?.error || error.message))
+            .catch(error => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            }))
             .finally(() => setEntityTypesLoading(false));
     }, [changeEntityTypeId]);
 
@@ -308,9 +345,8 @@ export default function EntitiesCatalog() {
         attributeChainAttributesResolver: attributeChainAttributesResolver,
         onAttributesLoad: loadCurrentEntityTypeAttributes
     }), [runCSVImport, attributeChainAttributesResolver, loadCurrentEntityTypeAttributes]);
-
-    const closeMessage = useCallback(() => setMessage(undefined), []);
-    const closeError = useCallback(() => setError(undefined), []);
+    
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle(() => currentEntityType ? `${currentEntityType.name || currentEntityType.id} entities` : 'Entities', [currentEntityType]);
 
@@ -324,11 +360,9 @@ export default function EntitiesCatalog() {
             dataContext={dataContext}
             csvExportContext={csvExportContext}
             csvImportContext={csvImportContext} />
-        <Snackbar open={!!message} autoHideDuration={6000} onClose={closeMessage}>
-            <Alert severity="info" variant="filled" onClose={closeMessage}>{message}</Alert>
-        </Snackbar>
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 }

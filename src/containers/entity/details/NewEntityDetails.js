@@ -13,13 +13,12 @@ import {
 import axios from 'axios';
 
 import {
-    Alert,
-    Snackbar
-} from '@mui/material';
-
-import {
     ENTITY as MENU
 } from '../../../navigation/menus';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 import EntityDetailsView from '../../../views/entity/details/EntityDetails';
 
@@ -36,8 +35,7 @@ export default function NewEntityDetails() {
     const navigate = useNavigate();
 
     const [loading, setLoading] = useState(true);
-    const [success, setSuccess] = useState(false);
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
     const [initialEntity, setInitialEntity] = useState({});
     const [attributeSets, setAttributeSets] = useState([]);
     const [customMasks, setCustomMasks] = useState([]);
@@ -58,7 +56,10 @@ export default function NewEntityDetails() {
             setAttributeSets(data?.attributeSets || []);
             setCustomMasks(data?.customMasks || []);
         })
-        .catch(e => setError(e.response?.data?.error || e.message))
+        .catch(e => setMessageData({
+            severity: MESSAGE_SEVERITY.ERROR,
+            text: e.response?.data?.error || e.message
+        }))
         .finally(() => setLoading(false));
     }, []);
 
@@ -79,7 +80,10 @@ export default function NewEntityDetails() {
     const loadCustomMasksData = useCallback(() => catalogUtils
         .loadMasksData(entityTypeId, -1, customMasks)
         .catch(error => {
-            setError(error.response?.data?.error || error.message);
+            setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            });
             throw error;
         }), [entityTypeId, customMasks]);
 
@@ -88,7 +92,10 @@ export default function NewEntityDetails() {
 
     const loadEntities = useCallback((...args) => catalogUtils.loadData(...args)
         .catch(error => {
-            setError(error.response?.data?.error || error.message);
+            setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            });
             throw error;
         }), []);
 
@@ -108,22 +115,27 @@ export default function NewEntityDetails() {
             .then(({
                 data: responseData
             }) => {
-                setSuccess(true);
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.SUCCESS,
+                    text: 'Entity created'
+                });
 
                 navigate({
                     pathname: `/entities/${entityTypeId}/${responseData.id}`
                 });
             })
-            .catch(e => setError(e.response?.data?.error || e.message));
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }));
     }, [entityTypeId, navigate]);
 
     const close = useCallback(() => navigate({
         pathname: '/entities',
         search: entityTypeId >= 0 ? `entityTypeId=${entityTypeId}` : ''
     }), [entityTypeId, navigate]);
-
-    const closeSuccess = useCallback(() => setSuccess(false), []);
-    const closeError = useCallback(() => setError(undefined), []);
+    
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle('New entity');
 
@@ -145,11 +157,9 @@ export default function NewEntityDetails() {
             onDownloadFromExternalUrl={downloadFromExternalUrl}
             onSave={save}
             onClose={close} />
-        <Snackbar open={success} autoHideDuration={6000} onClose={closeSuccess}>
-            <Alert severity="success" variant="filled" onClose={closeSuccess}>Entity created</Alert>
-        </Snackbar>
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 }

@@ -9,16 +9,15 @@ import {
     useNavigate
 } from 'react-router-dom';
 
-import {
-    Alert,
-    Snackbar
-} from '@mui/material';
-
 import axios from 'axios';
 
 import {
     SYNC as MENU
 } from '../../../navigation/menus';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
 
 import FilterView from '../../../views/syncModule/filter/Filter';
 
@@ -36,7 +35,7 @@ export default function Filter() {
     const navigate = useNavigate();
 
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
     const [filter, setFilter] = useState(() => ({
         id: id
     }));
@@ -52,7 +51,10 @@ export default function Filter() {
                     id: id
                 });
             })
-            .catch(e => setError(e.response?.data?.error || e.message))
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }))
             .finally(() => setLoading(false));
     }, [id]);
 
@@ -60,15 +62,24 @@ export default function Filter() {
         return axios.post('/sync-module/filters', data)
             .then(({
                 data
-            }) => data?.filter && setFilter(data.filter))
-            .catch(e => setError(e.response?.data?.error || e.message));
+            }) => {
+                data?.filter && setFilter(data.filter);
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.SUCCESS,
+                    text: 'Successfully saved'
+                });
+            })
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }));
     }, []);
 
     const close = useCallback(() => navigate({
         pathname: '/filters'
     }), [navigate]);
 
-    const closeError = useCallback(() => setError(undefined), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle(() => `FL - ${filter.name || filter.id}`, [filter.name, filter.id]);
 
@@ -81,8 +92,9 @@ export default function Filter() {
             filter={filter}
             onSave={save}
             onClose={close} />
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 };

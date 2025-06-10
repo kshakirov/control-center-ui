@@ -9,12 +9,11 @@ import {
     useParams
 } from 'react-router-dom';
 
-import {
-    Alert,
-    Snackbar
-} from '@mui/material';
-
 import axios from 'axios';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../../views/common/Message';
 
 import AppBar from '../../../../views/common/appBar/AppBar';
 import ProductView from '../../../../views/entity/product/single/Product';
@@ -31,7 +30,7 @@ export default function Product() {
     } = useParams();
 
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(undefined);
+    const [messageData, setMessageData] = useState(undefined);
     const [entity, setEntity] = useState(() => ({
         id: id
     }));
@@ -53,7 +52,10 @@ export default function Product() {
                 });
                 setAttributeSets(data?.attributeSets || []);
             })
-            .catch(e => setError(e.response?.data?.error || e.message))
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }))
             .finally(() => setLoading(false));
     }, []);
 
@@ -75,7 +77,7 @@ export default function Product() {
     const changeCurrentAttributeSetId = useCallback(
         attributeSetId => loadData(id, attributeSetId), [id, loadData]);
 
-    const closeError = useCallback(() => setError(undefined), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle(() => `Product #${id}`, [id]);
 
@@ -88,8 +90,9 @@ export default function Product() {
             attributeSets={attributeSets}
             currentAttributeSetId={currentAttributeSetId}
             onCurrentAttributeSetIdChange={changeCurrentAttributeSetId} />
-        <Snackbar open={!!error} autoHideDuration={6000} onClose={closeError}>
-            <Alert severity="error" variant="filled" onClose={closeError}>{error}</Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 }

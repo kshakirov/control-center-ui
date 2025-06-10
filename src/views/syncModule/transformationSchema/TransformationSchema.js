@@ -6,12 +6,14 @@ import {
 } from 'react';
 
 import {
-    Alert,
     Stack,
-    Snackbar,
     Tabs,
     Tab
 } from '@mui/material';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../common/Message';
 
 import SingleElementContainer from "../../container/SingleElement";
 
@@ -43,9 +45,9 @@ export default function TransformationSchema({
     const [unsavedTransformationSchema, setUnsavedTransformationSchema] = useState(() => transformationSchemaUtils.normalizeProperties(
         transformationSchemaUtils.createUnsaved(transformationSchema, autofillSlug), entityTypes, converters));
 
+    const [messageData, setMessageData] = useState(undefined);
     const [localLoading, setLocalLoading] = useState(loading);
     const [saving, setSaving] = useState(false);
-    const [reviseSchema, setReviseSchema] = useState(false);
 
     const [dataForLoading, setDataForLoading] = useState({
         entityTypeId: undefined,
@@ -122,7 +124,12 @@ export default function TransformationSchema({
             });
         }
 
-        setReviseSchema(directionChanged || entityTypeIdChanged || targetEntityTypeIdChanged);
+        if (directionChanged || entityTypeIdChanged || targetEntityTypeIdChanged) {
+            setMessageData({
+                severity: MESSAGE_SEVERITY.WARNING,
+                text: 'You have changed the direction or one of the entity types. All your rules must be revised'
+            });
+        }
 
         return newNormalizedTransformationSchema;
     }), [entityTypes, converters]);
@@ -149,7 +156,7 @@ export default function TransformationSchema({
         }
     }, [unsavedTransformationSchema, onSave]);
 
-    const closeRevise = useCallback(() => setReviseSchema(false), []);
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     const processing = saving || localEntityTypeAttributesLoading || localTargetEntityTypeAttributesLoading;
 
@@ -193,10 +200,9 @@ export default function TransformationSchema({
                     attributesResolver={entityTypeAttributesResolver} />}
             </Stack>
         </SingleElementContainer>
-        <Snackbar open={reviseSchema} autoHideDuration={6000} onClose={closeRevise}>
-            <Alert severity="warning" variant="filled" onClose={closeRevise}>
-                You have changed the direction or one of the entity types. All your rules must be revised
-            </Alert>
-        </Snackbar>
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
     </>;
 }
