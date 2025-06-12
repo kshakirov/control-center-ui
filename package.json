@@ -54,13 +54,12 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
-    "genversion": "^3.2.0"
+    "@babel/plugin-proposal-private-property-in-object": "^7.21.11"
   },
   "scripts": {
-    "gv": "genversion --semi --esm src/version.js",
-    "start": "npm run gv && react-scripts start",
-    "build": "npm run gv && react-scripts build",
+    "generate-build-info": "node ./tools/generateBuildInfo.js",
+    "start": "npm run generate-build-info && react-scripts start",
+    "build": "npm run generate-build-info && react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

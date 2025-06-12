@@ -13,8 +13,9 @@ import Message, {
 import AboutView from '../../../views/system/about/About';
 
 import {
-    version as APP_VERSION
-} from '../../../version';
+    version as APP_VERSION,
+    buildTimestamp as APP_BUILD_TIMESTAMP
+} from '../../../buildInfo';
 
 import {
     SYSTEM as MENU
@@ -44,7 +45,8 @@ const AboutContainer = () => {
                 components.push({
                     id: 'control-center-ui',
                     name: 'Control Center (UI)',
-                    version: APP_VERSION
+                    version: APP_VERSION,
+                    timestamp: APP_BUILD_TIMESTAMP
                 });
 
                 setComponents(components);
