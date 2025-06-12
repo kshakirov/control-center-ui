@@ -378,19 +378,14 @@ const ROUTES = [
         component: <UnapprovedUpdatesContainer />
     },
     {
-        id: 'systems',
-        path: '/systems',
-        component: <TopologiesContainer />
+        id: 'about',
+        path: '/about',
+        component: <AboutContainer />
     },
     {
         id: 'topologies',
         path: '/topologies',
         component: <TopologiesContainer />
-    },
-    {
-        id: 'about',
-        path: '/about',
-        component: <AboutContainer />
     }
 ];
 

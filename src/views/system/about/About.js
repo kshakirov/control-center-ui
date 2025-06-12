@@ -1,65 +1,44 @@
-import * as React from 'react';
-import Box from '@mui/material/Box';
-import Grid from '@mui/material/Grid';
-import { Typography} from '@mui/material';
-import LinearProgress from '@mui/material/LinearProgress';
-import GridMarginItem from "../../common/GridMarginItem";
-import GridItem from "../../common/GridItem";
-import PimsBreadcrumbs from "../../common/Breadcrumbs.js";
-import AboutTable from "./AboutTable.js";
+import {
+	useMemo
+} from 'react';
 
-import '@fontsource/roboto/300.css';
-import '@fontsource/roboto/400.css';
-import '@fontsource/roboto/500.css';
-import '@fontsource/roboto/700.css';
+import DataList, {
+	utils as dataListUtils
+} from '../../container/DataList';
 
-export default function About(props){
-    console.log(props);
-    if(props  && props.aboutData ){
-	let aboutData =  props.aboutData;
-        return (
-	    <Box sx={{ flexGrow: 1 }}>
-	      <Grid container spacing={1}>
-	        <Grid item xs={12}>
-	          <GridItem>
-	            <Typography variant="h4" gutterBottom>
-	              
-	            </Typography>
-	            <PimsBreadcrumbs breadcrumbs={props.breadcrumbs}/>
-	          </GridItem>
-	        </Grid>
+const createColumns = () => {
+	return [
+		{
+			field: 'name',
+			headerName: 'Component',
+			minWidth: 150
+		},
+		{
+			field: 'version',
+			headerName: 'Version',
+			width: 200
+		},
+		{
+			type: dataListUtils.column.TYPES.DATE,
+			field: 'timestamp',
+			headerName: 'Build data',
+			width: 200
+		}
+	];
+};
 
-                
-	        <Grid item xs={2}>
-	          <GridMarginItem>
-	            <Typography variant="h6" gutterBottom>
-	            </Typography>
-	          </GridMarginItem>
-	        </Grid>
-                <Grid item xs={8}>
-                  <GridItem>
-                    <AboutTable data={aboutData}/>
-                  </GridItem>
-	        </Grid>
-                <Grid item xs={2}>
-	  	  <GridMarginItem>
-		    <Typography variant="h6" gutterBottom>
-	            </Typography>
-		  </GridMarginItem>
-	        </Grid>
+export default function About({
+	title = 'About',
+    menu,
+    loading = false,
+    components = []
+}) {
+    const columns = useMemo(() => createColumns(), []);
 
-	        
-	      </Grid>
-	    </Box>
-
-	    
-        );
-    }else {
-	return  (
-	    <Box sx={{ width: '100%' }}>
-	      <LinearProgress />
-	    </Box>
-        );
-    }
-    
+    return <DataList
+        title={title}
+        menu={menu}
+        loading={loading}
+        columns={columns}
+        rows={components} />;
 };

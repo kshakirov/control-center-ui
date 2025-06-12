@@ -121,16 +121,17 @@ const USER = {
 const SYSTEM = {
     id: 'systems',
     name: 'Systems',
-    url: '/systems',
+    url: '/about',
     children: [
+        {
+            id: 'about',
+            name: 'About',
+            url: '/about'
+        },
         {
             id: 'topologies',
             name: 'Topologies',
             url: '/topologies'
-        }, {
-            id: 'about',
-            name: 'About',
-            url: '/about'
         }
     ]
 };
@@ -167,7 +168,7 @@ const createHomeMenu = (
         {
             id: 'systems',
             name: 'Systems',
-            url: '/systems'
+            url: '/about'
         }
     ]
 });

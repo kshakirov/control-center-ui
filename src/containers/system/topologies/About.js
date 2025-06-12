@@ -1,37 +1,75 @@
-import { useEffect, useState } from "react";
-import * as React from 'react';
-import axios from 'axios';
-import AboutView from '../../../views/system/about/./About.js';
-import PimsAppBar from '../../../views/common/appBar/AppBar';
+import {
+    useEffect,
+    useState,
+    useCallback
+} from "react";
 
-import useDocumentTitle from '../../hooks/useDocumentTitle';
+import axios from 'axios';
+
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from '../../../views/common/Message';
+
+import AboutView from '../../../views/system/about/About';
+
+import {
+    version as APP_VERSION
+} from '../../../version';
 
 import {
     SYSTEM as MENU
 } from '../../../navigation/menus';
 
-const AboutContainer = () => {
-    const url = "/system/about";
+import useDocumentTitle from '../../hooks/useDocumentTitle';
 
-    const [state, setState] = useState([[], []]);
+import slugifyUtils from '../../../views/common/utils/slugify';
+
+const AboutContainer = () => {
+    const [loading, setLoading] = useState(true);
+    const [messageData, setMessageData] = useState(undefined);
+    const [components, setComponents] = useState([]);
 
     useEffect(() => {
-        axios.get(url)
-            .then(res => {
-                let aboutData = res.data;
-                console.log(aboutData);
-                setState(aboutData);
-            }).catch(e => console.log(e));
+        setLoading(true);
+
+        axios.get('/system/about')
+            .then(({
+                data
+            }) => {
+                const components = data.releases?.map(release => ({
+                    ...release,
+                    id: slugifyUtils.slugify(release.name)
+                })) || [];
+
+                components.push({
+                    id: 'control-center-ui',
+                    name: 'Control Center (UI)',
+                    version: APP_VERSION
+                });
+
+                setComponents(components);
+            })
+            .catch(e => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: e.response?.data?.error || e.message
+            }))
+            .finally(() => setLoading(false));
     }, []);
+
+    const closeMessage = useCallback(() => setMessageData(undefined), []);
 
     useDocumentTitle('About');
 
-    return (
-        <div>
-            <PimsAppBar menu={MENU} />
-            <AboutView aboutData={state.releases} />
-        </div>
-    );
+    return <>
+        <AboutView
+            menu={MENU}
+            loading={loading}
+            components={components} />
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
+    </>;
 }
 
 export default AboutContainer;
