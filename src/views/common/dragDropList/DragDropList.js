@@ -19,7 +19,7 @@ import Item from './Item';
 
 import StandartBody from './StandartBody';
 import VirtualBody, {
-    HEIGHT as VirtualBodyHeight
+    DEFAULT_HEIGHT as VIRTUAL_BODY_DEFAULT_HEIGHT
 } from './VirtualBody';
 
 const DraggableList = forwardRef(({
@@ -29,6 +29,7 @@ const DraggableList = forwardRef(({
     separator,
     loading = false,
     disabled = false,
+    height = VIRTUAL_BODY_DEFAULT_HEIGHT,
     items = [],
     itemsForLoading = [],
     itemRenderer = (item, index) => <span>{index} - {item.id}</span>,
@@ -55,7 +56,7 @@ const DraggableList = forwardRef(({
     if (!loading && !items.length) {
         return <Typography
             alignContent="center"
-            height={virtualize ? VirtualBodyHeight : undefined}
+            height={virtualize ? height : undefined}
         >
             {emptyMessage}
         </Typography>;
@@ -81,6 +82,7 @@ const DraggableList = forwardRef(({
                         provided={provided}
                         separator={separator}
                         dragDisabled={loading || disabled}
+                        height={height}
                         items={itemsToUse}
                         itemRenderer={itemRenderer} />;
                 }

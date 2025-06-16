@@ -80,6 +80,13 @@ const getRealValue = (
     value
 });
 
+const formatValue = (
+    column = DEFAULT_SINGLE,
+    value
+) => (column.valueFormatter || valueFormatter)({
+    value
+});
+
 const getFormattedValue = (
     column = DEFAULT_SINGLE,
     value
@@ -90,9 +97,15 @@ const getFormattedValue = (
         const getOptionValue = resolveGetOptionValue(column);
         const getOptionLabel = resolveGetOptionLabel(column);
 
+        if (Array.isArray(value)) {
+            return formatValue(column, column.valueOptions
+                .filter(option => value.includes(getOptionValue(option)))
+                .map(getOptionLabel));
+        }
+
         const option = column.valueOptions.find(option => getOptionValue(option) === value);
 
-        return option ? getOptionLabel(option) : value;
+        return formatValue(column, option ? getOptionLabel(option) : value);
     }
 
     if (type === TYPES.BOOLEAN && (!column.valueFormatter || column.valueFormatter === valueFormatter)) {
@@ -111,9 +124,7 @@ const getFormattedValue = (
         return dateUtils.formatDateTime(value);
     }
 
-    return (column.valueFormatter || valueFormatter)({
-        value
-    });
+    return formatValue(column, value);
 };
 
 const getRenderedCell = (

@@ -27,14 +27,20 @@ const DEFAULT_SLOTS = {
 const renderActions = (
     size = 'small',
     actions = []
-) => actions.map(action => <Button
-    key={action.key}
-    variant="outlined"
-    size={size}
-    color={action.color}
-    disabled={action.disabled}
-    onClick={action.onAction}
->{action.text}</Button>);
+) => actions.map(action => {
+    const button = <Button
+        key={action.key}
+        variant={action.variant || 'outlined'}
+        size={size}
+        color={action.color}
+        disabled={action.disabled}
+        startIcon={action.startIcon}
+        endIcon={action.endIcon}
+        onClick={action.onAction}
+    >{action.text}</Button>;
+
+    return action.link ? <Link key={action.key} to={action.link}>{button}</Link> : button;
+});
 
 export default function SingleElement({
     maxWidth = 'lg',

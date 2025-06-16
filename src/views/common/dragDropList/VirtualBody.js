@@ -17,7 +17,7 @@ import {
 import Item from './Item';
 import HeightPreservingItem from './HeightPreservingItem';
 
-const HEIGHT = '500px';
+const DEFAULT_HEIGHT = '500px';
 
 // Virtuoso's resize observer can this error, which is caught by DnD and aborts dragging.
 const handleResizeError = error => {
@@ -26,10 +26,11 @@ const handleResizeError = error => {
     }
 };
 
-const StandartBody = forwardRef(({
+const VirtualBody = forwardRef(({
     provided,
     separator,
     dragDisabled = false,
+    height = DEFAULT_HEIGHT,
     items = [],
     itemRenderer = (item, index) => <span>{index} - {item.id}</span>
 }, ref) => {
@@ -58,7 +59,7 @@ const StandartBody = forwardRef(({
         scrollerRef={provided.innerRef}
         data={items}
         style={{
-            height: HEIGHT
+            height: height
         }}
         itemContent={(index, item) => <Draggable
             key={item.id}
@@ -78,7 +79,7 @@ const StandartBody = forwardRef(({
 });
 
 export {
-    HEIGHT
+    DEFAULT_HEIGHT
 };
 
-export default StandartBody;
+export default VirtualBody;

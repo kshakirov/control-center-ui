@@ -15,6 +15,10 @@ import DataList, {
 import UploadEnumsFromCSVFile from './UploadEnumsFromCSVFile';
 
 import attributeValueTypeUtils from '../attribute/utils/valueType';
+import attributeFrontendTypeUtils from '../attribute/utils/frontendType';
+
+const VALUE_TYPES_AS_OPTIONS = Object.values(attributeValueTypeUtils.TYPES);
+const FRONTEND_TYPES_AS_OPTIONS = Object.values(attributeFrontendTypeUtils.TYPES);
 
 const ALL_ENTITY_TYPE = {
     id: -1,
@@ -29,7 +33,10 @@ const createUrl = (urlBase, entityTypeId) => {
     return urlBase;
 };
 
-const createColumns = entityTypeId => {
+const createColumns = (
+    entityTypes = [],
+    entityTypeId
+) => {
     return [
         {
             field: 'id',
@@ -44,14 +51,22 @@ const createColumns = entityTypeId => {
             renderCell: ({ id, formattedValue }) => <Link to={createUrl(`/attributes/${id}`, entityTypeId)}>{formattedValue}</Link>
         },
         {
+            type: dataListUtils.column.TYPES.SINGLE_SELECT,
             field: 'type',
             headerName: 'Type',
-            width: 130
+            width: 200,
+            valueOptions: VALUE_TYPES_AS_OPTIONS,
+            getOptionValue: valueType => valueType?.id,
+            getOptionLabel: valueType => valueType?.name
         },
         {
+            type: dataListUtils.column.TYPES.SINGLE_SELECT,
             field: 'frontend',
             headerName: 'Frontend',
-            width: 130
+            width: 200,
+            valueOptions: FRONTEND_TYPES_AS_OPTIONS,
+            getOptionValue: frontendType => frontendType?.id,
+            getOptionLabel: frontendType => frontendType?.name
         },
         {
             type: dataListUtils.column.TYPES.BOOLEAN,
@@ -78,10 +93,14 @@ const createColumns = entityTypeId => {
             width: 130
         },
         {
+            type: dataListUtils.column.TYPES.SINGLE_SELECT,
             field: 'entityTypes',
             headerName: 'Entity types',
             width: 250,
-            valueGetter: ({ value }) => value?.map(v => v.name || v.id) || [],
+            valueOptions: entityTypes,
+            getOptionValue: entityType => entityType?.id,
+            getOptionLabel: entityType => entityType?.name,
+            valueGetter: ({ value }) => value?.map(v => v.id) || [],
             valueFormatter: ({ value }) => value?.join(', ')
         }
     ];
@@ -105,7 +124,7 @@ export default function Attributes({
     onEntityTypeIdChange = DEFAULT_CALLBACK,
     onUpdateAttributeEnums = DEFAULT_CALLBACK
 }) {
-    const columns = useMemo(() => createColumns(entityTypeId), [entityTypeId]);
+    const columns = useMemo(() => createColumns(entityTypes, entityTypeId), [entityTypes, entityTypeId]);
 
     const entityTypeItems = useMemo(() => [
         ALL_ENTITY_TYPE,

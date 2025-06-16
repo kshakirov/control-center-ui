@@ -346,6 +346,10 @@ const evaluateFilter = (
     }
 
     if (type === columnUtils.TYPES.SINGLE_SELECT) {
+        if (Array.isArray(realValue)) {
+            return evaluateArrayFilter(filter, realValue);
+        }
+
         return realValue === filter.value;
     }
 

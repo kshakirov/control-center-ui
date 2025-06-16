@@ -6,9 +6,13 @@ import {
     Link
 } from 'react-router-dom';
 
-import DataList from '../../container/DataList';
+import DataList, {
+    utils as dataListUtils
+} from '../../container/DataList';
 
 import typeUtils from '../filter/utils/type';
+
+const TYPES_AS_OPTIONS = Object.values(typeUtils.TYPES);
 
 const createColumns = () => {
     return [
@@ -25,10 +29,13 @@ const createColumns = () => {
             renderCell: ({ id, formattedValue }) => <Link to={`/filters/${id}`}>{formattedValue}</Link>
         },
         {
+            type: dataListUtils.column.TYPES.SINGLE_SELECT,
             field: 'type',
             headerName: 'Type',
             width: 250,
-            valueFormatter: ({ value }) => typeUtils.findById(value)?.name || value
+            valueOptions: TYPES_AS_OPTIONS,
+            getOptionValue: type => type?.id,
+            getOptionLabel: type => type?.name
         }
     ];
 };

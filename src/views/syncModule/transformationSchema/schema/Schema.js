@@ -131,6 +131,7 @@ export default function Schema({
             emptyMessage="The list of rules is empty. Use the button below to add new rule"
             loading={loading}
             disabled={disabled}
+            height="55vh"
             items={transformationSchema.schema || []}
             itemsForLoading={schemaForLoading}
             itemRenderer={itemRenderer}

@@ -1,8 +1,11 @@
 import {
     useState,
+    useMemo,
     useEffect,
     useCallback
 } from 'react';
+
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 
 import SingleElementContainer from "../../container/SingleElement";
 
@@ -70,6 +73,29 @@ export default function EntityType({
         }
     }, [unsavedEntityType, onSave]);
 
+    const containerSlots = useMemo(() => ({
+        actions: {
+            right: !!entityType.id ? [
+                {
+                    key: 'open-attributes',
+                    variant: 'text',
+                    color: 'success',
+                    text: 'Attributes',
+                    endIcon: <OpenInNewIcon fontSize="inherit" />,
+                    link: `/attributes?entityTypeId=${entityType.id}`
+                },
+                {
+                    key: 'open-attribute-sets',
+                    variant: 'text',
+                    color: 'warning',
+                    text: 'Attribute sets',
+                    endIcon: <OpenInNewIcon fontSize="inherit" />,
+                    link: `/attribute-sets?entityTypeId=${entityType.id}`
+                }
+            ] : []
+        }
+    }), [entityType.id]);
+
     return <SingleElementContainer
         parent={parent}
         title={title}
@@ -79,6 +105,7 @@ export default function EntityType({
         disabled={saving}
         onSave={save}
         onClose={onClose}
+        slots={containerSlots}
     >
         <Main
             loading={localLoading}

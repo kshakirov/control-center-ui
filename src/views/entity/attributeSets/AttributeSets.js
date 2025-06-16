@@ -19,6 +19,8 @@ import DataList, {
 
 import roleUtils from '../attributeSet/utils/role';
 
+const ROLES_AS_OPTIONS = Object.values(roleUtils.ROLES);
+
 const ALL_ENTITY_TYPE = {
     id: -1,
     name: 'All'
@@ -32,7 +34,10 @@ const createUrl = (urlBase, entityTypeId, edit = false) => {
     return urlBase + '?entityTypeId=' + entityTypeId;
 };
 
-const createColumns = entityTypeId => {
+const createColumns = (
+    entityTypes = [],
+    entityTypeId
+) => {
     return [
         {
             field: 'id',
@@ -47,10 +52,13 @@ const createColumns = entityTypeId => {
             renderCell: ({ id, formattedValue }) => <Link to={createUrl(`/attribute-sets/${id}`, entityTypeId, true)}>{formattedValue}</Link>
         },
         {
+            type: dataListUtils.column.TYPES.SINGLE_SELECT,
             field: 'role',
             headerName: 'Role',
             width: 250,
-            valueFormatter: ({ value }) => roleUtils.findById(value)?.name || value,
+            valueOptions: ROLES_AS_OPTIONS,
+            getOptionValue: role => role?.id,
+            getOptionLabel: role => role?.name,
             renderCell: ({ formattedValue, row }) => {
                 const filtersCount = row.filtersCount || 0;
                 if (filtersCount > 0) {
@@ -75,10 +83,14 @@ const createColumns = entityTypeId => {
             width: 130
         },
         {
+            type: dataListUtils.column.TYPES.SINGLE_SELECT,
             field: 'entityTypes',
             headerName: 'Entity types',
             width: 250,
-            valueGetter: ({ value }) => value?.map(v => v.name || v.id) || [],
+            valueOptions: entityTypes,
+            getOptionValue: entityType => entityType?.id,
+            getOptionLabel: entityType => entityType?.name,
+            valueGetter: ({ value }) => value?.map(v => v.id) || [],
             valueFormatter: ({ value }) => value?.join(', ')
         }
     ];
@@ -99,7 +111,7 @@ export default function AttributeSets({
     entityTypeId = ALL_ENTITY_TYPE.id,
     onEntityTypeIdChange = () => {}
 }) {
-    const columns = useMemo(() => createColumns(entityTypeId), [entityTypeId]);
+    const columns = useMemo(() => createColumns(entityTypes, entityTypeId), [entityTypes, entityTypeId]);
 
     const entityTypeItems = useMemo(() => [
         ALL_ENTITY_TYPE,
