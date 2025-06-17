@@ -84,6 +84,16 @@ export default function AddDialog({
         <DialogContent dividers>
             <Stack spacing={1}>
                 <FormControInput
+                    id="edit-enity-type-id"
+                    label="Entity type id"
+                    type="number"
+                    error={!!validationState.id}
+                    helper={validationState.id}
+                    value={localEntityType.id}
+                    onChange={id => changeLocalEntityType({
+                        id: id
+                    })} />
+                <FormControInput
                     id="edit-enity-type-name"
                     label="Entity type name"
                     error={!!validationState.name}

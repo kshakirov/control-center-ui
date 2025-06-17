@@ -25,6 +25,7 @@ const validate = (
 ) => {
     const result = {};
 
+    !element.id && (result.id = 'Id is required');
     !element.name && (result.name = 'Name is required');
 
     return result;
