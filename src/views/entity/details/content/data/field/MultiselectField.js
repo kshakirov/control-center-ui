@@ -72,7 +72,7 @@ export default function MultiselectField({
                             <IconButton
                                 color="error"
                                 size="small"
-                                disabled={disabled}
+                                disabled={item.readOnly || loading || disabled}
                                 onClick={() => changeValue(null)}
                             >
                                 <ClearIcon fontSize="small" />
@@ -83,7 +83,7 @@ export default function MultiselectField({
                         <IconButton
                             color="success"
                             size="small"
-                            disabled={disabled}
+                            disabled={item.readOnly || loading || disabled}
                             onClick={() => setChooseReference(true)}
                         >
                             <SettingsIcon fontSize="small" />

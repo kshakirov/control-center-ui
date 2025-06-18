@@ -252,14 +252,14 @@ export default function TableField({
                             mode="icon"
                             color="success"
                             size="small"
-                            disabled={loading || disabled}
+                            disabled={item.readOnly || loading || disabled}
                             onSelect={uploadFile} />
                     </Tooltip>}
                     {(onDownloadFromExternalUrl && item.uploadBase64) && <Tooltip title="Upload from URL">
                         <IconButton
                             size="small"
                             color="secondary"
-                            disabled={loading || disabled}
+                            disabled={item.readOnly || loading || disabled}
                             onClick={() => setChooseUploadUrl(true)}
                         >
                             <HttpIcon fontSize="small" />
@@ -270,14 +270,14 @@ export default function TableField({
                             mode="icon"
                             color="warning"
                             size="small"
-                            disabled={loading || disabled}
+                            disabled={item.readOnly || loading || disabled}
                             onCapture={uploadCapture} />
                     </Tooltip>}
                     {item.add && <Tooltip title="Add">
                         <IconButton
                             size="small"
                             color="primary"
-                            disabled={loading || disabled}
+                            disabled={item.readOnly || loading || disabled}
                             onClick={() => setChooseReferences(true)}
                         >
                             <AddIcon fontSize="small" />
@@ -287,7 +287,7 @@ export default function TableField({
                         <IconButton
                             size="small"
                             color="primary"
-                            disabled={loading || disabled}
+                            disabled={item.readOnly || loading || disabled}
                             onClick={() => setChooseReferences(true)}
                         >
                             <LinkIcon fontSize="small" />
@@ -335,7 +335,7 @@ export default function TableField({
                                 <IconButton
                                     size="small"
                                     color="error"
-                                    disabled={disabled}
+                                    disabled={item.readOnly || loading || disabled}
                                     onClick={() => remove(row.id)}
                                 >
                                     <ClearIcon fontSize="small" />
@@ -345,7 +345,7 @@ export default function TableField({
                                 <IconButton
                                     size="small"
                                     color="error"
-                                    disabled={disabled}
+                                    disabled={item.readOnly || loading || disabled}
                                     onClick={() => remove(row.id)}
                                 >
                                     <LinkOffIcon fontSize="small" />

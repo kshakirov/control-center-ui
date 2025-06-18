@@ -33,8 +33,8 @@ export default function TextHtmlField({
 
     const config = useMemo(() => ({
         minHeight: 300,
-        readonly: loading || disabled
-    }), [loading, disabled]);
+        readonly: item.readOnly || loading || disabled
+    }), [item.readOnly, loading, disabled]);
 
     return <Wrapper spacing={0.5}>
         <Stack direction="row" alignItems="center" spacing={0.5} flexWrap="wrap" useFlexGap>

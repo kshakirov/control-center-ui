@@ -94,13 +94,13 @@ export default function FileField({
                     size="small"
                     variant="outlined"
                     color="success"
-                    disabled={loading || disabled || downloading}
+                    disabled={item.readOnly || loading || disabled || downloading}
                     onSelect={uploadFile} />
                 <WebcamCaptureButton
                     size="small"
                     variant="outlined"
                     color="warning"
-                    disabled={loading || disabled || downloading}
+                    disabled={item.readOnly || loading || disabled || downloading}
                     onCapture={uploadCapture} />
                 {(onDownloadFile && value.downloadUrl && !value.base64) && <ButtonGroup
                     size="small"
