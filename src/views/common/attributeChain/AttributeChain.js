@@ -42,6 +42,12 @@ const ChainItemAutocomplete = styled(Autocomplete)(({
     minWidth: '150px'
 } : {});
 
+const UNLIMITED_MAX_DEPTH = 0;
+
+export {
+    UNLIMITED_MAX_DEPTH
+};
+
 export default function AttributeChain({
     size = 'small',
     className = undefined,
@@ -49,6 +55,7 @@ export default function AttributeChain({
     disabled = false,
 	highlight = {},
     inline = false,
+    maxDepth = UNLIMITED_MAX_DEPTH,
     value = {},
     onChange = () => {}
 }) {
@@ -71,6 +78,10 @@ export default function AttributeChain({
     }, [value, onChange]);
 
     const renderedChains = useMemo(() => (value?.chain || []).reduce((accumulator, chainItem, chainItemIndex) => {
+        if (maxDepth > UNLIMITED_MAX_DEPTH && accumulator.result.length >= maxDepth) {
+            return accumulator;
+        }
+
         const id = `${accumulator.idPrefix}-${chainItem.attributeId}`;
 
         return {
@@ -95,7 +106,7 @@ export default function AttributeChain({
     }, {
         idPrefix: 'attribute-chain-item',
         result: []
-    }).result, [value?.chain, size, loading, disabled, highlight, inline, processing, change]);
+    }).result, [value?.chain, size, loading, disabled, highlight, inline, maxDepth, processing, change]);
 
     return <ChainsWrapper
         className={className}

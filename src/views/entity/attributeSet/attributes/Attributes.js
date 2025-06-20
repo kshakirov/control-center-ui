@@ -3,13 +3,20 @@ import {
     useMemo
 } from 'react';
 
-import AttributeChains from '../../../common/attributeChain/AttributeChains';
+import AttributeChains, {
+    UNLIMITED_MAX_DEPTH
+} from '../../../common/attributeChain/AttributeChains';
 
 import attributeChainUtils from '../../../common/utils/attributeChain';
+
+export {
+    UNLIMITED_MAX_DEPTH
+};
 
 export default function Attributes({
     loading = false,
     disabled = false,
+    maxDepth = UNLIMITED_MAX_DEPTH,
     attributeSet = {},
     availableAttributes = [],
     attributeChainAttributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
@@ -24,6 +31,7 @@ export default function Attributes({
     return <AttributeChains
         loading={loading}
         disabled={disabled}
+        maxDepth={maxDepth}
         attributeChains={attributeChains}
         availableAttributes={availableAttributes}
         attributesResolver={attributeChainAttributesResolver}

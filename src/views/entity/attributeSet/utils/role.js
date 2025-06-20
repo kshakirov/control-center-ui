@@ -27,6 +27,10 @@ const ROLES = {
     DIFF_ATTRIBUTE: {
         id: 'diff_attribute',
         name: 'Pending Diff Attribute Resolver'
+    },
+    ATTRIBUTES_REQUIRED_BY_GRAPH: {
+        id: 'attributes_required_by_graph',
+        name: 'Attributes Required by Graph'
     }
 };
 

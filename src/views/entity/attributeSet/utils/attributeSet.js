@@ -76,6 +76,12 @@ const normalizeProperties = (
         delete attributeSet.filterIds;
     }
 
+    if (attributeSet.role === roleUtils.ROLES.ATTRIBUTES_REQUIRED_BY_GRAPH.id) {
+        !attributeSet.graphConfigurations && (attributeSet.graphConfigurations = []);
+    } else {
+        delete attributeSet.graphConfigurations;
+    }
+
     if (attributeSet.autofillSlug && (metadata.nameChanged || metadata.roleChanged)) {
         attributeSet.slug = slugify(
             attributeSet.role,

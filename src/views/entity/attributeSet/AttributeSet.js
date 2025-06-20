@@ -14,9 +14,14 @@ import GridItem from "../../common/GridItem";
 import SingleElementContainer from "../../container/SingleElement";
 
 import Settings from "./settings/Settings";
-import Attributes from "./attributes/Attributes";
+
+import Attributes, {
+    UNLIMITED_MAX_DEPTH as ATTRIBUTES_UNLIMITED_MAX_DEPTH
+} from "./attributes/Attributes";
+
 import Tabs from "./tabs/Tabs";
 import Filters from "./filters/Filters";
+import GraphConfigurations from "./graphs/GraphConfigurations";
 
 import attributeChainUtils from '../../common/utils/attributeChain';
 
@@ -125,6 +130,7 @@ export default function AttributeSet({
                             <Attributes
                                 loading={localLoading}
                                 disabled={saving}
+                                maxDepth={unsavedAttributeSet.role === roleUtils.ROLES.ATTRIBUTES_REQUIRED_BY_GRAPH.id ? 1 : ATTRIBUTES_UNLIMITED_MAX_DEPTH}
                                 attributeSet={unsavedAttributeSet}
                                 availableAttributes={attributes}
                                 attributeChainAttributesResolver={attributeChainAttributesResolver}
@@ -148,6 +154,14 @@ export default function AttributeSet({
                                     onChange={changeUnsavedAttributeSet} />
                             </GridItem>
                         </>}
+                        {unsavedAttributeSet.role === roleUtils.ROLES.ATTRIBUTES_REQUIRED_BY_GRAPH.id && <GridItem>
+                            <GraphConfigurations
+                                loading={localLoading}
+                                disabled={saving}
+                                attributeSet={unsavedAttributeSet}
+                                attributes={attributes}
+                                onChange={changeUnsavedAttributeSet} />
+                        </GridItem>}
                     </Stack>
                 </Grid>
             </Grid>

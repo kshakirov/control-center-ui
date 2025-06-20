@@ -14,16 +14,24 @@ import AddIcon from '@mui/icons-material/Add';
 
 import DragDropList from '../dragDropList/DragDropList';
 
-import AttributeChainsRow from './AttributeChainsRow';
+import AttributeChainsRow, {
+    UNLIMITED_MAX_DEPTH
+} from './AttributeChainsRow';
+
 import AttributeChainsSelectionDialog from './AttributeChainsSelectionDialog';
 
 import attributeChainUtils from '../utils/attributeChain';
 
 const attributeChainsForLoading = attributeChainUtils.createChainsForLoading(2);
 
+export {
+    UNLIMITED_MAX_DEPTH
+};
+
 export default function AttributeChains({
     loading = false,
     disabled = false,
+    maxDepth = UNLIMITED_MAX_DEPTH,
     attributeChains = [],
     availableAttributes = [],
     attributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER,
@@ -79,6 +87,7 @@ export default function AttributeChains({
             itemRenderer={attributeChain => <AttributeChainsRow
                 loading={loading}
                 disabled={disabled}
+                maxDepth={maxDepth}
                 attributeChain={attributeChain}
                 attributesResolver={attributesResolver}
                 onUpdate={update}
