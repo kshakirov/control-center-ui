@@ -111,6 +111,22 @@ export default function SyncOperation() {
             });
     }, []);
 
+    const copy = useCallback(data => {
+        return axios.post('/operations/new', data)
+            .then(({
+                data: responseData
+            }) => navigate({
+                pathname: `/sync-operations/${responseData?.operation?.id || ''}`
+            }))
+            .catch(error => {
+                setMessageData({
+                    severity: MESSAGE_SEVERITY.ERROR,
+                    text: error.response?.data?.error || error.message
+                });
+                throw error;
+            });
+    }, [navigate]);
+
     const run = useCallback(data => {
         const url = data.hasOwnProperty('runSince') ? `/operations/${data.id}/run/incremental` : `/operations/${data.id}/run/full`;
 
@@ -276,6 +292,7 @@ export default function SyncOperation() {
             operations={operations}
             fileValidators={fileValidators}
             onSave={save}
+            onCopy={copy}
             onRun={run}
             onRefreshLastRun={refreshLastRun}
             onClose={close}

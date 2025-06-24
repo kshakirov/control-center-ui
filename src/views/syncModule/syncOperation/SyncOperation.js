@@ -58,6 +58,7 @@ export default function SyncOperation({
     operations = DEFAULT_ARRAY,
     fileValidators = DEFAULT_ARRAY,
     onSave,
+    onCopy,
     onRun,
     onRefreshLastRun,
     onClose,
@@ -114,7 +115,9 @@ export default function SyncOperation({
         }
     }, []);
 
-    const validate = useCallback(validateSchedule => {
+    const validate = useCallback((
+        validateSchedule = false
+    ) => {
         const validationResult = syncOperationUtils.validate(unsavedSyncOperation, validateSchedule);
         setValidationState(validationResult);
 
@@ -141,6 +144,14 @@ export default function SyncOperation({
         }), unsavedSyncOperation);
     }, [validate, process, unsavedSyncOperation, onSave, saveMode]);
 
+    const copy = useCallback(() => {
+        if (!validate()) {
+            return;
+        }
+
+        process(onCopy, syncOperationUtils.createCopy(syncOperationUtils.create(unsavedSyncOperation)));
+    }, [validate, process, unsavedSyncOperation, onCopy]);
+
     const onRunSincePressed = useCallback(() => validate() && setRunSinceConfirmDialogIsOpen(true), [validate]);
 
     const runSince = useCallback(() => {
@@ -166,10 +177,22 @@ export default function SyncOperation({
         setLocalLoading(loading);
     }, [loading]);
 
-    const containerSlots = useMemo(() => ({
-        actions: {
-            middle: selectedTabIdentifier === TABS.MAIN.id && onRun ? [
-                {
+    const containerSlots = useMemo(() => {
+        const middleActions = [];
+
+        if (selectedTabIdentifier === TABS.MAIN.id) {
+            if (onCopy) {
+                middleActions.push({
+                    key: 'copy',
+                    color: 'warning',
+                    disabled: loading || processing,
+                    text: 'Copy',
+                    onAction: copy
+                });
+            }
+
+            if (onRun) {
+                middleActions.push({
                     key: 'run-since',
                     color: 'success',
                     disabled: loading || processing,
@@ -177,14 +200,20 @@ export default function SyncOperation({
                     onAction: onRunSincePressed
                 }, {
                     key: 'run-full',
-                    color: 'warning',
+                    color: 'secondary',
                     disabled: loading || processing,
                     text: 'Run full',
                     onAction: onRunFullPressed
-                }
-            ] : []
+                });
+            }
         }
-    }), [selectedTabIdentifier, onRun, loading, processing, onRunSincePressed, onRunFullPressed]);
+
+        return {
+            actions: {
+                middle: middleActions
+            }
+        };
+    }, [selectedTabIdentifier, onCopy, onRun, loading, processing, copy, onRunSincePressed, onRunFullPressed]);
 
     return <>
         <SingleElementContainer

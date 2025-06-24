@@ -33,6 +33,19 @@ const create = (
     return forCreate;
 };
 
+const createCopy = (
+    element = {}
+) => {
+    const copy = JSON.parse(JSON.stringify(element));
+
+    delete copy.id;
+
+    copy.name += ' Copy';
+    copy.slug = slugifyUtils.slugify(copy.name);
+
+    return copy;
+};
+
 const normalizeProperties = (
     element = {},
     entityTypes = [],
@@ -167,6 +180,7 @@ const search = (
 const utils = {
     createUnsaved,
     create,
+    createCopy,
     normalizeProperties,
     validate,
     search

@@ -37,6 +37,7 @@ export default function TransformationSchema({
     targetEntityTypeAttributes = [],
     converters = [],
     onSave,
+    onCopy,
     onClose,
     entityTypeAttributesResolver = attributeChainUtils.DEFAULT_ATTRIBUTES_RESOLVER
 }) {
@@ -47,7 +48,7 @@ export default function TransformationSchema({
 
     const [messageData, setMessageData] = useState(undefined);
     const [localLoading, setLocalLoading] = useState(loading);
-    const [saving, setSaving] = useState(false);
+    const [processing, setProcessing] = useState(false);
 
     const [dataForLoading, setDataForLoading] = useState({
         entityTypeId: undefined,
@@ -134,36 +135,65 @@ export default function TransformationSchema({
         return newNormalizedTransformationSchema;
     }), [entityTypes, converters]);
 
-    const save = useCallback(() => {
-        if (!onSave) {
-            return;
-        }
-
+    const validate = useCallback(() => {
         const validationResult = transformationSchemaUtils.validate(unsavedTransformationSchema);
         setValidationState(validationResult);
 
-        if (Object.keys(validationResult).length > 0) {
+        return Object.keys(validationResult).length === 0;
+    }, [unsavedTransformationSchema]);
+
+    const save = useCallback(() => {
+        if (!onSave || !validate()) {
             return;
         }
 
-        setSaving(true);
+        setProcessing(true);
 
         const saveResult = onSave(transformationSchemaUtils.create(unsavedTransformationSchema), unsavedTransformationSchema);
         if (saveResult instanceof Promise) {
-            saveResult.finally(() => setSaving(false));
+            saveResult.finally(() => setProcessing(false));
         } else {
-            setSaving(false);
+            setProcessing(false);
         }
-    }, [unsavedTransformationSchema, onSave]);
+    }, [unsavedTransformationSchema, validate, onSave]);
+
+    const copy = useCallback(() => {
+        if (!onCopy || !validate()) {
+            return;
+        }
+
+        setProcessing(true);
+
+        const copyResult = onCopy(transformationSchemaUtils.createCopy(transformationSchemaUtils.create(unsavedTransformationSchema)));
+        if (copyResult instanceof Promise) {
+            copyResult.finally(() => setProcessing(false));
+        } else {
+            setProcessing(false);
+        }
+    }, [unsavedTransformationSchema, validate, onCopy]);
 
     const closeMessage = useCallback(() => setMessageData(undefined), []);
 
-    const processing = saving || localEntityTypeAttributesLoading || localTargetEntityTypeAttributesLoading;
+    const disabled = processing || localEntityTypeAttributesLoading || localTargetEntityTypeAttributesLoading;
 
     const inputAvailableAttributes = localEntityTypeAttributes;
     const outputAvailableAttributes = useMemo(
         () => unsavedTransformationSchema.direction === directionUtils.TYPES.INTERNAL.id ? localTargetEntityTypeAttributes : localEntityTypeAttributes,
         [unsavedTransformationSchema.direction, localTargetEntityTypeAttributes, localEntityTypeAttributes]);
+    
+    const containerSlots = useMemo(() => ({
+        actions: {
+            middle: onCopy ? [
+                {
+                    key: 'copy',
+                    color: 'warning',
+                    disabled: loading || disabled,
+                    text: 'Copy',
+                    onAction: copy
+                }
+            ] : []
+        }
+    }), [loading, disabled, onCopy, copy]);
 
     return <>
         <SingleElementContainer
@@ -172,9 +202,10 @@ export default function TransformationSchema({
             menu={menu}
             paper
             loading={localLoading}
-            disabled={processing}
+            disabled={disabled}
             onSave={save}
             onClose={onClose}
+            slots={containerSlots}
         >
             <Stack spacing={1}>
                 <Tabs value={tabIndex} onChange={(_event, newTabIndex) => setTabIndex(newTabIndex)}>
@@ -183,14 +214,14 @@ export default function TransformationSchema({
                 </Tabs>
                 {tabIndex === 0 && <Main
                     loading={localLoading}
-                    disabled={processing}
+                    disabled={disabled}
                     transformationSchema={unsavedTransformationSchema}
                     entityTypes={entityTypes}
                     validationState={validationState}
                     onChange={changeUnsavedTransformationSchema} />}
                 {tabIndex === 1 && <Schema
                     loading={localLoading}
-                    disabled={processing}
+                    disabled={disabled}
                     transformationSchema={unsavedTransformationSchema}
                     entityTypes={entityTypes}
                     inputAvailableAttributes={inputAvailableAttributes}

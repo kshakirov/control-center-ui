@@ -86,9 +86,18 @@ export default function TransformationSchema() {
             }));
     }, []);
 
-    const copy = useCallback(() => {
-        return 'TODO';
-    }, []);
+    const copy = useCallback(data => {
+        return axios.post('/sync-module/transformation-schemas', data)
+            .then(({
+                data: responseData
+            }) => navigate({
+                pathname: `/transformation-schemas/${responseData?.transformationSchema?.id || ''}`
+            }))
+            .catch(error => setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            }));
+    }, [navigate]);
 
     const close = useCallback(() => navigate({
         pathname: '/transformation-schemas'
