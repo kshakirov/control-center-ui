@@ -1,3 +1,5 @@
+import dataUtils from './data';
+
 const TYPES = {
     NONE: {
         id: 'none',
@@ -38,7 +40,7 @@ let counter = 0;
 
 const findTypeById = id => TYPES_AS_MAP.get(id);
 
-const createIndex = () => `argument-${counter++}`;
+const createIndex = () => `property-${counter++}`;
 
 const convertValueToType = (type, value) => {
     switch (type) {
@@ -77,12 +79,33 @@ const parseType = value => {
     return undefined;
 };
 
+const normalize = (
+    properties = []
+) => {
+    properties.forEach(property => {
+        if (property.typeId === TYPES.JSON.id) {
+            property.value = dataUtils.convert(dataUtils.CONVERT_TYPES.JSON, property.value);
+        } else if (property.typeId === TYPES.STRING.id) {
+            property.value = dataUtils.convert(dataUtils.CONVERT_TYPES.STRING, property.value);
+        } else if (property.typeId === TYPES.NUMBER.id) {
+            property.value = dataUtils.convert(dataUtils.CONVERT_TYPES.NUMBER, property.value);
+        } else if (property.typeId === TYPES.BOOLEAN.id) {
+            property.value = dataUtils.convert(dataUtils.CONVERT_TYPES.BOOLEAN, property.value);
+        } else {
+            delete property.value;
+        }
+    });
+
+    return properties;
+};
+
 const utils = {
     TYPES,
     findTypeById,
     createIndex,
     convertValueToType,
-    parseType
+    parseType,
+    normalize
 };
 
 export default utils;

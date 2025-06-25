@@ -1,6 +1,5 @@
 import slugifyUtils from '../../../common/utils/slugify';
-
-import propertyUtils from './property';
+import propertyUtils from '../../../common/utils/property';
 
 const createUnsaved = (
     element,
@@ -12,8 +11,9 @@ const createUnsaved = (
 
     unsavedElement.customProperties && (unsavedElement.customProperties = Object.entries(unsavedElement.customProperties).map(([name, value]) => ({
         id: propertyUtils.createIndex(),
+        typeId: (propertyUtils.parseType(value) || propertyUtils.TYPES.NONE).id,
         name: name,
-        value: value?.toString()
+        value: value
     })));
 
     return unsavedElement;
@@ -27,7 +27,8 @@ const create = (
     delete element.autofillSlug;
 
     element.customProperties && (element.customProperties = element.customProperties.reduce((result, property) => {
-        result[property.name] = propertyUtils.convertValueToType(property.value);
+        result[property.name] = propertyUtils.convertValueToType(
+            propertyUtils.findTypeById(property.typeId), property.value);
         return result;
     }, {}));
 
@@ -45,7 +46,9 @@ const normalizeProperties = (
         element.slug = slugifyUtils.slugify(element.name);
     }
 
-    if (element.customProperties && !element.customProperties.length) {
+    if (element.customProperties?.length > 0) {
+        element.customProperties = propertyUtils.normalize(element.customProperties);
+    } else {
         delete element.customProperties;
     }
 

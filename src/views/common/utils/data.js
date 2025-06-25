@@ -35,7 +35,7 @@ const convert = (
                 return '';
             }
 
-            return typeof value === 'string' ? value : JSON.stringify(value);
+            return typeof value === 'string' ? value : JSON.stringify(value, null, '\t');
         }, hasDefaultValue ? defaultValue : '');
     } else if (type === CONVERT_TYPES.STRING) {
         return convertValue(() => value.toString(), hasDefaultValue ? defaultValue : '');

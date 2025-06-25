@@ -1,7 +1,6 @@
-import dataUtils from '../../../common/utils/data';
 import slugifyUtils from '../../../common/utils/slugify';
+import propertyUtils from '../../../common/utils/property';
 
-import argumentUtils from './argument';
 import pipeUtils from './pipe';
 import schemaUtils from './schema';
 import sinceUtils from './since';
@@ -16,8 +15,8 @@ const createUnsaved = (
     unsaved.autofillSlug = autofillSlug;
 
     unsaved.customArgs && (unsaved.customArgs = Object.entries(unsaved.customArgs).map(([name, value]) => ({
-        id: argumentUtils.createIndex(),
-        typeId: (argumentUtils.parseType(value) || argumentUtils.TYPES.NONE).id,
+        id: propertyUtils.createIndex(),
+        typeId: (propertyUtils.parseType(value) || propertyUtils.TYPES.NONE).id,
         name: name,
         value: value
     })));
@@ -35,8 +34,8 @@ const create = (
     delete forCreate.autofillSlug;
 
     forCreate.customArgs && (forCreate.customArgs = forCreate.customArgs.reduce((result, argument) => {
-        result[argument.name] = argumentUtils.convertValueToType(
-            argumentUtils.findTypeById(argument.typeId), argument.value);
+        result[argument.name] = propertyUtils.convertValueToType(
+            propertyUtils.findTypeById(argument.typeId), argument.value);
         return result;
     }, {}));
 
@@ -168,19 +167,7 @@ const normalizeProperties = (
         delete element.operationIds;
     }
 
-    element.customArgs && element.customArgs.forEach(argument => {
-        if (argument.typeId === argumentUtils.TYPES.JSON.id) {
-            argument.value = dataUtils.convert(dataUtils.CONVERT_TYPES.JSON, argument.value);
-        } else if (argument.typeId === argumentUtils.TYPES.STRING.id) {
-            argument.value = dataUtils.convert(dataUtils.CONVERT_TYPES.STRING, argument.value);
-        } else if (argument.typeId === argumentUtils.TYPES.NUMBER.id) {
-            argument.value = dataUtils.convert(dataUtils.CONVERT_TYPES.NUMBER, argument.value);
-        } else if (argument.typeId === argumentUtils.TYPES.BOOLEAN.id) {
-            argument.value = dataUtils.convert(dataUtils.CONVERT_TYPES.BOOLEAN, argument.value);
-        } else {
-            delete argument.value;
-        }
-    });
+    element.customArgs && (element.customArgs = propertyUtils.normalize(element.customArgs));
 
     // Schedule
     !element.schedule && (element.schedule = {});

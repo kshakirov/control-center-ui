@@ -1,10 +1,10 @@
 import slugifyUtils from '../../../common/utils/slugify';
+import propertyUtils from '../../../common/utils/property';
 
 import valueTypeUtils from './valueType';
 import arrayDataTypeUtils from './arrayDataType';
 import frontendTypeUtils from './frontendType';
 import enumValueUtils from './enumValue';
-import propertyUtils from './property';
 import vbrUtils from './vbr';
 
 const createUnsavedAttribute = (
@@ -22,8 +22,9 @@ const createUnsavedAttribute = (
 
     unsavedAttribute.customProperties && (unsavedAttribute.customProperties = Object.entries(unsavedAttribute.customProperties).map(([name, value]) => ({
         id: propertyUtils.createIndex(),
+        typeId: (propertyUtils.parseType(value) || propertyUtils.TYPES.NONE).id,
         name: name,
-        value: value?.toString()
+        value: value
     })));
 
     return unsavedAttribute;
@@ -39,7 +40,8 @@ const createAttribute = (
     attribute.enumValues && (attribute.enumValues = attribute.enumValues.map(enumValue => enumValue.value));
 
     attribute.customProperties && (attribute.customProperties = attribute.customProperties.reduce((result, property) => {
-        result[property.name] = propertyUtils.convertValueToType(property.value);
+        result[property.name] = propertyUtils.convertValueToType(
+            propertyUtils.findTypeById(property.typeId), property.value);
         return result;
     }, {}));
 
@@ -129,7 +131,9 @@ const normalizeProperties = (
         delete attribute.enumValues;
     }
 
-    if (attribute.customProperties && !attribute.customProperties.length) {
+    if (attribute.customProperties?.length > 0) {
+        attribute.customProperties = propertyUtils.normalize(attribute.customProperties);
+    } else {
         delete attribute.customProperties;
     }
 
