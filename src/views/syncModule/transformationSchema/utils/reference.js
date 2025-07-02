@@ -129,6 +129,26 @@ const cleanupCriteriaValue = (
     return value;
 };
 
+const extractCriteriaKeyAttributeType = (
+    criteriaKey
+) => {
+    if (!criteriaKey || !criteriaKey.chain?.length) {
+        return attributeValueTypeUtils.TYPES.STRING.id;
+    }
+
+    // First we try to take last chain item
+    let criteriaKeyChainItem = criteriaKey.chain[criteriaKey.chain.length - 1];
+
+    // If this is an ID attribute and this is not the last in the chain, then the previous item in the chain is taken
+    if (criteriaKeyChainItem.attributeId === attributeChainUtils.ID_ATTRIBUTE.id && criteriaKey.chain.length > 1) {
+        criteriaKeyChainItem = criteriaKey.chain[criteriaKey.chain.length - 2];
+    }
+
+    const criteriaKeyAttribute = criteriaKeyChainItem.availableAttributes?.find(attributeId => attributeId.id === criteriaKeyChainItem.attributeId);
+
+    return criteriaKeyAttribute?.type || attributeValueTypeUtils.TYPES.STRING.id;
+};
+
 const cleanup = reference => {
     if (!reference) {
         return;
@@ -139,9 +159,7 @@ const cleanup = reference => {
     attributeChainUtils.cleanup(reference.return);
 
     reference.criterias?.forEach(criteria => {
-        const criteriaKeyAttributeId = criteria.key?.chain[0]?.attributeId;
-        const criteriaKeyAttribute = criteria.key?.chain[0]?.availableAttributes?.find(attributeId => attributeId.id === criteriaKeyAttributeId);
-        const criteriaKeyAttributeType = criteriaKeyAttribute?.type || attributeValueTypeUtils.TYPES.STRING.id;
+        const criteriaKeyAttributeType = extractCriteriaKeyAttributeType(criteria.key);
 
         delete criteria.id;
 
