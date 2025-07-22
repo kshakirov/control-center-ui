@@ -1,3 +1,4 @@
+import dateUtils from '../../../common/utils/date';
 import slugifyUtils from '../../../common/utils/slugify';
 import propertyUtils from '../../../common/utils/property';
 
@@ -45,6 +46,25 @@ const create = (
     delete forCreate.fileValidations;
 
     return forCreate;
+};
+
+const createForRun = (
+    element,
+    full = false
+) => {
+    if (full) {
+        return create(element);
+    }
+
+    const forRun = create(element);
+
+    if (element.runSince?.typeId === sinceUtils.TYPES.LAST_RUN.id) {
+        forRun.incremental = true;
+    } else {
+        forRun.runSince = dateUtils.valueOf(element.runSince?.date);
+    }
+
+    return forRun;
 };
 
 const createCopy = (
@@ -208,6 +228,7 @@ const validate = (
 const utils = {
     createUnsaved,
     create,
+    createForRun,
     createCopy,
     normalizeProperties,
     validate

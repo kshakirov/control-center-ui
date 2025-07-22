@@ -10,6 +10,8 @@ import TABS from './content/ContentTabs';
 
 import dateUtils from '../../common/utils/date';
 import syncOperationUtils from './utils/syncOperation';
+import typeUtils from './utils/type';
+import sinceUtils from './utils/since';
 
 const DEFAULT_TAB = Object.values(TABS)[0];
 
@@ -81,6 +83,27 @@ export default function SyncOperation({
     const saveMode = useMemo(
         () => selectedTabIdentifier === TABS.SCHEDULE.id && unsavedSyncOperation.id ? SAVE_MODE.SCHEDULE : SAVE_MODE.SAVE,
         [selectedTabIdentifier, unsavedSyncOperation]);
+
+    const runSinceMessage = useMemo(() => {
+        if (unsavedSyncOperation.runSince?.typeId === sinceUtils.TYPES.LAST_RUN.id) {
+            if (unsavedSyncOperation.type === typeUtils.TYPES.OPERATIONS_LIST.id) {
+                return 'The date of the last run will be used for each operation';
+            }
+
+            return <>
+                <span>The date of the last run will be used for the operation. Minimum guarantee time - </span>
+                <b>{dateUtils.formatDateTime(unsavedSyncOperation.runSince?.date)}</b>
+                <span>. To check the latest last run date, use the refresh button in the right corner of the </span>
+                <b>Run since</b>
+                <span> field</span>
+            </>;
+        }
+
+        return <>
+            <span>Run since </span>
+            <b>{dateUtils.formatDateTime(unsavedSyncOperation.runSince?.date)}</b>
+        </>;
+    }, [unsavedSyncOperation.runSince, unsavedSyncOperation.type]);
 
     const changeUnsavedSyncOperation = useCallback(changedProperties => {
         setUnsavedSyncOperation(unsavedSyncOperation => {
@@ -156,16 +179,14 @@ export default function SyncOperation({
 
     const runSince = useCallback(() => {
         setRunSinceConfirmDialogIsOpen(false);
-        process(onRun, Object.assign(syncOperationUtils.create(unsavedSyncOperation), {
-            runSince: dateUtils.valueOf(unsavedSyncOperation.runSince?.date),
-        }));
+        process(onRun, syncOperationUtils.createForRun(unsavedSyncOperation, false));
     }, [process, unsavedSyncOperation, onRun]);
 
     const onRunFullPressed = useCallback(() => validate() && setFullRunConfirmDialogIsOpen(true), [validate]);
 
     const runFull = useCallback(() => {
         setFullRunConfirmDialogIsOpen(false);
-        process(onRun, syncOperationUtils.create(unsavedSyncOperation));
+        process(onRun, syncOperationUtils.createForRun(unsavedSyncOperation, true));
     }, [process, unsavedSyncOperation, onRun]);
 
     useEffect(() => {
@@ -265,7 +286,7 @@ export default function SyncOperation({
         <ConfirmDialog
             open={runSinceConfirmDialogIsOpen}
             title="Run operation using 'Run since'?"
-            description={`Run since: ${dateUtils.formatDateTime(unsavedSyncOperation.runSince?.date)}`}
+            description={runSinceMessage}
             onConfirm={runSince}
             onClose={() => setRunSinceConfirmDialogIsOpen(false)} />
     </>;
