@@ -41,8 +41,8 @@ const renderIdColumnId = row => {
         return <span>Not assigned (reserved {row.pendingEntityId})</span>;
     }
 
-    if (row.entityId) {
-        return <Link to={`/products/${row.entityId}`}>{row.entityId}</Link>;
+    if (row.entityId && row.entityTypeId) {
+        return <Link to={`/entities/${row.entityTypeId}/${row.entityId}`}>{row.entityId}</Link>;
     }
 
     return <span>Unknown</span>;
@@ -150,6 +150,7 @@ const createTableModel = (
         const row = {
             id: entity.id,
             entityId: entity.entityId,
+            entityTypeId: entity.entityTypeId,
             pendingEntityId: entity.pendingEntityId,
             processed: entity.processed
         };
