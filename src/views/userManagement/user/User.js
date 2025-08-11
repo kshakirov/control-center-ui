@@ -70,8 +70,14 @@ export default function UserView(props) {
                     
 		    <Grid item xs={8}>
 		      <GridItem>
-		        <PimsSingleSelect  label ={"Auth Systems"}   menuItems = {authSystems} defaultValue = {defaultAuthSystem} onChange= {(v) => userData.authSystemIds = v} />
-	    	      </GridItem>
+		        <PimsSingleSelect  label ={"Auth Systems"}   menuItems = {authSystems} defaultValue = {defaultAuthSystem} onChange= {v => {
+				  if (v) {
+				    userData.authSystemIds = Array.isArray(v) ? v : [v];
+				  } else {
+					userData.authSystemIds = [];
+				  }
+				}} />
+	    	  </GridItem>
 		    </Grid>
 
 		    <Grid item xs={4}>
