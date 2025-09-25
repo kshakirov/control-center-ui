@@ -8,7 +8,7 @@ import {
 import {
     Box,
     Stack,
-    Button
+    Button,
 } from '@mui/material';
 
 import {
@@ -92,7 +92,7 @@ export default function Schema({
             searchState={searchState.result ? searchState.result[rule.id] : undefined}
             onUpdate={update}
             onRemove={remove}
-            attributesResolver={attributesResolver} />,
+            attributesResolver={attributesResolver}/>,
         [
             loading,
             disabled,
@@ -117,32 +117,46 @@ export default function Schema({
     }, [searchState.focus?.currentId, searchState.result]);
 
     return <Stack spacing={1}>
-        <Search
-            loading={loading}
-            disabled={disabled}
-            transformationSchema={transformationSchema}
-            entityTypes={entityTypes}
-            converters={converters}
-            onSearchStateChange={setSearchState} />
-        <DragDropList
-            virtualize
-            ref={ddListRef}
-            droppableId="rules"
-            emptyMessage="The list of rules is empty. Use the button below to add new rule"
-            loading={loading}
-            disabled={disabled}
-            height="55vh"
-            items={transformationSchema.schema || []}
-            itemsForLoading={schemaForLoading}
-            itemRenderer={itemRenderer}
-            onChange={reorder} />
-        <Box alignSelf="flex-end">
+        <Stack direction="row" justifyContent="center" alignItems="center" spacing={1}>
+            <Box width="100%" maxWidth="500px">
+                <Search
+                    loading={loading}
+                    disabled={disabled}
+                    transformationSchema={transformationSchema}
+                    entityTypes={entityTypes}
+                    converters={converters}
+                    onSearchStateChange={setSearchState}/>
+            </Box>
+        </Stack>
+        <Box sx={{
+            height: `${(transformationSchema.schema?.length ?? 1) * 230}px`,
+            minHeight: '100px',
+            maxHeight: '70vh',
+            '@supports (height: 100dvh)': {
+                maxHeight: '70dvh',
+            },
+        }}>
+            <DragDropList
+                virtualize
+                ref={ddListRef}
+                droppableId="rules"
+                emptyMessage="The list of rules is empty. Use the button below to add new rule"
+                loading={loading}
+                disabled={disabled}
+                height="100%"
+                items={transformationSchema.schema || []}
+                itemsForLoading={schemaForLoading}
+                itemRenderer={itemRenderer}
+                onChange={reorder}/>
+        </Box>
+        <Box alignSelf="center">
             <Button
-                size="small"
+                // size="small"
                 variant="outlined"
-                startIcon={<AddIcon fontSize="inherit" />}
+                startIcon={<AddIcon fontSize="inherit"/>}
                 disabled={loading || disabled}
                 onClick={create}>Rule</Button>
         </Box>
+        <Box height={16}/>
     </Stack>;
 };

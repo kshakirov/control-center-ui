@@ -11,7 +11,7 @@ import {
 
 import {
     Stack,
-    IconButton
+    IconButton, InputAdornment
 } from '@mui/material';
 
 import KeyboardArrowDown from '@mui/icons-material/KeyboardArrowDown';
@@ -21,6 +21,7 @@ import DeferredControl from '../../../../common/deferredControl/DeferredControl'
 import FormControlInput from '../../../../common/FormControlInput';
 
 import transformationSchemaUtils from '../../utils/transformationSchema';
+import SearchIcon from '@mui/icons-material/Search';
 
 const Content = styled(Stack)(({
     theme
@@ -117,14 +118,14 @@ export default function Search({
                 disabled={currentIndex >= total - 1}
                 onClick={focusNext}
             >
-                <KeyboardArrowDown fontSize="inherit" />
+                <KeyboardArrowDown fontSize="inherit"/>
             </IconButton>
             <IconButton
                 size="small"
                 disabled={currentIndex <= 0}
                 onClick={focusPrev}
             >
-                <KeyboardArrowUpIcon fontSize="inherit" />
+                <KeyboardArrowUpIcon fontSize="inherit"/>
             </IconButton>
         </Stack>;
     }, [searchState.total, searchState.focus?.currentIndex, focusNext, focusPrev]);
@@ -134,18 +135,25 @@ export default function Search({
             value={searchText}
             onChange={setSearchText}
         >
-            {(deferredValue, onDeferredValueChange) => <FormControlInput
-                id="transformation-schema-search"
-                label="Search"
-                loading={loading}
-                disabled={disabled}
-                adornment={({
-                    end: endAdornment
-                })}
-                value={deferredValue}
-                onChange={onDeferredValueChange} />}
+            {
+                (deferredValue, onDeferredValueChange) => <FormControlInput
+                    id="transformation-schema-search"
+                    label="Search"
+                    loading={loading}
+                    disabled={disabled}
+                    adornment={({
+                        start: (
+                            <InputAdornment position="start">
+                                <SearchIcon/>
+                            </InputAdornment>
+                        ),
+                        end: endAdornment
+                    })}
+                    value={deferredValue}
+                    onChange={onDeferredValueChange}/>
+            }
         </DeferredControl>
-    </Content>
+    </Content>;
 };
 
 export {

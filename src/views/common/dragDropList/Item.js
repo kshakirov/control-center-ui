@@ -8,13 +8,16 @@ const Wrapper = styled('div')(({
     ...style,
     display: 'flex',
     flexDirection: 'column',
-    background: 'white'
+    background: 'white',
+    borderRadius: 8,
+    padding: 8,
+    marginBottom: 8,
 }));
 
 const Main = styled('div')(({
     theme
 }) => ({
-    marginBottom: theme.spacing(1)
+    marginBottom: theme.spacing(0)
 }));
 
 const Separator = styled('div')(({

@@ -8,17 +8,17 @@ import {
 import {
     Stack,
     Tabs,
-    Tab
+    Tab, Paper
 } from '@mui/material';
 
 import Message, {
     SEVERITY as MESSAGE_SEVERITY
 } from '../../common/Message';
 
-import SingleElementContainer from "../../container/SingleElement";
+import SingleElementContainer from '../../container/SingleElement';
 
-import Main from "./main/Main";
-import Schema from "./schema/Schema";
+import Main from './main/Main';
+import Schema from './schema/Schema';
 
 import attributeChainUtils from '../../common/utils/attributeChain';
 
@@ -180,7 +180,7 @@ export default function TransformationSchema({
     const outputAvailableAttributes = useMemo(
         () => unsavedTransformationSchema.direction === directionUtils.TYPES.INTERNAL.id ? localTargetEntityTypeAttributes : localEntityTypeAttributes,
         [unsavedTransformationSchema.direction, localTargetEntityTypeAttributes, localEntityTypeAttributes]);
-    
+
     const containerSlots = useMemo(() => ({
         actions: {
             middle: onCopy ? [
@@ -200,25 +200,35 @@ export default function TransformationSchema({
             parent={parent}
             title={title}
             menu={menu}
-            paper
+            paper={false}
             loading={localLoading}
             disabled={disabled}
             onSave={save}
             onClose={onClose}
             slots={containerSlots}
+            maxWidth={false}
+            centered
         >
-            <Stack spacing={1}>
-                <Tabs value={tabIndex} onChange={(_event, newTabIndex) => setTabIndex(newTabIndex)}>
-                    <Tab label="Main" />
-                    <Tab label="Schema" />
-                </Tabs>
+            <Stack spacing={2}  >
+                <Paper elevation={2}>
+                    <Stack direction="row" justifyContent="center">
+                        <Tabs
+                            value={tabIndex}
+                            onChange={(_event, newTabIndex) => setTabIndex(newTabIndex)}
+                        >
+                            <Tab label="Main" />
+                            <Tab label="Transformation Rules" />
+                        </Tabs>
+                    </Stack>
+                </Paper>
+
                 {tabIndex === 0 && <Main
                     loading={localLoading}
                     disabled={disabled}
                     transformationSchema={unsavedTransformationSchema}
                     entityTypes={entityTypes}
                     validationState={validationState}
-                    onChange={changeUnsavedTransformationSchema} />}
+                    onChange={changeUnsavedTransformationSchema}/>}
                 {tabIndex === 1 && <Schema
                     loading={localLoading}
                     disabled={disabled}
@@ -228,12 +238,12 @@ export default function TransformationSchema({
                     outputAvailableAttributes={outputAvailableAttributes}
                     converters={converters}
                     onChange={changeUnsavedTransformationSchema}
-                    attributesResolver={entityTypeAttributesResolver} />}
+                    attributesResolver={entityTypeAttributesResolver}/>}
             </Stack>
         </SingleElementContainer>
         <Message
             severity={messageData?.severity}
             text={messageData?.text}
-            onClose={closeMessage} />
+            onClose={closeMessage}/>
     </>;
 }

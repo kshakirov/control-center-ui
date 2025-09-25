@@ -98,7 +98,7 @@ export default function Inputs({
         <DragDropList
             droppableId={`inputs-${id}`}
             emptyMessage="The list of inputs is empty. Use the button below to add new input"
-            separator
+            separator={false}
             loading={loading}
             disabled={disabled}
             items={inputs || []}

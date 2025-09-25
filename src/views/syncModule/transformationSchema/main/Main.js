@@ -1,11 +1,9 @@
 import {
     Box,
-    Grid
+    Grid,
 } from '@mui/material';
 
-import GridItem from '../../../common/GridItem.js';
-
-import Settings from "./settings/Settings";
+import Settings from './settings/Settings';
 
 export default function Main({
     loading = false,
@@ -15,19 +13,20 @@ export default function Main({
     validationState = {},
     onChange = () => {}
 }) {
-    return <Box>
-        <Grid container spacing={1}>
-            <Grid item xs={12} md={6}>
-                <GridItem>
+    return (
+        <Box>
+            <Grid container spacing={1} justifyContent="center">
+                <Grid item xs={12} md={8} lg={6} xl={4}>
                     <Settings
                         loading={loading}
                         disabled={disabled}
                         transformationSchema={transformationSchema}
                         entityTypes={entityTypes}
                         validationState={validationState}
-                        onChange={onChange} />
-                </GridItem>
+                        onChange={onChange}
+                    />
+                </Grid>
             </Grid>
-        </Grid>
-    </Box>;
+        </Box>
+    );
 };

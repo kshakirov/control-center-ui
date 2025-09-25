@@ -49,7 +49,7 @@ export default function Input({
     }), [input.id, onUpdate]);
 
     return <Stack direction="row" spacing={1} flex={1}>
-        <Stack spacing={1} alignItems="center">
+        <Stack spacing={1} alignItems="center" justifyContent="space-between">
             <DragIndicatorIcon fontSize="small" />
             <IconButton
                 size="small"
