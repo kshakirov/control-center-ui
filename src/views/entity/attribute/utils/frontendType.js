@@ -62,6 +62,10 @@ const TYPES = {
     TEXT_HTML: {
         id: 'text_html',
         name: 'text_html'
+    },
+    OBJECT: {
+        id: 'object',
+        name: 'object'
     }
 };
 

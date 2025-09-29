@@ -11,6 +11,7 @@ import LongTextField from './LongTextField';
 import TextHtmlField from './TextHtmlField';
 
 import attributeFrontendTypeUtils from '../../../../attribute/utils/frontendType';
+import ObjectField from './ObjectField';
 
 const ID_TYPE = 'id';
 
@@ -98,6 +99,13 @@ export default function Field({
                 onChange={onChange} />
         case attributeFrontendTypeUtils.TYPES.TEXT_HTML.id:
             return <TextHtmlField
+                loading={loading}
+                disabled={disabled}
+                item={item}
+                onLoadAudits={onLoadAudits}
+                onChange={onChange} />
+        case attributeFrontendTypeUtils.TYPES.OBJECT.id:
+            return <ObjectField
                 loading={loading}
                 disabled={disabled}
                 item={item}

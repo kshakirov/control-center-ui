@@ -40,7 +40,7 @@ const TYPES = {
     OBJECT: {
         id: 'OBJECT',
         name: 'OBJECT',
-        frontendType: frontendTypeUtils.TYPES.TEXT
+        frontendType: frontendTypeUtils.TYPES.OBJECT
     },
     INSTANCE: {
         id: 'INSTANCE',
