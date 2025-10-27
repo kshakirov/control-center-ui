@@ -33,15 +33,15 @@ export default function Router() {
         pathname
     } = useLocation();
 
-    const isLoginPage = pathname === '/login';
+    const isSpecialPage = pathname === '/login' || pathname === '/unauthorized' || pathname === '/must-change-password';
 
-    const [authCheckInProgress, setAuthCheckInProgress] = useState(!isLoginPage);
-    const [authenticated, setAuthenticated] = useState(isLoginPage || false);
+    const [authCheckInProgress, setAuthCheckInProgress] = useState(!isSpecialPage);
+    const [authenticated, setAuthenticated] = useState(isSpecialPage || false);
     const [documentContext, setDocumentContext] = useState(undefined);
     const [userContext, setUserContext] = useState(undefined);
 
     useEffect(() => {
-        if (isLoginPage) {
+        if (isSpecialPage) {
             return;
         }
 
@@ -58,13 +58,13 @@ export default function Router() {
                 setAuthenticated(false);
             }) //the redirect to login page is handled by the axios config
             .finally(() => setAuthCheckInProgress(false));
-    }, [isLoginPage]);
+    }, [isSpecialPage]);
 
     if (authCheckInProgress) {
         return <div>Checking if authorized...</div>;
     }
 
-    if (!authenticated && !isLoginPage) {
+    if (!authenticated && !isSpecialPage) {
         return <div>Redirecting to login page...</div>;
     }
 

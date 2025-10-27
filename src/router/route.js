@@ -6,6 +6,7 @@ import HomeContainer from '../containers/home/Home';
 
 import Login from '../Login';
 import Unauthorized from '../Unauthorized';
+import MustChangePassword from '../MustChangePassword';
 
 import UsersContainer from '../containers/userManagement/users/Users';
 import NewUserContainer from '../containers/userManagement/user/NewUser';
@@ -101,6 +102,11 @@ const ROUTES = [
         id: 'unauthorized',
         path: '/unauthorized',
         component: <Unauthorized />
+    },
+    {
+        id: 'must-change-password',
+        path: '/must-change-password',
+        component: <MustChangePassword />
     },
     {
         id: 'users',

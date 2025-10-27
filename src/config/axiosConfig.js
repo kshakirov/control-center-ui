@@ -12,9 +12,12 @@ axios.interceptors.request.use(value => {
 }, error => Promise.reject(error));
 
 axios.interceptors.response.use(response => response, error => {
-  if (error.hasOwnProperty('response') &&
-    error.response.hasOwnProperty('status') && error.response.status === 401) {
+  if (error.response?.status === 401) {
     window.location = '/login';
+  }
+
+  if (error.response?.status === 499) {
+    window.location = '/must-change-password';
   }
 
   return Promise.reject(error);
