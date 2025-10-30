@@ -7,6 +7,7 @@ import HomeContainer from '../containers/home/Home';
 import Login from '../Login';
 import Unauthorized from '../Unauthorized';
 import MustChangePassword from '../MustChangePassword';
+import ResetPassword from '../ResetPassword';
 
 import UsersContainer from '../containers/userManagement/users/Users';
 import NewUserContainer from '../containers/userManagement/user/NewUser';
@@ -96,17 +97,26 @@ const ROUTES = [
     {
         id: 'login',
         path: '/login',
+        special: true,
         component: <Login />
     },
     {
         id: 'unauthorized',
         path: '/unauthorized',
+        special: true,
         component: <Unauthorized />
     },
     {
         id: 'must-change-password',
         path: '/must-change-password',
+        special: true,
         component: <MustChangePassword />
+    },
+    {
+        id: 'reset-password',
+        path: '/auth/pwd-reset', // Keep same with old UI
+        special: true,
+        component: <ResetPassword />
     },
     {
         id: 'users',

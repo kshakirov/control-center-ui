@@ -12,7 +12,11 @@ axios.interceptors.request.use(value => {
 }, error => Promise.reject(error));
 
 axios.interceptors.response.use(response => response, error => {
-  if (error.response?.status === 401) {
+  if (
+    error.response?.status === 401 &&
+    window.location?.pathname !== '/login' &&
+    window.location?.pathname !== '/auth/pwd-reset'
+  ) {
     window.location = '/login';
   }
 

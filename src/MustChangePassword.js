@@ -63,7 +63,7 @@ const MustChangePassword = () => {
 		}).catch(error => setMessageData({
 			severity: MESSAGE_SEVERITY.ERROR,
 			text: error.response?.data?.error || error.message
-		})).finally(() =>setSubmitting(false) );
+		})).finally(() => setSubmitting(false));
 	}, [password, confirmPassword, navigate]);
 
 	const closeMessage = useCallback(() => setMessageData(undefined), []);

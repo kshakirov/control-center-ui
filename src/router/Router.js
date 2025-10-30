@@ -22,6 +22,10 @@ import {
     ROUTES
 } from "./route";
 
+const SPECIAL_PATH_NAMES = ROUTES
+    .filter(route => !!route.special)
+    .map(route => route.path);
+
 export default function Router() {
     const renderedRoutes = useMemo(() => ROUTES.map(route => <Route
         key={route.id}
@@ -33,7 +37,7 @@ export default function Router() {
         pathname
     } = useLocation();
 
-    const isSpecialPage = pathname === '/login' || pathname === '/unauthorized' || pathname === '/must-change-password';
+    const isSpecialPage = useMemo(() => SPECIAL_PATH_NAMES.includes(pathname), [pathname]);
 
     const [authCheckInProgress, setAuthCheckInProgress] = useState(!isSpecialPage);
     const [authenticated, setAuthenticated] = useState(isSpecialPage || false);

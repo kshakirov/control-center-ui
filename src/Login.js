@@ -1,17 +1,28 @@
 import {
+    useCallback,
+    useState
+} from 'react';
+
+import {
     DialogAuth
-} from "react-mui-auth-page";
+} from "@kshakirov/react-mui-auth-page";
 
 import {
     useNavigate
 } from 'react-router-dom';
 
+import Message, {
+    SEVERITY as MESSAGE_SEVERITY
+} from './views/common/Message';
+
 import axios from 'axios';
 
 const MyDialogAuthComponent = () => {
-    const history = useNavigate();
+    const [messageData, setMessageData] = useState(undefined);
+
+    const navigate = useNavigate();
     
-    const handleSignIn = async ({ email, password }) => {
+    const handleSignIn = useCallback(async ({ email, password }) => {
         try {
             const response = await axios.post("/auth/authenticate", {
                 login: email,
@@ -19,33 +30,55 @@ const MyDialogAuthComponent = () => {
             });
 
             localStorage.setItem("token", response.data.token);
-            history("/");
+            navigate("/");
         } catch (error) {
             console.log(error, 'Sign in error');
-            history("/unauthorized");
+            navigate("/unauthorized");
         }
-    };
+    }, [navigate]);
 
-    const handleSignUp = async ({ email, name, password }) => console.log(email, name, password);
+    const handleSignUp = useCallback(async () => {}, []);
 
-    const handleForget = ({ email }) => console.log(email);
+    const handleForget = useCallback(async ({ email }) => {
+        try {
+            const response = await axios.post("/auth/request-password-reset", {
+                login: email
+            });
 
-    const handleClose = ({ email }) => console.log(email);
+            setMessageData({
+                severity: MESSAGE_SEVERITY.SUCCESS,
+                text: response.data.message
+            });
+        } catch (error) {
+            setMessageData({
+                severity: MESSAGE_SEVERITY.ERROR,
+                text: error.response?.data?.error || error.message
+            });
+        }
+    }, []);
 
-    const handleSocial = {
-        Google: () => { },
-        Github: () => { },
-    };
+    const handleClose = useCallback(() => {}, []);
 
-    return <DialogAuth
-        open
-        textFieldVariant="outlined"
-        onClose={handleClose}
-        handleSignUp={handleSignUp}
-        handleForget={handleForget}
-        handleSignIn={handleSignIn}
-        handleSocial={handleSocial}
-    />;
+    const handleSocial = {};
+
+	const closeMessage = useCallback(() => setMessageData(undefined), []);
+
+    return <>
+        <DialogAuth
+            open
+            hideTabs
+            textFieldVariant="outlined"
+            onClose={handleClose}
+            handleSignUp={handleSignUp}
+            handleForget={handleForget}
+            handleSignIn={handleSignIn}
+            handleSocial={handleSocial}
+        />
+        <Message
+            severity={messageData?.severity}
+            text={messageData?.text}
+            onClose={closeMessage} />
+    </>;
 };
 
 export default MyDialogAuthComponent;
