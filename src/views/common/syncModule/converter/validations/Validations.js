@@ -68,6 +68,11 @@ const createColumns = (
         width: 110
     },
     {
+        field: 'error',
+        headerName: 'Error',
+        width: 200
+    },
+    {
         field: 'actions',
         headerName: '',
         sortable: false,

@@ -22,6 +22,7 @@ import Message, {
 import SyncOperationView from '../../../views/syncModule/syncOperation/SyncOperation';
 
 import useDocumentTitle from '../../hooks/useDocumentTitle';
+import SyncOperationContext from './syncOperationContext';
 
 const PARENT = {
     title: 'Sync operations',
@@ -190,7 +191,7 @@ export default function SyncOperation() {
             });
     }, []);
     
-    const validateFile = useCallback((
+    const onValidateFile = useCallback((
         fileName,
         converterId = -1
     ) => {
@@ -274,10 +275,8 @@ export default function SyncOperation() {
     }, [syncOperation.id]);
 
     const closeMessage = useCallback(() => setMessageData(undefined), []);
-
     useDocumentTitle(() => `OP - ${syncOperation.name || syncOperation.id}`, [syncOperation.name, syncOperation.id]);
-
-    return <>
+    return <SyncOperationContext.Provider value = {{onValidateFile}}>
         <SyncOperationView
             parent={PARENT}
             title={syncOperation.name || syncOperation.id}
@@ -297,7 +296,7 @@ export default function SyncOperation() {
             onRefreshLastRun={refreshLastRun}
             onClose={close}
             onUploadFile={uploadFile}
-            onValidateFile={validateFile}
+            onValidateFile={onValidateFile}
             onRefreshFiles={refreshFiles}
             onDownloadFile={downloadFile}
             onDeleteFile={deleteFile} />
@@ -305,5 +304,5 @@ export default function SyncOperation() {
             severity={messageData?.severity}
             text={messageData?.text}
             onClose={closeMessage} />
-    </>;
+    </SyncOperationContext.Provider>;
 };

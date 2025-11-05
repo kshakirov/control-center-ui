@@ -1,6 +1,7 @@
 import {
     useState,
-    useCallback
+    useCallback,
+    useContext
 } from 'react';
 
 import {
@@ -12,22 +13,23 @@ import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
 
 import FileUploadField from '../../../../common/fileUpload/FileUploadField';
 import ConverterValidations from '../../../../common/syncModule/converter/validations/Validations';
+import ConverterContext from '../../../../../containers/syncModule/converter/converterContext';
+import LinearProgress from '@mui/material/LinearProgress';
 
 export default function Validations({
     loading = false,
     disabled = false,
     converter = {},
-    onChange = () => {},
+    onChange = () => { },
     onUploadFile,
-    onValidateFile,
     onRefreshFiles,
     onDownloadFile,
     onDeleteFile
 }) {
     const [processing, setProcessing] = useState(false);
-
+    const { onValidateFile } = useContext(ConverterContext)
     const process = useCallback((
-        execute = () => {}
+        execute = () => { }
     ) => {
         setProcessing(true);
 
@@ -55,7 +57,7 @@ export default function Validations({
                 ...(fileValidations || []),
                 fileValidation
             ])))
-            .catch(() => {}); // Ignore errors
+            .catch(() => { }); // Ignore errors
     }, [process, onValidateFile, converter.fileName, changeFileValidations]);
 
     return <Stack spacing={1}>
@@ -74,6 +76,9 @@ export default function Validations({
             startIcon={<ThumbUpOffAltIcon fontSize="inherit" />}
             disabled={loading || disabled || processing || !onValidateFile || !converter.fileName}
             onClick={validateFile}>Validate</Button>
+        {processing && <Stack sx={{ width: '100%', color: 'grey.500' }} spacing={2}>
+            <LinearProgress color="secondary" />
+        </Stack>}
         <ConverterValidations
             loading={loading}
             disabled={disabled || processing}
@@ -81,6 +86,6 @@ export default function Validations({
             onChange={changeFileValidations}
             onRefreshFiles={onRefreshFiles}
             onDownloadFile={onDownloadFile}
-            onDeleteFile={onDeleteFile}  />
+            onDeleteFile={onDeleteFile} />
     </Stack>
 }
