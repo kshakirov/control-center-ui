@@ -13,22 +13,24 @@ import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
 import Autocomplete from '../../../../../common/Autocomplete';
 
 import ConverterValidations from '../../../../../common/syncModule/converter/validations/Validations';
-
+import SyncOperationContext from '../../../../../../containers/syncModule/syncOperation/syncOperationContext';
+import LinearProgress from '@mui/material/LinearProgress';
+import { useContext } from 'react';
 export default function Validations({
     loading = false,
     disabled = false,
     syncOperation = {},
     fileValidators = [],
-    onChange = () => {},
-    onValidateFile,
+    onChange = () => { },
+  //  onValidateFile,
     onRefreshFiles,
     onDownloadFile,
     onDeleteFile
 }) {
     const [processing, setProcessing] = useState(false);
-
+const {onValidateFile} = useContext(SyncOperationContext);     
     const process = useCallback((
-        execute = () => {}
+        execute = () => { }
     ) => {
         setProcessing(true);
 
@@ -56,7 +58,7 @@ export default function Validations({
                 ...fileValidations,
                 fileValidation
             ])))
-            .catch(() => {}); // Ignore errors
+            .catch(() => { }); // Ignore errors
     }, [process, onValidateFile, syncOperation.fileName, syncOperation.uploadValidatorId, changeFileValidations]);
 
     const refreshFiles = useCallback(() => onRefreshFiles && onRefreshFiles('validated'), [onRefreshFiles]);
@@ -66,7 +68,7 @@ export default function Validations({
     return <Stack spacing={1}>
         <Stack direction="row" width="100%" useFlexGap spacing={1}>
             <Autocomplete
-                label="Upload validator"
+                label="Upload validator Tell me"
                 clearable
                 loading={loading}
                 disabled={loading || disabled || processing}
@@ -81,7 +83,11 @@ export default function Validations({
                 startIcon={<ThumbUpOffAltIcon fontSize="inherit" />}
                 disabled={loading || disabled || processing || !onValidateFile || !syncOperation.uploadValidatorId || !syncOperation.fileName}
                 onClick={validateFile}>Validate</Button>
+
         </Stack>
+        { processing && <Stack sx={{ width: '100%', color: 'grey.500' }} spacing={2}>
+            <LinearProgress color="secondary" />
+        </Stack>}
         <ConverterValidations
             loading={loading}
             disabled={disabled || processing}
@@ -89,6 +95,6 @@ export default function Validations({
             onChange={changeFileValidations}
             onRefreshFiles={onRefreshFiles ? refreshFiles : undefined}
             onDownloadFile={onDownloadFile ? downloadFile : undefined}
-            onDeleteFile={onDeleteFile ? deleteFile : undefined}  />
+            onDeleteFile={onDeleteFile ? deleteFile : undefined} />
     </Stack>
 }
