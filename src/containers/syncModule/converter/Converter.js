@@ -22,6 +22,7 @@ import Message, {
 import ConverterView from '../../../views/syncModule/converter/Converter';
 
 import useDocumentTitle from '../../hooks/useDocumentTitle';
+import ConverterContext from './converterContext';
 
 const PARENT = {
     title: 'Converters',
@@ -39,7 +40,7 @@ export default function Converter() {
     const [converter, setConverter] = useState(() => ({
         id: id
     }));
-    
+
     useEffect(() => {
         setLoading(true);
 
@@ -90,7 +91,7 @@ export default function Converter() {
     const uploadFile = useCallback((
         file,
         options = {},
-        onProgress = () => {}
+        onProgress = () => { }
     ) => {
         return axios.postForm('/files/upload/operation-attachment', {
             ...options,
@@ -113,7 +114,7 @@ export default function Converter() {
             });
     }, []);
 
-    const validateFile = useCallback(fileName => {
+    const onValidateFile = useCallback(fileName => {
         return axios.post('/files/validate', {
             operationId: `file_validator_${converter.id}`,
             converterId: converter.id,
@@ -147,7 +148,7 @@ export default function Converter() {
 
     const downloadFile = useCallback((
         fileName,
-        onProgress = () => {}
+        onProgress = () => { }
     ) => {
         return axios.post('/files/download/operation-validation', {
             operationId: `file_validator_${converter.id}`,
@@ -191,7 +192,7 @@ export default function Converter() {
 
     useDocumentTitle(() => `CN - ${converter.name || converter.id}`, [converter.name, converter.id]);
 
-    return <>
+    return <ConverterContext.Provider value={{ onValidateFile }}>
         <ConverterView
             parent={PARENT}
             title={converter.name || converter.id}
@@ -201,7 +202,6 @@ export default function Converter() {
             onSave={save}
             onClose={close}
             onUploadFile={uploadFile}
-            onValidateFile={validateFile}
             onRefreshFiles={refreshFiles}
             onDownloadFile={downloadFile}
             onDeleteFile={deleteFile} />
@@ -209,5 +209,5 @@ export default function Converter() {
             severity={messageData?.severity}
             text={messageData?.text}
             onClose={closeMessage} />
-    </>;
+    </ConverterContext.Provider>;
 };

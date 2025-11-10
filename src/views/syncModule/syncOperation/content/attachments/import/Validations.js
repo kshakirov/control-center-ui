@@ -22,13 +22,12 @@ export default function Validations({
     syncOperation = {},
     fileValidators = [],
     onChange = () => { },
-  //  onValidateFile,
     onRefreshFiles,
     onDownloadFile,
     onDeleteFile
 }) {
     const [processing, setProcessing] = useState(false);
-const {onValidateFile} = useContext(SyncOperationContext);     
+    const { onValidateFile } = useContext(SyncOperationContext);
     const process = useCallback((
         execute = () => { }
     ) => {
@@ -85,7 +84,7 @@ const {onValidateFile} = useContext(SyncOperationContext);
                 onClick={validateFile}>Validate</Button>
 
         </Stack>
-        { processing && <Stack sx={{ width: '100%', color: 'grey.500' }} spacing={2}>
+        {processing && <Stack sx={{ width: '100%', color: 'grey.500' }} spacing={2}>
             <LinearProgress color="secondary" />
         </Stack>}
         <ConverterValidations
